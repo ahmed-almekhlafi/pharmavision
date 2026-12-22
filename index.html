@@ -95,7 +95,86 @@ html:not(.dark) .text-emerald-200 { color: #047857 !important; }
 html:not(.dark) #syrTicks { stroke: #334155; fill: #334155; }
 html:not(.dark) #devModal svg text { fill: #0f172a !important; }
 html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius: 0.75rem; }
-  
+      .sci-only { display: none; }
+    body.student-mode .sci-only { display: block; }
+    .pv-setting-card {
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 1rem;
+      padding: 0.75rem;
+    }
+    .pv-seg-group {
+      display: flex;
+      gap: 0.4rem;
+      background: rgba(148, 163, 184, 0.12);
+      padding: 0.25rem;
+      border-radius: 0.85rem;
+    }
+    .pv-seg-btn {
+      flex: 1;
+      padding: 0.45rem 0.5rem;
+      border-radius: 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .pv-seg-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.3);
+    }
+    .pv-switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      direction: ltr;
+    }
+    .pv-switch input { opacity: 0; width: 0; height: 0; }
+    .pv-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+    .pv-slider:before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: 0.25s;
+    }
+    .pv-switch input:checked + .pv-slider {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+    }
+    .pv-switch input:checked + .pv-slider:before {
+      transform: translateX(20px);
+    }
+    .pv-round-note {
+      margin-top: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .pv-round-ok {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #10b981;
+    }
+    .pv-round-safe {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #f59e0b;
+    }
+
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 pb-24">
@@ -125,6 +204,10 @@ html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius:
 <button onclick="openDevModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
           عن المطور
         </button>
+                    <button id="settingsBtn" onclick="openSettingsModal()" title="الإعدادات" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
+            ⚙️
+          </button>
+
         <button id="themeBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-teal-400/50 transition">
           <span id="themeIcon">☀️</span>
         </button>
@@ -456,6 +539,83 @@ html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius:
 </div>
 </footer>
   </main>
+  <!-- Settings Modal -->
+  <div id="settingsModal" onclick="if(event.target===this) closeSettingsModal()" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4 border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-400/20">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⚙️</span>
+          <h3 class="text-base font-extrabold">إعدادات PharmaVision</h3>
+        </div>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <!-- Theme -->
+      <div class="pv-setting-card">
+        <div class="text-xs font-bold mb-2">🎨 المظهر (محفوظ تلقائياً)</div>
+        <div class="pv-seg-group">
+          <button id="pvThemeDark" onclick="setPvTheme('dark')" class="pv-seg-btn">🌙 ليلي</button>
+          <button id="pvThemeLight" onclick="setPvTheme('light')" class="pv-seg-btn">☀️ نهاري</button>
+        </div>
+      </div>
+
+      <!-- Font Size -->
+      <div class="pv-setting-card">
+        <div class="text-xs font-bold mb-2">🔠 حجم الخط</div>
+        <div class="pv-seg-group">
+          <button id="pvFontNormal" onclick="setPvFontSize('normal')" class="pv-seg-btn">عادي</button>
+          <button id="pvFontMedium" onclick="setPvFontSize('medium')" class="pv-seg-btn">متوسط</button>
+          <button id="pvFontLarge" onclick="setPvFontSize('large')" class="pv-seg-btn">كبير</button>
+        </div>
+      </div>
+
+      <!-- Student Mode -->
+      <div class="pv-setting-card flex items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold">🎓 وضع الطالب والمصطلحات العلمية</div>
+          <p class="text-[11px] opacity-75 mt-0.5">يُظهر القوانين الصيدلانية والأسماء الأكاديمية بالإنجليزية</p>
+        </div>
+        <label class="pv-switch shrink-0">
+          <input id="pvStudentToggle" type="checkbox" onchange="togglePvStudentMode(this.checked)">
+          <span class="pv-slider"></span>
+        </label>
+      </div>
+
+      <!-- Dosage Rounding -->
+      <div class="pv-setting-card">
+        <div class="text-xs font-bold mb-2">💉 تقريب سحب الجرعة بالسرنجة</div>
+        <div class="pv-seg-group">
+          <button id="pvRoundExact" onclick="setPvRounding('exact')" class="pv-seg-btn">دقيق (0.1 مل)</button>
+          <button id="pvRoundPractical" onclick="setPvRounding('practical')" class="pv-seg-btn">عملي (0.5 مل)</button>
+        </div>
+        <p class="text-[10px] opacity-75 mt-2 leading-relaxed">🛡️ شرط أمان صيدلاني: لا يُقرّب أي مقدار أقل من <b>2 مل</b>، ويظهر الرقم الدقيق دائماً بجانب المقرّب.</p>
+      </div>
+
+      <!-- Share & Data -->
+      <div class="space-y-2 pt-1">
+        <button onclick="sharePharmaVision()" class="w-full py-2.5 px-4 rounded-2xl font-bold text-xs text-white bg-gradient-to-l from-sky-500 to-emerald-500 hover:opacity-95 active:scale-[0.99] transition">
+          📤 مشاركة التطبيق مع الأصدقاء والعائلة
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="resetPvSettings()" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/20 transition">
+            ↺ إعادة ضبط الإعدادات
+          </button>
+          <button onclick="clearPvSavedData()" class="py-2 px-3 rounded-xl text-[11px] font-bold text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 transition">
+            🗑️ مسح البيانات
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Footer -->
+      <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
+        <span class="font-bold">PharmaVision v2.1</span>
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+          <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
+        </span>
+      </div>
+    </div>
+  </div>
 
   <!-- Developer Modal -->
   <div id="devModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1243,6 +1403,262 @@ async function sendFeedback() {
     }
   }
 }
+// ===== PharmaVision Settings Module (v2.1) =====
+const PV_SETTINGS_KEY = 'pharmavision_settings_v1';
+const PV_DEFAULTS = {
+  theme: 'dark',
+  fontSize: 'normal',
+  studentMode: false,
+  rounding: 'exact'
+};
+
+let pvSettings = loadPvSettings();
+
+function loadPvSettings() {
+  try {
+    const raw = localStorage.getItem(PV_SETTINGS_KEY);
+    return raw ? { ...PV_DEFAULTS, ...JSON.parse(raw) } : { ...PV_DEFAULTS };
+  } catch (e) {
+    return { ...PV_DEFAULTS };
+  }
+}
+
+function savePvSettings() {
+  try {
+    localStorage.setItem(PV_SETTINGS_KEY, JSON.stringify(pvSettings));
+  } catch (e) {}
+}
+
+function pvToast(msg) {
+  if (typeof showToast === 'function') showToast(msg);
+}
+
+function openSettingsModal() {
+  syncPvSettingsUI();
+  const modal = document.getElementById('settingsModal');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function closeSettingsModal() {
+  const modal = document.getElementById('settingsModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function isPvCurrentlyDark() {
+  const icon = document.getElementById('themeIcon');
+  if (icon && icon.textContent.trim() === '🌙') return false;
+  if (document.body.classList.contains('light') || document.body.classList.contains('light-mode')) return false;
+  return document.documentElement.classList.contains('dark');
+}
+
+function setPvTheme(mode) {
+  pvSettings.theme = mode;
+  savePvSettings();
+  const wantDark = mode === 'dark';
+  if (isPvCurrentlyDark() !== wantDark) {
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.click();
+  }
+  syncPvSettingsUI();
+}
+
+function setPvFontSize(size) {
+  pvSettings.fontSize = size;
+  savePvSettings();
+  const map = { normal: '100%', medium: '110%', large: '122%' };
+  document.documentElement.style.fontSize = map[size] || '100%';
+  syncPvSettingsUI();
+}
+
+function ensurePvStudentBanner() {
+  if (document.getElementById('pvStudentBanner')) return;
+  const main = document.querySelector('main');
+  if (!main) return;
+  const banner = document.createElement('div');
+  banner.id = 'pvStudentBanner';
+  banner.className = 'sci-only pv-student-bar glass rounded-2xl p-3.5 mb-4 border border-sky-400/30';
+  banner.innerHTML = `
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <span class="text-xs font-extrabold text-sky-400">🎓 وضع الطالب والمصطلحات العلمية مفعّل</span>
+      <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">Academic Mode</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] opacity-90 leading-relaxed">
+      <div>• <b>Clark's Rule:</b> (Weight<sub>lb</sub> ÷ 150) × Adult Dose</div>
+      <div>• <b>Young's Rule:</b> [Age ÷ (Age + 12)] × Adult Dose</div>
+      <div>• <b>BSA (Mosteller):</b> √[(H<sub>cm</sub> × W<sub>kg</sub>) ÷ 3600]</div>
+      <div>• <b>IV Drip Rate:</b> (Vol<sub>ml</sub> × Drop Factor) ÷ Time<sub>min</sub></div>
+    </div>
+  `;
+  main.prepend(banner);
+}
+
+function togglePvStudentMode(enabled) {
+  pvSettings.studentMode = !!enabled;
+  savePvSettings();
+  ensurePvStudentBanner();
+  document.body.classList.toggle('student-mode', pvSettings.studentMode);
+  syncPvSettingsUI();
+  pvToast(pvSettings.studentMode ? 'تم تفعيل وضع الطالب والمصطلحات العلمية 🎓' : 'تم العودة للوضع المبسط');
+}
+
+window.pvFormatDose = function(ml) {
+  const val = parseFloat(ml);
+  if (isNaN(val)) return { display: ml, rounded: false, safeLocked: false };
+  if (pvSettings.rounding !== 'practical') {
+    return { display: Number(val.toFixed(2)), rounded: false, safeLocked: false };
+  }
+  if (val < 2) {
+    return { display: Number(val.toFixed(2)), rounded: false, safeLocked: true };
+  }
+  const roundedVal = Math.round(val * 2) / 2;
+  return {
+    display: roundedVal,
+    exact: Number(val.toFixed(2)),
+    rounded: roundedVal !== Number(val.toFixed(2)),
+    safeLocked: false
+  };
+};
+
+function pvApplyRoundingBadges() {
+  document.querySelectorAll('.pv-round-note').forEach(el => el.remove());
+  if (pvSettings.rounding !== 'practical') return;
+
+  const candidates = document.querySelectorAll('main [id*="Res"], main [id*="res"], main [id*="Dose"], main [id*="dose"], main [id*="Result"], main [id*="result"]');
+  candidates.forEach(el => {
+    const tag = el.tagName;
+    if (['SECTION', 'FORM', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'LABEL', 'OPTION'].includes(tag)) return;
+    if (el.id === 'ivRes' || el.id === 'pvStudentBanner') return;
+    if (el.offsetParent === null) return;
+    if (el.querySelector('[id*="Res"], [id*="res"], [id*="Result"], [id*="result"]')) return;
+
+    const cleanText = (el.textContent || '')
+      .replace(/\/\s*\d+(?:\.\d+)?\s*(?:مل|ml)/gi, '')
+      .replace(/لكل\s*\d+(?:\.\d+)?\s*(?:مل|ml)/gi, '');
+
+    if (cleanText.length > 500) return;
+    const match = cleanText.match(/(\d+(?:\.\d+)?)\s*(?:مل|ml)/i);
+    if (!match) return;
+
+    const num = parseFloat(match[1]);
+    if (isNaN(num) || num <= 0) return;
+
+    const note = document.createElement('div');
+    if (num < 2) {
+      note.className = 'pv-round-note pv-round-safe';
+      note.textContent = `🛡️ شرط الأمان (< 2 مل): تبقى الجرعة دقيقة كما هي (${num} مل) بدون تقريب.`;
+    } else {
+      const rounded = Math.round(num * 2) / 2;
+      note.className = 'pv-round-note pv-round-ok';
+      note.textContent = rounded !== num
+        ? `💉 سحب عملي بالسرنجة: ≈ ${rounded} مل (الجرعة الدقيقة: ${num} مل)`
+        : `💉 الجرعة مضبوطة للسحب العملي بالفعل: ${num} مل`;
+    }
+    el.appendChild(note);
+  });
+}
+
+function setPvRounding(mode) {
+  pvSettings.rounding = mode;
+  savePvSettings();
+  syncPvSettingsUI();
+  pvApplyRoundingBadges();
+  pvToast(mode === 'practical' ? 'تم تفعيل التقريب العملي (مع أمان تحت 2 مل)' : 'تم اختيار الوضع الدقيق (0.1 مل)');
+}
+
+async function sharePharmaVision() {
+  const shareUrl = window.location.origin + window.location.pathname;
+  const shareData = {
+    title: 'PharmaVision | المساعد الدوائي البصري',
+    text: 'تطبيق مجاني لحساب جرعات الأدوية بدقة وفحص التداخلات الدوائية ويعمل بدون إنترنت 💊✨',
+    url: shareUrl
+  };
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(`${shareData.text}\n${shareUrl}`);
+      pvToast('تم نسخ رابط التطبيق بنجاح!');
+    }
+  } catch (e) {}
+}
+
+function resetPvSettings() {
+  pvSettings = { ...PV_DEFAULTS };
+  savePvSettings();
+  setPvTheme(PV_DEFAULTS.theme);
+  setPvFontSize(PV_DEFAULTS.fontSize);
+  document.body.classList.remove('student-mode');
+  pvApplyRoundingBadges();
+  syncPvSettingsUI();
+  pvToast('تمت إعادة ضبط جميع الإعدادات');
+}
+
+function clearPvSavedData() {
+  if (!confirm('هل تريد مسح جميع البيانات المحفوظة (مثل ملفات العائلة والسجل)؟')) return;
+  try {
+    const keepSettings = localStorage.getItem(PV_SETTINGS_KEY);
+    localStorage.clear();
+    if (keepSettings) localStorage.setItem(PV_SETTINGS_KEY, keepSettings);
+    pvToast('تم مسح البيانات المحفوظة بنجاح');
+    setTimeout(() => location.reload(), 600);
+  } catch (e) {
+    pvToast('تعذّر مسح البيانات');
+  }
+}
+
+function syncPvSettingsUI() {
+  const setAct = (id, active) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', !!active);
+  };
+  setAct('pvThemeDark', pvSettings.theme === 'dark');
+  setAct('pvThemeLight', pvSettings.theme === 'light');
+  setAct('pvFontNormal', pvSettings.fontSize === 'normal');
+  setAct('pvFontMedium', pvSettings.fontSize === 'medium');
+  setAct('pvFontLarge', pvSettings.fontSize === 'large');
+  setAct('pvRoundExact', pvSettings.rounding === 'exact');
+  setAct('pvRoundPractical', pvSettings.rounding === 'practical');
+
+  const stToggle = document.getElementById('pvStudentToggle');
+  if (stToggle) stToggle.checked = !!pvSettings.studentMode;
+
+  const statusEl = document.getElementById('pvOfflineStatus');
+  if (statusEl) {
+    statusEl.textContent = ('serviceWorker' in navigator)
+      ? 'جاهز للعمل بدون إنترنت'
+      : 'وضع المتصفح القياسي';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setPvFontSize(pvSettings.fontSize);
+  ensurePvStudentBanner();
+  document.body.classList.toggle('student-mode', !!pvSettings.studentMode);
+
+  if (pvSettings.theme === 'light' && isPvCurrentlyDark()) {
+    const btn = document.getElementById('themeBtn');
+    if (btn) btn.click();
+  }
+
+  const headerThemeBtn = document.getElementById('themeBtn');
+  if (headerThemeBtn) {
+    headerThemeBtn.addEventListener('click', () => {
+      setTimeout(() => {
+        pvSettings.theme = isPvCurrentlyDark() ? 'dark' : 'light';
+        savePvSettings();
+        syncPvSettingsUI();
+      }, 40);
+    });
+  }
+
+  const mainEl = document.querySelector('main');
+  if (mainEl) {
+    mainEl.addEventListener('click', () => setTimeout(pvApplyRoundingBadges, 90));
+    mainEl.addEventListener('input', () => setTimeout(pvApplyRoundingBadges, 90));
+  }
+
+  syncPvSettingsUI();
+});
 
 </script>
 </body>
