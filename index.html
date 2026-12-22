@@ -59,6 +59,43 @@
     }
     .drip-dot { animation: dripAnim var(--drip-dur, 1.4s) infinite ease-in; }
     input[type="range"] { accent-color: #14b8a6; }
+/* تحسين تباين الوضع النهاري */
+html:not(.dark) body { background-color: #f1f5f9 !important; color: #0f172a !important; }
+html:not(.dark) header { border-color: rgba(15, 23, 42, 0.1) !important; }
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+html:not(.dark) .tab-btn:not(.active) {
+  background-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+html:not(.dark) [class*="bg-slate-900"],
+html:not(.dark) [class*="bg-slate-800"] {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+}
+html:not(.dark) .text-slate-300,
+html:not(.dark) .text-slate-200,
+html:not(.dark) .text-slate-400 { color: #475569 !important; }
+html:not(.dark) .text-teal-400,
+html:not(.dark) .text-teal-200 { color: #0f766e !important; }
+html:not(.dark) .text-sky-400 { color: #0369a1 !important; }
+html:not(.dark) .text-amber-400,
+html:not(.dark) .text-amber-200 { color: #b45309 !important; }
+html:not(.dark) .text-rose-400,
+html:not(.dark) .text-rose-300,
+html:not(.dark) .text-rose-200 { color: #be123c !important; }
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-200 { color: #047857 !important; }
+html:not(.dark) #syrTicks { stroke: #334155; fill: #334155; }
+html:not(.dark) #devModal svg text { fill: #0f172a !important; }
+html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius: 0.75rem; }
+  
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 pb-24">
@@ -81,7 +118,11 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button onclick="openDevModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
+        
+          <button id="installBtn" onclick="installPWA()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition">
+  تثبيت
+</button>
+<button onclick="openDevModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
           عن المطور
         </button>
         <button id="themeBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-teal-400/50 transition">
@@ -407,7 +448,13 @@
     <footer class="glass rounded-2xl p-4 text-center space-y-1.5">
       <p class="text-xs text-slate-400">⚕️ <strong>تنبيه مهني:</strong> هذا التطبيق أداة بصرية مساعدة وتوعوية للتعليم والمتابعة، ولا يغني أبداً عن استشارة الطبيب أو الصيدلي.</p>
       <p class="text-xs font-bold text-teal-400">PharmaVision 2.0 — ابتكار وتطوير: أحمد المخلافي</p>
-    </footer>
+    
+    <div class="pt-2">
+  <button onclick="openFeedbackModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
+    اقترح ميزة أو أرسل ملاحظة للتطوير
+  </button>
+</div>
+</footer>
   </main>
 
   <!-- Developer Modal -->
@@ -439,6 +486,49 @@
       </div>
     </div>
   </div>
+<!-- Feedback Modal -->
+<div id="feedbackModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="glass rounded-3xl max-w-md w-full p-6 space-y-4 relative border border-teal-500/30 shadow-2xl">
+    <button onclick="closeFeedbackModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
+    <div>
+      <h3 class="text-base font-extrabold text-teal-400">اقترح ميزة أو أرسل ملاحظة</h3>
+      <p class="text-xs text-slate-400 mt-1">ملاحظاتك تساعدنا في تطوير PharmaVision وإضافة الأدوية والميزات التي تحتاجها.</p>
+    </div>
+    <div class="space-y-3">
+      <div>
+        <label class="block text-xs font-bold text-slate-400 mb-1">نوع الرسالة</label>
+        <select id="fbType" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700">
+          <option value="اقتراح ميزة جديدة">اقتراح ميزة جديدة</option>
+          <option value="اقتراح إضافة دواء أو تداخل">اقتراح إضافة دواء أو تداخل</option>
+          <option value="الإبلاغ عن خطأ أو مشكلة">الإبلاغ عن خطأ أو مشكلة</option>
+          <option value="ملاحظة عامة">ملاحظة عامة</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-400 mb-1">تفاصيل الملاحظة</label>
+        <textarea id="fbText" rows="4" placeholder="اكتب اقتراحك أو ملاحظتك هنا باختصار..." class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700 focus:border-teal-400 focus:outline-none"></textarea>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="sendFeedback()" class="flex-1 py-2.5 rounded-xl bg-teal-500 text-slate-950 text-xs font-extrabold">إرسال الملاحظة</button>
+        <button onclick="closeFeedbackModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Install Guide Modal (Fallback) -->
+<div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="glass rounded-3xl max-w-sm w-full p-6 space-y-3 relative border border-sky-500/30 shadow-2xl">
+    <button onclick="closeInstallGuide()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
+    <h3 class="text-base font-extrabold text-sky-400">تثبيت PharmaVision على هاتفك</h3>
+    <ol class="text-xs text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+      <li>إذا فتحت الرابط من داخل واتساب أو تيليجرام أو تيك توك، اختر أولاً <strong>«فتح في المتصفح» (Chrome أو Safari)</strong>.</li>
+      <li>على <strong>أندرويد (Chrome):</strong> اضغط النقاط الثلاث (⋮) بالأعلى ← اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li>
+      <li>على <strong>آيفون (Safari):</strong> اضغط زر المشاركة بالأسفل ← اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li>
+    </ol>
+    <button onclick="closeInstallGuide()" class="w-full py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-extrabold mt-2">فهمت</button>
+  </div>
+</div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-extrabold text-xs shadow-xl"></div>
@@ -1066,6 +1156,63 @@ renderRadar();
 selectAdme(0);
 calcLab();
 renderErrorCards();
+
+// ==================== PWA INSTALL & FEEDBACK ====================
+let deferredInstallPrompt = null;
+
+if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.classList.add('hidden');
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.classList.add('hidden');
+  showToast('تم تثبيت PharmaVision على هاتفك بنجاح');
+});
+
+async function installPWA() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') deferredInstallPrompt = null;
+  } else {
+    document.getElementById('installGuideModal').classList.remove('hidden');
+  }
+}
+
+function closeInstallGuide() {
+  document.getElementById('installGuideModal').classList.add('hidden');
+}
+
+function openFeedbackModal() {
+  document.getElementById('feedbackModal').classList.remove('hidden');
+}
+
+function closeFeedbackModal() {
+  document.getElementById('feedbackModal').classList.add('hidden');
+}
+
+function sendFeedback() {
+  const type = document.getElementById('fbType').value;
+  const text = document.getElementById('fbText').value.trim();
+  if (!text) {
+    showToast('يرجى كتابة ملاحظتك أولاً');
+    return;
+  }
+  const subject = encodeURIComponent(`ملاحظة PharmaVision: ${type}`);
+  const body = encodeURIComponent(`نوع الرسالة: ${type}\n\nالملاحظة:\n${text}`);
+  window.location.href = `mailto:almkhlafyahmd588@gmail.com?subject=${subject}&body=${body}`;
+  document.getElementById('fbText').value = '';
+  closeFeedbackModal();
+  showToast('جارٍ فتح البريد لإرسال ملاحظتك');
+}
 </script>
 </body>
 </html>
