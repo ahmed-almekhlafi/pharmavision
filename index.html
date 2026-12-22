@@ -1532,11 +1532,11 @@ function pvApplyRoundingBadges() {
     if (el.querySelector('[id*="Res"], [id*="res"], [id*="Result"], [id*="result"]')) return;
 
     const cleanText = (el.textContent || '')
-      .replace(/\/\s*\d+(?:\.\d+)?\s*(?:مل|ml)/gi, '')
-      .replace(/لكل\s*\d+(?:\.\d+)?\s*(?:مل|ml)/gi, '');
+      .replace(/\/\s*\d+(?:\.\d+)?\s*(?:ملل?|ml)(?![\u0600-\u06FFa-zA-Z])/gi, '')
+      .replace(/لكل\s*\d+(?:\.\d+)?\s*(?:ملل?|ml)(?![\u0600-\u06FFa-zA-Z])/gi, '');
 
     if (cleanText.length > 500) return;
-    const match = cleanText.match(/(\d+(?:\.\d+)?)\s*(?:مل|ml)/i);
+    const match = cleanText.match(/(\d+(?:\.\d+)?)\s*(?:ملل?|ml)(?![\u0600-\u06FFa-zA-Z])/i);
     if (!match) return;
 
     const num = parseFloat(match[1]);
@@ -1545,17 +1545,23 @@ function pvApplyRoundingBadges() {
     const note = document.createElement('div');
     if (num < 2) {
       note.className = 'pv-round-note pv-round-safe';
-      note.textContent = `🛡️ شرط الأمان (< 2 مل): تبقى الجرعة دقيقة كما هي (${num} مل) بدون تقريب.`;
+      note.textContent = `🛡️ أمان (< 2 مل): بدون تقريب (${num} مل)`;
     } else {
       const rounded = Math.round(num * 2) / 2;
       note.className = 'pv-round-note pv-round-ok';
       note.textContent = rounded !== num
-        ? `💉 سحب عملي بالسرنجة: ≈ ${rounded} مل (الجرعة الدقيقة: ${num} مل)`
-        : `💉 الجرعة مضبوطة للسحب العملي بالفعل: ${num} مل`;
+        ? `💉 عملياً: ≈ ${rounded} مل (الدقيق: ${num})`
+        : `💉 سحب عملي: ${num} مل`;
     }
     el.appendChild(note);
   });
 }
+
+  
+  
+    
+
+    
 
 function setPvRounding(mode) {
   pvSettings.rounding = mode;
