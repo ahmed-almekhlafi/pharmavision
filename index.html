@@ -1199,20 +1199,51 @@ function closeFeedbackModal() {
   document.getElementById('feedbackModal').classList.add('hidden');
 }
 
-function sendFeedback() {
+async function sendFeedback() {
   const type = document.getElementById('fbType').value;
   const text = document.getElementById('fbText').value.trim();
   if (!text) {
     showToast('يرجى كتابة ملاحظتك أولاً');
     return;
   }
-  const subject = encodeURIComponent(`ملاحظة PharmaVision: ${type}`);
-  const body = encodeURIComponent(`نوع الرسالة: ${type}\n\nالملاحظة:\n${text}`);
-  window.location.href = `mailto:almkhlafyahmd588@gmail.com?subject=${subject}&body=${body}`;
-  document.getElementById('fbText').value = '';
-  closeFeedbackModal();
-  showToast('جارٍ فتح البريد لإرسال ملاحظتك');
+
+  const sendBtn = document.querySelector('#feedbackModal button[onclick="sendFeedback()"]');
+  if (sendBtn) {
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'جارٍ الإرسال...';
+  }
+
+  try {
+    const res = await fetch('https://formspree.io/f/xdezpkjl', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: `ملاحظة PharmaVision: ${type}`,
+        type: type,
+        message: text
+      })
+    });
+
+    if (res.ok) {
+      document.getElementById('fbText').value = '';
+      closeFeedbackModal();
+      showToast('تم إرسال ملاحظتك بنجاح، شكراً لك!');
+    } else {
+      showToast('تعذّر الإرسال، حاول مرة أخرى بعد قليل');
+    }
+  } catch (err) {
+    showToast('تأكد من الاتصال بالإنترنت وحاول مرة أخرى');
+  } finally {
+    if (sendBtn) {
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'إرسال الملاحظة';
+    }
+  }
 }
+
 </script>
 </body>
 </html>
