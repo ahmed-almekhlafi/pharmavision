@@ -176,6 +176,9 @@ html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius:
     }
 header h1, header button[onclick*="openDevModal"] { white-space: nowrap; }
 header button[onclick*="openDevModal"] { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px !important; }
+header > div { padding-left: 8px !important; padding-right: 8px !important; }
+header h1 { font-size: 14px !important; }
+header .flex { gap: 6px !important; }
 
   </style>
 </head>
@@ -632,6 +635,15 @@ header button[onclick*="openDevModal"] { padding-left: 10px !important; padding-
           <h3 class="text-xl font-black">أحمد المخلافي</h3>
           <p class="text-xs text-teal-400 font-bold">مبتكر ومطور المساعد الدوائي البصري</p>
         </div>
+          <!-- هوية جامعة تعز -->
+<div class="flex items-center justify-center gap-2.5 bg-teal-500/10 border border-teal-500/20 rounded-2xl px-3 py-2 my-1">
+  <img src="taiz-logo.png" alt="شعار جامعة تعز" class="w-10 h-10 object-contain bg-white p-0.5 rounded-xl shadow-sm shrink-0">
+  <div class="text-right leading-tight">
+    <div class="text-xs font-bold">جامعة تعز</div>
+    <div class="text-[11px] opacity-80">كلية الطب والعلوم الصحية — قسم الصيدلة</div>
+  </div>
+</div>
+
         <p class="text-xs text-slate-300 leading-relaxed">
           مشروع تقني صحي يهدف إلى تبسيط الجرعات الدوائية وكشف التداخلات بصرياً لكل أسرة وطالب في المجال الصحي، بواجهة عربية سهلة تعمل مباشرة من الهاتف.
         </p>
