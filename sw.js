@@ -1,11 +1,12 @@
-const CACHE_NAME = 'pharmavision-auto';
-const ASSETS = [
+const CACHE_NAME = 'pharmavision-v2.1'
+const ASSETS =[
   './',
   './index.html',
   './manifest.json',
   './me.jpg',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png'، 
+  './taiz-logo.png'.
 ];
 
 self.addEventListener('install', (e) => {
