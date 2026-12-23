@@ -1,4 +1,5 @@
-const CACHE_NAME = 'pharmavision-v2.2';
+const CACHE_NAME = 'pharmavision-v2.2.1';
+
 const ASSETS = [
   './',
   './index.html',
