@@ -1,6 +1,6 @@
 div align=""center" dir="rtl">
 
-# 🧪 PharmaVision 2.1 | المساعد الدوائي البصري
+# 🧪 PharmaVision 2.2 | المساعد الدوائي البصري
 
 **مشروع تقني صحي يهدف إلى تبسيط الجرعات الدوائية وكشف التداخلات بصرياً لكل أسرة وطالب في المجال الصحي، بواجهة عربية سهلة تعمل مباشرة من الهاتف.**
 
@@ -22,7 +22,7 @@ div align=""center" dir="rtl">
 * **🌓 واجهة داكنة ومريحة:** تصميم عصري متجاوب تماماً مع شاشات الهواتف الذكية.
 * * **💉 تقريب عملي تلقائي للجرعة (v2.1):** عرض شارة التقريب العملي للجرعة تلقائياً فور فتح التطبيق لتسهيل القياس بالمحقن الفموي.
 * **🎓 هوية جامعة تعز:** إضافة بطاقة وشعار جامعة تعز (كلية الطب والعلوم الصحية — قسم الصيدلة) داخل نافذة «عن المطور».
-* **🔄 تحديثات تلقائية وتحسين الواجهة:** تحسين تناسق الشريط العلوي مع الوضعين النهاري والليلي، وتحديث ملف التخزين (`sw.js`) لضمان وصول التحديثات تلقائياً والعمل دون إنترنت.
+* **🔄 تحديثات تلقائية وتحسين الواجهة:** تحسين تناسق الشريط العلوي مع الوضعين النهاري والليلي، وتحديث ملف التخزين (`sw.js`) لضمان وصول التحديثات تلقائياً والعمل دون إنترنت 
 
 
 ## 📲 طريقة التثبيت على الهاتف
@@ -41,7 +41,7 @@ div align=""center" dir="rtl">
 
 ## 🌐 English Overview
 
-**PharmaVision 2.1** is a mobile-first, Arabic-RTL Progressive Web App (PWA) designed to simplify pediatric/general dosage calculations and visualize drug interactions for families and healthcare students.
+**PharmaVision 2.2** is a mobile-first, Arabic-RTL Progressive Web App (PWA) designed to simplify pediatric/general dosage calculations and visualize drug interactions for families and healthcare students.
 
 ### Key Capabilities
 * **Visual Dosage Calculator:** Weight- and concentration-based dosing with interactive visual syringe feedback and downloadable dose cards.
