@@ -1,6 +1,6 @@
-<div align="center" dir="rtl">
+div align=""center" dir="rtl">
 
-# 🧪 PharmaVision 2.0 | المساعد الدوائي البصري
+# 🧪 PharmaVision 2.1 | المساعد الدوائي البصري
 
 **مشروع تقني صحي يهدف إلى تبسيط الجرعات الدوائية وكشف التداخلات بصرياً لكل أسرة وطالب في المجال الصحي، بواجهة عربية سهلة تعمل مباشرة من الهاتف.**
 
@@ -20,6 +20,10 @@
 * **👨‍👩‍👧‍👦 ملفات العائلة المحفوظة:** حفظ بيانات الوزن والأفراد محلياً على جهازك للوصول السريع دون إعادة الإدخال.
 * **📱 تطبيق ويب تقدمي (PWA):** قابل للتثبيت على الشاشة الرئيسية للهاتف بأيقونة مستقلة، ويعمل بملء الشاشة ويدعم التشغيل دون إنترنت (Offline).
 * **🌓 واجهة داكنة ومريحة:** تصميم عصري متجاوب تماماً مع شاشات الهواتف الذكية.
+* * **💉 تقريب عملي تلقائي للجرعة (v2.1):** عرض شارة التقريب العملي للجرعة تلقائياً فور فتح التطبيق لتسهيل القياس بالمحقن الفموي.
+* **🎓 هوية جامعة تعز:** إضافة بطاقة وشعار جامعة تعز (كلية الطب والعلوم الصحية — قسم الصيدلة) داخل نافذة «عن المطور».
+* **🔄 تحديثات تلقائية وتحسين الواجهة:** تحسين تناسق الشريط العلوي مع الوضعين النهاري والليلي، وتحديث ملف التخزين (`sw.js`) لضمان وصول التحديثات تلقائياً والعمل دون إنترنت.
+
 
 ## 📲 طريقة التثبيت على الهاتف
 1. افتح رابط التطبيق في متصفح **Chrome**:  
@@ -37,7 +41,7 @@
 
 ## 🌐 English Overview
 
-**PharmaVision 2.0** is a mobile-first, Arabic-RTL Progressive Web App (PWA) designed to simplify pediatric/general dosage calculations and visualize drug interactions for families and healthcare students.
+**PharmaVision 2.1** is a mobile-first, Arabic-RTL Progressive Web App (PWA) designed to simplify pediatric/general dosage calculations and visualize drug interactions for families and healthcare students.
 
 ### Key Capabilities
 * **Visual Dosage Calculator:** Weight- and concentration-based dosing with interactive visual syringe feedback and downloadable dose cards.
@@ -45,9 +49,12 @@
 * **Drug Journey:** Simplified visual guide to how medications act in the body.
 * **Local Family Profiles:** Save and reuse family member profiles directly on-device via local storage.
 * **Offline-Ready PWA:** Installable on mobile devices with custom icons, standalone full-screen experience, and Service Worker caching.
+* **💉 Automatic Practical Dose Rounding (v2.1):** Displays the practical rounded dose badge automatically upon launch for easier oral syringe measurement.
+* **🎓 Taiz University Identity:** Integrated the Taiz University (Faculty of Medicine and Health Sciences — Department of Pharmacy) logo and badge in the "About Developer" modal.
+* **🔄 Auto-Updates & UI Refinements:** Improved header alignment across Day and Night modes, and updated the Service Worker (`sw.js`) cache for automatic updates and reliable offline access.
 
 ### 🚀 Live App
-👉 **[Launch PharmaVision 2.0](https://ahmed-almekhlafi.github.io/pharmavision/)**
+👉 **[Launch PharmaVision 2.1](https://ahmed-almekhlafi.github.io/pharmavision/)**
 
 ### 🛠️ Tech Stack
 * HTML5, Tailwind CSS, Vanilla JavaScript
