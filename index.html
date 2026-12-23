@@ -174,6 +174,8 @@ html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius:
       border: 1px solid rgba(245, 158, 11, 0.35);
       color: #f59e0b;
     }
+header h1, header button[onclick*="openDevModal"] { white-space: nowrap; }
+header button[onclick*="openDevModal"] { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px !important; }
 
   </style>
 </head>
@@ -190,7 +192,7 @@ html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius:
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">PharmaVision <span class="text-teal-400">2.0</span></h1>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">PharmaVision <span class="text-teal-400">2.1</span></h1>
           </div>
           <p class="text-[11px] text-slate-400 dark:text-slate-400">ابتكار وتطوير: <span class="text-teal-400 font-bold">أحمد المخلافي</span></p>
         </div>
@@ -1557,7 +1559,8 @@ function pvApplyRoundingBadges() {
   });
 }
 
-  
+window.addEventListener('load', () => setTimeout(pvApplyRoundingBadges, 500));
+
   
     
 
