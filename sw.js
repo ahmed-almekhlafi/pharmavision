@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pharmavision-v2.2.6';
+const CACHE_NAME = 'pharmavision-v2.2.7';
 
 const ASSETS = [
   './',
@@ -48,6 +48,29 @@ self.addEventListener('fetch', (e) => {
     url.hostname.includes('jsdelivr.net');
 
   if (!isSameOrigin && !isStaticCDN) return;
+
+  const isImageOrFont =
+    e.request.destination === 'image' ||
+    e.request.destination === 'font' ||
+    /\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname);
+
+  if (isImageOrFont) {
+    e.respondWith(
+      caches.match(e.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(e.request)
+          .then((res) => {
+            if (res && (res.status === 200 || res.type === 'opaque')) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+            }
+            return res;
+          })
+          .catch(() => new Response('', { status: 503, statusText: 'Offline' }));
+      })
+    );
+    return;
+  }
 
   e.respondWith(
     fetch(e.request)
