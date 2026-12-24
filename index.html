@@ -212,12 +212,7 @@ header .flex { gap: 6px !important; }
 
       <div class="flex items-center gap-2">
         
-          <button id="installBtn" onclick="installPWA()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30 hover:bg-sky-500/30 transition">
-  تثبيت
-</button>
-<button onclick="openDevModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
-          عن المطور
-        </button>
+          
                     <button id="settingsBtn" onclick="openSettingsModal()" title="الإعدادات" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
             ⚙️
           </button>
@@ -654,6 +649,15 @@ header .flex { gap: 6px !important; }
 
       <!-- Share & Data -->
       <div class="space-y-2 pt-1">
+                <div class="flex gap-2">
+          <button id="installBtn" onclick="if(typeof closeSettingsModal==='function')closeSettingsModal(); installPWA();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition">
+            📲 تثبيت التطبيق
+          </button>
+          <button onclick="if(typeof closeSettingsModal==='function')closeSettingsModal(); openDevModal();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
+            👨‍⚕️ عن المطور
+          </button>
+        </div>
+
         <button onclick="sharePharmaVision()" class="w-full py-2.5 px-4 rounded-2xl font-bold text-xs text-white bg-gradient-to-l from-sky-500 to-emerald-500 hover:opacity-95 active:scale-[0.99] transition">
           📤 مشاركة التطبيق مع الأصدقاء والعائلة
         </button>
@@ -946,12 +950,55 @@ function deleteSelectedCustomMed() {
 let lastCalc = {};
 
 function syncWeight(val) {
-    const num = Math.max(3, Math.min(100, parseFloat(val) || 15));
-    document.getElementById('weightRange').value = Math.min(60, num);
-    document.getElementById('weightInput').value = num;
-    document.getElementById('weightValLabel').textContent = num;
-    calculateDose();
+    const inputEl = document.getElementById('weightInput');
+    const rangeEl = document.getElementById('weightRange');
+    const labelEl = document.getElementById('weightValLabel');
+    const isTyping = document.activeElement === inputEl;
+
+    if (isTyping && String(val).trim() === '') {
+        if (labelEl) labelEl.textContent = '—';
+        return;
+    }
+
+    const raw = parseFloat(val);
+    if (isNaN(raw)) return;
+
+    const clamped = Math.max(3, Math.min(200, raw));
+
+    if (!isTyping) {
+        if (inputEl) inputEl.value = clamped;
+    } else if (raw > 200) {
+        inputEl.value = 200;
+    }
+
+    if (rangeEl) rangeEl.value = Math.min(parseFloat(rangeEl.max) || 60, Math.max(parseFloat(rangeEl.min) || 3, clamped));
+    if (labelEl) labelEl.textContent = isTyping ? (raw > 200 ? 200 : raw) : clamped;
+
+    if (raw >= 3) {
+        calculateDose();
+    }
 }
+
+(function initWeightInput() {
+    const inputEl = document.getElementById('weightInput');
+    if (!inputEl) return;
+    inputEl.setAttribute('min', '3');
+    inputEl.setAttribute('max', '200');
+    inputEl.setAttribute('step', '0.5');
+    inputEl.setAttribute('inputmode', 'decimal');
+    inputEl.addEventListener('blur', function () {
+        const raw = parseFloat(this.value);
+        const fixed = isNaN(raw) ? 15 : Math.max(3, Math.min(200, raw));
+        this.value = fixed;
+        const rangeEl = document.getElementById('weightRange');
+        const labelEl = document.getElementById('weightValLabel');
+        if (rangeEl) rangeEl.value = Math.min(parseFloat(rangeEl.max) || 60, Math.max(parseFloat(rangeEl.min) || 3, fixed));
+        if (labelEl) labelEl.textContent = fixed;
+        calculateDose();
+    });
+})();
+
+    
 
 function calculateDose() {
     const key = document.getElementById('medSelect')?.value;
