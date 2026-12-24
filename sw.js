@@ -1,5 +1,4 @@
-const CACHE_NAME = 'pharmavision-v2.2.4';
-
+const CACHE_NAME = 'pharmavision-v2.2.5';
 
 const ASSETS = [
   './',
@@ -12,16 +11,23 @@ const ASSETS = [
   './taiz-logo.png'
 ];
 
-
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        ASSETS.map((url) => cache.add(url).catch(() => null))
+      )
+    )
+  );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+      )
     )
   );
   self.clients.claim();
@@ -29,16 +35,38 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  if (!e.request.url.startsWith('http')) return;
+
+  const url = new URL(e.request.url);
+  const isSameOrigin = url.origin === self.location.origin;
+  const isStaticCDN =
+    url.hostname.includes('fonts.googleapis.com') ||
+    url.hostname.includes('fonts.gstatic.com') ||
+    url.hostname.includes('cdn.') ||
+    url.hostname.includes('cdnjs.') ||
+    url.hostname.includes('unpkg.com') ||
+    url.hostname.includes('jsdelivr.net');
+
+  if (!isSameOrigin && !isStaticCDN) return;
+
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
+        if (res && (res.status === 200 || res.type === 'opaque')) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
         }
         return res;
       })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html')))
+      .catch(() =>
+        caches.match(e.request).then((cached) => {
+          if (cached) return cached;
+          if (e.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return new Response('', { status: 503, statusText: 'Offline' });
+        })
+      )
   );
 });
 
