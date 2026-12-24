@@ -1,75 +1,96 @@
-div align=""center" dir="rtl">
-
-# 🧪 PharmaVision 2.2 | المساعد الدوائي البصري
-
-**مشروع تقني صحي يهدف إلى تبسيط الجرعات الدوائية وكشف التداخلات بصرياً لكل أسرة وطالب في المجال الصحي، بواجهة عربية سهلة تعمل مباشرة من الهاتف.**
-
-[![Live Demo](https://img.shields.io/badge/افتح_التطبيق_مباشرة-PharmaVision_2.0-0d9488?style=for-the-badge)](https://ahmed-almekhlafi.github.io/pharmavision/)
-[![PWA Ready](https://img.shields.io/badge/PWA-يعمل_كتطبيق_مستقل-0284c7?style=for-the-badge)](https://ahmed-almekhlafi.github.io/pharmavision/)
-
-</div>
-
----
-
 <div dir="rtl">
 
-## ✨ أبرز المميزات
-* **💉 حاسبة الجرعات البصرية:** حساب الجرعة بدقة حسب الوزن والعمر والتركيز، مع عرض بصري فوري للمحقن وإمكانية حفظ بطاقة الجرعة كصورة.
-* **📡 رادار التداخلات الدوائية:** فحص سريع للتداخلات المحتملة بين الأدوية وتنبيه المستخدم بأسلوب مبسّط.
-* **🗺️ رحلة الدواء:** شرح تفاعلي ومبسّط لمسار الدواء داخل الجسم.
-* **👨‍👩‍👧‍👦 ملفات العائلة المحفوظة:** حفظ بيانات الوزن والأفراد محلياً على جهازك للوصول السريع دون إعادة الإدخال.
-* **📱 تطبيق ويب تقدمي (PWA):** قابل للتثبيت على الشاشة الرئيسية للهاتف بأيقونة مستقلة، ويعمل بملء الشاشة ويدعم التشغيل دون إنترنت (Offline).
-* **🌓 واجهة داكنة ومريحة:** تصميم عصري متجاوب تماماً مع شاشات الهواتف الذكية.
-* * **💉 تقريب عملي تلقائي للجرعة (v2.1):** عرض شارة التقريب العملي للجرعة تلقائياً فور فتح التطبيق لتسهيل القياس بالمحقن الفموي.
-* **🎓 هوية جامعة تعز:** إضافة بطاقة وشعار جامعة تعز (كلية الطب والعلوم الصحية — قسم الصيدلة) داخل نافذة «عن المطور».
-* **🔄 تحديثات تلقائية وتحسين الواجهة:** تحسين تناسق الشريط العلوي مع الوضعين النهاري والليلي، وتحديث ملف التخزين (`sw.js`) لضمان وصول التحديثات تلقائياً والعمل دون إنترنت 
+# المساعد الدوائي البصري | PharmaVision 2.2
 
+مشروع تقني صحي تعليمي يهدف إلى تبسيط حساب الجرعات الدوائية، وفحص التداخلات، وتقديم إرشادات دوائية بصرية موثّقة لكل أسرة وطالب في المجال الصحي، بواجهة عربية مرنة تعمل مباشرة من الهاتف ودون الحاجة للإنترنت.
 
-## 📲 طريقة التثبيت على الهاتف
-1. افتح رابط التطبيق في متصفح **Chrome**:  
-   **https://ahmed-almekhlafi.github.io/pharmavision/**
-2. اضغط على قائمة المتصفح (**⋮**) في الأعلى.
-3. اختر **«التثبيت وإنشاء اختصار»** ← **«تثبيت»**.
-4. ستظهر أيقونة **PharmaVision** مباشرة على هاتفك كتطبيق مستقل.
+<div dir="ltr" align="right">
 
-## ⚠️ إخلاء مسؤولية طبي
-هذا التطبيق أداة **توعوية ومساعدة تعليمية** فقط، ولا يُعد بديلاً عن التشخيص الطبي أو استشارة الطبيب أو الصيدلاني المختص قبل تناول أي دواء.
+[![Launch App](https://img.shields.io/badge/PharmaVision-2.2-14b8a6?style=for-the-badge)](https://ahmed-almekhlafi.github.io/pharmavision)
+[![PWA](https://img.shields.io/badge/PWA-Offline_Ready-0284c7?style=for-the-badge)](https://ahmed-almekhlafi.github.io/pharmavision)
+[![Mobile First](https://img.shields.io/badge/UI-Arabic_RTL-0f172a?style=for-the-badge)](https://ahmed-almekhlafi.github.io/pharmavision)
+
+</div>
+
+**رابط فتح التطبيق مباشرة:**  
+https://ahmed-almekhlafi.github.io/pharmavision
+
+---
+
+## أبرز المميزات في الإصدار 2.2
+
+1. **حاسبة الجرعات البصرية الدقيقة:**
+   - حساب الجرعات حسب الوزن (من 3 حتى 200 كجم) أو العمر والتركيز، مع ضبط تلقائي للسقف الآمن وتنبيهات الأمان العمرية.
+   - مؤشر بصري تفاعلي للمحقن الفموي المدرّج أو القطّارة الطبية، مع خيار التقريب العملي (0.5 مل) بشرط أمان صيدلاني يمنع تقريب أي مقدار أقل من 2 مل.
+   - جدول مواعيد الجرعات المقترح خلال 24 ساعة، مع إمكانية حفظ **بطاقة الجرعة كصورة (PNG)** ومشاركتها.
+
+2. **قاعدة بيانات دوائية شاملة ومتنامية:**
+   - تشمل المستحضرات الفموية (شراب، معلقات، نقط) ودليل استخدام المستحضرات الموضعية (جل، كريمات، مراهم، قطرات، ومحلول الإرواء).
+   - بحث فوري بالاسم العلمي أو التجاري وتصنيف منظّم حسب الفئات، مع إمكانية إضافة وحفظ **أدوية مخصّصة** محلياً على جهازك.
+
+3. **بطاقة التوثيق السريري (الحمل والرضاعة والحد الأقصى اليومي):**
+   - عرض الحد الأقصى للجرعة اليومية وحكم الاستخدام في الحمل والرضاعة الطبيعية بتصنيف لوني واضح، مدعوماً بالمراجع العلمية المعتمدة (`BNFc`، `Lexicomp`، `LactMed`، `FDA`، `EMA`) ضمن قاعدة توثيق يتم توسيعها باستمرار.
+
+4. **رادار التداخلات الدوائية التفاعلي:**
+   - فحص سريع وبصري للتداخلات المحتملة بين الأدوية مع توضيح درجة الخطورة (خطير، تحذير/مباعدة، آمن نسبياً) وتجارب سريعة جاهزة.
+
+5. **محاكي رحلة الدواء (ADME) ومنحنى التركيز في الدم:**
+   - شرح تفاعلي لمراحل الامتصاص، التوزيع، الأيض، والإطراح، مع رسم بياني يقارن بين الجرعة المنتظمة، المضاعفة، والمنسية ضمن النطاق العلاجي.
+
+6. **مختبر الحسابات الصيدلانية ووضع الطالب:**
+   - تطبيق عملي مباشر لقوانين الحسابات الصيدلانية (قاعدة كلارك، مساحة سطح الجسم `BSA`، ومعايرة القطرات الوريدية `IV Drops`) مع خطوات الحل.
+   - إمكانية تفعيل **وضع الطالب** لعرض القوانين والمصطلحات الأكاديمية بالإنجليزية.
+
+7. **بطاقات الأخطاء الدوائية الشائعة:**
+   - بطاقات توعوية مختصرة جاهزة للنسخ أو الحفظ كصورة للمشاركة مع الأسرة والزملاء.
+
+8. **ملفات العائلة وتجربة استخدام مرنة:**
+   - حفظ ملفات أفراد العائلة محلياً على الجهاز للوصول السريع، مع دعم الوضع الليلي والنهاري، التحكم في حجم الخط، وإرسال الملاحظات والاقتراحات من داخل التطبيق.
+
+9. **يعمل كتطبيق مستقل دون إنترنت (PWA):**
+   - قابل للتثبيت على الهاتف بواجهة سريعة، مع وصول التحديثات والتحسينات الدورية تلقائياً عبر نفس الرابط.
+
+---
+
+## طريقة التثبيت على الهاتف
+
+1. افتح رابط التطبيق عبر متصفح **Chrome** (لأندرويد) أو **Safari** (لآيفون):  
+   https://ahmed-almekhlafi.github.io/pharmavision
+2. **على أندرويد (Chrome):** اضغط قائمة المتصفح (`⋮`) بالأعلى ← اختر **«تثبيت التطبيق»** أو **«إضافة إلى الشاشة الرئيسية»**.
+3. **على آيفون (Safari):** اضغط زر المشاركة بالأسفل ← اختر **«إضافة إلى الشاشة الرئيسية»**.
+4. ستظهر أيقونة **PharmaVision** مباشرة على شاشة هاتفك كتطبيق مستقل يعمل حتى دون اتصال بالإنترنت.
+
+---
+
+## إخلاء مسؤولية طبي
+
+هذا التطبيق أداة توعوية ومساعدة تعليمية وبصرية فقط، ولا يُعد بديلاً عن التشخيص الطبي أو استشارة الطبيب أو الصيدلاني المختص قبل تناول أي دواء أو تعديل أي جرعة.
+
+**ابتكار وتطوير:** أحمد المخلافي — كلية الطب والعلوم الصحية، قسم الصيدلة، جامعة تعز.
 
 </div>
 
 ---
 
-## 🌐 English Overview
+## English Overview
 
-**PharmaVision 2.2** is a mobile-first, Arabic-RTL Progressive Web App (PWA) designed to simplify pediatric/general dosage calculations and visualize drug interactions for families and healthcare students.
+**PharmaVision 2.2** is a mobile-first, Arabic-RTL Progressive Web App (PWA) designed to simplify dosage calculations, drug interaction screening, and clinical pharmaceutical education for families and healthcare students.
 
 ### Key Capabilities
-* **Visual Dosage Calculator:** Weight- and concentration-based dosing with interactive visual syringe feedback and downloadable dose cards.
-* **Drug Interaction Radar:** Quick screening for potential drug-drug interactions.
-* **Drug Journey:** Simplified visual guide to how medications act in the body.
-* **Local Family Profiles:** Save and reuse family member profiles directly on-device via local storage.
-* **Offline-Ready PWA:** Installable on mobile devices with custom icons, standalone full-screen experience, and Service Worker caching.
-* **💉 Automatic Practical Dose Rounding (v2.1):** Displays the practical rounded dose badge automatically upon launch for easier oral syringe measurement.
-* **🎓 Taiz University Identity:** Integrated the Taiz University (Faculty of Medicine and Health Sciences — Department of Pharmacy) logo and badge in the "About Developer" modal.
-* **🔄 Auto-Updates & UI Refinements:** Improved header alignment across Day and Night modes, and updated the Service Worker (`sw.js`) cache for automatic updates and reliable offline access.
 
-### 🚀 Live App
-👉 **[Launch PharmaVision 2.1](https://ahmed-almekhlafi.github.io/pharmavision/)**
+1. **Visual Dosage Calculator:** Weight-based (3–200 kg) and age-based dosing with automatic safety caps, age alerts, an interactive oral syringe and dropper visual guide, practical rounding (with a `< 2 mL` safety lock), a 24-hour dosing timeline, and downloadable PNG dose cards.
+2. **Expanding Drug Database & Custom Entries:** Covers oral formulations and topical usage guides with instant Arabic/English generic and brand search, category filtering, and local custom medication storage.
+3. **Clinical Safety Documentation:** Color-coded pregnancy and lactation guidance along with maximum daily dose limits backed by standard clinical references (`BNFc`, `Lexicomp`, `LactMed`, `FDA`, `EMA`), continuously expanded across updates.
+4. **Interactive Drug Interaction Radar:** Visual screening of potential drug-drug interactions categorized by severity level, including quick clinical presets.
+5. **ADME & Therapeutic Window Simulator:** Interactive walkthrough of drug Absorption, Distribution, Metabolism, and Excretion alongside a live blood-concentration curve comparing optimal, doubled, and missed doses.
+6. **Pharmacy Calculations Lab & Student Mode:** Step-by-step calculators for Clark's Rule, Mosteller BSA, and IV Drip Rate, plus an optional Student Mode highlighting academic formulas and English terminology.
+7. **Common Medication Errors Cards:** Concise awareness cards that can be copied as text or exported as shareable PNG images.
+8. **Local Family Profiles & Customization:** On-device family profile storage, Dark/Light themes, adjustable font sizes, and built-in feedback submission.
+9. **Offline-Ready PWA with Seamless Updates:** Installable on Android and iOS directly from the browser, designed to work offline and deliver ongoing improvements automatically via the same link.
 
-### 🛠️ Tech Stack
-* HTML5, Tailwind CSS, Vanilla JavaScript
-* Progressive Web App (Web App Manifest + Service Worker)
-* Hosted via GitHub Pages
+### Medical Disclaimer
 
-### ⚠️ Medical Disclaimer
-*PharmaVision 2.0 is intended strictly for educational and informational purposes. It does not replace professional medical advice, diagnosis, or treatment. Always consult a qualified physician or pharmacist.*
+PharmaVision is intended strictly for educational and visual assistance purposes. It is not a substitute for professional medical diagnosis, clinical judgment, or direct consultation with a licensed physician or pharmacist.
 
----
+**Developed by:** Ahmed Al-Mekhlafi — Faculty of Medicine and Health Sciences, Pharmacy Department, Taiz University.
 
-<div align="center" dir="rtl">
-
-### 👨‍💻 عن المطور
-**ابتكار وتطوير: أحمد المخلافي (Ahmed Al-Mikhlafi)**  
-*طالب في كلية الصيدلة ومطوّر تطبيقات صحية مبسّطة*
-
-</div>
