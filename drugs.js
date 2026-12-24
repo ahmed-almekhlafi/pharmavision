@@ -161,7 +161,10 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'antibiotic',
     name: 'سيفكسيم معلق 100 ملجم/5 مل',
     brands: 'Cefixime Suprax Winex Cefix سيفكسيم سوبراكس وينكس سيفكس',
-    mgPerKg: 8, mgPerMl: 20, maxSingleMg: 400, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 6, isDrops: false,
+    mgPerKg: 8, mgPerMl: 20, maxSingleMg: 400, maxDailyMg: 400, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 6, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل عند وجود داعٍ طبي وبإشراف الطبيب (من السيفالوسبورينات المتوافقة مع الحمل).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يُفرز بكميات ضئيلة جداً مع مراقبة الرضيع لأي إسهال خفيف نادر.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: '8 ملجم/كجم مرة يومياً (أو تقسم كل 12 ساعة حسب وصفة الطبيب). يُرج جيداً قبل الاستخدام.'
   },
   cefdin125: {
@@ -231,14 +234,20 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'antibiotic',
     name: 'ميترونيدازول معلق 125 ملجم/5 مل',
     brands: 'Metronidazole Flagyl Amrizole ميترونيدازول فلاجيل أمريزول نيدازول',
-    mgPerKg: 7.5, mgPerMl: 25, maxSingleMg: 500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 1, isDrops: false,
+    mgPerKg: 7.5, mgPerMl: 25, maxSingleMg: 500, maxDailyMg: 1500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 1, isDrops: false,
+    pregnancy: { status: 'caution', text: 'يُستخدم بحذر وبوصفة طبية فقط؛ تُتجنب الجرعات العالية خصوصاً في الثلث الأول من الحمل ما لم تكن الفائدة تفوق المخاطر.' },
+    lactation: { status: 'caution', text: 'ينتقل إلى حليب الأم وقد يكسبه طعماً معدنياً خفيفاً؛ مقبول عموماً بالجرعات الاعتيادية بإشراف الطبيب مع تجنّب الجرعة المفردة العالية.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: '7.5 ملجم/كجم كل 8 ساعات (للأميبا قد يصف الطبيب جرعة أعلى). يُعطى مع الطعام أو بعده لتقليل طعمه المعدني.'
   },
   metro200: {
     type: 'oral', cat: 'antibiotic',
     name: 'ميترونيدازول معلق 200 ملجم/5 مل',
     brands: 'Metronidazole 200 Flagyl ميترونيدازول 200 فلاجيل',
-    mgPerKg: 7.5, mgPerMl: 40, maxSingleMg: 500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 12, isDrops: false,
+    mgPerKg: 7.5, mgPerMl: 40, maxSingleMg: 500, maxDailyMg: 1500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 12, isDrops: false,
+    pregnancy: { status: 'caution', text: 'يُستخدم بحذر وبوصفة طبية فقط؛ تُتجنب الجرعات العالية خصوصاً في الثلث الأول من الحمل.' },
+    lactation: { status: 'caution', text: 'يمر إلى حليب الأم بكميات ملحوظة؛ يُستخدم بالجرعات الاعتيادية تحت إشراف طبي مع مراقبة الرضيع.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'قد يغمق لون البول قليلاً أثناء الاستخدام وهذا طبيعي وغير مقلق.'
   },
   erythro200: {
@@ -261,16 +270,22 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'allergy',
     name: 'سيتيريزين شراب 5 ملجم/5 مل',
     brands: 'Cetirizine Zyrtec Alerid Artiz سيتيريزين زيرتك أليريد أرتيز',
-    mgPerKg: 0, mgPerMl: 1, maxSingleMg: 10, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 6, isDrops: false,
+    mgPerKg: 0, mgPerMl: 1, maxSingleMg: 10, maxDailyMg: 10, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 6, isDrops: false,
     ageBased: [{ maxM: 24, mg: 2.5 }, { maxM: 72, mg: 2.5 }, { maxM: 144, mg: 5 }, { maxM: 9999, mg: 10 }],
+    pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل عند الحاجة (من الخيارات المفضلة بين مضادات الحساسية؛ يُفضل باستشارة الطبيب خاصة بالثلث الأول).' },
+    lactation: { status: 'safe', text: 'آمن عموماً أثناء الرضاعة الطبيعية بالجرعات المعتادة؛ يُراقَب الرضيع فقط لأي نعاس خفيف نادر.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'مضاد حساسية تُحسب جرعته حسب العمر. يُفضل إعطاؤه مساءً لأنه قد يسبب نعاساً خفيفاً لدى البعض.'
   },
   lora5: {
     type: 'oral', cat: 'allergy',
     name: 'لوراتادين شراب 5 ملجم/5 مل',
     brands: 'Loratadine Claritine Lorinase Lorin لوراتادين كلاريتين لورينيز لورين',
-    mgPerKg: 0, mgPerMl: 1, maxSingleMg: 10, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 24, isDrops: false,
+    mgPerKg: 0, mgPerMl: 1, maxSingleMg: 10, maxDailyMg: 10, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 24, isDrops: false,
     ageBased: [{ maxM: 72, mg: 5 }, { maxM: 9999, mg: 10 }],
+    pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل عند الحاجة (يُعد من أكثر مضادات الحساسية أماناً وتفضيلاً للحامل).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ ينتقل بكميات ضئيلة جداً ولا يسبب النعاس للرضيع.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'مضاد حساسية غير مسبب للنعاس (5 ملجم لعمر 2–5 سنوات، و10 ملجم لعمر 6 سنوات فأكثر).'
   },
   deslo25: {
@@ -340,7 +355,10 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'gi',
     name: 'أوندانسيترون شراب 4 ملجم/5 مل (مضاد قيء)',
     brands: 'Ondansetron Zofran Danset أوندانسيترون زوفران دانسيت ترجيع',
-    mgPerKg: 0.15, mgPerMl: 0.8, maxSingleMg: 4, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 6, isDrops: false,
+    mgPerKg: 0.15, mgPerMl: 0.8, maxSingleMg: 4, maxDailyMg: 12, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 6, isDrops: false,
+    pregnancy: { status: 'caution', text: 'يُتجنب في الثلث الأول من الحمل (خطر طفيف جداً لتشوّه الشفة أو الحنك)؛ يُستخدم فقط كخيار ثانٍ للقيء الشديد بإشراف طبي دقيق.' },
+    lactation: { status: 'caution', text: 'البيانات البشرية حول انتقاله لحليب الأم محدودة؛ يُستخدم عند الحاجة فقط وتحت إشراف الطبيب.' },
+    ref: 'EMA / BNFc / LactMed',
     note: 'مضاد للقيء (0.15 ملجم/كجم). يُعطى بإشراف الطبيب قبل البدء بمحلول الجفاف بـ 20–30 دقيقة.'
   },
   domp5: {
