@@ -35,10 +35,9 @@
     }
   </script>
 
-
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Cairo', system-ui, sans-serif; }
+    body { font-family: 'Cairo', system-ui, sans-serif; overflow-x: hidden; }
     .glass {
       background: rgba(30, 41, 59, 0.72);
       backdrop-filter: blur(12px);
@@ -68,45 +67,79 @@
     }
     .drip-dot { animation: dripAnim var(--drip-dur, 1.4s) infinite ease-in; }
     input[type="range"] { accent-color: #14b8a6; }
-/* تحسين تباين الوضع النهاري */
-html:not(.dark) body { background-color: #f1f5f9 !important; color: #0f172a !important; }
-html:not(.dark) header { border-color: rgba(15, 23, 42, 0.1) !important; }
-html:not(.dark) input,
-html:not(.dark) select,
-html:not(.dark) textarea {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-html:not(.dark) .tab-btn:not(.active) {
-  background-color: #e2e8f0 !important;
-  color: #334155 !important;
-}
+
+    /* تحسين تباين الوضع النهاري */
+    html:not(.dark) body { background-color: #f1f5f9 !important; color: #0f172a !important; }
+    html:not(.dark) header { border-color: rgba(15, 23, 42, 0.1) !important; }
+    html:not(.dark) input,
+    html:not(.dark) select,
+    html:not(.dark) textarea {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .tab-btn:not(.active) {
+      background-color: #e2e8f0 !important;
+      color: #334155 !important;
+    }
     html:not(.dark) button.tab-btn.active { color: #ffffff !important; }
 
-html:not(.dark) [class*="bg-slate-900"],
-html:not(.dark) [class*="bg-slate-800"] {
-  background-color: #f8fafc !important;
-  border-color: #cbd5e1 !important;
-  color: #1e293b !important;
-}
-html:not(.dark) .text-slate-300,
-html:not(.dark) .text-slate-200,
-html:not(.dark) .text-slate-400 { color: #475569 !important; }
-html:not(.dark) .text-teal-400,
-html:not(.dark) .text-teal-200 { color: #0f766e !important; }
-html:not(.dark) .text-sky-400 { color: #0369a1 !important; }
-html:not(.dark) .text-amber-400,
-html:not(.dark) .text-amber-200 { color: #b45309 !important; }
-html:not(.dark) .text-rose-400,
-html:not(.dark) .text-rose-300,
-html:not(.dark) .text-rose-200 { color: #be123c !important; }
-html:not(.dark) .text-emerald-300,
-html:not(.dark) .text-emerald-200 { color: #047857 !important; }
-html:not(.dark) #syrTicks { stroke: #334155; fill: #334155; }
-html:not(.dark) #devModal svg text { fill: #0f172a !important; }
-html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius: 0.75rem; }
-      .sci-only { display: none; }
+    html:not(.dark) [class*="bg-slate-900"],
+    html:not(.dark) [class*="bg-slate-800"] {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #1e293b !important;
+    }
+    html:not(.dark) .text-slate-300,
+    html:not(.dark) .text-slate-200,
+    html:not(.dark) .text-slate-400 { color: #475569 !important; }
+    html:not(.dark) .text-teal-400,
+    html:not(.dark) .text-teal-200 { color: #0f766e !important; }
+    html:not(.dark) .text-sky-400 { color: #0369a1 !important; }
+    html:not(.dark) .text-amber-400,
+    html:not(.dark) .text-amber-200 { color: #b45309 !important; }
+    html:not(.dark) .text-rose-400,
+    html:not(.dark) .text-rose-300,
+    html:not(.dark) .text-rose-200 { color: #be123c !important; }
+    html:not(.dark) .text-emerald-300,
+    html:not(.dark) .text-emerald-200 { color: #047857 !important; }
+    html:not(.dark) #syrTicks { stroke: #334155; fill: #334155; }
+    html:not(.dark) #devModal svg text { fill: #0f172a !important; }
+    html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius: 0.75rem; }
+
+    /* بطاقة التوثيق السريري (الحمل والرضاعة والحد الأقصى) */
+    .pv-clin-safe {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #d1fae5;
+    }
+    .pv-clin-caution {
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fef3c7;
+    }
+    .pv-clin-avoid {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #ffe4e6;
+    }
+    html:not(.dark) .pv-clin-safe {
+      background: #ecfdf5 !important;
+      border-color: #6ee7b7 !important;
+      color: #065f46 !important;
+    }
+    html:not(.dark) .pv-clin-caution {
+      background: #fffbeb !important;
+      border-color: #fcd34d !important;
+      color: #92400e !important;
+    }
+    html:not(.dark) .pv-clin-avoid {
+      background: #fff1f2 !important;
+      border-color: #fda4af !important;
+      color: #9f1239 !important;
+    }
+
+    .sci-only { display: none; }
     body.student-mode .sci-only { display: block; }
     .pv-setting-card {
       background: rgba(148, 163, 184, 0.1);
@@ -185,12 +218,37 @@ html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius:
       border: 1px solid rgba(245, 158, 11, 0.35);
       color: #f59e0b;
     }
-header h1, header button[onclick*="openDevModal"] { white-space: nowrap; }
-header button[onclick*="openDevModal"] { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px !important; }
-header > div { padding-left: 8px !important; padding-right: 8px !important; }
-header h1 { font-size: 14px !important; }
-header .flex { gap: 6px !important; }
 
+    header h1, header button[onclick*="openDevModal"] { white-space: nowrap; }
+    header button[onclick*="openDevModal"] { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px !important; }
+    header > div { padding-left: 8px !important; padding-right: 8px !important; }
+    header h1 { font-size: 14px !important; }
+    header .flex { gap: 6px !important; }
+
+    /* تحسين الاستجابة وتقليل الهوامش الجانبية على شاشات الهواتف */
+    @media (max-width: 640px) {
+      main {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        padding-top: 14px !important;
+      }
+      header nav {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        gap: 6px !important;
+      }
+      .tab-btn {
+        padding: 0.45rem 0.75rem !important;
+        font-size: 0.75rem !important;
+      }
+      main .glass {
+        border-radius: 1.15rem !important;
+        padding: 0.9rem !important;
+      }
+      #resMl { font-size: 1.12rem !important; }
+      #resMg { font-size: 1rem !important; }
+      #resFreq { font-size: 0.8rem !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 pb-24">
@@ -213,11 +271,9 @@ header .flex { gap: 6px !important; }
       </div>
 
       <div class="flex items-center gap-2">
-        
-          
-                    <button id="settingsBtn" onclick="openSettingsModal()" title="الإعدادات" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
-            ⚙️
-          </button>
+        <button id="settingsBtn" onclick="openSettingsModal()" title="الإعدادات" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
+          ⚙️
+        </button>
 
         <button id="themeBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-teal-400/50 transition">
           <span id="themeIcon">☀️</span>
@@ -235,22 +291,22 @@ header .flex { gap: 6px !important; }
     </nav>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 pt-5 space-y-6">
+  <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4 sm:pt-5 space-y-4 sm:space-y-6">
 
     <!-- ==================== TAB 1: VISUAL DOSE CALCULATOR ==================== -->
-    <section id="tab-dose" class="space-y-5">
+    <section id="tab-dose" class="space-y-4 sm:space-y-5">
       <!-- Family Profiles Bar -->
-      <div class="glass rounded-2xl p-4">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-extrabold flex items-center gap-2"><span>👨‍👩‍👧‍👦</span> ملفات العائلة المحفوظة</h2>
-          <button onclick="saveCurrentProfile()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-teal-500/20 text-teal-400 border border-teal-500/30 hover:bg-teal-500/30 transition">+ حفظ البيانات الحالية</button>
+      <div class="glass rounded-2xl p-3.5 sm:p-4">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <h2 class="text-sm font-extrabold flex items-center gap-1.5"><span>👨‍👩‍👧‍👦</span> ملفات العائلة المحفوظة</h2>
+          <button onclick="saveCurrentProfile()" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-teal-500/20 text-teal-400 border border-teal-500/30 hover:bg-teal-500/30 transition shrink-0">+ حفظ البيانات الحالية</button>
         </div>
         <div id="profilesList" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         <!-- Controls Card -->
-        <div class="glass rounded-2xl p-5 space-y-4">
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
           <h2 class="text-base font-extrabold text-teal-400">1. بيانات المريض والدواء</h2>
 
           <div>
@@ -260,76 +316,75 @@ header .flex { gap: 6px !important; }
 
           <div>
             <div class="flex items-center justify-between mb-1.5">
-    <label class="text-xs font-bold text-slate-400">اختر الدواء أو ابحث عنه <span id="medCountBadge" class="text-teal-400"></span></label>
-    <button type="button" onclick="toggleCustomMedBox()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30">+ إضافة دواء</button>
-</div>
-<input id="medSearchInput" type="search" oninput="filterMedsList()" placeholder="🔍 ابحث بالاسم العلمي أو التجاري (أدول، بروفين، Dermatix، أوجمنتين)..." class="w-full rounded-xl px-3.5 py-2 mb-2 text-xs bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-<div id="medCatTabs" class="flex gap-1.5 overflow-x-auto pb-1.5 mb-2"></div>
-<select id="medSelect" onchange="calculateDose()" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></select>
-<div id="customMedActions" class="hidden mt-1.5 flex justify-end">
-    <button type="button" onclick="deleteSelectedCustomMed()" class="text-[11px] font-bold text-rose-400 hover:underline">🗑️ حذف هذا الدواء المخصّص</button>
-</div>
+              <label class="text-xs font-bold text-slate-400">اختر الدواء أو ابحث عنه <span id="medCountBadge" class="text-teal-400"></span></label>
+              <button type="button" onclick="toggleCustomMedBox()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30">+ إضافة دواء</button>
+            </div>
+            <input id="medSearchInput" type="search" oninput="filterMedsList()" placeholder="🔍 ابحث بالاسم العلمي أو التجاري (أدول، بروفين، Dermatix، أوجمنتين)..." class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <div id="medCatTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-2"></div>
+            <select id="medSelect" onchange="calculateDose()" class="w-full rounded-xl px-3 py-2.5 text-sm bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></select>
+            <div id="customMedActions" class="hidden mt-1.5 flex justify-end">
+              <button type="button" onclick="deleteSelectedCustomMed()" class="text-[11px] font-bold text-rose-400 hover:underline">🗑️ حذف هذا الدواء المخصّص</button>
+            </div>
 
-<!-- نموذج إضافة وحفظ دواء مخصّص -->
-<div id="customMedBox" class="hidden mt-3 p-3.5 rounded-xl border border-teal-500/30 bg-teal-500/5 space-y-2.5">
-    <div class="flex items-center justify-between">
-        <span class="text-xs font-extrabold text-teal-400">➕ إضافة دواء مخصّص (يُحفظ في جهازك)</span>
-        <button type="button" onclick="toggleCustomMedBox()" class="text-xs text-slate-400">✕ إغلاق</button>
-    </div>
-    <select id="cmType" onchange="toggleCustomMedType()" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
-        <option value="oral">شراب / معلق / نقط (يُحسب بالوزن)</option>
-        <option value="topical">جل / كريم / مرهم / قطرة موضعية</option>
-    </select>
-    <input id="cmName" type="text" placeholder="اسم الدواء والتركيز (مثال: سيفاكلور 250 ملجم/5 مل)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-    <div id="cmOralFields" class="space-y-2">
-        <div class="grid grid-cols-2 gap-2">
-            <input id="cmConcMg" type="number" step="any" placeholder="التركيز (ملجم) مثل 250" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-            <input id="cmConcMl" type="number" step="any" value="5" placeholder="لكل (مل) مثل 5 أو 1" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-            <input id="cmMgPerKg" type="number" step="any" placeholder="الجرعة (ملجم/كجم للمرة)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-            <input id="cmMaxMg" type="number" step="any" value="500" placeholder="أقصى جرعة للمرة (ملجم)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-        </div>
-        <div class="flex items-center gap-2">
-            <select id="cmInterval" class="w-1/2 rounded-xl px-2.5 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
-                <option value="6">كل 6 ساعات</option>
-                <option value="8" selected>كل 8 ساعات</option>
-                <option value="12">كل 12 ساعة</option>
-                <option value="24">مرة يومياً</option>
-            </select>
-            <label class="flex items-center gap-1.5 text-xs text-slate-400">
-                <input id="cmIsDrops" type="checkbox" class="accent-teal-400" /> نقط بالقطّارة
-            </label>
-        </div>
-    </div>
-    <div id="cmTopicalFields" class="hidden space-y-2">
-        <input id="cmActive" type="text" placeholder="المادة الفعالة (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-        <input id="cmIndication" type="text" placeholder="دواعي الاستعمال" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-        <textarea id="cmUsage" rows="2" placeholder="طريقة الاستخدام والمدة (مثال: طبقة رقيقة مرتين يومياً)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></textarea>
-    </div>
-    <input id="cmNote" type="text" placeholder="ملاحظة أو تحذير (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-    <button type="button" onclick="saveCustomMed()" class="w-full py-2 rounded-xl text-xs font-extrabold bg-teal-500 text-white">💾 حفظ وتشغيل الدواء الآن</button>
-</div>
-
+            <!-- نموذج إضافة وحفظ دواء مخصّص -->
+            <div id="customMedBox" class="hidden mt-3 p-3.5 rounded-xl border border-teal-500/30 bg-teal-500/5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-teal-400">➕ إضافة دواء مخصّص (يُحفظ في جهازك)</span>
+                <button type="button" onclick="toggleCustomMedBox()" class="text-xs text-slate-400">✕ إغلاق</button>
+              </div>
+              <select id="cmType" onchange="toggleCustomMedType()" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
+                <option value="oral">شراب / معلق / نقط (يُحسب بالوزن)</option>
+                <option value="topical">جل / كريم / مرهم / قطرة موضعية</option>
+              </select>
+              <input id="cmName" type="text" placeholder="اسم الدواء والتركيز (مثال: سيفاكلور 250 ملجم/5 مل)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+              <div id="cmOralFields" class="space-y-2">
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="cmConcMg" type="number" step="any" placeholder="التركيز (ملجم) مثل 250" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                  <input id="cmConcMl" type="number" step="any" value="5" placeholder="لكل (مل) مثل 5 أو 1" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="cmMgPerKg" type="number" step="any" placeholder="الجرعة (ملجم/كجم للمرة)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                  <input id="cmMaxMg" type="number" step="any" value="500" placeholder="أقصى جرعة للمرة (ملجم)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                </div>
+                <div class="flex items-center gap-2">
+                  <select id="cmInterval" class="w-1/2 rounded-xl px-2.5 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
+                    <option value="6">كل 6 ساعات</option>
+                    <option value="8" selected>كل 8 ساعات</option>
+                    <option value="12">كل 12 ساعة</option>
+                    <option value="24">مرة يومياً</option>
+                  </select>
+                  <label class="flex items-center gap-1.5 text-xs text-slate-400">
+                    <input id="cmIsDrops" type="checkbox" class="accent-teal-400" /> نقط بالقطّارة
+                  </label>
+                </div>
+              </div>
+              <div id="cmTopicalFields" class="hidden space-y-2">
+                <input id="cmActive" type="text" placeholder="المادة الفعالة (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                <input id="cmIndication" type="text" placeholder="دواعي الاستعمال" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                <textarea id="cmUsage" rows="2" placeholder="طريقة الاستخدام والمدة (مثال: طبقة رقيقة مرتين يومياً)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></textarea>
+              </div>
+              <input id="cmNote" type="text" placeholder="ملاحظة أو تحذير (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+              <button type="button" onclick="saveCustomMed()" class="w-full py-2 rounded-xl text-xs font-extrabold bg-teal-500 text-white">💾 حفظ وتشغيل الدواء الآن</button>
+            </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-400 mb-1">الوزن (كجم): <span id="weightValLabel" class="text-teal-400 text-sm">15</span></label>
               <input id="weightRange" type="range" min="3" max="60" step="0.5" value="15" oninput="syncWeight(this.value)" class="w-full" />
-              <input id="weightInput" type="number" min="3" max="100" step="0.5" value="15" oninput="syncWeight(this.value)" class="mt-1 w-full rounded-xl px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+              <input id="weightInput" type="number" min="3" max="200" step="0.5" value="15" oninput="syncWeight(this.value)" class="mt-1 w-full rounded-xl px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-400 mb-1">العمر (بالأشهر أو السنوات)</label>
+              <label class="block text-xs font-bold text-slate-400 mb-1">العمر (أشهر / سنوات)</label>
               <div class="flex gap-1.5 mt-1">
-                <input id="ageInput" type="number" min="1" max="99" value="4" oninput="calculateDose()" class="w-1/2 rounded-xl px-2.5 py-2 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                <select id="ageUnit" onchange="calculateDose()" class="w-1/2 rounded-xl px-2 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
+                <input id="ageInput" type="number" min="1" max="99" value="4" oninput="calculateDose()" class="w-1/2 rounded-xl px-2 py-2 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                <select id="ageUnit" onchange="calculateDose()" class="w-1/2 rounded-xl px-1.5 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
                   <option value="years">سنة</option>
                   <option value="months">شهر</option>
                 </select>
               </div>
               <label class="block text-[11px] font-bold text-slate-400 mt-2 mb-1">وقت أول جرعة</label>
-              <input id="startTime" type="time" value="08:00" onchange="calculateDose()" class="w-full rounded-xl px-2.5 py-1.5 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+              <input id="startTime" type="time" value="08:00" onchange="calculateDose()" class="w-full rounded-xl px-2 py-1.5 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             </div>
           </div>
 
@@ -338,30 +393,29 @@ header .flex { gap: 6px !important; }
         </div>
 
         <!-- Topical Guide Card (Gel / Cream / Drops) -->
-<div id="topicalGuideCard" class="hidden glass rounded-2xl p-5 space-y-3"></div>
+        <div id="topicalGuideCard" class="hidden glass rounded-2xl p-4 sm:p-5 space-y-3"></div>
 
-<!-- Visual Syringe / Dropper Card -->
-<div id="visualDoseCard" class="glass rounded-2xl p-5 flex flex-col justify-between">
-
+        <!-- Visual Syringe / Dropper Card -->
+        <div id="visualDoseCard" class="glass rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center justify-between gap-2 mb-2">
               <h2 class="text-base font-extrabold text-teal-400">2. المؤشر البصري للجرعة</h2>
-              <span id="toolBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400">محقن فموي</span>
+              <span id="toolBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 shrink-0">محقن فموي</span>
             </div>
 
             <!-- Big Result Numbers -->
             <div class="grid grid-cols-3 gap-2 my-3 text-center">
-              <div class="rounded-xl p-2.5 bg-slate-900/60 border border-slate-800">
+              <div class="rounded-xl p-2 sm:p-2.5 bg-slate-900/60 border border-slate-800">
                 <div class="text-[11px] text-slate-400">الجرعة الواحدة</div>
-                <div id="resMl" class="text-xl font-black text-teal-400">9.4 مل</div>
+                <div id="resMl" class="text-lg sm:text-xl font-black text-teal-400">9.4 مل</div>
               </div>
-              <div class="rounded-xl p-2.5 bg-slate-900/60 border border-slate-800">
+              <div class="rounded-xl p-2 sm:p-2.5 bg-slate-900/60 border border-slate-800">
                 <div class="text-[11px] text-slate-400">المادة الفعالة</div>
-                <div id="resMg" class="text-lg font-extrabold text-sky-400">225 ملجم</div>
+                <div id="resMg" class="text-base sm:text-lg font-extrabold text-sky-400">225 ملجم</div>
               </div>
-              <div class="rounded-xl p-2.5 bg-slate-900/60 border border-slate-800">
+              <div class="rounded-xl p-2 sm:p-2.5 bg-slate-900/60 border border-slate-800">
                 <div class="text-[11px] text-slate-400">التكرار</div>
-                <div id="resFreq" class="text-sm font-extrabold text-amber-400 mt-1">كل 6 ساعات</div>
+                <div id="resFreq" class="text-xs sm:text-sm font-extrabold text-amber-400 mt-1">كل 6 ساعات</div>
               </div>
             </div>
           </div>
@@ -401,19 +455,22 @@ header .flex { gap: 6px !important; }
         </div>
       </div>
 
+      <!-- Clinical Safety Card: Pregnancy, Lactation & Max Daily Dose -->
+      <div id="clinicalSafetyCard" class="hidden glass rounded-2xl p-3.5 sm:p-4 space-y-3"></div>
+
       <!-- 24-Hour Schedule Timeline -->
-      <div class="glass rounded-2xl p-4">
-        <div class="flex items-center justify-between mb-3">
+      <div id="timelineCard" class="glass rounded-2xl p-3.5 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
           <h3 class="text-sm font-extrabold">🕒 جدول المواعيد المقترح خلال 24 ساعة</h3>
           <span id="maxDailyNote" class="text-[11px] text-slate-400"></span>
         </div>
-        <div id="timelineGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        <div id="timelineGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5"></div>
       </div>
     </section>
 
     <!-- ==================== TAB 2: DRUG INTERACTION RADAR ==================== -->
-    <section id="tab-radar" class="hidden space-y-5">
-      <div class="glass rounded-2xl p-5 space-y-4">
+    <section id="tab-radar" class="hidden space-y-4 sm:space-y-5">
+      <div class="glass rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-teal-400">📡 رادار التداخلات الدوائية التفاعلي</h2>
@@ -433,7 +490,7 @@ header .flex { gap: 6px !important; }
         <div id="drugChips" class="flex flex-wrap gap-2 pt-1"></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         <div class="glass rounded-2xl p-4 flex flex-col items-center justify-center">
           <svg id="radarSvg" viewBox="0 0 320 320" class="w-full max-w-[300px] h-auto"></svg>
           <div class="flex items-center gap-4 text-[11px] mt-2">
@@ -443,7 +500,7 @@ header .flex { gap: 6px !important; }
           </div>
         </div>
 
-        <div class="glass rounded-2xl p-5 space-y-3">
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-3">
           <h3 class="text-sm font-extrabold">تقرير التداخلات المكتشفة</h3>
           <div id="interactionResults" class="space-y-3 max-h-[340px] overflow-y-auto pr-1"></div>
         </div>
@@ -451,17 +508,17 @@ header .flex { gap: 6px !important; }
     </section>
 
     <!-- ==================== TAB 3: ADME & BLOOD CONCENTRATION SIMULATOR ==================== -->
-    <section id="tab-adme" class="hidden space-y-5">
-      <div class="glass rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
+    <section id="tab-adme" class="hidden space-y-4 sm:space-y-5">
+      <div class="glass rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-teal-400">🧬 محاكي رحلة الدواء داخل الجسم (ADME)</h2>
             <p class="text-xs text-slate-400">اضغط على أي مرحلة أو شغّل الرحلة لمتابعة مسار الدواء</p>
           </div>
-          <button onclick="playAdmeTour()" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-teal-500 text-slate-950 hover:bg-teal-400 transition">▶ تشغيل الرحلة</button>
+          <button onclick="playAdmeTour()" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-teal-500 text-slate-950 hover:bg-teal-400 transition shrink-0">▶ تشغيل الرحلة</button>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
           <button onclick="selectAdme(0)" id="adme-0" class="adme-card p-3 rounded-xl border border-teal-400 bg-teal-500/15 text-right transition">
             <div class="text-lg">💊</div>
             <div class="text-xs font-extrabold mt-1">1. الامتصاص</div>
@@ -487,7 +544,7 @@ header .flex { gap: 6px !important; }
         <div id="admeDetail" class="rounded-xl p-4 bg-slate-900/60 border border-teal-500/30 text-xs sm:text-sm leading-relaxed"></div>
       </div>
 
-      <div class="glass rounded-2xl p-5 space-y-4">
+      <div class="glass rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-sm sm:text-base font-extrabold text-sky-400">📈 منحنى تركيز الدواء في الدم (Therapeutic Window)</h3>
@@ -508,7 +565,7 @@ header .flex { gap: 6px !important; }
     </section>
 
     <!-- ==================== TAB 4: PHARMACY EQUATIONS LAB ==================== -->
-    <section id="tab-lab" class="hidden space-y-5">
+    <section id="tab-lab" class="hidden space-y-4 sm:space-y-5">
       <div class="glass rounded-2xl p-4 border-r-4 border-teal-400">
         <h2 class="text-base font-extrabold text-teal-400">🧮 مختبر الحسابات الصيدلانية (للطلاب)</h2>
         <p class="text-xs text-slate-400 mt-0.5">تطبيق عملي مباشر لأهم قوانين مادة الحسابات الصيدلانية مع عرض خطوات الحل.</p>
@@ -589,14 +646,14 @@ header .flex { gap: 6px !important; }
     <footer class="glass rounded-2xl p-4 text-center space-y-1.5">
       <p class="text-xs text-slate-400">⚕️ <strong>تنبيه مهني:</strong> هذا التطبيق أداة بصرية مساعدة وتوعوية للتعليم والمتابعة، ولا يغني أبداً عن استشارة الطبيب أو الصيدلي.</p>
       <p class="text-xs font-bold text-teal-400">PharmaVision 2.2 — ابتكار وتطوير: أحمد المخلافي</p>
-    
-    <div class="pt-2">
-  <button onclick="openFeedbackModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
-    اقترح ميزة أو أرسل ملاحظة للتطوير
-  </button>
-</div>
-</footer>
+      <div class="pt-2">
+        <button onclick="openFeedbackModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
+          اقترح ميزة أو أرسل ملاحظة للتطوير
+        </button>
+      </div>
+    </footer>
   </main>
+
   <!-- Settings Modal -->
   <div id="settingsModal" onclick="if(event.target===this) closeSettingsModal()" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4 border border-white/15 shadow-2xl">
@@ -651,7 +708,7 @@ header .flex { gap: 6px !important; }
 
       <!-- Share & Data -->
       <div class="space-y-2 pt-1">
-                <div class="flex gap-2">
+        <div class="flex gap-2">
           <button id="installBtn" onclick="if(typeof closeSettingsModal==='function')closeSettingsModal(); installPWA();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition">
             📲 تثبيت التطبيق
           </button>
@@ -697,14 +754,14 @@ header .flex { gap: 6px !important; }
           <h3 class="text-xl font-black">أحمد المخلافي</h3>
           <p class="text-xs text-teal-400 font-bold">مبتكر ومطور المساعد الدوائي البصري</p>
         </div>
-          <!-- هوية جامعة تعز -->
-<div class="flex items-center justify-center gap-2.5 bg-teal-500/10 border border-teal-500/20 rounded-2xl px-3 py-2 my-1">
-  <img src="taiz-logo.png" alt="شعار جامعة تعز" class="w-10 h-10 object-contain bg-white p-0.5 rounded-xl shadow-sm shrink-0">
-  <div class="text-right leading-tight">
-    <div class="text-xs font-bold">جامعة تعز</div>
-    <div class="text-[11px] opacity-80">كلية الطب والعلوم الصحية — قسم الصيدلة</div>
-  </div>
-</div>
+        <!-- هوية جامعة تعز -->
+        <div class="flex items-center justify-center gap-2.5 bg-teal-500/10 border border-teal-500/20 rounded-2xl px-3 py-2 my-1">
+          <img src="taiz-logo.png" alt="شعار جامعة تعز" class="w-10 h-10 object-contain bg-white p-0.5 rounded-xl shadow-sm shrink-0">
+          <div class="text-right leading-tight">
+            <div class="text-xs font-bold">جامعة تعز</div>
+            <div class="text-[11px] opacity-80">كلية الطب والعلوم الصحية — قسم الصيدلة</div>
+          </div>
+        </div>
 
         <p class="text-xs text-slate-300 leading-relaxed">
           مشروع تقني صحي يهدف إلى تبسيط الجرعات الدوائية وكشف التداخلات بصرياً لكل أسرة وطالب في المجال الصحي، بواجهة عربية سهلة تعمل مباشرة من الهاتف.
@@ -722,52 +779,54 @@ header .flex { gap: 6px !important; }
       </div>
     </div>
   </div>
-<!-- Feedback Modal -->
-<div id="feedbackModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="glass rounded-3xl max-w-md w-full p-6 space-y-4 relative border border-teal-500/30 shadow-2xl">
-    <button onclick="closeFeedbackModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
-    <div>
-      <h3 class="text-base font-extrabold text-teal-400">اقترح ميزة أو أرسل ملاحظة</h3>
-      <p class="text-xs text-slate-400 mt-1">ملاحظاتك تساعدنا في تطوير PharmaVision وإضافة الأدوية والميزات التي تحتاجها.</p>
-    </div>
-    <div class="space-y-3">
-      <div>
-        <label class="block text-xs font-bold text-slate-400 mb-1">نوع الرسالة</label>
-        <select id="fbType" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700">
-          <option value="اقتراح ميزة جديدة">اقتراح ميزة جديدة</option>
-          <option value="اقتراح إضافة دواء أو تداخل">اقتراح إضافة دواء أو تداخل</option>
-          <option value="الإبلاغ عن خطأ أو مشكلة">الإبلاغ عن خطأ أو مشكلة</option>
-          <option value="ملاحظة عامة">ملاحظة عامة</option>
-        </select>
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-400 mb-1">تفاصيل الملاحظة</label>
-        <textarea id="fbText" rows="4" placeholder="اكتب اقتراحك أو ملاحظتك هنا باختصار..." class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700 focus:border-teal-400 focus:outline-none"></textarea>
-      </div>
-      <div class="flex gap-2 pt-1">
-        <button onclick="sendFeedback()" class="flex-1 py-2.5 rounded-xl bg-teal-500 text-slate-950 text-xs font-extrabold">إرسال الملاحظة</button>
-        <button onclick="closeFeedbackModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- Install Guide Modal (Fallback) -->
-<div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="glass rounded-3xl max-w-sm w-full p-6 space-y-3 relative border border-sky-500/30 shadow-2xl">
-    <button onclick="closeInstallGuide()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
-    <h3 class="text-base font-extrabold text-sky-400">تثبيت PharmaVision على هاتفك</h3>
-    <ol class="text-xs text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
-      <li>إذا فتحت الرابط من داخل واتساب أو تيليجرام أو تيك توك، اختر أولاً <strong>«فتح في المتصفح» (Chrome أو Safari)</strong>.</li>
-      <li>على <strong>أندرويد (Chrome):</strong> اضغط النقاط الثلاث (⋮) بالأعلى ← اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li>
-      <li>على <strong>آيفون (Safari):</strong> اضغط زر المشاركة بالأسفل ← اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li>
-    </ol>
-    <button onclick="closeInstallGuide()" class="w-full py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-extrabold mt-2">فهمت</button>
+  <!-- Feedback Modal -->
+  <div id="feedbackModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full p-6 space-y-4 relative border border-teal-500/30 shadow-2xl">
+      <button onclick="closeFeedbackModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
+      <div>
+        <h3 class="text-base font-extrabold text-teal-400">اقترح ميزة أو أرسل ملاحظة</h3>
+        <p class="text-xs text-slate-400 mt-1">ملاحظاتك تساعدنا في تطوير PharmaVision وإضافة الأدوية والميزات التي تحتاجها.</p>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1">نوع الرسالة</label>
+          <select id="fbType" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700">
+            <option value="اقتراح ميزة جديدة">اقتراح ميزة جديدة</option>
+            <option value="اقتراح إضافة دواء أو تداخل">اقتراح إضافة دواء أو تداخل</option>
+            <option value="الإبلاغ عن خطأ أو مشكلة">الإبلاغ عن خطأ أو مشكلة</option>
+            <option value="ملاحظة عامة">ملاحظة عامة</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1">تفاصيل الملاحظة</label>
+          <textarea id="fbText" rows="4" placeholder="اكتب اقتراحك أو ملاحظتك هنا باختصار..." class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700 focus:border-teal-400 focus:outline-none"></textarea>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button onclick="sendFeedback()" class="flex-1 py-2.5 rounded-xl bg-teal-500 text-slate-950 text-xs font-extrabold">إرسال الملاحظة</button>
+          <button onclick="closeFeedbackModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+
+  <!-- Install Guide Modal (Fallback) -->
+  <div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-sm w-full p-6 space-y-3 relative border border-sky-500/30 shadow-2xl">
+      <button onclick="closeInstallGuide()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
+      <h3 class="text-base font-extrabold text-sky-400">تثبيت PharmaVision على هاتفك</h3>
+      <ol class="text-xs text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+        <li>إذا فتحت الرابط من داخل واتساب أو تيليجرام أو تيك توك، اختر أولاً <strong>«فتح في المتصفح» (Chrome أو Safari)</strong>.</li>
+        <li>على <strong>أندرويد (Chrome):</strong> اضغط النقاط الثلاث (⋮) بالأعلى ← اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li>
+        <li>على <strong>آيفون (Safari):</strong> اضغط زر المشاركة بالأسفل ← اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li>
+      </ol>
+      <button onclick="closeInstallGuide()" class="w-full py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-extrabold mt-2">فهمت</button>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-extrabold text-xs shadow-xl"></div>
+
 <script src="./drugs.js"></script>
 
 <script>
@@ -805,346 +864,329 @@ const CUSTOM_MEDS_KEY = 'pharmavision_custom_meds_v1';
 let activeMedCat = 'all';
 
 function loadCustomMeds() {
-    try { return JSON.parse(localStorage.getItem(CUSTOM_MEDS_KEY) || '{}'); }
-    catch (e) { return {}; }
+  try { return JSON.parse(localStorage.getItem(CUSTOM_MEDS_KEY) || '{}'); }
+  catch (e) { return {}; }
 }
 
 const BASE_MEDS = (typeof DEFAULT_MEDS !== 'undefined') ? DEFAULT_MEDS : {
-    para120: { type: 'oral', cat: 'fever', name: 'باراسيتامول شراب 120 ملجم/5 مل', brands: 'Paracetamol أدول', mgPerKg: 15, mgPerMl: 24, maxSingleMg: 500, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 2, isDrops: false, note: 'خافض حرارة ومسكن آمن.' }
+  para120: { type: 'oral', cat: 'fever', name: 'باراسيتامول شراب 120 ملجم/5 مل', brands: 'Paracetamol أدول', mgPerKg: 15, mgPerMl: 24, maxSingleMg: 500, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 2, isDrops: false, note: 'خافض حرارة ومسكن آمن.' }
 };
 const MEDS = Object.assign({}, BASE_MEDS, loadCustomMeds());
 
 function normAr(s) {
-    return (s || '').toLowerCase()
-        .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
-        .replace(/[\u064B-\u065F]/g, '').trim();
+  return (s || '').toLowerCase()
+    .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+    .replace(/[\u064B-\u065F]/g, '').trim();
 }
 
 function escHtml(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function renderMedCategories() {
-    const box = document.getElementById('medCatTabs');
-    if (!box) return;
-    const cats = (typeof DRUG_CATEGORIES !== 'undefined') ? DRUG_CATEGORIES : [{ id: 'all', label: 'الكل' }];
-    box.innerHTML = cats.map(c => {
-        const active = activeMedCat === c.id;
-        return `<button type="button" onclick="selectMedCat('${c.id}')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${active ? 'bg-teal-500 text-white border-teal-500' : 'bg-slate-500/10 text-slate-500 dark:text-slate-300 border-slate-400/30'}">${c.label}</button>`;
-    }).join('');
+  const box = document.getElementById('medCatTabs');
+  if (!box) return;
+  const cats = (typeof DRUG_CATEGORIES !== 'undefined') ? DRUG_CATEGORIES : [{ id: 'all', label: 'الكل' }];
+  box.innerHTML = cats.map(c => {
+    const active = activeMedCat === c.id;
+    return `<button type="button" onclick="selectMedCat('${c.id}')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${active ? 'bg-teal-500 text-white border-teal-500' : 'bg-slate-500/10 text-slate-500 dark:text-slate-300 border-slate-400/30'}">${c.label}</button>`;
+  }).join('');
 }
 
 function selectMedCat(catId) {
-    activeMedCat = catId;
-    const searchEl = document.getElementById('medSearchInput');
-    if (searchEl) searchEl.value = '';
-    renderMedCategories();
-    filterMedsList();
+  activeMedCat = catId;
+  const searchEl = document.getElementById('medSearchInput');
+  if (searchEl) searchEl.value = '';
+  renderMedCategories();
+  filterMedsList();
 }
 
 function filterMedsList(preferredKey, skipCalc) {
-    const sel = document.getElementById('medSelect');
-    if (!sel) return;
-    const q = normAr(document.getElementById('medSearchInput')?.value || '');
-    const current = preferredKey || sel.value;
+  const sel = document.getElementById('medSelect');
+  if (!sel) return;
+  const q = normAr(document.getElementById('medSearchInput')?.value || '');
+  const current = preferredKey || sel.value;
 
-    const keys = Object.keys(MEDS).filter(k => {
-        const m = MEDS[k];
-        if (q) {
-            const hay = normAr(`${m.name} ${m.brands || ''} ${m.active || ''} ${m.indication || ''}`);
-            return hay.includes(q);
-        }
-        if (activeMedCat === 'all') return true;
-        if (activeMedCat === 'custom') return !!m.isCustom;
-        return m.cat === activeMedCat;
-    });
-
-    const badge = document.getElementById('medCountBadge');
-    if (badge) badge.textContent = `(${keys.length})`;
-
-    if (!keys.length) {
-        sel.innerHTML = '<option value="">لا توجد نتائج — اضغط (+ إضافة دواء)</option>';
-    } else {
-        sel.innerHTML = keys.map(k => {
-            const m = MEDS[k];
-            const icon = m.isCustom ? '⭐ ' : (m.type === 'topical' ? '🧴 ' : '');
-            return `<option value="${k}">${icon}${escHtml(m.name)}</option>`;
-        }).join('');
-        sel.value = keys.includes(current) ? current : keys[0];
+  const keys = Object.keys(MEDS).filter(k => {
+    const m = MEDS[k];
+    if (q) {
+      const hay = normAr(`${m.name} ${m.brands || ''} ${m.active || ''} ${m.indication || ''}`);
+      return hay.includes(q);
     }
-    if (!skipCalc) calculateDose();
+    if (activeMedCat === 'all') return true;
+    if (activeMedCat === 'custom') return !!m.isCustom;
+    return m.cat === activeMedCat;
+  });
+
+  const badge = document.getElementById('medCountBadge');
+  if (badge) badge.textContent = `(${keys.length})`;
+
+  if (!keys.length) {
+    sel.innerHTML = '<option value="">لا توجد نتائج — اضغط (+ إضافة دواء)</option>';
+  } else {
+    sel.innerHTML = keys.map(k => {
+      const m = MEDS[k];
+      const icon = m.isCustom ? '⭐ ' : (m.type === 'topical' ? '🧴 ' : '');
+      return `<option value="${k}">${icon}${escHtml(m.name)}</option>`;
+    }).join('');
+    sel.value = keys.includes(current) ? current : keys[0];
+  }
+  if (!skipCalc) calculateDose();
 }
 
 function toggleCustomMedBox() {
-    document.getElementById('customMedBox')?.classList.toggle('hidden');
+  document.getElementById('customMedBox')?.classList.toggle('hidden');
 }
 
 function toggleCustomMedType() {
-    const isTopical = document.getElementById('cmType').value === 'topical';
-    document.getElementById('cmOralFields').classList.toggle('hidden', isTopical);
-    document.getElementById('cmTopicalFields').classList.toggle('hidden', !isTopical);
+  const isTopical = document.getElementById('cmType').value === 'topical';
+  document.getElementById('cmOralFields').classList.toggle('hidden', isTopical);
+  document.getElementById('cmTopicalFields').classList.toggle('hidden', !isTopical);
 }
 
 function saveCustomMed() {
-    const type = document.getElementById('cmType').value;
-    const name = document.getElementById('cmName').value.trim();
-    const note = document.getElementById('cmNote').value.trim();
-    if (!name) { showToast('⚠️ يرجى كتابة اسم الدواء أولاً'); return; }
+  const type = document.getElementById('cmType').value;
+  const name = document.getElementById('cmName').value.trim();
+  const note = document.getElementById('cmNote').value.trim();
+  if (!name) { showToast('⚠️ يرجى كتابة اسم الدواء أولاً'); return; }
 
-    const key = 'custom_' + Date.now();
-    let newMed;
+  const key = 'custom_' + Date.now();
+  let newMed;
 
-    if (type === 'topical') {
-        newMed = {
-            type: 'topical', cat: 'topical', isCustom: true, name, brands: name,
-            active: document.getElementById('cmActive').value.trim() || 'مضاف يدوياً',
-            indication: document.getElementById('cmIndication').value.trim() || 'حسب إرشاد الطبيب أو الصيدلاني',
-            usage: document.getElementById('cmUsage').value.trim() || 'يُستخدم موضعياً حسب الوصفة',
-            duration: 'حسب توجيه الطبيب',
-            note: note || 'مستحضر مُدخل يدوياً — يُرجى مراجعة النشرة والطبيب المختص.'
-        };
-    } else {
-        const concMg = parseFloat(document.getElementById('cmConcMg').value);
-        const concMl = parseFloat(document.getElementById('cmConcMl').value) || 5;
-        const mgPerKg = parseFloat(document.getElementById('cmMgPerKg').value);
-        const maxSingleMg = parseFloat(document.getElementById('cmMaxMg').value) || 500;
-        const intervalH = parseInt(document.getElementById('cmInterval').value, 10) || 8;
-        const isDrops = document.getElementById('cmIsDrops').checked;
-        if (!concMg || !concMl || !mgPerKg) {
-            showToast('⚠️ أدخل التركيز والجرعة (ملجم/كجم) بشكل صحيح');
-            return;
-        }
-        newMed = {
-            type: 'oral', cat: 'custom', isCustom: true, name, brands: name,
-            mgPerKg, mgPerMl: concMg / concMl, maxSingleMg, intervalH,
-            maxDailyDoses: Math.max(1, Math.round(24 / intervalH)),
-            minAgeMonths: 0, isDrops,
-            note: note || 'جرعة مُدخلة يدوياً — تأكد من مطابقة التركيز والجرعة المعتمدة.'
-        };
+  if (type === 'topical') {
+    newMed = {
+      type: 'topical', cat: 'topical', isCustom: true, name, brands: name,
+      active: document.getElementById('cmActive').value.trim() || 'مضاف يدوياً',
+      indication: document.getElementById('cmIndication').value.trim() || 'حسب إرشاد الطبيب أو الصيدلاني',
+      usage: document.getElementById('cmUsage').value.trim() || 'يُستخدم موضعياً حسب الوصفة',
+      duration: 'حسب توجيه الطبيب',
+      note: note || 'مستحضر مُدخل يدوياً — يُرجى مراجعة النشرة والطبيب المختص.'
+    };
+  } else {
+    const concMg = parseFloat(document.getElementById('cmConcMg').value);
+    const concMl = parseFloat(document.getElementById('cmConcMl').value) || 5;
+    const mgPerKg = parseFloat(document.getElementById('cmMgPerKg').value);
+    const maxSingleMg = parseFloat(document.getElementById('cmMaxMg').value) || 500;
+    const intervalH = parseInt(document.getElementById('cmInterval').value, 10) || 8;
+    const isDrops = document.getElementById('cmIsDrops').checked;
+    if (!concMg || !concMl || !mgPerKg) {
+      showToast('⚠️ أدخل التركيز والجرعة (ملجم/كجم) بشكل صحيح');
+      return;
     }
+    newMed = {
+      type: 'oral', cat: 'custom', isCustom: true, name, brands: name,
+      mgPerKg, mgPerMl: concMg / concMl, maxSingleMg, intervalH,
+      maxDailyDoses: Math.max(1, Math.round(24 / intervalH)),
+      minAgeMonths: 0, isDrops,
+      note: note || 'جرعة مُدخلة يدوياً — تأكد من مطابقة التركيز والجرعة المعتمدة.'
+    };
+  }
 
-    const saved = loadCustomMeds();
-    saved[key] = newMed;
-    localStorage.setItem(CUSTOM_MEDS_KEY, JSON.stringify(saved));
-    MEDS[key] = newMed;
+  const saved = loadCustomMeds();
+  saved[key] = newMed;
+  localStorage.setItem(CUSTOM_MEDS_KEY, JSON.stringify(saved));
+  MEDS[key] = newMed;
 
-    document.getElementById('cmName').value = '';
-    document.getElementById('cmNote').value = '';
-    toggleCustomMedBox();
-    activeMedCat = 'all';
-    if (document.getElementById('medSearchInput')) document.getElementById('medSearchInput').value = '';
-    renderMedCategories();
-    filterMedsList(key);
-    showToast('✅ تم حفظ الدواء في جهازك بنجاح');
+  document.getElementById('cmName').value = '';
+  document.getElementById('cmNote').value = '';
+  toggleCustomMedBox();
+  activeMedCat = 'all';
+  if (document.getElementById('medSearchInput')) document.getElementById('medSearchInput').value = '';
+  renderMedCategories();
+  filterMedsList(key);
+  showToast('✅ تم حفظ الدواء في جهازك بنجاح');
 }
 
 function deleteSelectedCustomMed() {
-    const key = document.getElementById('medSelect')?.value;
-    if (!key || !MEDS[key]?.isCustom) return;
-    const saved = loadCustomMeds();
-    delete saved[key];
-    localStorage.setItem(CUSTOM_MEDS_KEY, JSON.stringify(saved));
-    delete MEDS[key];
-    filterMedsList('para120');
-    showToast('🗑️ تم حذف الدواء المخصّص');
+  const key = document.getElementById('medSelect')?.value;
+  if (!key || !MEDS[key]?.isCustom) return;
+  const saved = loadCustomMeds();
+  delete saved[key];
+  localStorage.setItem(CUSTOM_MEDS_KEY, JSON.stringify(saved));
+  delete MEDS[key];
+  filterMedsList('para120');
+  showToast('🗑️ تم حذف الدواء المخصّص');
 }
 
 let lastCalc = {};
 
 function syncWeight(val) {
-    const inputEl = document.getElementById('weightInput');
-    const rangeEl = document.getElementById('weightRange');
-    const labelEl = document.getElementById('weightValLabel');
-    const isTyping = document.activeElement === inputEl;
+  const inputEl = document.getElementById('weightInput');
+  const rangeEl = document.getElementById('weightRange');
+  const labelEl = document.getElementById('weightValLabel');
+  const isTyping = document.activeElement === inputEl;
 
-    if (isTyping && String(val).trim() === '') {
-        if (labelEl) labelEl.textContent = '—';
-        return;
-    }
+  if (isTyping && String(val).trim() === '') {
+    if (labelEl) labelEl.textContent = '—';
+    return;
+  }
 
-    const raw = parseFloat(val);
-    if (isNaN(raw)) return;
+  const raw = parseFloat(val);
+  if (isNaN(raw)) return;
 
-    const clamped = Math.max(3, Math.min(200, raw));
+  const clamped = Math.max(3, Math.min(200, raw));
 
-    if (!isTyping) {
-        if (inputEl) inputEl.value = clamped;
-    } else if (raw > 200) {
-        inputEl.value = 200;
-    }
+  if (!isTyping) {
+    if (inputEl) inputEl.value = clamped;
+  } else if (raw > 200) {
+    inputEl.value = 200;
+  }
 
-    if (rangeEl) rangeEl.value = Math.min(parseFloat(rangeEl.max) || 60, Math.max(parseFloat(rangeEl.min) || 3, clamped));
-    if (labelEl) labelEl.textContent = isTyping ? (raw > 200 ? 200 : raw) : clamped;
+  if (rangeEl) rangeEl.value = Math.min(parseFloat(rangeEl.max) || 60, Math.max(parseFloat(rangeEl.min) || 3, clamped));
+  if (labelEl) labelEl.textContent = isTyping ? (raw > 200 ? 200 : raw) : clamped;
 
-    if (raw >= 3) {
-        calculateDose();
-    }
+  if (raw >= 3) {
+    calculateDose();
+  }
 }
 
 (function initWeightInput() {
-    const inputEl = document.getElementById('weightInput');
-    if (!inputEl) return;
-    inputEl.setAttribute('min', '3');
-    inputEl.setAttribute('max', '200');
-    inputEl.setAttribute('step', '0.5');
-    inputEl.setAttribute('inputmode', 'decimal');
-    inputEl.addEventListener('blur', function () {
-        const raw = parseFloat(this.value);
-        const fixed = isNaN(raw) ? 15 : Math.max(3, Math.min(200, raw));
-        this.value = fixed;
-        const rangeEl = document.getElementById('weightRange');
-        const labelEl = document.getElementById('weightValLabel');
-        if (rangeEl) rangeEl.value = Math.min(parseFloat(rangeEl.max) || 60, Math.max(parseFloat(rangeEl.min) || 3, fixed));
-        if (labelEl) labelEl.textContent = fixed;
-        calculateDose();
-    });
+  const inputEl = document.getElementById('weightInput');
+  if (!inputEl) return;
+  inputEl.setAttribute('min', '3');
+  inputEl.setAttribute('max', '200');
+  inputEl.setAttribute('step', '0.5');
+  inputEl.setAttribute('inputmode', 'decimal');
+  inputEl.addEventListener('blur', function () {
+    const raw = parseFloat(this.value);
+    const fixed = isNaN(raw) ? 15 : Math.max(3, Math.min(200, raw));
+    this.value = fixed;
+    const rangeEl = document.getElementById('weightRange');
+    const labelEl = document.getElementById('weightValLabel');
+    if (rangeEl) rangeEl.value = Math.min(parseFloat(rangeEl.max) || 60, Math.max(parseFloat(rangeEl.min) || 3, fixed));
+    if (labelEl) labelEl.textContent = fixed;
+    calculateDose();
+  });
 })();
 
-    
+function renderClinicalCard(med) {
+  const card = document.getElementById('clinicalSafetyCard');
+  if (!card) return;
+  if (!med || med.type === 'topical' || (!med.pregnancy && !med.lactation && !med.maxDailyMg)) {
+    card.classList.add('hidden');
+    card.innerHTML = '';
+    return;
+  }
 
-function calculateDose() {
-    const key = document.getElementById('medSelect')?.value;
-    const med = MEDS[key];
-    const oralGrid = document.getElementById('weightRange')?.closest('.grid');
-    const visualCard = document.getElementById('visualDoseCard');
-    const topicalCard = document.getElementById('topicalGuideCard');
-    const customActions = document.getElementById('customMedActions');
-    const alertEl = document.getElementById('safetyAlert');
+  const statusMeta = {
+    safe:    { cls: 'pv-clin-safe',    badge: '🟢 آمن عموماً' },
+    caution: { cls: 'pv-clin-caution', badge: '🟡 يُستخدم بحذر' },
+    avoid:   { cls: 'pv-clin-avoid',   badge: '🔴 يُتجنب / ممنوع' }
+  };
 
-    if (customActions) customActions.classList.toggle('hidden', !(med && med.isCustom));
-    if (!med) return;
+  const pMeta = med.pregnancy ? (statusMeta[med.pregnancy.status] || statusMeta.caution) : null;
+  const lMeta = med.lactation ? (statusMeta[med.lactation.status] || statusMeta.caution) : null;
 
-    if (med.type === 'topical') {
-        if (oralGrid) oralGrid.classList.add('hidden');
-        if (visualCard) visualCard.classList.add('hidden');
-        if (topicalCard) {
-            topicalCard.classList.remove('hidden');
-            topicalCard.innerHTML = `
-                <div class="flex items-center justify-between gap-2">
-                    <h2 class="text-base font-extrabold text-teal-400">🧴 دليل الاستخدام الموضعي</h2>
-                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400">لا يُحسب بالوزن</span>
-                </div>
-                <div class="text-sm font-extrabold">${escHtml(med.name)}</div>
-                <div class="space-y-2 text-xs leading-relaxed">
-                    <div class="p-3 rounded-xl bg-teal-500/10 border border-teal-500/20">
-                        <strong class="text-teal-400 block mb-0.5">المادة الفعالة:</strong>
-                        <span>${escHtml(med.active)}</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-500/10 border border-slate-500/20">
-                        <strong class="text-teal-400 block mb-0.5">دواعي الاستعمال:</strong>
-                        <span>${escHtml(med.indication)}</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-500/10 border border-slate-500/20">
-                        <strong class="text-teal-400 block mb-0.5">طريقة الاستخدام:</strong>
-                        <span>${escHtml(med.usage)}</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-500/10 border border-slate-500/20">
-                        <strong class="text-teal-400 block mb-0.5">المدة المعتادة:</strong>
-                        <span>${escHtml(med.duration)}</span>
-                    </div>
-                </div>
-            `;
-        }
-        if (alertEl) {
-            alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
-            alertEl.innerHTML = `⚠️ <strong>تنبيه صيدلاني مهم:</strong> ${escHtml(med.note)}`;
-        }
-        return;
-    }
+  card.classList.remove('hidden');
+  card.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-sm font-extrabold text-teal-400 flex items-center gap-1.5">
+        <span>🩺</span> التوثيق السريري (الحمل والرضاعة والحد الأقصى)
+      </h3>
+      ${med.ref ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/25">📚 ${escHtml(med.ref)}</span>` : ''}
+    </div>
 
-    if (oralGrid) oralGrid.classList.remove('hidden');
-    if (visualCard) visualCard.classList.remove('hidden');
-    if (topicalCard) topicalCard.classList.add('hidden');
+    ${med.maxDailyMg ? `
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2 bg-slate-900/60 border border-slate-800 text-xs">
+        <span class="font-bold text-slate-400">🛡️ الحد الأقصى للجرعة اليومية:</span>
+        <span class="font-extrabold text-sky-400">${escHtml(med.maxDailyMg)} ملجم / 24 ساعة (${escHtml(med.maxDailyDoses)} جرعات كحد أقصى)</span>
+      </div>
+    ` : ''}
 
-    const weight = Math.max(3, parseFloat(document.getElementById('weightInput').value) || 15);
-    const ageVal = parseFloat(document.getElementById('ageInput').value) || 1;
-    const ageUnit = document.getElementById('ageUnit').value;
-    const ageMonths = ageUnit === 'years' ? ageVal * 12 : ageVal;
-
-    let singleMg = weight * (med.mgPerKg || 0);
-    let capped = false;
-    if (med.ageBased && med.ageBased.length) {
-        const tier = med.ageBased.find(t => ageMonths < t.maxM) || med.ageBased[med.ageBased.length - 1];
-        singleMg = tier.mg;
-    } else if (singleMg > med.maxSingleMg) {
-        singleMg = med.maxSingleMg;
-        capped = true;
-    }
-
-    const singleMl = singleMg / med.mgPerMl;
-    const dropsCount = Math.round(singleMl * 20);
-
-    document.getElementById('resMl').textContent = med.isDrops ? `${singleMl.toFixed(2)} مل` : `${singleMl.toFixed(1)} مل`;
-    document.getElementById('resMg').textContent = `${Math.round(singleMg)} ملجم`;
-    document.getElementById('resFreq').textContent = med.intervalH === 24 ? 'مرة يومياً' : `كل ${med.intervalH} ساعات`;
-    document.getElementById('maxDailyNote').textContent = `الحد الأقصى: ${med.maxDailyDoses} جرعات / 24 ساعة`;
-
-    if (ageMonths < (med.minAgeMonths || 0)) {
-        alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
-        alertEl.innerHTML = `🚨 <strong>تحذير عمري مهم:</strong> هذا الدواء لا يُنصح به عادة لعمر أقل من ${med.minAgeMonths} أشهر إلا بإشراف طبيب مباشر. ${escHtml(med.note)}`;
-    } else if (capped) {
-        alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
-        alertEl.innerHTML = `⚠️ <strong>تم ضبط السقف الآمن:</strong> وصلت الجرعة للحد الأقصى للجرعة الواحدة (${med.maxSingleMg} ملجم). ${escHtml(med.note)}`;
-    } else {
-        alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-teal-500/10 border-teal-500/30 text-teal-200';
-        alertEl.innerHTML = `✅ <strong>إرشاد الاستخدام:</strong> ${escHtml(med.note)}`;
-    }
-
-    updateVisualTool(singleMl, dropsCount, med);
-
-    lastCalc = {
-        patient: document.getElementById('patientName').value.trim() || 'المريض',
-        weight,
-        medName: med.name,
-        mlText: med.isDrops ? `${singleMl.toFixed(2)} مل (≈ ${dropsCount} نقطة)` : `${singleMl.toFixed(1)} مل`,
-        mgText: `${Math.round(singleMg)} ملجم`,
-        freqText: med.intervalH === 24 ? 'مرة واحدة كل 24 ساعة' : `كل ${med.intervalH} ساعات`,
-        intervalH: med.intervalH,
-        dosesCount: med.maxDailyDoses,
-        times: renderTimeline(med.intervalH, med.maxDailyDoses)
-    };
-}
-
-renderMedCategories();
-filterMedsList('para120', true);
-setTimeout(() => calculateDose(), 0);
-
-      
-    /* 6, maxDailyDoses: 4, color: '#14b8a6', isDrops: false, minAgeMonths: 2, note: 'آمن كخافض حرارة ومسكن؛ لا تتجاوز 4 جرعات خلال 24 ساعة.' },
-  para250: { name: 'باراسيتامول مركز 250ملجم/5مل', mgPerMl: 50, mgPerKg: 15, maxSingleMg: 500, intervalH: 6, maxDailyDoses: 4, color: '#0ea5e9', isDrops: false, minAgeMonths: 24, note: 'تركيز عالٍ مخصص للأطفال فوق سنتين؛ انتبه للتركيز على العبوة.' },
-  paraDrops: { name: 'باراسيتامول نقط 100ملجم/1مل', mgPerMl: 100, mgPerKg: 15, maxSingleMg: 200, intervalH: 6, maxDailyDoses: 4, color: '#f43f5e', isDrops: true, minAgeMonths: 1, note: 'تُقاس بالقطّارة المرفقة فقط (كل 1 مل ≈ 20 نقطة تقريباً).' },
-  ibu100: { name: 'إيبوبروفين شراب 100ملجم/5مل', mgPerMl: 20, mgPerKg: 10, maxSingleMg: 400, intervalH: 8, maxDailyDoses: 3, color: '#f59e0b', isDrops: false, minAgeMonths: 6, note: 'يُفضّل بعد الطعام؛ يُمنع تماماً للرضّع أقل من 6 أشهر أو عند الجفاف.' },
-  amox250: { name: 'أموكسيسيلين معلق 250ملجم/5مل', mgPerMl: 50, mgPerKg: 15, maxSingleMg: 500, intervalH: 8, maxDailyDoses: 3, color: '#a855f7', isDrops: false, minAgeMonths: 3, note: 'مضاد حيوي لا يُصرف إلا بوصفة طبية؛ يجب إكمال الكورس كاملاً ورجّ العبوة جيداً.' },
-  cet5: { name: 'سيتيريزين شراب 5ملجم/5مل', mgPerMl: 1, mgPerKg: 0.25, maxSingleMg: 10, intervalH: 24, maxDailyDoses: 1, color: '#10b981', isDrops: false, minAgeMonths: 24, note: 'مضاد حساسية مرة واحدة يومياً (الجرعة المرجعية المعتادة 2.5 إلى 5 مل للأطفال).' }
-};
-
-let lastCalc = {};
-
-function syncWeight(val) {
-  const num = Math.max(3, Math.min(100, parseFloat(val) || 15));
-  document.getElementById('weightRange').value = Math.min(60, num);
-  document.getElementById('weightInput').value = num;
-  document.getElementById('weightValLabel').textContent = num;
-  calculateDose();
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      ${med.pregnancy ? `
+        <div class="rounded-xl p-3 text-xs leading-relaxed ${pMeta.cls}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <strong class="font-extrabold">🤰 الحمل</strong>
+            <span class="text-[10px] font-extrabold">${pMeta.badge}</span>
+          </div>
+          <p class="opacity-95">${escHtml(med.pregnancy.text)}</p>
+        </div>
+      ` : ''}
+      ${med.lactation ? `
+        <div class="rounded-xl p-3 text-xs leading-relaxed ${lMeta.cls}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <strong class="font-extrabold">🤱 الرضاعة الطبيعية</strong>
+            <span class="text-[10px] font-extrabold">${lMeta.badge}</span>
+          </div>
+          <p class="opacity-95">${escHtml(med.lactation.text)}</p>
+        </div>
+      ` : ''}
+    </div>
+  `;
 }
 
 function calculateDose() {
-  const key = document.getElementById('medSelect').value;
+  const key = document.getElementById('medSelect')?.value;
   const med = MEDS[key];
+  const oralGrid = document.getElementById('weightRange')?.closest('.grid');
+  const visualCard = document.getElementById('visualDoseCard');
+  const topicalCard = document.getElementById('topicalGuideCard');
+  const timelineCard = document.getElementById('timelineCard');
+  const customActions = document.getElementById('customMedActions');
+  const alertEl = document.getElementById('safetyAlert');
+
+  if (customActions) customActions.classList.toggle('hidden', !(med && med.isCustom));
+  if (!med) return;
+
+  if (med.type === 'topical') {
+    if (oralGrid) oralGrid.classList.add('hidden');
+    if (visualCard) visualCard.classList.add('hidden');
+    if (timelineCard) timelineCard.classList.add('hidden');
+    renderClinicalCard(med);
+    if (topicalCard) {
+      topicalCard.classList.remove('hidden');
+      topicalCard.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-teal-400">🧴 دليل الاستخدام الموضعي</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400">لا يُحسب بالوزن</span>
+        </div>
+        <div class="text-sm font-extrabold">${escHtml(med.name)}</div>
+        <div class="space-y-2 text-xs leading-relaxed">
+          <div class="p-3 rounded-xl bg-teal-500/10 border border-teal-500/20">
+            <strong class="text-teal-400 block mb-0.5">المادة الفعالة:</strong>
+            <span>${escHtml(med.active)}</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-500/10 border border-slate-500/20">
+            <strong class="text-teal-400 block mb-0.5">دواعي الاستعمال:</strong>
+            <span>${escHtml(med.indication)}</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-500/10 border border-slate-500/20">
+            <strong class="text-teal-400 block mb-0.5">طريقة الاستخدام:</strong>
+            <span>${escHtml(med.usage)}</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-500/10 border border-slate-500/20">
+            <strong class="text-teal-400 block mb-0.5">المدة المعتادة:</strong>
+            <span>${escHtml(med.duration)}</span>
+          </div>
+        </div>
+      `;
+    }
+    if (alertEl) {
+      alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
+      alertEl.innerHTML = `⚠️ <strong>تنبيه صيدلاني مهم:</strong> ${escHtml(med.note)}`;
+    }
+    return;
+  }
+
+  if (oralGrid) oralGrid.classList.remove('hidden');
+  if (visualCard) visualCard.classList.remove('hidden');
+  if (timelineCard) timelineCard.classList.remove('hidden');
+  if (topicalCard) topicalCard.classList.add('hidden');
+
   const weight = Math.max(3, parseFloat(document.getElementById('weightInput').value) || 15);
   const ageVal = parseFloat(document.getElementById('ageInput').value) || 1;
   const ageUnit = document.getElementById('ageUnit').value;
   const ageMonths = ageUnit === 'years' ? ageVal * 12 : ageVal;
 
-  let singleMg = weight * med.mgPerKg;
+  let singleMg = weight * (med.mgPerKg || 0);
   let capped = false;
-  if (singleMg > med.maxSingleMg) { singleMg = med.maxSingleMg; capped = true; }
-
-  if (key === 'cet5') {
-    if (ageMonths < 24) singleMg = 2.5;
-    else if (ageMonths < 72) singleMg = 2.5;
-    else if (ageMonths < 144) singleMg = 5;
-    else singleMg = 10;
+  if (med.ageBased && med.ageBased.length) {
+    const tier = med.ageBased.find(t => ageMonths < t.maxM) || med.ageBased[med.ageBased.length - 1];
+    singleMg = tier.mg;
+  } else if (singleMg > med.maxSingleMg) {
+    singleMg = med.maxSingleMg;
+    capped = true;
   }
 
   const singleMl = singleMg / med.mgPerMl;
@@ -1153,21 +1195,23 @@ function calculateDose() {
   document.getElementById('resMl').textContent = med.isDrops ? `${singleMl.toFixed(2)} مل` : `${singleMl.toFixed(1)} مل`;
   document.getElementById('resMg').textContent = `${Math.round(singleMg)} ملجم`;
   document.getElementById('resFreq').textContent = med.intervalH === 24 ? 'مرة يومياً' : `كل ${med.intervalH} ساعات`;
-  document.getElementById('maxDailyNote').textContent = `الحد الأقصى: ${med.maxDailyDoses} جرعات / 24 ساعة`;
+  document.getElementById('maxDailyNote').textContent = med.maxDailyMg
+    ? `الحد الأقصى: ${med.maxDailyDoses} جرعات (${med.maxDailyMg} ملجم) / 24 ساعة`
+    : `الحد الأقصى: ${med.maxDailyDoses} جرعات / 24 ساعة`;
 
-  const alertEl = document.getElementById('safetyAlert');
-  if (ageMonths < med.minAgeMonths) {
+  if (ageMonths < (med.minAgeMonths || 0)) {
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
-    alertEl.innerHTML = `🚨 <strong>تحذير عمري مهم:</strong> هذا الدواء لا يُنصح به عادة لعمر أقل من ${med.minAgeMonths} أشهر إلا بإشراف طبيب مباشر. ${med.note}`;
+    alertEl.innerHTML = `🚨 <strong>تحذير عمري مهم:</strong> هذا الدواء لا يُنصح به عادة لعمر أقل من ${med.minAgeMonths} أشهر إلا بإشراف طبيب مباشر. ${escHtml(med.note)}`;
   } else if (capped) {
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
-    alertEl.innerHTML = `⚠️ <strong>تم ضبط السقف الآمن:</strong> وصلت الجرعة للحد الأقصى للجرعة الواحدة (${med.maxSingleMg} ملجم). ${med.note}`;
+    alertEl.innerHTML = `⚠️ <strong>تم ضبط السقف الآمن:</strong> وصلت الجرعة للحد الأقصى للجرعة الواحدة (${med.maxSingleMg} ملجم). ${escHtml(med.note)}`;
   } else {
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-teal-500/10 border-teal-500/30 text-teal-200';
-    alertEl.innerHTML = `✅ <strong>إرشاد الاستخدام:</strong> ${med.note}`;
+    alertEl.innerHTML = `✅ <strong>إرشاد الاستخدام:</strong> ${escHtml(med.note)}`;
   }
 
   updateVisualTool(singleMl, dropsCount, med);
+  renderClinicalCard(med);
 
   lastCalc = {
     patient: document.getElementById('patientName').value.trim() || 'المريض',
@@ -1181,10 +1225,13 @@ function calculateDose() {
     times: renderTimeline(med.intervalH, med.maxDailyDoses)
   };
 }
-*/
+
+renderMedCategories();
+filterMedsList('para120', true);
+setTimeout(() => calculateDose(), 0);
 
 function updateVisualTool(ml, drops, med) {
-    if (!med.color) med.color = ({ fever: '#14b8a6', antibiotic: '#f59e0b', allergy: '#a855f7', gi: '#38bdf8', vitamins: '#22c55e' }[med.cat] || '#14b8a6');
+  if (!med.color) med.color = ({ fever: '#14b8a6', antibiotic: '#f59e0b', allergy: '#a855f7', gi: '#38bdf8', vitamins: '#22c55e' }[med.cat] || '#14b8a6');
 
   const syrBox = document.getElementById('syringeBox');
   const drpBox = document.getElementById('dropperBox');
@@ -1325,7 +1372,7 @@ function exportDoseCardPNG() {
 
   ctx.fillStyle = '#2dd4bf';
   ctx.font = 'bold 34px Cairo, sans-serif';
-  ctx.fillText('بطاقة الجرعة الدوائية | PharmaVision 2.0', 840, 88);
+  ctx.fillText('بطاقة الجرعة الدوائية | PharmaVision 2.2', 840, 88);
 
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '22px Cairo, sans-serif';
@@ -1687,7 +1734,7 @@ function saveErrorCardPNG(i) {
   ctx.fillText(line, 740, y);
 
   ctx.fillStyle = '#2dd4bf'; ctx.font = 'bold 20px Cairo, sans-serif';
-  ctx.fillText('PharmaVision 2.0  •  ابتكار وتطوير: أحمد المخلافي', 740, 445);
+  ctx.fillText('PharmaVision 2.2  •  ابتكار وتطوير: أحمد المخلافي', 740, 445);
 
   const link = document.createElement('a');
   link.download = `PharmaVision-Tip-${i + 1}.png`;
@@ -1791,6 +1838,7 @@ async function sendFeedback() {
     }
   }
 }
+
 // ===== PharmaVision Settings Module (v2.1) =====
 const PV_SETTINGS_KEY = 'pharmavision_settings_v1';
 const PV_DEFAULTS = {
@@ -1947,11 +1995,6 @@ function pvApplyRoundingBadges() {
 
 window.addEventListener('load', () => setTimeout(pvApplyRoundingBadges, 500));
 
-  
-    
-
-    
-
 function setPvRounding(mode) {
   pvSettings.rounding = mode;
   savePvSettings();
@@ -2054,7 +2097,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   syncPvSettingsUI();
 });
-
 </script>
 </body>
 </html>
+
