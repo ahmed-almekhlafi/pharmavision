@@ -19,42 +19,60 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'fever',
     name: 'باراسيتامول شراب 120 ملجم/5 مل',
     brands: 'Paracetamol Acetaminophen أدول فيفادول بنادول تيمبرا ريفانين Adol Fevadol Panadol Tempra',
-    mgPerKg: 15, mgPerMl: 24, maxSingleMg: 500, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 2, isDrops: false,
+    mgPerKg: 15, mgPerMl: 24, maxSingleMg: 500, maxDailyMg: 2000, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 2, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن — الخيار الأول لتسكين الألم وخفض الحرارة في جميع أشهر الحمل بأقل جرعة فعالة ولأقصر مدة.' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يُفرز بكميات ضئيلة جداً في حليب الأم لا تضر الرضيع.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'خافض حرارة ومسكن آمن (15 ملجم/كجم للجرعة). يُعطى كل 6 ساعات عند اللزوم بحد أقصى 4 جرعات يومياً.'
   },
   para160: {
     type: 'oral', cat: 'fever',
     name: 'باراسيتامول شراب 160 ملجم/5 مل',
     brands: 'Paracetamol Tylenol تايلينول شراب تيمبرا 160',
-    mgPerKg: 15, mgPerMl: 32, maxSingleMg: 500, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 2, isDrops: false,
+    mgPerKg: 15, mgPerMl: 32, maxSingleMg: 500, maxDailyMg: 2000, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 2, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن — الخيار الأول لتسكين الألم وخفض الحرارة في جميع أشهر الحمل بأقل جرعة فعالة ولأقصر مدة.' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يُفرز بكميات ضئيلة جداً في حليب الأم.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'تركيز 160 ملجم/5 مل؛ تأكد من مطابقة التركيز المكتوب على العبوة قبل القياس.'
   },
   para250: {
     type: 'oral', cat: 'fever',
     name: 'باراسيتامول مركز 250 ملجم/5 مل',
     brands: 'Paracetamol 250 أدول 250 فيفادول فورت بنادول أطفال Adol Fevadol Panadol',
-    mgPerKg: 15, mgPerMl: 50, maxSingleMg: 1000, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 12, isDrops: false,
-    note: 'مناسب غالباً للأطفال الأكبر سناً لتقليل حجم الشراب. لا تتجاوز 4 جرعات خلال 24 ساعة.'
+    mgPerKg: 15, mgPerMl: 50, maxSingleMg: 1000, maxDailyMg: 4000, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 12, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن — الخيار الأول لتسكين الألم وخفض الحرارة في جميع أشهر الحمل بأقل جرعة فعالة ولأقصر مدة.' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يُفرز بكميات ضئيلة جداً في حليب الأم.' },
+    ref: 'BNFc / Lexicomp / LactMed',
+    note: 'مناسب غالباً للأطفال الأكبر سناً لتقليل حجم الشراب. لا تتجاوز 4 جرعات (وبحد أقصى 4000 ملجم للبالغين) خلال 24 ساعة.'
   },
   paraDrops: {
     type: 'oral', cat: 'fever',
     name: 'باراسيتامول نقط فموية 100 ملجم/1 مل',
     brands: 'Paracetamol Drops أدول نقط بنادول نقط فيفادول نقط Adol Drops',
-    mgPerKg: 15, mgPerMl: 100, maxSingleMg: 240, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 1, isDrops: true,
-    note: 'نقط مركزة للرضع؛ استخدم القطّارة المرفقة مع العبوة بدقة وتجنب تكرار الجرعة قبل مرور 4–6 ساعات.'
+    mgPerKg: 15, mgPerMl: 100, maxSingleMg: 240, maxDailyMg: 960, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 1, isDrops: true,
+    pregnancy: { status: 'safe', text: 'آمن عموماً (مستحضر مخصص للرضع).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية.' },
+    ref: 'BNFc / Lexicomp',
+    note: 'نقط مركزة للرضع؛ استخدم القطّارة المرفقة بدقة. تنبيه: أي ارتفاع حرارة لرضيع أقل من 3 أشهر يستدعي مراجعة الطبيب فوراً.'
   },
   ibu100: {
     type: 'oral', cat: 'fever',
     name: 'إيبوبروفين شراب 100 ملجم/5 مل',
     brands: 'Ibuprofen بروفين سابوفين نوروفين أدفيل بروفينال Brufen Sapofen Nurofen Advil',
-    mgPerKg: 10, mgPerMl: 20, maxSingleMg: 400, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 6, isDrops: false,
+    mgPerKg: 10, mgPerMl: 20, maxSingleMg: 400, maxDailyMg: 1200, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 6, isDrops: false,
+    pregnancy: { status: 'avoid', text: 'يُتجنب في الحمل، ويُمنع تماماً ابتداءً من الأسبوع 20 وفي الثلث الثالث (خطر إغلاق القناة الشريانية للجنين ونقص السائل الأمنيوسي).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ ينتقل بكميات ضئيلة جداً في الحليب ويُعد من أفضل المسكنات للمرضع.' },
+    ref: 'FDA / BNFc / LactMed',
     note: 'يُعطى بعد الأكل أو الحليب لحماية المعدة. يُمنع للرضع أقل من 6 أشهر أو في حالات الجفاف الشديد والجدري المائي.'
   },
   ibu200: {
     type: 'oral', cat: 'fever',
     name: 'إيبوبروفين مركز 200 ملجم/5 مل',
     brands: 'Ibuprofen Forte بروفين فورت نوروفين مركز Brufen 200',
-    mgPerKg: 10, mgPerMl: 40, maxSingleMg: 400, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 12, isDrops: false,
+    mgPerKg: 10, mgPerMl: 40, maxSingleMg: 400, maxDailyMg: 1200, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 12, isDrops: false,
+    pregnancy: { status: 'avoid', text: 'يُتجنب في الحمل، ويُمنع تماماً ابتداءً من الأسبوع 20 وفي الثلث الثالث (خطر على قلب وكلى الجنين).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ انتقاله لحليب الأم ضئيل جداً.' },
+    ref: 'FDA / BNFc / LactMed',
     note: 'تركيز مضاعف (200 ملجم/5 مل). يُعطى بعد الطعام وتجنبه عند وجود حساسية الصدر أو الجفاف.'
   },
 
@@ -63,56 +81,80 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'antibiotic',
     name: 'أموكسيسيلين معلق 125 ملجم/5 مل',
     brands: 'Amoxicillin أموكسيل هايموكس جلفاموكس أوموكس Amoxil Hymox Julphamox',
-    mgPerKg: 15, mgPerMl: 25, maxSingleMg: 500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 1, isDrops: false,
-    note: 'مضاد حيوي (45 ملجم/كجم/يوم مقسمة كل 8 ساعات). يُرج جيداً قبل كل جرعة ويُكمل الكورس كاملاً.'
+    mgPerKg: 15, mgPerMl: 25, maxSingleMg: 500, maxDailyMg: 1500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 1, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن عموماً في جميع أشهر الحمل عند وجود داعٍ طبي وبإشراف الطبيب.' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يُراقَب الرضيع فقط لأي إسهال خفيف أو فطريات فموية نادرة.' },
+    ref: 'BNFc / Lexicomp / LactMed',
+    note: 'مضاد حيوي (45 ملجم/كجم/يوم مقسمة كل 8 ساعات؛ وقد يرفعها الطبيب لالتهاب الأذن الحاد). يُرج جيداً ويُكمل الكورس كاملاً.'
   },
   amox250: {
     type: 'oral', cat: 'antibiotic',
     name: 'أموكسيسيلين معلق 250 ملجم/5 مل',
     brands: 'Amoxicillin 250 أموكسيل 250 هايموكس 250 جلفاموكس Amoxil Hymox',
-    mgPerKg: 15, mgPerMl: 50, maxSingleMg: 500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 3, isDrops: false,
+    mgPerKg: 15, mgPerMl: 50, maxSingleMg: 500, maxDailyMg: 1500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 3, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن عموماً في جميع أشهر الحمل عند وجود داعٍ طبي وبإشراف الطبيب.' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يمر بكميات قليلة جداً في الحليب.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'يُرج جيداً قبل الاستعمال. تأكد من عدم وجود حساسية من البنسلين قبل الإعطاء.'
   },
   aug156: {
     type: 'oral', cat: 'antibiotic',
     name: 'أموكسيسيلين + كلافولانيك 156 ملجم/5 مل',
     brands: 'Augmentin 156 Amoclan Klavox Curam أوجمنتين 156 أموكلان كلافوكس كيورام ميجاموكس',
-    mgPerKg: 10, mgPerMl: 25, maxSingleMg: 500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 3, isDrops: false,
+    mgPerKg: 10, mgPerMl: 25, maxSingleMg: 500, maxDailyMg: 1500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 3, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل بوصفة طبية (يُتجنب فقط في حالات التمزق المبكر للأغشية قبل الأوان PPROM).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ قد يسبب أحياناً إسهالاً خفيفاً لدى الرضيع.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'الحساب على أساس مادة الأموكسيسيلين (125 ملجم/5 مل). يُعطى مع الطعام ويُحفظ بالثلاجة بعد الحل لمدة 7 أيام.'
   },
   aug312: {
     type: 'oral', cat: 'antibiotic',
     name: 'أموكسيسيلين + كلافولانيك 312 ملجم/5 مل',
     brands: 'Augmentin 312 Amoclan 312 Klavox Curam أوجمنتين 312 أموكلان كلافوكس كيورام',
-    mgPerKg: 10, mgPerMl: 50, maxSingleMg: 500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 12, isDrops: false,
+    mgPerKg: 10, mgPerMl: 50, maxSingleMg: 500, maxDailyMg: 1500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 12, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل بوصفة طبية (يُتجنب في حالات التمزق المبكر للأغشية PPROM).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية مع مراقبة الرضيع لأي إسهال خفيف.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'الحساب على أساس الأموكسيسيلين (250 ملجم/5 مل). يُعطى مع بداية الأكل لتقليل الإسهال واضطراب المعدة.'
   },
   aug228: {
     type: 'oral', cat: 'antibiotic',
     name: 'أموكسيسيلين + كلافولانيك 228 ملجم/5 مل (كل 12 ساعة)',
     brands: 'Augmentin 228 Amoclan 228 Klavox 228 أوجمنتين 228 أموكلان كلافوكس',
-    mgPerKg: 15, mgPerMl: 40, maxSingleMg: 875, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 3, isDrops: false,
+    mgPerKg: 15, mgPerMl: 40, maxSingleMg: 875, maxDailyMg: 1750, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 3, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل بوصفة طبية (يُتجنب في حالات التمزق المبكر للأغشية PPROM).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية مع مراقبة الرضيع لأي إسهال خفيف.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'الحساب على أساس الأموكسيسيلين (200 ملجم/5 مل) بمعدل كل 12 ساعة. يُحفظ في الثلاجة بعد التحضير.'
   },
   aug457: {
     type: 'oral', cat: 'antibiotic',
     name: 'أموكسيسيلين + كلافولانيك 457 ملجم/5 مل (كل 12 ساعة)',
     brands: 'Augmentin 457 Amoclan 457 Klavox 457 Curam أوجمنتين 457 أموكلان كلافوكس كيورام',
-    mgPerKg: 15, mgPerMl: 80, maxSingleMg: 875, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 12, isDrops: false,
+    mgPerKg: 15, mgPerMl: 80, maxSingleMg: 875, maxDailyMg: 1750, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 12, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل بوصفة طبية (يُتجنب في حالات التمزق المبكر للأغشية PPROM).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية مع مراقبة الرضيع لأي إسهال خفيف.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'الحساب على أساس الأموكسيسيلين (400 ملجم/5 مل) كل 12 ساعة. يُرج جيداً ويُعطى مع الطعام.'
   },
   aug600: {
     type: 'oral', cat: 'antibiotic',
     name: 'أموكسيسيلين + كلافولانيك ES 600 ملجم/5 مل',
     brands: 'Augmentin ES 600 Amoclan ES أوجمنتين 600',
-    mgPerKg: 45, mgPerMl: 120, maxSingleMg: 1000, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 3, isDrops: false,
-    note: 'تركيز الجرعة العالية (90 ملجم/كجم/يوم مقسمة كل 12 ساعة) لالتهاب الأذن الوسطى الحاد والالتهابات الشديدة بإشراف الطبيب.'
+    mgPerKg: 45, mgPerMl: 120, maxSingleMg: 1000, maxDailyMg: 2000, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 3, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن عموماً عند الحاجة بوصفة طبية (وهذا التركيز مخصص أساساً للأطفال أقل من 40 كجم).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية.' },
+    ref: 'FDA / BNFc / Lexicomp',
+    note: 'تركيز الجرعة العالية (90 ملجم/كجم/يوم كل 12 ساعة) لالتهاب الأذن الوسطى الحاد للأطفال أقل من 40 كجم بإشراف الطبيب.'
   },
   azith200: {
     type: 'oral', cat: 'antibiotic',
     name: 'أزيثرومايسين معلق 200 ملجم/5 مل',
     brands: 'Azithromycin Zithromax Zomax Azomax أزيثرومايسين زيثروماكس زوماكس أزوماكس أزيماك',
-    mgPerKg: 10, mgPerMl: 40, maxSingleMg: 500, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 6, isDrops: false,
+    mgPerKg: 10, mgPerMl: 40, maxSingleMg: 500, maxDailyMg: 500, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 6, isDrops: false,
+    pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل عند وجود داعٍ طبي (يُعد من أكثر الماكروليدات أماناً في الحمل).' },
+    lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يُفرز بكميات قليلة ويُراقَب الرضيع لأي اضطراب هضمي خفيف.' },
+    ref: 'BNFc / Lexicomp / LactMed',
     note: 'جرعة قياسية 10 ملجم/كجم مرة واحدة يومياً لمدة 3 أيام (أو 5 أيام بنظام نصف الجرعة من اليوم الثاني حسب الطبيب).'
   },
   cefix100: {
@@ -605,3 +647,4 @@ const DEFAULT_MEDS = {
     note: 'إذا كنت تستخدم قطرة طبية أخرى، اترك فاصلاً 5–10 دقائق بين القطرتين.'
   }
 };
+
