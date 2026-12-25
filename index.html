@@ -81,11 +81,6 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.75; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.06); }
-    }
-    .pulse-glow { animation: pulseGlow 2.2s infinite ease-in-out; }
     @keyframes dripAnim {
       0% { transform: translateY(0); opacity: 1; }
       80% { transform: translateY(26px); opacity: 1; }
@@ -128,7 +123,10 @@
     html:not(.dark) .text-rose-300,
     html:not(.dark) .text-rose-200 { color: #be123c !important; }
     html:not(.dark) .text-emerald-300,
+    html:not(.dark) .text-emerald-400,
     html:not(.dark) .text-emerald-200 { color: #047857 !important; }
+    html:not(.dark) .text-purple-400,
+    html:not(.dark) .text-purple-300 { color: #6d28d9 !important; }
     html:not(.dark) .pv-acad-badge { background-color: #e0f2fe !important; color: #0369a1 !important; border: 1px solid #7dd3fc !important; }
     html:not(.dark) #clearRadarBtn { background-color: #e2e8f0 !important; color: #1e293b !important; border: 1px solid #cbd5e1 !important; }
     html:not(.dark) #clearRadarBtn:hover { background-color: #cbd5e1 !important; }
@@ -279,7 +277,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen pb-24">
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-24">
 
   <!-- Header -->
   <header class="sticky top-0 z-40 glass border-b border-slate-800/70">
@@ -294,7 +292,7 @@
           <div class="flex items-center gap-1.5">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">PharmaVision <span class="text-teal-400">2.2</span></h1>
           </div>
-          <p class="text-[11px] text-slate-400 dark:text-slate-400">ابتكار وتطوير: <span class="text-teal-400 font-bold">أحمد المخلافي</span></p>
+          <p class="text-[11px] text-slate-400">ابتكار وتطوير: <span class="text-teal-400 font-bold">أحمد المخلافي</span></p>
         </div>
       </div>
 
@@ -339,7 +337,7 @@
 
           <div>
             <label for="patientName" class="block text-xs font-bold text-slate-400 mb-1">اسم المريض (اختياري لبطاقة الجرعة)</label>
-            <input id="patientName" type="text" placeholder="مثال: الطفل عمر" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <input id="patientName" type="text" placeholder="مثال: الطفل عمر" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
           </div>
 
           <div>
@@ -347,9 +345,9 @@
               <label for="medSelect" class="text-xs font-bold text-slate-400">اختر الدواء أو ابحث عنه <span id="medCountBadge" class="text-teal-400"></span></label>
               <button type="button" onclick="toggleCustomMedBox()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30">+ إضافة دواء</button>
             </div>
-            <input id="medSearchInput" aria-label="البحث عن دواء" type="search" oninput="filterMedsList()" placeholder="🔍 ابحث بالاسم العلمي أو التجاري (أدول، بروفين، Dermatix، أوجمنتين)..." class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <input id="medSearchInput" aria-label="البحث عن دواء" type="search" oninput="filterMedsList()" placeholder="🔍 ابحث بالاسم العلمي أو التجاري (أدول، بروفين، Dermatix، أوجمنتين)..." class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             <div id="medCatTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-2"></div>
-            <select id="medSelect" onchange="calculateDose()" class="w-full rounded-xl px-3 py-2.5 text-sm bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></select>
+            <select id="medSelect" onchange="calculateDose()" class="w-full rounded-xl px-3 py-2.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></select>
             <div id="customMedActions" class="hidden mt-1.5 flex justify-end">
               <button type="button" onclick="deleteSelectedCustomMed()" class="text-[11px] font-bold text-rose-400 hover:underline">🗑️ حذف هذا الدواء المخصّص</button>
             </div>
@@ -599,70 +597,137 @@
 
     <!-- ==================== TAB 4: PHARMACY EQUATIONS LAB ==================== -->
     <section id="tab-lab" class="hidden space-y-4 sm:space-y-5">
-      <div class="glass rounded-2xl p-4 border-r-4 border-teal-400">
-        <h2 class="text-base font-extrabold text-teal-400">🧮 مختبر الحسابات الصيدلانية (للطلاب)</h2>
-        <p class="text-xs text-slate-400 mt-0.5">تطبيق عملي مباشر لأهم قوانين مادة الحسابات الصيدلانية مع عرض خطوات الحل.</p>
+      <div class="glass rounded-2xl p-4 border-r-4 border-teal-400 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-teal-400">🧮 مختبر الحسابات الصيدلانية (للطلاب)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">تطبيق عملي لقوانين جرعات الأطفال (كلارك، يونج، فريد)، مساحة سطح الجسم (Mosteller BSA)، ومعايرة القطرات الوريدية مع خطوات الحل والمراجع المعتمدة.</p>
+          </div>
+        </div>
+        <div id="labDisclaimerBox" class="rounded-xl px-3 py-2 text-[11px] leading-relaxed bg-amber-500/10 border border-amber-500/30 text-amber-200"></div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="glass rounded-2xl p-4 space-y-3">
-          <h3 class="text-sm font-extrabold text-teal-400">1. قاعدة كلارك (Clark's Rule)</h3>
-          <p class="text-[11px] text-slate-400">الجرعة = (الوزن بالباوند ÷ 150) × جرعة البالغ</p>
-          <div>
-            <label for="clarkKg" class="text-[11px] text-slate-400">وزن الطفل (كجم)</label>
-            <input id="clarkKg" type="number" value="20" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-teal-400">1. قاعدة كلارك (Clark's Rule)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">الجرعة = (الوزن بالباوند ÷ 150) × جرعة البالغ</p>
+            </div>
+            <div>
+              <label for="clarkKg" class="text-[11px] text-slate-400">وزن الطفل (كجم)</label>
+              <input id="clarkKg" type="number" step="any" value="20" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+            </div>
+            <div>
+              <label for="clarkAdult" class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
+              <input id="clarkAdult" type="number" step="any" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+            </div>
+            <div id="clarkRes" class="rounded-xl p-3 bg-teal-500/10 border border-teal-500/30 text-xs space-y-1"></div>
           </div>
-          <div>
-            <label for="clarkAdult" class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
-            <input id="clarkAdult" type="number" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
-          </div>
-          <div id="clarkRes" class="rounded-xl p-3 bg-teal-500/10 border border-teal-500/30 text-xs space-y-1"></div>
+          <p id="clarkRef" class="text-[10px] text-slate-400 pt-1"></p>
         </div>
 
-        <div class="glass rounded-2xl p-4 space-y-3">
-          <h3 class="text-sm font-extrabold text-sky-400">2. مساحة سطح الجسم (BSA)</h3>
-          <p class="text-[11px] text-slate-400">معادلة Mosteller = √((الطول × الوزن) ÷ 3600)</p>
-          <div class="grid grid-cols-2 gap-2">
+        <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-3">
             <div>
-              <label for="bsaCm" class="text-[11px] text-slate-400">الطول (سم)</label>
-              <input id="bsaCm" type="number" value="110" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+              <h3 class="text-sm font-extrabold text-emerald-400">2. قاعدة يونج (Young's Rule)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">الجرعة = [العمر ÷ (العمر + 12)] × جرعة البالغ</p>
             </div>
             <div>
-              <label for="bsaKg" class="text-[11px] text-slate-400">الوزن (كجم)</label>
-              <input id="bsaKg" type="number" value="20" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+              <label for="youngAge" class="text-[11px] text-slate-400">عمر الطفل (سنوات: 1–12)</label>
+              <input id="youngAge" type="number" step="any" value="6" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
             </div>
+            <div>
+              <label for="youngAdult" class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
+              <input id="youngAdult" type="number" step="any" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+            </div>
+            <div id="youngRes" class="rounded-xl p-3 bg-emerald-500/10 border border-emerald-500/30 text-xs space-y-1"></div>
           </div>
-          <div>
-            <label for="bsaAdult" class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
-            <input id="bsaAdult" type="number" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
-          </div>
-          <div id="bsaRes" class="rounded-xl p-3 bg-sky-500/10 border border-sky-500/30 text-xs space-y-1"></div>
+          <p id="youngRef" class="text-[10px] text-slate-400 pt-1"></p>
         </div>
 
-        <div class="glass rounded-2xl p-4 space-y-3">
-          <h3 class="text-sm font-extrabold text-amber-400">3. معايرة القطرات (IV Drops)</h3>
-          <p class="text-[11px] text-slate-400">القطرات/دقيقة = (الحجم × معامل التقطير) ÷ الدقائق</p>
-          <div class="grid grid-cols-2 gap-2">
+        <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-3">
             <div>
-              <label for="ivVol" class="text-[11px] text-slate-400">الحجم (مل)</label>
-              <input id="ivVol" type="number" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+              <h3 class="text-sm font-extrabold text-purple-400">3. قاعدة فريد (Fried's Rule)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">الجرعة = (العمر بالأشهر ÷ 150) × جرعة البالغ</p>
             </div>
             <div>
-              <label for="ivHrs" class="text-[11px] text-slate-400">المدة (ساعات)</label>
-              <input id="ivHrs" type="number" value="4" step="0.5" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+              <label for="friedMonths" class="text-[11px] text-slate-400">عمر الرضيع (أشهر: 1–24)</label>
+              <input id="friedMonths" type="number" step="any" value="9" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
             </div>
+            <div>
+              <label for="friedAdult" class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
+              <input id="friedAdult" type="number" step="any" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+            </div>
+            <div id="friedRes" class="rounded-xl p-3 bg-purple-500/10 border border-purple-500/30 text-xs space-y-1"></div>
           </div>
-          <div>
-            <label for="ivFactor" class="text-[11px] text-slate-400">معامل التقطير (gtt/mL)</label>
-            <select id="ivFactor" onchange="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700">
-              <option value="20" selected>20 نقطة/مل (قياسي Macro)</option>
-              <option value="15">15 نقطة/مل (Macro)</option>
-              <option value="10">10 نقاط/مل (دم/كبير)</option>
-              <option value="60">60 نقطة/مل (أطفال Micro)</option>
-            </select>
-          </div>
-          <div id="ivRes" class="rounded-xl p-3 bg-amber-500/10 border border-amber-500/30 text-xs space-y-1"></div>
+          <p id="friedRef" class="text-[10px] text-slate-400 pt-1"></p>
         </div>
+
+        <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-sky-400">4. مساحة سطح الجسم (BSA)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">معادلة Mosteller = √((الطول × الوزن) ÷ 3600)</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="bsaCm" class="text-[11px] text-slate-400">الطول (سم)</label>
+                <input id="bsaCm" type="number" step="any" value="110" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+              </div>
+              <div>
+                <label for="bsaKg" class="text-[11px] text-slate-400">الوزن (كجم)</label>
+                <input id="bsaKg" type="number" step="any" value="20" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+              </div>
+            </div>
+            <div>
+              <label for="bsaAdult" class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
+              <input id="bsaAdult" type="number" step="any" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+            </div>
+            <div id="bsaRes" class="rounded-xl p-3 bg-sky-500/10 border border-sky-500/30 text-xs space-y-1"></div>
+          </div>
+          <p id="bsaRef" class="text-[10px] text-slate-400 pt-1"></p>
+        </div>
+
+        <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div class="space-y-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-amber-400">5. معايرة القطرات (IV Drops)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">القطرات/دقيقة = (الحجم × معامل التقطير) ÷ الدقائق</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label for="ivVol" class="text-[11px] text-slate-400">الحجم (مل)</label>
+                <input id="ivVol" type="number" step="any" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+              </div>
+              <div>
+                <label for="ivHrs" class="text-[11px] text-slate-400">المدة (ساعات)</label>
+                <input id="ivHrs" type="number" value="4" step="0.5" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+              </div>
+              <div>
+                <label for="ivFactor" class="text-[11px] text-slate-400">معامل التقطير (gtt/mL)</label>
+                <select id="ivFactor" onchange="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700">
+                  <option value="20" selected>20 نقطة/مل (قياسي Macro)</option>
+                  <option value="15">15 نقطة/مل (Macro)</option>
+                  <option value="10">10 نقاط/مل (دم/كبير)</option>
+                  <option value="60">60 نقطة/مل (أطفال Micro)</option>
+                </select>
+              </div>
+            </div>
+            <div id="ivRes" class="rounded-xl p-3 bg-amber-500/10 border border-amber-500/30 text-xs space-y-1"></div>
+          </div>
+          <p id="ivRef" class="text-[10px] text-slate-400 pt-1"></p>
+        </div>
+      </div>
+
+      <!-- Authoritative Formulas Reference Card -->
+      <div class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-sky-500/20">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-sky-400">📚 ملخص القوانين والمراجع الصيدلانية المعتمدة</h3>
+          <span class="pv-acad-badge text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 whitespace-nowrap shrink-0">Verified References</span>
+        </div>
+        <div id="labFormulaRefList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
       </div>
     </section>
 
@@ -743,10 +808,10 @@
       <!-- Share & Data -->
       <div class="space-y-2 pt-1">
         <div class="flex gap-2">
-          <button id="installBtn" onclick="if(typeof closeSettingsModal==='function')closeSettingsModal(); installPWA();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition">
+          <button id="installBtn" onclick="closeSettingsModal(); installPWA();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition">
             📲 تثبيت التطبيق
           </button>
-          <button onclick="if(typeof closeSettingsModal==='function')closeSettingsModal(); openDevModal();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
+          <button onclick="closeSettingsModal(); openDevModal();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
             👨‍⚕️ عن المطور
           </button>
         </div>
@@ -864,6 +929,7 @@
 
 <script src="./drugs.js"></script>
 <script src="./interactions.js"></script>
+<script src="./pharmacy-lab-data.js"></script>
 
 <script>
 // ==================== SETTINGS (EARLY LOAD) ====================
@@ -904,16 +970,15 @@ function applyThemeClasses(isDark) {
   if (tm) tm.setAttribute('content', isDark ? '#0f172a' : '#f1f5f9');
 }
 
+const APP_TABS = ['dose', 'radar', 'adme', 'lab', 'errors'];
+
 function toggleTheme() {
-  const isDark = !document.documentElement.classList.contains('dark');
-  applyThemeClasses(isDark);
-  pvSettings.theme = isDark ? 'dark' : 'light';
-  savePvSettings();
-  syncPvSettingsUI();
+  const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+  setPvTheme(next);
 }
 
 function switchTab(id) {
-  ['dose', 'radar', 'adme', 'lab', 'errors'].forEach(t => {
+  APP_TABS.forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== id);
     const nav = document.getElementById('nav-' + t);
     nav.classList.toggle('active', t === id);
@@ -1616,28 +1681,30 @@ function drawWrappedRtl(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
   return y;
 }
 
+function setupCardCanvas(width, height, colorStart, colorEnd, borderColor) {
+  const c = document.createElement('canvas');
+  c.width = width; c.height = height;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, width, height);
+  g.addColorStop(0, colorStart);
+  g.addColorStop(1, colorEnd);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, width, height);
+  ctx.strokeStyle = borderColor;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(24, 24, width - 48, height - 48);
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
+  return { c, ctx };
+}
+
 function exportDoseCardPNG() {
   if (!lastCalc) {
     showToast('⚠️ يرجى اختيار دواء وحساب جرعة صالحة أولاً');
     return;
   }
   const hasAlert = lastCalc.alertLevel && lastCalc.alertLevel !== 'ok' && lastCalc.alertPlain;
-  const c = document.createElement('canvas');
-  c.width = 900; c.height = hasAlert ? 680 : 610;
-  const ctx = c.getContext('2d');
-
-  const g = ctx.createLinearGradient(0, 0, 900, c.height);
-  g.addColorStop(0, '#0f172a');
-  g.addColorStop(1, '#115e59');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 900, c.height);
-
-  ctx.strokeStyle = 'rgba(45, 212, 191, 0.45)';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(24, 24, 852, c.height - 48);
-
-  ctx.direction = 'rtl';
-  ctx.textAlign = 'right';
+  const { c, ctx } = setupCardCanvas(900, hasAlert ? 680 : 610, '#0f172a', '#115e59', 'rgba(45, 212, 191, 0.45)');
 
   ctx.fillStyle = '#2dd4bf';
   ctx.font = 'bold 34px Cairo, sans-serif';
@@ -1938,12 +2005,53 @@ function drawCurve(mode) {
   }
 }
 
-// ==================== TAB 4: PHARMACY EQUATIONS LAB ====================
-function readLabVal(id, minVal) {
-  const raw = document.getElementById(id).value.trim();
+// ==================== TAB 4: PHARMACY EQUATIONS LAB (من pharmacy-lab-data.js) ====================
+const PV_FORMULAS = (typeof PHARMACY_FORMULAS !== 'undefined') ? PHARMACY_FORMULAS : [];
+const PV_LAB_DISCLAIMER = (typeof LAB_CLINICAL_DISCLAIMER !== 'undefined')
+  ? LAB_CLINICAL_DISCLAIMER
+  : 'قواعد كلارك ويونج وفريد تُستخدم للتعليم والتقدير التاريخي فقط؛ سريرياً يُعتمد الحساب المباشر بوحدة mg/kg أو mg/m² من المراجع المعتمدة.';
+
+function renderLabReferences() {
+  const disc = document.getElementById('labDisclaimerBox');
+  if (disc) disc.textContent = `ℹ️ ${PV_LAB_DISCLAIMER}`;
+
+  PV_FORMULAS.forEach(f => {
+    const refEl = document.getElementById(f.id + 'Ref');
+    if (refEl) refEl.textContent = `📚 المرجع: ${f.reference}`;
+  });
+
+  const listEl = document.getElementById('labFormulaRefList');
+  if (!listEl) return;
+  const colorMap = {
+    teal: 'border-teal-500/30 bg-teal-500/10 text-teal-400',
+    emerald: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
+    purple: 'border-purple-500/30 bg-purple-500/10 text-purple-400',
+    sky: 'border-sky-500/30 bg-sky-500/10 text-sky-400',
+    amber: 'border-amber-500/30 bg-amber-500/10 text-amber-400'
+  };
+  listEl.innerHTML = PV_FORMULAS.map(f => {
+    const tone = colorMap[f.color] || colorMap.teal;
+    const titleCls = tone.split(' ').find(c => c.startsWith('text-')) || 'text-teal-400';
+    return `
+      <div class="rounded-xl p-3 border ${tone.split(' ').slice(0, 2).join(' ')} space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-1">
+          <strong class="text-xs font-extrabold ${titleCls}">${escHtml(f.order)}. ${escHtml(f.titleAr)} <span dir="ltr" class="opacity-85">(${escHtml(f.titleEn)})</span></strong>
+          <span class="text-[10px] font-bold text-slate-400">${escHtml(f.ageGroupAr)}</span>
+        </div>
+        <div dir="ltr" class="text-[11px] font-bold text-left opacity-95 bg-slate-900/40 rounded-lg px-2.5 py-1.5">${f.formulaHtml}</div>
+        <p class="text-[11px] text-slate-300 leading-relaxed">${escHtml(f.clinicalNoteAr)}</p>
+        <div class="text-[10px] font-bold text-slate-400">📚 ${escHtml(f.reference)}</div>
+      </div>`;
+  }).join('');
+}
+
+function readLabVal(id, minVal, maxVal = Infinity) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  const raw = el.value.trim();
   if (raw === '') return null;
   const num = parseFloat(raw);
-  if (!Number.isFinite(num) || num < minVal) return null;
+  if (!Number.isFinite(num) || num < minVal || num > maxVal) return null;
   return num;
 }
 
@@ -1959,6 +2067,32 @@ function calcLab() {
       <div>الوزن بالباوند: <strong>${lbs.toFixed(1)} lb</strong></div>
       <div>المعادلة: (${lbs.toFixed(1)} ÷ 150) × ${cAdult}</div>
       <div class="text-sm font-black text-teal-400 pt-1">النتيجة: ${cDose.toFixed(1)} ملجم</div>`;
+  }
+
+  const yAge = readLabVal('youngAge', 0.5, 18);
+  const yAdult = readLabVal('youngAdult', 0.1);
+  if (yAge === null || yAdult === null) {
+    document.getElementById('youngRes').innerHTML = '<div class="text-rose-400 font-bold">⚠️ أدخل عمراً صحيحاً بالسنوات (0.5–18) وجرعة موجبة.</div>';
+  } else {
+    const yDose = (yAge / (yAge + 12)) * yAdult;
+    const yHint = yAge < 1 || yAge > 12 ? '<div class="text-[10px] text-amber-400 font-bold">تنبيه: قاعدة يونج تُستخدم تقليدياً لعمر 1–12 سنة.</div>' : '';
+    document.getElementById('youngRes').innerHTML = `
+      <div>المعامل: <strong>${yAge} ÷ (${yAge} + 12) = ${(yAge / (yAge + 12)).toFixed(3)}</strong></div>
+      <div>المعادلة: [${yAge} ÷ ${(yAge + 12).toFixed(1)}] × ${yAdult}</div>
+      <div class="text-sm font-black text-emerald-400 pt-1">النتيجة: ${yDose.toFixed(1)} ملجم</div>${yHint}`;
+  }
+
+  const fMonths = readLabVal('friedMonths', 0.5, 36);
+  const fAdult = readLabVal('friedAdult', 0.1);
+  if (fMonths === null || fAdult === null) {
+    document.getElementById('friedRes').innerHTML = '<div class="text-rose-400 font-bold">⚠️ أدخل عمراً صحيحاً بالأشهر (0.5–36) وجرعة موجبة.</div>';
+  } else {
+    const fDose = (fMonths / 150) * fAdult;
+    const fHint = fMonths > 24 ? '<div class="text-[10px] text-amber-400 font-bold">تنبيه: قاعدة فريد تُستخدم تقليدياً للرضّع أقل من 24 شهراً.</div>' : '';
+    document.getElementById('friedRes').innerHTML = `
+      <div>النسبة للبالغ: <strong>${fMonths} ÷ 150 = ${(fMonths / 150).toFixed(3)}</strong></div>
+      <div>المعادلة: (${fMonths} ÷ 150) × ${fAdult}</div>
+      <div class="text-sm font-black text-purple-400 pt-1">النتيجة: ${fDose.toFixed(1)} ملجم</div>${fHint}`;
   }
 
   const cm = readLabVal('bsaCm', 20);
@@ -1989,25 +2123,24 @@ function calcLab() {
   }
 }
 
-// ==================== TAB 5: COMMON ERRORS CARDS ====================
-const ERRORS_DATA = [
-  { icon: '🥄', title: 'استخدام ملعقة الطعام لقياس الشراب', text: 'ملاعق المطبخ تختلف أحجامها بنسبة تصل إلى 50%! استخدم دائماً المحقن الفموي المدرّج أو الكوب المعياري المرفق بالدواء.' },
-  { icon: '💊', title: 'مضاعفة الجرعة عند نسيانها', text: 'إذا نسيت جرعة واقترب موعد التالية، تخطّ الفائتة وخذ الجرعة المعتادة فقط؛ المضاعفة قد تدخلك في نطاق السمية.' },
-  { icon: '🥛', title: 'تناول بعض المضادات مع الحليب أو الحديد', text: 'المضادات مثل سيبروفلوكساسين والتتراسيكلين يضعف امتصاصها بشدة مع الحليب أو الكالسيوم؛ اترك فاصل ساعتين على الأقل.' },
-  { icon: '✂️', title: 'سحق أو كسر الحبوب ممتدة المفعول (SR / XR)', text: 'كسر هذه الأقراص يطلق كامل الجرعة اليومية دفعة واحدة في الدم مما يسبب خطراً حقيقياً.' },
-  { icon: '🤒', title: 'الجمع بين دوائين يحتويان على باراسيتامول', text: 'كثير من أدوية الزكام والإنفلونزا تحتوي باراسيتامول؛ أخذ خافض حرارة إضافي معها قد يسبب جرعة زائدة على الكبد.' },
-  { icon: '🛑', title: 'إيقاف المضاد الحيوي فور تحسن الأعراض', text: 'التوقف المبكر يسمح للبكتيريا المتبقية بتطوير مقاومة تجعل المضاد غير فعال مستقبلاً.' }
-];
+// ==================== TAB 5: COMMON ERRORS CARDS (من pharmacy-lab-data.js) ====================
+const PV_ERRORS = (typeof ERRORS_DATA !== 'undefined') ? ERRORS_DATA : [];
 
 function renderErrorCards() {
-  document.getElementById('errorsGrid').innerHTML = ERRORS_DATA.map((e, i) => `
+  const grid = document.getElementById('errorsGrid');
+  if (!grid) return;
+  if (!PV_ERRORS.length) {
+    grid.innerHTML = '<p class="text-xs text-slate-400">تعذّر تحميل بطاقات الأخطاء الدوائية.</p>';
+    return;
+  }
+  grid.innerHTML = PV_ERRORS.map((e, i) => `
     <div class="glass rounded-2xl p-4 flex flex-col justify-between gap-3">
       <div>
         <div class="flex items-center gap-2 mb-1.5">
-          <span class="text-xl">${e.icon}</span>
-          <h3 class="text-sm font-extrabold text-rose-300">${e.title}</h3>
+          <span class="text-xl">${escHtml(e.icon)}</span>
+          <h3 class="text-sm font-extrabold text-rose-300">${escHtml(e.title)}</h3>
         </div>
-        <p class="text-xs text-slate-300 leading-relaxed">${e.text}</p>
+        <p class="text-xs text-slate-300 leading-relaxed">${escHtml(e.text)}</p>
       </div>
       <div class="flex gap-2 pt-1">
         <button onclick="copyErrorCard(${i})" class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">📋 نسخ النص</button>
@@ -2018,7 +2151,8 @@ function renderErrorCards() {
 }
 
 function copyErrorCard(i) {
-  const e = ERRORS_DATA[i];
+  const e = PV_ERRORS[i];
+  if (!e) return;
   const msg = `⚠️ خطأ دوائي شائع: ${e.title}\n${e.text}\n\n— من تطبيق المساعد الدوائي البصري (PharmaVision) | تطوير: أحمد المخلافي`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(msg)
@@ -2042,16 +2176,9 @@ function copyErrorCard(i) {
 }
 
 function saveErrorCardPNG(i) {
-  const e = ERRORS_DATA[i];
-  const c = document.createElement('canvas');
-  c.width = 800; c.height = 500;
-  const ctx = c.getContext('2d');
-  const g = ctx.createLinearGradient(0, 0, 800, 500);
-  g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#1e293b');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, 800, 500);
-  ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 4; ctx.strokeRect(24, 24, 752, 452);
-
-  ctx.direction = 'rtl'; ctx.textAlign = 'right';
+  const e = PV_ERRORS[i];
+  if (!e) return;
+  const { c, ctx } = setupCardCanvas(800, 500, '#0f172a', '#1e293b', '#f43f5e');
   ctx.fillStyle = '#fb7185'; ctx.font = 'bold 28px Cairo, sans-serif';
   ctx.fillText('⚠️ معلومة دوائية تهم أسرتك', 740, 84, 680);
 
@@ -2161,9 +2288,6 @@ async function sendFeedback() {
 }
 
 // ===== PharmaVision Settings Module =====
-function pvToast(msg) {
-  if (typeof showToast === 'function') showToast(msg);
-}
 
 function openSettingsModal() {
   syncPvSettingsUI();
@@ -2198,17 +2322,18 @@ function ensurePvStudentBanner() {
   const banner = document.createElement('div');
   banner.id = 'pvStudentBanner';
   banner.className = 'sci-only pv-student-bar glass rounded-2xl p-3.5 mb-4 border border-sky-400/30';
+  const itemsHtml = PV_FORMULAS.map(f => `
+      <div class="rounded-xl bg-slate-900/40 border border-sky-400/20 px-2.5 py-2 space-y-0.5">
+        <div dir="ltr" class="text-[11px] leading-relaxed text-left"><b>${escHtml(f.titleEn)}:</b> ${f.formulaHtml}</div>
+        <div class="text-[10px] text-slate-400 text-right">${escHtml(f.ageGroupAr)} — 📚 ${escHtml(f.reference)}</div>
+      </div>`).join('');
   banner.innerHTML = `
-    <div class="flex items-center justify-between gap-2 mb-2">
+    <div class="flex items-center justify-between gap-2 mb-2.5">
       <span class="text-xs font-extrabold text-sky-400">🎓 وضع الطالب والمصطلحات العلمية مفعّل</span>
       <span class="pv-acad-badge text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 whitespace-nowrap shrink-0">Academic Mode</span>
     </div>
-    <div dir="ltr" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] opacity-90 leading-relaxed text-left">
-      <div>• <b>Clark's Rule:</b> (Weight<sub>lb</sub> ÷ 150) × Adult Dose</div>
-      <div>• <b>Young's Rule:</b> [Age ÷ (Age + 12)] × Adult Dose</div>
-      <div>• <b>BSA (Mosteller):</b> √[(H<sub>cm</sub> × W<sub>kg</sub>) ÷ 3600]</div>
-      <div>• <b>IV Drip Rate:</b> (Vol<sub>ml</sub> × Drop Factor) ÷ Time<sub>min</sub></div>
-    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsHtml}</div>
+    <p class="text-[10px] text-slate-400 mt-2 leading-relaxed">💡 ${escHtml(PV_LAB_DISCLAIMER)}</p>
   `;
   main.prepend(banner);
 }
@@ -2219,7 +2344,7 @@ function togglePvStudentMode(enabled) {
   ensurePvStudentBanner();
   document.body.classList.toggle('student-mode', pvSettings.studentMode);
   syncPvSettingsUI();
-  pvToast(pvSettings.studentMode ? 'تم تفعيل وضع الطالب والمصطلحات العلمية 🎓' : 'تم العودة للوضع المبسط');
+  showToast(pvSettings.studentMode ? 'تم تفعيل وضع الطالب والمصطلحات العلمية 🎓' : 'تم العودة للوضع المبسط');
 }
 
 window.pvFormatDose = function(ml) {
@@ -2245,7 +2370,7 @@ function setPvRounding(mode) {
   savePvSettings();
   syncPvSettingsUI();
   calculateDose();
-  pvToast(mode === 'practical' ? 'تم تفعيل التقريب العملي (مع أمان تحت 2 مل)' : 'تم اختيار الوضع الدقيق (0.1 مل)');
+  showToast(mode === 'practical' ? 'تم تفعيل التقريب العملي (مع أمان تحت 2 مل)' : 'تم اختيار الوضع الدقيق (0.1 مل)');
 }
 
 async function sharePharmaVision() {
@@ -2260,7 +2385,7 @@ async function sharePharmaVision() {
       await navigator.share(shareData);
     } else if (navigator.clipboard) {
       await navigator.clipboard.writeText(`${shareData.text}\n${shareUrl}`);
-      pvToast('تم نسخ رابط التطبيق بنجاح!');
+      showToast('تم نسخ رابط التطبيق بنجاح!');
     }
   } catch (e) {}
 }
@@ -2273,7 +2398,7 @@ function resetPvSettings() {
   document.body.classList.remove('student-mode');
   calculateDose();
   syncPvSettingsUI();
-  pvToast('تمت إعادة ضبط جميع الإعدادات');
+  showToast('تمت إعادة ضبط جميع الإعدادات');
 }
 
 function clearPvSavedData() {
@@ -2281,10 +2406,10 @@ function clearPvSavedData() {
   try {
     localStorage.removeItem('pv_profiles');
     localStorage.removeItem(CUSTOM_MEDS_KEY);
-    pvToast('تم مسح البيانات المحفوظة بنجاح');
+    showToast('تم مسح البيانات المحفوظة بنجاح');
     setTimeout(() => location.reload(), 600);
   } catch (e) {
-    pvToast('تعذّر مسح البيانات');
+    showToast('تعذّر مسح البيانات');
   }
 }
 
@@ -2326,6 +2451,7 @@ function syncPvSettingsUI() {
   renderDrugChips();
   renderRadar();
   selectAdme(0);
+  renderLabReferences();
   calcLab();
   renderErrorCards();
   syncPvSettingsUI();
