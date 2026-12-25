@@ -1,0 +1,286 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = process.cwd();
+const errors = [];
+const warnings = [];
+
+function fail(msg) {
+  errors.push(msg);
+  console.error('❌ ' + msg);
+}
+
+function warn(msg) {
+  warnings.push(msg);
+  console.warn('⚠️  ' + msg);
+}
+
+function ok(msg) {
+  console.log('✅ ' + msg);
+}
+
+function readText(rel) {
+  return fs.readFileSync(path.join(ROOT, rel), 'utf8');
+}
+
+function exists(rel) {
+  return fs.existsSync(path.join(ROOT, rel));
+}
+
+// 1. JS syntax checks
+const jsFiles = ['drugs.js', 'interactions.js', 'pharmacy-lab-data.js', 'sw.js'];
+for (const file of jsFiles) {
+  if (!exists(file)) {
+    fail(`Missing required JS file: ${file}`);
+    continue;
+  }
+  try {
+    new Function(readText(file));
+    ok(`JS syntax valid: ${file}`);
+  } catch (e) {
+    fail(`JS syntax error in ${file}: ${e.message}`);
+  }
+}
+
+// 2. index.html inline scripts, IDs, safety & regression guards
+if (!exists('index.html')) {
+  fail('Missing index.html');
+} else {
+  const html = readText('index.html');
+  const scripts = [...html.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/gi)];
+  scripts.forEach((m, i) => {
+    if (!m[1].trim()) return;
+    try {
+      new Function(m[1]);
+    } catch (e) {
+      fail(`Inline script #${i + 1} syntax error in index.html: ${e.message}`);
+    }
+  });
+  ok('All inline <script> blocks in index.html are syntactically valid');
+
+  // Duplicate IDs
+  const idCounts = new Map();
+  for (const m of html.matchAll(/\bid="([^"]+)"/g)) {
+    idCounts.set(m[1], (idCounts.get(m[1]) || 0) + 1);
+  }
+  const dupIds = [...idCounts.entries()].filter(([, c]) => c > 1);
+  if (dupIds.length) {
+    fail(`Duplicate HTML IDs in index.html: ${dupIds.map(([id, c]) => `${id} (${c}x)`).join(', ')}`);
+  } else {
+    ok('No duplicate HTML IDs in index.html');
+  }
+
+  // Safety & regression checks
+  if (/localStorage\.clear\s*\(/.test(html)) {
+    fail('index.html uses localStorage.clear() — remove only PharmaVision keys instead');
+  }
+  if (/user-scalable\s*=\s*no/i.test(html)) {
+    fail('index.html disables pinch-to-zoom (user-scalable=no)');
+  }
+  if (/cdn\.tailwindcss\.com/i.test(html)) {
+    fail('index.html references cdn.tailwindcss.com — use local tailwind.css for offline reliability');
+  }
+  const blankLinks = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)].map(m => m[0]);
+  for (const tag of blankLinks) {
+    if (!/rel="[^"]*noopener[^"]*"/i.test(tag)) {
+      fail(`target="_blank" link missing rel="noopener noreferrer": ${tag}`);
+    }
+  }
+  if (!/<link[^>]+rel="icon"/i.test(html)) {
+    warn('index.html is missing a <link rel="icon"> tag');
+  }
+  ok('index.html safety and regression guards passed');
+}
+
+// 3. manifest.json validation
+if (!exists('manifest.json')) {
+  fail('Missing manifest.json');
+} else {
+  try {
+    const manifest = JSON.parse(readText('manifest.json'));
+    for (const field of ['name', 'short_name', 'start_url', 'display', 'icons']) {
+      if (!manifest[field]) fail(`manifest.json missing field: ${field}`);
+    }
+    if (Array.isArray(manifest.icons)) {
+      for (const icon of manifest.icons) {
+        if (!icon.src || !exists(icon.src)) {
+          fail(`manifest.json icon file not found: ${icon.src}`);
+        }
+        if (icon.purpose === 'any maskable') {
+          warn(`manifest.json combines "any maskable" on ${icon.src} — separate them for best Android icon support`);
+        }
+      }
+    }
+    ok('manifest.json is valid and all icon files exist');
+  } catch (e) {
+    fail(`Invalid JSON in manifest.json: ${e.message}`);
+  }
+}
+
+// 4. sw.js asset completeness + local script/css precache alignment
+if (exists('sw.js')) {
+  const sw = readText('sw.js');
+  const cacheMatch = sw.match(/CACHE_NAME\s*=\s*['"]([^'"]+)['"]/);
+  if (!cacheMatch) {
+    fail('sw.js missing CACHE_NAME constant');
+  } else {
+    ok(`sw.js CACHE_NAME: ${cacheMatch[1]}`);
+  }
+  const assetsMatch = sw.match(/CORE_ASSETS\s*=\s*\[([\s\S]*?)\]/);
+  if (!assetsMatch) {
+    fail('sw.js missing CORE_ASSETS array');
+  } else {
+    const assets = [...assetsMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map(m => m[1]);
+    for (const asset of assets) {
+      if (asset === './') continue;
+      const rel = asset.replace(/^\.\//, '');
+      if (!exists(rel)) {
+        fail(`sw.js CORE_ASSETS references missing file: ${asset}`);
+      }
+    }
+    if (exists('index.html')) {
+      const html = readText('index.html');
+      const localScripts = [...html.matchAll(/<script[^>]+src="(\.\/[^"]+)"/gi)].map(m => m[1]);
+      const localStyles = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^":]+)"/gi)].map(m =>
+        m[1].startsWith('./') ? m[1] : `./${m[1]}`
+      );
+      for (const ref of [...localScripts, ...localStyles]) {
+        const rel = ref.replace(/^\.\//, '');
+        if (!exists(rel)) fail(`index.html references missing local file: ${ref}`);
+        if (!assets.includes(ref)) fail(`Local asset ${ref} referenced by index.html is NOT listed in sw.js CORE_ASSETS`);
+      }
+    }
+    ok(`sw.js CORE_ASSETS validated (${assets.length} entries)`);
+  }
+}
+
+// 5. drugs.js integrity & dosing sanity checks
+if (exists('drugs.js')) {
+  const ctx = {};
+  vm.runInNewContext(
+    readText('drugs.js') + '\nthis.DRUG_CATEGORIES = DRUG_CATEGORIES; this.DEFAULT_MEDS = DEFAULT_MEDS;',
+    ctx
+  );
+  const catIds = new Set(ctx.DRUG_CATEGORIES.map(c => c.id));
+  const keys = Object.keys(ctx.DEFAULT_MEDS);
+  let oralCount = 0;
+  let topicalCount = 0;
+
+  for (const key of keys) {
+    const m = ctx.DEFAULT_MEDS[key];
+    if (!m.name || !m.note) fail(`drugs.js [${key}] missing name or note`);
+    if (!catIds.has(m.cat)) fail(`drugs.js [${key}] has unknown category: ${m.cat}`);
+    if (m.type === 'oral') {
+      oralCount++;
+      if (!Number.isFinite(m.mgPerMl) || m.mgPerMl <= 0) fail(`drugs.js [${key}] invalid mgPerMl: ${m.mgPerMl}`);
+      if (!Number.isFinite(m.maxSingleMg) || m.maxSingleMg <= 0) fail(`drugs.js [${key}] invalid maxSingleMg: ${m.maxSingleMg}`);
+      if (!Number.isFinite(m.intervalH) || m.intervalH <= 0) fail(`drugs.js [${key}] invalid intervalH: ${m.intervalH}`);
+      if (!Number.isFinite(m.maxDailyDoses) || m.maxDailyDoses <= 0) fail(`drugs.js [${key}] invalid maxDailyDoses: ${m.maxDailyDoses}`);
+      if (m.maxDailyMg && m.maxSingleMg * m.maxDailyDoses !== m.maxDailyMg) {
+        fail(`drugs.js [${key}] maxDailyMg (${m.maxDailyMg}) != maxSingleMg * maxDailyDoses (${m.maxSingleMg * m.maxDailyDoses})`);
+      }
+      if (m.ageBased && m.ageBased.length) {
+        for (let i = 0; i < m.ageBased.length; i++) {
+          if (m.ageBased[i].mg > m.maxSingleMg) {
+            fail(`drugs.js [${key}] ageBased tier exceeds maxSingleMg`);
+          }
+          if (i > 0 && m.ageBased[i].maxM <= m.ageBased[i - 1].maxM) {
+            fail(`drugs.js [${key}] ageBased tiers are not strictly ascending`);
+          }
+        }
+      } else if (!Number.isFinite(m.mgPerKg) || m.mgPerKg <= 0) {
+        fail(`drugs.js [${key}] missing positive mgPerKg (and has no ageBased tiers)`);
+      }
+    } else if (m.type === 'topical') {
+      topicalCount++;
+      for (const f of ['active', 'indication', 'usage', 'duration']) {
+        if (!m[f]) fail(`drugs.js [${key}] topical entry missing field: ${f}`);
+      }
+    } else {
+      fail(`drugs.js [${key}] unknown type: ${m.type}`);
+    }
+  }
+  ok(`drugs.js integrity validated (${keys.length} meds: ${oralCount} oral, ${topicalCount} topical)`);
+}
+
+// 6. interactions.js integrity checks
+if (exists('interactions.js')) {
+  const ctx = {};
+  vm.runInNewContext(
+    readText('interactions.js') + '\nthis.RADAR_DRUGS_DB = RADAR_DRUGS_DB; this.DRUG_INTERACTIONS = DRUG_INTERACTIONS;',
+    ctx
+  );
+  const drugIds = new Set();
+  for (const d of ctx.RADAR_DRUGS_DB) {
+    if (!d.id || !d.name) fail('interactions.js contains drug entry missing id or name');
+    if (drugIds.has(d.id)) fail(`interactions.js duplicate drug id: ${d.id}`);
+    drugIds.add(d.id);
+  }
+  const seenPairs = new Set();
+  for (const inter of ctx.DRUG_INTERACTIONS) {
+    if (!Array.isArray(inter.pair) || inter.pair.length !== 2) {
+      fail(`interactions.js invalid pair entry: ${JSON.stringify(inter.pair)}`);
+      continue;
+    }
+    for (const id of inter.pair) {
+      if (!drugIds.has(id)) fail(`interactions.js orphan drug id in pair: ${id}`);
+    }
+    const normPair = [...inter.pair].sort().join('|');
+    if (seenPairs.has(normPair)) fail(`interactions.js duplicate pair: ${normPair}`);
+    seenPairs.add(normPair);
+    if (!['high', 'mod'].includes(inter.level)) {
+      fail(`interactions.js invalid severity level for ${normPair}: ${inter.level}`);
+    }
+    if (!inter.title || !inter.desc) fail(`interactions.js missing title/desc for ${normPair}`);
+  }
+  ok(`interactions.js integrity validated (${drugIds.size} drugs, ${seenPairs.size} unique pairs)`);
+}
+
+// 7. pharmacy-lab-data.js integrity checks
+if (exists('pharmacy-lab-data.js')) {
+  const ctx = {};
+  vm.runInNewContext(
+    readText('pharmacy-lab-data.js') +
+      '\nthis.ERRORS_DATA = ERRORS_DATA; this.PHARMACY_FORMULAS = PHARMACY_FORMULAS; this.LAB_CLINICAL_DISCLAIMER = LAB_CLINICAL_DISCLAIMER;',
+    ctx
+  );
+  if (!Array.isArray(ctx.ERRORS_DATA) || ctx.ERRORS_DATA.length === 0) {
+    fail('pharmacy-lab-data.js ERRORS_DATA is empty or invalid');
+  } else {
+    ctx.ERRORS_DATA.forEach((e, i) => {
+      if (!e.icon || !e.title || !e.text) fail(`ERRORS_DATA[${i}] missing icon/title/text`);
+    });
+  }
+  const requiredFormulaIds = ['clark', 'young', 'fried', 'bsa', 'iv'];
+  const actualFormulaIds = new Set((ctx.PHARMACY_FORMULAS || []).map(f => f.id));
+  for (const id of requiredFormulaIds) {
+    if (!actualFormulaIds.has(id)) fail(`PHARMACY_FORMULAS missing required formula: ${id}`);
+  }
+  for (const f of ctx.PHARMACY_FORMULAS || []) {
+    for (const field of ['titleAr', 'titleEn', 'formulaHtml', 'ageGroupAr', 'clinicalNoteAr', 'reference']) {
+      if (!f[field]) fail(`PHARMACY_FORMULAS [${f.id}] missing field: ${field}`);
+    }
+  }
+  if (!ctx.LAB_CLINICAL_DISCLAIMER) fail('pharmacy-lab-data.js missing LAB_CLINICAL_DISCLAIMER');
+  ok(`pharmacy-lab-data.js integrity validated (${ctx.PHARMACY_FORMULAS.length} formulas, ${ctx.ERRORS_DATA.length} error cards)`);
+}
+
+// 8. Image asset weight guard (max 250 KB per image)
+const maxBytes = 250 * 1024;
+for (const entry of fs.readdirSync(ROOT)) {
+  if (/\.(png|jpe?g|webp)$/i.test(entry)) {
+    const size = fs.statSync(path.join(ROOT, entry)).size;
+    if (size > maxBytes) {
+      fail(`Image ${entry} is ${(size / 1024).toFixed(1)} KB (exceeds 250 KB limit)`);
+    } else {
+      ok(`Image size OK: ${entry} (${(size / 1024).toFixed(1)} KB)`);
+    }
+  }
+}
+
+console.log(`\nSummary: ${errors.length} error(s), ${warnings.length} warning(s).`);
+if (errors.length > 0) process.exit(1);

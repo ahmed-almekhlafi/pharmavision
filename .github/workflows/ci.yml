@@ -1,0 +1,42 @@
+name: PharmaVision Automated Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Every Wednesday at 09:00 Asia/Aden (UTC+3)
+    - cron: '0 6 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Syntax, Data & PWA Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run automated PharmaVision verification
+        run: node .github/scripts/verify.js
+
+      - name: Check live GitHub Pages site (scheduled/manual)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          BODY=$(curl -fsSL --max-time 20 https://ahmed-almekhlafi.github.io/pharmavision/)
+          echo "$BODY" | grep -q "PharmaVision" || { echo "❌ Live site missing PharmaVision title"; exit 1; }
+          curl -fsSI --max-time 15 https://ahmed-almekhlafi.github.io/pharmavision/tailwind.css >/dev/null
+          curl -fsSI --max-time 15 https://ahmed-almekhlafi.github.io/pharmavision/drugs.js >/dev/null
+          curl -fsSI --max-time 15 https://ahmed-almekhlafi.github.io/pharmavision/interactions.js >/dev/null
+          curl -fsSI --max-time 15 https://ahmed-almekhlafi.github.io/pharmavision/pharmacy-lab-data.js >/dev/null
+          curl -fsSI --max-time 15 https://ahmed-almekhlafi.github.io/pharmavision/sw.js >/dev/null
+          echo "✅ Live GitHub Pages site and core assets are healthy"
