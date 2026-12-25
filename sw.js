@@ -1,9 +1,10 @@
-const CACHE_NAME = 'pharmavision-v2.2.8';
+const CACHE_NAME = 'pharmavision-v2.2.9';
 
 const ASSETS = [
   './',
   './index.html',
   './drugs.js',
+  './interactions.js',
   './manifest.json',
   './me.jpg',
   './icon-192.png',
@@ -54,6 +55,7 @@ self.addEventListener('fetch', (e) => {
     e.request.destination === 'font' ||
     /\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname);
 
+  // Cache-First للصور والخطوط
   if (isImageOrFont) {
     e.respondWith(
       caches.match(e.request).then((cached) => {
@@ -72,24 +74,33 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
+  // Stale-While-Revalidate: عرض فوري من الكاش + تحديث صامت في الخلفية
   e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        if (res && (res.status === 200 || res.type === 'opaque')) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(e.request).then((cached) => {
+        const networkFetch = fetch(e.request)
+          .then((res) => {
+            if (res && (res.status === 200 || res.type === 'opaque')) {
+              cache.put(e.request, res.clone());
+            }
+            return res;
+          })
+          .catch(() => null);
+
+        if (cached) {
+          e.waitUntil(networkFetch);
+          return cached;
         }
-        return res;
-      })
-      .catch(() =>
-        caches.match(e.request).then((cached) => {
-          if (cached) return cached;
+
+        return networkFetch.then((res) => {
+          if (res) return res;
           if (e.request.mode === 'navigate') {
-            return caches.match('./index.html');
+            return cache.match('./index.html');
           }
           return new Response('', { status: 503, statusText: 'Offline' });
-        })
-      )
+        });
+      })
+    )
   );
 });
 
