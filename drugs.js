@@ -39,7 +39,7 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'fever',
     name: 'باراسيتامول مركز 250 ملجم/5 مل',
     brands: 'Paracetamol 250 أدول 250 فيفادول فورت بنادول أطفال Adol Fevadol Panadol',
-    mgPerKg: 15, mgPerMl: 50, maxSingleMg: 1000, maxDailyMg: 4000, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 12, isDrops: false,
+    mgPerKg: 15, mgPerMl: 50, maxSingleMg: 1000, pedsMaxSingleMg: 500, pedsMaxAgeMonths: 144, pedsMinAdultWeightKg: 50, maxDailyMg: 4000, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 12, isDrops: false,
     pregnancy: { status: 'safe', text: 'آمن — الخيار الأول لتسكين الألم وخفض الحرارة في جميع أشهر الحمل بأقل جرعة فعالة ولأقصر مدة.' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يُفرز بكميات ضئيلة جداً في حليب الأم.' },
     ref: 'BNFc / Lexicomp / LactMed',
@@ -141,7 +141,7 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'antibiotic',
     name: 'أموكسيسيلين + كلافولانيك ES 600 ملجم/5 مل',
     brands: 'Augmentin ES 600 Amoclan ES أوجمنتين 600',
-    mgPerKg: 45, mgPerMl: 120, maxSingleMg: 1000, maxDailyMg: 2000, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 3, isDrops: false,
+    mgPerKg: 45, mgPerMl: 120, maxSingleMg: 1000, maxWeightKg: 40, maxDailyMg: 2000, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 3, isDrops: false,
     pregnancy: { status: 'safe', text: 'آمن عموماً عند الحاجة بوصفة طبية (وهذا التركيز مخصص أساساً للأطفال أقل من 40 كجم).' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية.' },
     ref: 'FDA / BNFc / Lexicomp',
@@ -220,14 +220,20 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'antibiotic',
     name: 'كلاريثروميسين معلق 125 ملجم/5 مل',
     brands: 'Clarithromycin Klacid Claritt كلاريثروميسين كلاسيد كلاريت',
-    mgPerKg: 7.5, mgPerMl: 25, maxSingleMg: 500, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 6, isDrops: false,
+    mgPerKg: 7.5, mgPerMl: 25, maxSingleMg: 500, maxDailyMg: 1000, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 6, isDrops: false,
+    pregnancy: { status: 'caution', text: 'يُفضّل اختيار بدائل أكثر أماناً أثناء الحمل عند توفرها (مثل البنسلينات أو أزيثرومايسين) واستشارة الطبيب.' },
+    lactation: { status: 'safe', text: 'مقبول أثناء الرضاعة الطبيعية (كمية ضئيلة جداً في الحليب) مع مراقبة الرضيع لأي إسهال أو فطريات فموية.' },
+    ref: 'NHS / LactMed / BNFc',
     note: '7.5 ملجم/كجم كل 12 ساعة. لا يُحفظ في الثلاجة بعد التحضير (يُحفظ في حرارة الغرفة).'
   },
   clarith250: {
     type: 'oral', cat: 'antibiotic',
     name: 'كلاريثروميسين معلق 250 ملجم/5 مل',
     brands: 'Clarithromycin 250 Klacid كلاريثروميسين 250 كلاسيد',
-    mgPerKg: 7.5, mgPerMl: 50, maxSingleMg: 500, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 12, isDrops: false,
+    mgPerKg: 7.5, mgPerMl: 50, maxSingleMg: 500, maxDailyMg: 1000, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 12, isDrops: false,
+    pregnancy: { status: 'caution', text: 'يُفضّل اختيار بدائل أكثر أماناً أثناء الحمل عند توفرها (مثل البنسلينات أو أزيثرومايسين) واستشارة الطبيب.' },
+    lactation: { status: 'safe', text: 'مقبول أثناء الرضاعة الطبيعية (كمية ضئيلة جداً في الحليب) مع مراقبة الرضيع لأي إسهال أو فطريات فموية.' },
+    ref: 'NHS / LactMed / BNFc',
     note: 'يُرج جيداً قبل الإعطاء ويُحفظ بدرجة حرارة الغرفة لمدة أقصاها 14 يوماً بعد التحضير.'
   },
   metro125: {
@@ -261,7 +267,10 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'antibiotic',
     name: 'كوتريموكسازول معلق 240 ملجم/5 مل',
     brands: 'Cotrimoxazole Septrin Bactrim Sutrim سيبترين باكتريم سوتريم',
-    mgPerKg: 4, mgPerMl: 8, maxSingleMg: 160, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 2, isDrops: false,
+    mgPerKg: 4, mgPerMl: 8, maxSingleMg: 160, maxDailyMg: 320, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 2, isDrops: false,
+    pregnancy: { status: 'avoid', text: 'يُتجنب أثناء الحمل خصوصاً في الثلث الأول (تداخله مع حمض الفوليك) وفي أواخر الحمل (خطر اليرقان لدى المولود)، ولا يُستخدم إلا عند عدم وجود بديل وبإشراف طبي.' },
+    lactation: { status: 'caution', text: 'مقبول لرضيع سليم مكتمل النمو بعد الشهرين؛ يُتجنب إذا كان الرضيع مصاباً بأنيميا الفول (G6PD) أو اليرقان أو خديجاً.' },
+    ref: 'BNFc / LactMed / StatPearls',
     note: 'الحساب على أساس تريميثوبريم (40 ملجم/5 مل). يُمنع تماماً لمرضى أنيميا الفول (G6PD) والرضع أقل من شهرين.'
   },
 
@@ -316,21 +325,27 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'allergy',
     name: 'سالبيوتامول شراب 2 ملجم/5 مل',
     brands: 'Salbutamol Ventolin Butalin سالبيوتامول فنتولين بيوتالين',
-    mgPerKg: 0.1, mgPerMl: 0.4, maxSingleMg: 4, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 24, isDrops: false,
-    note: 'موسّع للشعب الهوائية (0.1 ملجم/كجم كل 8 ساعات). قد يسبب تسارعاً بسيطاً في النبض أو رعشة خفيفة.'
+    mgPerKg: 0.1, mgPerMl: 0.4, maxSingleMg: 4, pedsMaxSingleMg: 2, pedsMaxAgeMonths: 144, pedsMinAdultWeightKg: 40, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 24, isDrops: false,
+    note: 'موسّع للشعب الهوائية (0.1 ملجم/كجم كل 8 ساعات، والحد المعتاد للأطفال دون 12 سنة هو 2 ملجم/جرعة). ملاحظة: البخاخ (الاستنشاق) هو الخيار الأفضل والأقل آثاراً جانبية مقارنة بالشراب.'
   },
   pred15: {
     type: 'oral', cat: 'allergy',
     name: 'بريدنيزولون شراب 15 ملجم/5 مل',
     brands: 'Prednisolone Xilone Pediapred Predsol بريدنيزولون زيلون بريدسول',
-    mgPerKg: 1, mgPerMl: 3, maxSingleMg: 40, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 6, isDrops: false,
+    mgPerKg: 1, mgPerMl: 3, maxSingleMg: 40, maxDailyMg: 40, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 6, isDrops: false,
+    pregnancy: { status: 'caution', text: 'يُعد من الكورتيزونات المفضلة عند الضرورة الطبية في الحمل، لكن يجب استخدامه بإشراف الطبيب مع مراقبة سكر وضغط الدم.' },
+    lactation: { status: 'safe', text: 'متوافق مع الرضاعة الطبيعية بجرعات حتى 40 ملجم/يوم (يمر بكمية ضئيلة جداً في الحليب وفق BNF).' },
+    ref: 'BNF / LactMed',
     note: 'كورتيكوستيرويد فموي (1 ملجم/كجم/يوم). يُصرف بإشراف طبي فقط ويُعطى صباحاً بعد الطعام.'
   },
   pred5: {
     type: 'oral', cat: 'allergy',
     name: 'بريدنيزولون شراب 5 ملجم/5 مل',
     brands: 'Prednisolone 5 Predsol بريدنيزولون 5 بريدسول',
-    mgPerKg: 1, mgPerMl: 1, maxSingleMg: 40, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 6, isDrops: false,
+    mgPerKg: 1, mgPerMl: 1, maxSingleMg: 40, maxDailyMg: 40, intervalH: 24, maxDailyDoses: 1, minAgeMonths: 6, isDrops: false,
+    pregnancy: { status: 'caution', text: 'يُعد من الكورتيزونات المفضلة عند الضرورة الطبية في الحمل، لكن يُستخدم بإشراف الطبيب مع مراقبة سكر وضغط الدم.' },
+    lactation: { status: 'safe', text: 'متوافق مع الرضاعة الطبيعية بجرعات حتى 40 ملجم/يوم وفق BNF.' },
+    ref: 'BNF / LactMed',
     note: 'يُعطى صباحاً بعد الأكل، ولا يُوقف فجأة إذا استمر استخدامه لأكثر من أسبوعين.'
   },
   ambrox15: {
@@ -365,8 +380,11 @@ const DEFAULT_MEDS = {
     type: 'oral', cat: 'gi',
     name: 'دومبيريدون معلق 5 ملجم/5 مل',
     brands: 'Domperidone Motilium Dompy دومبيريدون موتيليوم دومبي قيء غثيان',
-    mgPerKg: 0.25, mgPerMl: 1, maxSingleMg: 10, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 12, isDrops: false,
-    note: 'يُعطى قبل الطعام بـ 15–30 دقيقة لأقصر مدة ممكنة، وبإشراف طبي للأطفال.'
+    mgPerKg: 0.25, mgPerMl: 1, maxSingleMg: 10, maxDailyMg: 30, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 144, minWeightKg: 35, isDrops: false,
+    pregnancy: { status: 'caution', text: 'بيانات استخدامه في الحمل محدودة؛ لا يُستخدم إلا عند الحاجة الواضحة وبإشراف طبي.' },
+    lactation: { status: 'caution', text: 'يمر بكميات قليلة في حليب الأم، لكنه يُستخدم بحذر وبإشراف طبي نظراً لمحاذير القلب.' },
+    ref: 'EMA / BNFc / LactMed',
+    note: 'تحذير أمان: توصي وكالة الأدوية الأوروبية (EMA) بعدم استخدامه لمن هم دون 12 سنة أو أقل من 35 كجم، وممنوع لمرضى اضطرابات نظم القلب (إطالة QT) أو مع أدوية تطيل QT. يُعطى قبل الطعام بـ 15–30 دقيقة لأقصر مدة ممكنة.'
   },
   simeth40: {
     type: 'oral', cat: 'gi',
@@ -522,7 +540,7 @@ const DEFAULT_MEDS = {
     indication: 'الالتهابات الفطرية الجلدية المصحوبة باحمرار وحكة شديدة (مثل فطريات الثنيات وبين الأصابع).',
     usage: 'طبقة رقيقة مرتين يومياً صباحاً ومساءً.',
     duration: 'عادةً 7 أيام ثم يُستكمل بمضاد فطريات خالٍ من الكورتيزون.',
-    note: 'يُحفظ في الثلاجة (2–8 م°)، ويُجنب استخدامه لفترة طويلة بسبب وجود الهيدروكورتيزون.'
+    note: 'راجع نشرة العبوة لظروف الحفظ (بعض الإصدارات تُحفظ بالثلاجة 2–8 م° وبعضها أقل من 25 م°)، وتجنب الاستخدام المطوّل بسبب الهيدروكورتيزون.'
   },
   canesten: {
     type: 'topical', cat: 'topical',
@@ -562,7 +580,10 @@ const DEFAULT_MEDS = {
     indication: 'تخفيف آلام العضلات والمفاصل والالتواءات والشد العضلي.',
     usage: 'تُدلك المنطقة المؤلمة بكمية مناسبة (2–4 جم) 3–4 مرات يومياً (أو مرتين لتركيز الفورت 2.32%).',
     duration: 'حتى أسبوعين، مع مراجعة الطبيب إذا لم يتحسن الألم خلال 7 أيام.',
-    note: 'لا يُوضع على جروح مفتوحة وتُغسل اليدان بعد الدهن. يُمنع في الثلث الأخير من الحمل.'
+    pregnancy: { status: 'avoid', text: 'يُتجنب في الحمل ويُمنع تماماً في الثلث الثالث (مضادات الالتهاب الموضعية NSAIDs قد تُمتص جزئياً).' },
+    lactation: { status: 'safe', text: 'مقبول عموماً موضعياً عند عدم وضعه على منطقة الصدر ومنع ملامسة الرضيع لمكان الدهن.' },
+    ref: 'FDA / BNF / LactMed',
+    note: 'لا يُوضع على جروح مفتوحة وتُغسل اليدان بعد الدهن. يُمنع في الثلث الثالث من الحمل.'
   },
   calamine: {
     type: 'topical', cat: 'topical',
@@ -592,11 +613,16 @@ const DEFAULT_MEDS = {
     indication: 'علاج حب الشباب الخفيف والمتوسط والرؤوس السوداء.',
     usage: 'كمية بحجم حبة البازلاء لكامل الوجه مساءً قبل النوم على بشرة جافة تماماً (ابدأ 2–3 مرات أسبوعياً ثم تدريجياً يومياً).',
     duration: 'تظهر النتائج الواضحة خلال 8–12 أسبوعاً.',
-    note: 'يُمنع تماماً أثناء الحمل. يجب استخدام مرطب لطيف وواقي شمس نهاراً وتجنب محيط العين والفم.'
+    pregnancy: { status: 'avoid', text: 'يُتجنب استخدامه أثناء الحمل (من مشتقات الريتينويد الموضعية، والاحتياط الطبي يوصي بإيقافه أثناء الحمل).' },
+    lactation: { status: 'caution', text: 'امتصاصه عبر الجلد ضئيل جداً؛ عند استخدامه بإشراف الطبيب يُجنب منطقة الصدر وتُمنع ملامسة الرضيع للجلد المعالج.' },
+    ref: 'StatPearls / LactMed',
+    note: 'يُتجنب أثناء الحمل. يجب استخدام مرطب لطيف وواقي شمس نهاراً وتجنب محيط العين والفم.'
   },
   nystatinOral: {
     type: 'topical', cat: 'topical',
     name: 'نقط نيستاتين للفم (Nystatin 100,000 IU/mL)',
+    guideTitle: '👄 دليل الاستخدام الموضعي للفم',
+    guideBadge: 'لا يُحسب بالوزن',
     brands: 'Nystatin Mycostatin نيستاتين مايكوستاتين فطريات فم قلاع',
     active: 'Nystatin (مضاد فطريات موضعي للفم)',
     indication: 'علاج فطريات الفم واللسان (القلاع الفموي) لدى الرضع والأطفال والبالغين.',
@@ -607,6 +633,8 @@ const DEFAULT_MEDS = {
   daktarinOral: {
     type: 'topical', cat: 'topical',
     name: 'جل دكتارين للفم (Daktarin Oral Gel 2%)',
+    guideTitle: '👄 دليل الاستخدام الموضعي للفم',
+    guideBadge: 'لا يُحسب بالوزن',
     brands: 'Daktarin Miconazole Oral Gel دكتارين جل فم فطريات قلاع',
     active: 'Miconazole 20 mg/g',
     indication: 'علاج فطريات الفم واللسان (القلاع الفموي).',
@@ -617,6 +645,8 @@ const DEFAULT_MEDS = {
   ors: {
     type: 'topical', cat: 'topical',
     name: 'محلول معالجة الجفاف (ORS)',
+    guideTitle: '💧 دليل الاستخدام الفموي (محلول الإرواء)',
+    guideBadge: 'يُشرب برشفات متكررة',
     brands: 'ORS Oral Rehydration Salts أملاح إرواء محلول جفاف إسهال',
     active: 'أملاح الصوديوم والبوتاسيوم والسترات والجلوكوز (WHO)',
     indication: 'تعويض السوائل والأملاح والوقاية من الجفاف في حالات الإسهال والقيء.',

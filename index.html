@@ -2,10 +2,11 @@
 <html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
   <title>المساعد الدوائي البصري | PharmaVision 2.2</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
 
   <!-- تطبيق المظهر وحجم الخط فوراً قبل أول رسمة لمنع الوميض والاهتزاز -->
@@ -31,11 +32,17 @@
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
+        const hadController = !!navigator.serviceWorker.controller;
         navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.addEventListener('message', (ev) => {
+          if (ev.data && ev.data.type === 'PV_SW_UPDATED' && hadController && typeof showToast === 'function') {
+            showToast('تم تحديث التطبيق إلى أحدث إصدار — أعد التحميل للتفعيل 🔄', 4500);
+          }
+        });
       });
     }
   </script>
-  <script data-goatcounter="https://pharmavision.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://pharmavision.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
   <!-- تحميل الخط بشكل غير حاجب للعرض لتسريع الفتح -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,22 +50,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    if (window.tailwind) {
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: { sans: ['Cairo', 'system-ui', 'sans-serif'] },
-            colors: {
-              brand: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' }
-            }
-          }
-        }
-      };
-    }
-  </script>
+  <link rel="stylesheet" href="tailwind.css" />
 
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -67,11 +59,7 @@
     body {
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
-      opacity: 0;
-    }
-    body.pv-ready {
-      opacity: 1;
-      transition: opacity 0.14s ease-out, background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     #profilesList { min-height: 28px; }
     #medCatTabs { min-height: 34px; }
@@ -141,6 +129,9 @@
     html:not(.dark) .text-rose-200 { color: #be123c !important; }
     html:not(.dark) .text-emerald-300,
     html:not(.dark) .text-emerald-200 { color: #047857 !important; }
+    html:not(.dark) .pv-acad-badge { background-color: #e0f2fe !important; color: #0369a1 !important; border: 1px solid #7dd3fc !important; }
+    html:not(.dark) #clearRadarBtn { background-color: #e2e8f0 !important; color: #1e293b !important; border: 1px solid #cbd5e1 !important; }
+    html:not(.dark) #clearRadarBtn:hover { background-color: #cbd5e1 !important; }
     html:not(.dark) #syrTicks { stroke: #334155; fill: #334155; }
     html:not(.dark) #devModal svg text { fill: #0f172a !important; }
     html:not(.dark) #pkCanvas { background-color: #0f172a !important; border-radius: 0.75rem; }
@@ -257,8 +248,7 @@
       color: #f59e0b;
     }
 
-    header h1, header button[onclick*="openDevModal"] { white-space: nowrap; }
-    header button[onclick*="openDevModal"] { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px !important; }
+    header h1 { white-space: nowrap; }
     header > div { padding-left: 8px !important; padding-right: 8px !important; }
     header h1 { font-size: 14px !important; }
     header .flex { gap: 6px !important; }
@@ -288,10 +278,8 @@
       #resFreq { font-size: 0.8rem !important; }
     }
   </style>
-  <noscript><style>body { opacity: 1 !important; }</style></noscript>
 </head>
 <body class="bg-slate-950 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen pb-24">
-  <script>setTimeout(function () { document.body.classList.add('pv-ready'); }, 350);</script>
 
   <!-- Header -->
   <header class="sticky top-0 z-40 glass border-b border-slate-800/70">
@@ -311,7 +299,7 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="settingsBtn" onclick="openSettingsModal()" title="الإعدادات" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
+        <button id="settingsBtn" onclick="openSettingsModal()" title="الإعدادات" aria-label="الإعدادات" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
           ⚙️
         </button>
 
@@ -322,12 +310,12 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <nav class="max-w-4xl mx-auto px-3 pb-2.5 flex gap-2 overflow-x-auto no-scrollbar">
-      <button onclick="switchTab('dose')" id="nav-dose" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">💉 حاسبة الجرعات</button>
-      <button onclick="switchTab('radar')" id="nav-radar" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">📡 رادار التداخلات</button>
-      <button onclick="switchTab('adme')" id="nav-adme" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧬 رحلة الدواء</button>
-      <button onclick="switchTab('lab')" id="nav-lab" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧮 مختبر الصيدلة</button>
-      <button onclick="switchTab('errors')" id="nav-errors" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚠️ أخطاء شائعة</button>
+    <nav role="tablist" aria-label="أقسام التطبيق" class="max-w-4xl mx-auto px-3 pb-2.5 flex gap-2 overflow-x-auto no-scrollbar">
+      <button role="tab" aria-selected="true" aria-controls="tab-dose" onclick="switchTab('dose')" id="nav-dose" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">💉 حاسبة الجرعات</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-radar" onclick="switchTab('radar')" id="nav-radar" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">📡 رادار التداخلات</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-adme" onclick="switchTab('adme')" id="nav-adme" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧬 رحلة الدواء</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-lab" onclick="switchTab('lab')" id="nav-lab" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧮 مختبر الصيدلة</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-errors" onclick="switchTab('errors')" id="nav-errors" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚠️ أخطاء شائعة</button>
     </nav>
   </header>
 
@@ -350,16 +338,16 @@
           <h2 class="text-base font-extrabold text-teal-400">1. بيانات المريض والدواء</h2>
 
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">اسم المريض (اختياري لبطاقة الجرعة)</label>
+            <label for="patientName" class="block text-xs font-bold text-slate-400 mb-1">اسم المريض (اختياري لبطاقة الجرعة)</label>
             <input id="patientName" type="text" placeholder="مثال: الطفل عمر" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
           </div>
 
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-bold text-slate-400">اختر الدواء أو ابحث عنه <span id="medCountBadge" class="text-teal-400"></span></label>
+              <label for="medSelect" class="text-xs font-bold text-slate-400">اختر الدواء أو ابحث عنه <span id="medCountBadge" class="text-teal-400"></span></label>
               <button type="button" onclick="toggleCustomMedBox()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30">+ إضافة دواء</button>
             </div>
-            <input id="medSearchInput" type="search" oninput="filterMedsList()" placeholder="🔍 ابحث بالاسم العلمي أو التجاري (أدول، بروفين، Dermatix، أوجمنتين)..." class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <input id="medSearchInput" aria-label="البحث عن دواء" type="search" oninput="filterMedsList()" placeholder="🔍 ابحث بالاسم العلمي أو التجاري (أدول، بروفين، Dermatix، أوجمنتين)..." class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             <div id="medCatTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-2"></div>
             <select id="medSelect" onchange="calculateDose()" class="w-full rounded-xl px-3 py-2.5 text-sm bg-slate-900/70 dark:bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></select>
             <div id="customMedActions" class="hidden mt-1.5 flex justify-end">
@@ -372,22 +360,22 @@
                 <span class="text-xs font-extrabold text-teal-400">➕ إضافة دواء مخصّص (يُحفظ في جهازك)</span>
                 <button type="button" onclick="toggleCustomMedBox()" class="text-xs text-slate-400">✕ إغلاق</button>
               </div>
-              <select id="cmType" onchange="toggleCustomMedType()" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
+              <label for="cmType" class="sr-only">نوع المستحضر</label><select id="cmType" onchange="toggleCustomMedType()" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
                 <option value="oral">شراب / معلق / نقط (يُحسب بالوزن)</option>
                 <option value="topical">جل / كريم / مرهم / قطرة موضعية</option>
               </select>
-              <input id="cmName" type="text" placeholder="اسم الدواء والتركيز (مثال: سيفاكلور 250 ملجم/5 مل)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+              <label for="cmName" class="sr-only">اسم الدواء</label><input id="cmName" type="text" placeholder="اسم الدواء والتركيز (مثال: سيفاكلور 250 ملجم/5 مل)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
               <div id="cmOralFields" class="space-y-2">
                 <div class="grid grid-cols-2 gap-2">
-                  <input id="cmConcMg" type="number" step="any" placeholder="التركيز (ملجم) مثل 250" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                  <input id="cmConcMl" type="number" step="any" value="5" placeholder="لكل (مل) مثل 5 أو 1" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                  <label for="cmConcMg" class="sr-only">التركيز بالمليجرام</label><input id="cmConcMg" type="number" step="any" placeholder="التركيز (ملجم) مثل 250" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                  <label for="cmConcMl" class="sr-only">الحجم بالمليلتر</label><input id="cmConcMl" type="number" step="any" value="5" placeholder="لكل (مل) مثل 5 أو 1" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                  <input id="cmMgPerKg" type="number" step="any" placeholder="الجرعة (ملجم/كجم للمرة)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                  <input id="cmMaxMg" type="number" step="any" value="500" placeholder="أقصى جرعة للمرة (ملجم)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                  <label for="cmMgPerKg" class="sr-only">الجرعة لكل كجم</label><input id="cmMgPerKg" type="number" step="any" placeholder="الجرعة (ملجم/كجم للمرة)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                  <label for="cmMaxMg" class="sr-only">أقصى جرعة للمرة</label><input id="cmMaxMg" type="number" step="any" value="500" placeholder="أقصى جرعة للمرة (ملجم)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
                 </div>
                 <div class="flex items-center gap-2">
-                  <select id="cmInterval" class="w-1/2 rounded-xl px-2.5 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
+                  <label for="cmInterval" class="sr-only">الفاصل الزمني</label><select id="cmInterval" class="w-1/2 rounded-xl px-2.5 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
                     <option value="6">كل 6 ساعات</option>
                     <option value="8" selected>كل 8 ساعات</option>
                     <option value="12">كل 12 ساعة</option>
@@ -399,31 +387,32 @@
                 </div>
               </div>
               <div id="cmTopicalFields" class="hidden space-y-2">
-                <input id="cmActive" type="text" placeholder="المادة الفعالة (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                <input id="cmIndication" type="text" placeholder="دواعي الاستعمال" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                <textarea id="cmUsage" rows="2" placeholder="طريقة الاستخدام والمدة (مثال: طبقة رقيقة مرتين يومياً)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></textarea>
+                <label for="cmActive" class="sr-only">المادة الفعالة</label><input id="cmActive" type="text" placeholder="المادة الفعالة (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                <label for="cmIndication" class="sr-only">دواعي الاستعمال</label><input id="cmIndication" type="text" placeholder="دواعي الاستعمال" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                <label for="cmUsage" class="sr-only">طريقة الاستخدام</label><textarea id="cmUsage" rows="2" placeholder="طريقة الاستخدام والمدة (مثال: طبقة رقيقة مرتين يومياً)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></textarea>
               </div>
-              <input id="cmNote" type="text" placeholder="ملاحظة أو تحذير (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+              <label for="cmNote" class="sr-only">ملاحظة أو تحذير</label><input id="cmNote" type="text" placeholder="ملاحظة أو تحذير (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
               <button type="button" onclick="saveCustomMed()" class="w-full py-2 rounded-xl text-xs font-extrabold bg-teal-500 text-white">💾 حفظ وتشغيل الدواء الآن</button>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-400 mb-1">الوزن (كجم): <span id="weightValLabel" class="text-teal-400 text-sm">15</span></label>
-              <input id="weightRange" type="range" min="3" max="60" step="0.5" value="15" oninput="syncWeight(this.value)" class="w-full" />
+              <label for="weightInput" class="block text-xs font-bold text-slate-400 mb-1">الوزن (كجم): <span id="weightValLabel" class="text-teal-400 text-sm">15</span></label>
+              <input id="weightRange" aria-label="شريط ضبط الوزن" type="range" min="3" max="60" step="0.5" value="15" oninput="syncWeight(this.value)" class="w-full" />
+              <div id="ageBasedBadge" class="hidden text-[10px] font-bold text-sky-400 mt-0.5">ℹ️ تُحسب الجرعة حسب العمر</div>
               <input id="weightInput" type="number" min="3" max="200" step="0.5" value="15" oninput="syncWeight(this.value)" class="mt-1 w-full rounded-xl px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-400 mb-1">العمر (أشهر / سنوات)</label>
+              <label for="ageInput" class="block text-xs font-bold text-slate-400 mb-1">العمر (أشهر / سنوات)</label>
               <div class="flex gap-1.5 mt-1">
-                <input id="ageInput" type="number" min="1" max="99" value="4" oninput="calculateDose()" class="w-1/2 rounded-xl px-2 py-2 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                <select id="ageUnit" onchange="calculateDose()" class="w-1/2 rounded-xl px-1.5 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
+                <input id="ageInput" type="number" min="0" max="120" value="4" oninput="calculateDose()" class="w-1/2 rounded-xl px-2 py-2 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                <select id="ageUnit" aria-label="وحدة العمر" onchange="calculateDose()" class="w-1/2 rounded-xl px-1.5 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
                   <option value="years">سنة</option>
                   <option value="months">شهر</option>
                 </select>
               </div>
-              <label class="block text-[11px] font-bold text-slate-400 mt-2 mb-1">وقت أول جرعة</label>
+              <label for="startTime" class="block text-[11px] font-bold text-slate-400 mt-2 mb-1">وقت أول جرعة</label>
               <input id="startTime" type="time" value="08:00" onchange="calculateDose()" class="w-full rounded-xl px-2 py-1.5 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             </div>
           </div>
@@ -458,18 +447,19 @@
                 <div id="resFreq" class="text-xs sm:text-sm font-extrabold text-amber-400 mt-1">كل 6 ساعات</div>
               </div>
             </div>
+            <div id="roundingBanner" class="hidden mb-2 text-center"></div>
           </div>
 
           <!-- Animated SVG Syringe -->
           <div id="syringeBox" class="my-2 flex flex-col items-center">
-            <svg viewBox="0 0 360 110" class="w-full max-w-sm h-28">
+            <svg viewBox="0 0 420 110" class="w-full max-w-md h-28" role="img" aria-label="رسم توضيحي للمحقن الفموي">
               <rect x="12" y="49" width="24" height="12" rx="3" fill="#94a3b8" />
               <rect x="36" y="42" width="12" height="26" rx="2" fill="#64748b" />
               <rect x="48" y="28" width="210" height="54" rx="8" fill="rgba(148,163,184,0.12)" stroke="#94a3b8" stroke-width="2.5" />
-              <rect id="syrLiquid" x="50" y="30" width="110" height="50" rx="5" fill="#14b8a6" opacity="0.85" style="transition: width 0.5s cubic-bezier(.4,0,.2,1), fill 0.3s;" />
-              <rect id="syrPlungerHead" x="158" y="30" width="10" height="50" rx="2" fill="#e2e8f0" style="transition: x 0.5s cubic-bezier(.4,0,.2,1);" />
-              <rect id="syrPlungerRod" x="168" y="49" width="150" height="12" rx="3" fill="#cbd5e1" style="transition: x 0.5s cubic-bezier(.4,0,.2,1);" />
-              <rect id="syrPlungerEnd" x="316" y="35" width="10" height="40" rx="4" fill="#94a3b8" style="transition: x 0.5s cubic-bezier(.4,0,.2,1);" />
+              <rect id="syrLiquid" x="50" y="30" width="110" height="50" rx="5" fill="#14b8a6" opacity="0.85" style="transition: width 0.45s cubic-bezier(.4,0,.2,1), fill 0.3s;" />
+              <rect id="syrPlungerHead" x="158" y="30" width="10" height="50" rx="2" fill="#e2e8f0" style="transition: x 0.45s cubic-bezier(.4,0,.2,1);" />
+              <rect id="syrPlungerRod" x="168" y="49" width="120" height="12" rx="3" fill="#cbd5e1" style="transition: x 0.45s cubic-bezier(.4,0,.2,1), width 0.45s cubic-bezier(.4,0,.2,1);" />
+              <rect id="syrPlungerEnd" x="288" y="35" width="10" height="40" rx="4" fill="#94a3b8" style="transition: x 0.45s cubic-bezier(.4,0,.2,1);" />
               <rect x="256" y="18" width="8" height="74" rx="3" fill="#94a3b8" />
               <g id="syrTicks" stroke="#e2e8f0" stroke-width="1.5" font-size="10" fill="#cbd5e1" text-anchor="middle"></g>
             </svg>
@@ -516,11 +506,12 @@
             <h2 class="text-base font-extrabold text-teal-400">📡 رادار التداخلات الدوائية التفاعلي <span id="radarCountBadge" class="text-[11px] font-bold text-slate-400"></span></h2>
             <p class="text-xs text-slate-400">اختر دوائين أو أكثر لكشف التداخلات فوراً عبر الرادار</p>
           </div>
-          <button onclick="clearRadar()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">مسح الكل</button>
+          <button id="clearRadarBtn" onclick="clearRadar()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">مسح الكل</button>
         </div>
 
         <div class="flex flex-wrap gap-2">
           <span class="text-xs font-bold text-slate-400 self-center">تجارب سريعة:</span>
+          <button onclick="loadRadarPreset(['nitrates','sildenafil'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 النترات + سيلدينافيل</button>
           <button onclick="loadRadarPreset(['warfarin','ibuprofen','aspirin'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 حالة نزيف خطيرة</button>
           <button onclick="loadRadarPreset(['acei','ibuprofen'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 الضغط والمسكن</button>
           <button onclick="loadRadarPreset(['levothyroxine','calcium'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 الغدة والكالسيوم</button>
@@ -534,7 +525,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         <div class="glass rounded-2xl p-4 flex flex-col items-center justify-center">
-          <svg id="radarSvg" viewBox="0 0 320 320" class="w-full max-w-[300px] h-auto"></svg>
+          <svg id="radarSvg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto" role="img" aria-label="رسم رادار التداخلات الدوائية"></svg>
           <div class="flex items-center gap-4 text-[11px] mt-2">
             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> خطير</span>
             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> تحذير/مباعدة</span>
@@ -618,11 +609,11 @@
           <h3 class="text-sm font-extrabold text-teal-400">1. قاعدة كلارك (Clark's Rule)</h3>
           <p class="text-[11px] text-slate-400">الجرعة = (الوزن بالباوند ÷ 150) × جرعة البالغ</p>
           <div>
-            <label class="text-[11px] text-slate-400">وزن الطفل (كجم)</label>
+            <label for="clarkKg" class="text-[11px] text-slate-400">وزن الطفل (كجم)</label>
             <input id="clarkKg" type="number" value="20" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
           </div>
           <div>
-            <label class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
+            <label for="clarkAdult" class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
             <input id="clarkAdult" type="number" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
           </div>
           <div id="clarkRes" class="rounded-xl p-3 bg-teal-500/10 border border-teal-500/30 text-xs space-y-1"></div>
@@ -633,16 +624,16 @@
           <p class="text-[11px] text-slate-400">معادلة Mosteller = √((الطول × الوزن) ÷ 3600)</p>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-[11px] text-slate-400">الطول (سم)</label>
+              <label for="bsaCm" class="text-[11px] text-slate-400">الطول (سم)</label>
               <input id="bsaCm" type="number" value="110" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
             </div>
             <div>
-              <label class="text-[11px] text-slate-400">الوزن (كجم)</label>
+              <label for="bsaKg" class="text-[11px] text-slate-400">الوزن (كجم)</label>
               <input id="bsaKg" type="number" value="20" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
             </div>
           </div>
           <div>
-            <label class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
+            <label for="bsaAdult" class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
             <input id="bsaAdult" type="number" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
           </div>
           <div id="bsaRes" class="rounded-xl p-3 bg-sky-500/10 border border-sky-500/30 text-xs space-y-1"></div>
@@ -653,16 +644,16 @@
           <p class="text-[11px] text-slate-400">القطرات/دقيقة = (الحجم × معامل التقطير) ÷ الدقائق</p>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-[11px] text-slate-400">الحجم (مل)</label>
+              <label for="ivVol" class="text-[11px] text-slate-400">الحجم (مل)</label>
               <input id="ivVol" type="number" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
             </div>
             <div>
-              <label class="text-[11px] text-slate-400">المدة (ساعات)</label>
+              <label for="ivHrs" class="text-[11px] text-slate-400">المدة (ساعات)</label>
               <input id="ivHrs" type="number" value="4" step="0.5" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
             </div>
           </div>
           <div>
-            <label class="text-[11px] text-slate-400">معامل التقطير (gtt/mL)</label>
+            <label for="ivFactor" class="text-[11px] text-slate-400">معامل التقطير (gtt/mL)</label>
             <select id="ivFactor" onchange="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700">
               <option value="20" selected>20 نقطة/مل (قياسي Macro)</option>
               <option value="15">15 نقطة/مل (Macro)</option>
@@ -687,6 +678,7 @@
     <!-- Disclaimer Footer -->
     <footer class="glass rounded-2xl p-4 text-center space-y-1.5">
       <p class="text-xs text-slate-400">⚕️ <strong>تنبيه مهني:</strong> هذا التطبيق أداة بصرية مساعدة وتوعوية للتعليم والمتابعة، ولا يغني أبداً عن استشارة الطبيب أو الصيدلي.</p>
+      <p class="text-[11px] text-slate-400">🔒 الخصوصية: بيانات المرضى والأدوية المخصّصة تُحفظ محلياً على جهازك فقط. يستخدم التطبيق إحصاءات زيارات مجهولة الهوية (GoatCounter) ونموذج الملاحظات عبر Formspree عند الإرسال.</p>
       <p class="text-xs font-bold text-teal-400">PharmaVision 2.2 — ابتكار وتطوير: أحمد المخلافي</p>
       <div class="pt-2">
         <button onclick="openFeedbackModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
@@ -697,14 +689,14 @@
   </main>
 
   <!-- Settings Modal -->
-  <div id="settingsModal" onclick="if(event.target===this) closeSettingsModal()" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" onclick="if(event.target===this) closeSettingsModal()" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl w-full max-w-md max-h-[88vh] overflow-y-auto p-5 space-y-4 border border-white/15 shadow-2xl">
       <div class="flex items-center justify-between pb-2 border-b border-slate-400/20">
         <div class="flex items-center gap-2">
           <span class="text-xl">⚙️</span>
-          <h3 class="text-base font-extrabold">إعدادات PharmaVision</h3>
+          <h3 id="settingsModalTitle" class="text-base font-extrabold">إعدادات PharmaVision</h3>
         </div>
-        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold">✕</button>
+        <button onclick="closeSettingsModal()" aria-label="إغلاق الإعدادات" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
 
       <!-- Theme -->
@@ -784,16 +776,16 @@
   </div>
 
   <!-- Developer Modal -->
-  <div id="devModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="devModal" role="dialog" aria-modal="true" aria-labelledby="devModalTitle" onclick="if(event.target===this) closeDevModal()" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl max-w-md w-full p-6 space-y-4 relative border border-teal-500/30 shadow-2xl">
-      <button onclick="closeDevModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-slate-700">✕</button>
+      <button onclick="closeDevModal()" aria-label="إغلاق نافذة المطور" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-slate-700">✕</button>
       <div class="flex flex-col items-center text-center space-y-3">
         <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-teal-400 to-sky-500 shadow-lg shadow-teal-500/30">
           <img id="devPhoto" src="me.jpg" alt="أحمد المخلافي" onerror="this.style.display='none'; document.getElementById('devAvatarFallback').style.display='flex';" class="w-full h-full rounded-full object-cover" />
           <div id="devAvatarFallback" style="display:none;" class="w-full h-full rounded-full bg-slate-900 items-center justify-center text-2xl font-black text-teal-400">أم</div>
         </div>
         <div>
-          <h3 class="text-xl font-black">أحمد المخلافي</h3>
+          <h3 id="devModalTitle" class="text-xl font-black">أحمد المخلافي</h3>
           <p class="text-xs text-teal-400 font-bold">مبتكر ومطور المساعد الدوائي البصري</p>
         </div>
         <!-- هوية جامعة تعز -->
@@ -815,7 +807,7 @@
           </svg>
         </div>
         <div class="w-full pt-2 flex gap-2">
-          <a href="https://github.com/ahmed-almekhlafi/pharmavision" target="_blank" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-center transition">صفحة المشروع على GitHub</a>
+          <a href="https://github.com/ahmed-almekhlafi/pharmavision" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-center transition">صفحة المشروع على GitHub</a>
           <button onclick="closeDevModal()" class="flex-1 py-2 rounded-xl bg-teal-500 text-slate-950 text-xs font-extrabold">إغلاق</button>
         </div>
       </div>
@@ -823,16 +815,16 @@
   </div>
 
   <!-- Feedback Modal -->
-  <div id="feedbackModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle" onclick="if(event.target===this) closeFeedbackModal()" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl max-w-md w-full p-6 space-y-4 relative border border-teal-500/30 shadow-2xl">
-      <button onclick="closeFeedbackModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
+      <button onclick="closeFeedbackModal()" aria-label="إغلاق نموذج الملاحظات" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
       <div>
-        <h3 class="text-base font-extrabold text-teal-400">اقترح ميزة أو أرسل ملاحظة</h3>
+        <h3 id="feedbackModalTitle" class="text-base font-extrabold text-teal-400">اقترح ميزة أو أرسل ملاحظة</h3>
         <p class="text-xs text-slate-400 mt-1">ملاحظاتك تساعدنا في تطوير PharmaVision وإضافة الأدوية والميزات التي تحتاجها.</p>
       </div>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-400 mb-1">نوع الرسالة</label>
+          <label for="fbType" class="block text-xs font-bold text-slate-400 mb-1">نوع الرسالة</label>
           <select id="fbType" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700">
             <option value="اقتراح ميزة جديدة">اقتراح ميزة جديدة</option>
             <option value="اقتراح إضافة دواء أو تداخل">اقتراح إضافة دواء أو تداخل</option>
@@ -841,9 +833,10 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-400 mb-1">تفاصيل الملاحظة</label>
+          <label for="fbText" class="block text-xs font-bold text-slate-400 mb-1">تفاصيل الملاحظة</label>
           <textarea id="fbText" rows="4" placeholder="اكتب اقتراحك أو ملاحظتك هنا باختصار..." class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700 focus:border-teal-400 focus:outline-none"></textarea>
         </div>
+        <input id="fbGotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <div class="flex gap-2 pt-1">
           <button onclick="sendFeedback()" class="flex-1 py-2.5 rounded-xl bg-teal-500 text-slate-950 text-xs font-extrabold">إرسال الملاحظة</button>
           <button onclick="closeFeedbackModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
@@ -853,10 +846,10 @@
   </div>
 
   <!-- Install Guide Modal (Fallback) -->
-  <div id="installGuideModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="installGuideModal" role="dialog" aria-modal="true" aria-labelledby="installGuideModalTitle" onclick="if(event.target===this) closeInstallGuide()" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl max-w-sm w-full p-6 space-y-3 relative border border-sky-500/30 shadow-2xl">
-      <button onclick="closeInstallGuide()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
-      <h3 class="text-base font-extrabold text-sky-400">تثبيت PharmaVision على هاتفك</h3>
+      <button onclick="closeInstallGuide()" aria-label="إغلاق دليل التثبيت" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
+      <h3 id="installGuideModalTitle" class="text-base font-extrabold text-sky-400">تثبيت PharmaVision على هاتفك</h3>
       <ol class="text-xs text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
         <li>إذا فتحت الرابط من داخل واتساب أو تيليجرام أو تيك توك، اختر أولاً <strong>«فتح في المتصفح» (Chrome أو Safari)</strong>.</li>
         <li>على <strong>أندرويد (Chrome):</strong> اضغط النقاط الثلاث (⋮) بالأعلى ← اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li>
@@ -922,20 +915,40 @@ function toggleTheme() {
 function switchTab(id) {
   ['dose', 'radar', 'adme', 'lab', 'errors'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== id);
-    document.getElementById('nav-' + t).classList.toggle('active', t === id);
+    const nav = document.getElementById('nav-' + t);
+    nav.classList.toggle('active', t === id);
+    nav.setAttribute('aria-selected', String(t === id));
   });
+  if (id !== 'adme' && typeof admeTimer !== 'undefined' && admeTimer) {
+    clearInterval(admeTimer);
+    admeTimer = null;
+  }
   if (id === 'adme') drawCurve(currentCurveMode);
 }
 
-function showToast(msg) {
+let toastTimer = null;
+function showToast(msg, duration = 2600) {
   const t = document.getElementById('toast');
+  if (!t) return;
+  if (toastTimer) clearTimeout(toastTimer);
   t.textContent = msg;
   t.classList.remove('hidden');
-  setTimeout(() => t.classList.add('hidden'), 2600);
+  toastTimer = setTimeout(() => {
+    t.classList.add('hidden');
+    toastTimer = null;
+  }, duration);
 }
 
 function openDevModal() { document.getElementById('devModal').classList.remove('hidden'); }
 function closeDevModal() { document.getElementById('devModal').classList.add('hidden'); }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    ['settingsModal', 'devModal', 'feedbackModal', 'installGuideModal'].forEach(id => {
+      document.getElementById(id)?.classList.add('hidden');
+    });
+  }
+});
 
 // ==================== TAB 1: VISUAL DOSE CALCULATOR ====================
 const CUSTOM_MEDS_KEY = 'pharmavision_custom_meds_v1';
@@ -958,7 +971,12 @@ function normAr(s) {
 }
 
 function escHtml(s) {
-  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function renderMedCategories() {
@@ -1042,13 +1060,18 @@ function saveCustomMed() {
     };
   } else {
     const concMg = parseFloat(document.getElementById('cmConcMg').value);
-    const concMl = parseFloat(document.getElementById('cmConcMl').value) || 5;
+    const concMl = parseFloat(document.getElementById('cmConcMl').value);
     const mgPerKg = parseFloat(document.getElementById('cmMgPerKg').value);
-    const maxSingleMg = parseFloat(document.getElementById('cmMaxMg').value) || 500;
+    const maxRaw = document.getElementById('cmMaxMg').value.trim();
+    const maxSingleMg = maxRaw === '' ? 500 : parseFloat(maxRaw);
     const intervalH = parseInt(document.getElementById('cmInterval').value, 10) || 8;
     const isDrops = document.getElementById('cmIsDrops').checked;
-    if (!concMg || !concMl || !mgPerKg) {
-      showToast('⚠️ أدخل التركيز والجرعة (ملجم/كجم) بشكل صحيح');
+    if (!Number.isFinite(concMg) || concMg <= 0 || !Number.isFinite(concMl) || concMl <= 0 || !Number.isFinite(mgPerKg) || mgPerKg <= 0) {
+      showToast('⚠️ أدخل قيماً موجبة صحيحة للتركيز (ملجم / مل) والجرعة (ملجم/كجم)');
+      return;
+    }
+    if (!Number.isFinite(maxSingleMg) || maxSingleMg <= 0) {
+      showToast('⚠️ يجب أن تكون أقصى جرعة للمرة رقماً موجباً');
       return;
     }
     newMed = {
@@ -1062,11 +1085,23 @@ function saveCustomMed() {
 
   const saved = loadCustomMeds();
   saved[key] = newMed;
-  localStorage.setItem(CUSTOM_MEDS_KEY, JSON.stringify(saved));
+  try {
+    localStorage.setItem(CUSTOM_MEDS_KEY, JSON.stringify(saved));
+  } catch (e) {
+    showToast('⚠️ تعذّر الحفظ في ذاكرة المتصفح (قد تكون ممتلئة أو في وضع التصفح الخاص)');
+    return;
+  }
   MEDS[key] = newMed;
 
-  document.getElementById('cmName').value = '';
-  document.getElementById('cmNote').value = '';
+  ['cmName', 'cmConcMg', 'cmMgPerKg', 'cmActive', 'cmIndication', 'cmUsage', 'cmNote'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('cmConcMl').value = '5';
+  document.getElementById('cmMaxMg').value = '500';
+  document.getElementById('cmInterval').value = '8';
+  document.getElementById('cmIsDrops').checked = false;
+
   toggleCustomMedBox();
   activeMedCat = 'all';
   if (document.getElementById('medSearchInput')) document.getElementById('medSearchInput').value = '';
@@ -1080,13 +1115,20 @@ function deleteSelectedCustomMed() {
   if (!key || !MEDS[key]?.isCustom) return;
   const saved = loadCustomMeds();
   delete saved[key];
-  localStorage.setItem(CUSTOM_MEDS_KEY, JSON.stringify(saved));
+  try {
+    localStorage.setItem(CUSTOM_MEDS_KEY, JSON.stringify(saved));
+  } catch (e) {}
   delete MEDS[key];
+  const hasCustomLeft = Object.values(MEDS).some(m => m.isCustom);
+  if (activeMedCat === 'custom' && !hasCustomLeft) {
+    activeMedCat = 'all';
+    renderMedCategories();
+  }
   filterMedsList('para120');
   showToast('🗑️ تم حذف الدواء المخصّص');
 }
 
-let lastCalc = {};
+let lastCalc = null;
 
 function syncWeight(val) {
   const inputEl = document.getElementById('weightInput');
@@ -1096,11 +1138,16 @@ function syncWeight(val) {
 
   if (isTyping && String(val).trim() === '') {
     if (labelEl) labelEl.textContent = '—';
+    calculateDose();
     return;
   }
 
   const raw = parseFloat(val);
-  if (isNaN(raw)) return;
+  if (isNaN(raw)) {
+    if (labelEl) labelEl.textContent = '—';
+    calculateDose();
+    return;
+  }
 
   const clamped = Math.max(3, Math.min(200, raw));
 
@@ -1113,9 +1160,7 @@ function syncWeight(val) {
   if (rangeEl) rangeEl.value = Math.min(parseFloat(rangeEl.max) || 60, Math.max(parseFloat(rangeEl.min) || 3, clamped));
   if (labelEl) labelEl.textContent = isTyping ? (raw > 200 ? 200 : raw) : clamped;
 
-  if (raw >= 3) {
-    calculateDose();
-  }
+  calculateDose();
 }
 
 (function initWeightInput() {
@@ -1137,14 +1182,15 @@ function syncWeight(val) {
   });
 })();
 
-function renderClinicalCard(med) {
+function renderClinicalCard(med, ageMonths) {
   const card = document.getElementById('clinicalSafetyCard');
   if (!card) return;
-  if (!med || med.type === 'topical' || (!med.pregnancy && !med.lactation && !med.maxDailyMg)) {
+  if (!med || (!med.pregnancy && !med.lactation && !med.maxDailyMg)) {
     card.classList.add('hidden');
     card.innerHTML = '';
     return;
   }
+  const isChildContext = med.type === 'oral' && Number.isFinite(ageMonths) && ageMonths < 144;
 
   const statusMeta = {
     safe:    { cls: 'pv-clin-safe',    badge: '🟢 آمن عموماً' },
@@ -1159,7 +1205,8 @@ function renderClinicalCard(med) {
   card.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h3 class="text-sm font-extrabold text-teal-400 flex items-center gap-1.5">
-        <span>🩺</span> التوثيق السريري (الحمل والرضاعة والحد الأقصى)
+        <span>🩺</span> التوثيق السريري (الحمل والرضاعة${med.maxDailyMg ? ' والحد الأقصى' : ''})
+        ${isChildContext ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-400">مرجع للبالغات</span>' : ''}
       </h3>
       ${med.ref ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/25">📚 ${escHtml(med.ref)}</span>` : ''}
     </div>
@@ -1205,19 +1252,38 @@ function calculateDose() {
   const alertEl = document.getElementById('safetyAlert');
 
   if (customActions) customActions.classList.toggle('hidden', !(med && med.isCustom));
-  if (!med) return;
+  const ageBasedBadge = document.getElementById('ageBasedBadge');
+  const roundingBanner = document.getElementById('roundingBanner');
+
+  if (!med) {
+    lastCalc = null;
+    if (oralGrid) oralGrid.classList.add('hidden');
+    if (visualCard) visualCard.classList.add('hidden');
+    if (topicalCard) topicalCard.classList.add('hidden');
+    if (timelineCard) timelineCard.classList.add('hidden');
+    if (roundingBanner) { roundingBanner.classList.add('hidden'); roundingBanner.innerHTML = ''; }
+    renderClinicalCard(null);
+    if (alertEl) {
+      alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
+      alertEl.innerHTML = '🔍 <strong>لا توجد نتائج مطابقة للبحث.</strong> امسح كلمة البحث أو اضغط «+ إضافة دواء» لحفظ مستحضر مخصّص.';
+    }
+    return;
+  }
 
   if (med.type === 'topical') {
+    lastCalc = null;
     if (oralGrid) oralGrid.classList.add('hidden');
     if (visualCard) visualCard.classList.add('hidden');
     if (timelineCard) timelineCard.classList.add('hidden');
+    if (ageBasedBadge) ageBasedBadge.classList.add('hidden');
+    if (roundingBanner) { roundingBanner.classList.add('hidden'); roundingBanner.innerHTML = ''; }
     renderClinicalCard(med);
     if (topicalCard) {
       topicalCard.classList.remove('hidden');
       topicalCard.innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-base font-extrabold text-teal-400">🧴 دليل الاستخدام الموضعي</h2>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400">لا يُحسب بالوزن</span>
+          <h2 class="text-base font-extrabold text-teal-400">${escHtml(med.guideTitle || '🧴 دليل الاستخدام الموضعي')}</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 shrink-0">${escHtml(med.guideBadge || 'لا يُحسب بالوزن')}</span>
         </div>
         <div class="text-sm font-extrabold">${escHtml(med.name)}</div>
         <div class="space-y-2 text-xs leading-relaxed">
@@ -1252,61 +1318,145 @@ function calculateDose() {
   if (timelineCard) timelineCard.classList.remove('hidden');
   if (topicalCard) topicalCard.classList.add('hidden');
 
-  const weight = Math.max(3, parseFloat(document.getElementById('weightInput').value) || 15);
-  const ageVal = parseFloat(document.getElementById('ageInput').value) || 1;
+  const isAgeBased = !!(med.ageBased && med.ageBased.length);
+  if (ageBasedBadge) ageBasedBadge.classList.toggle('hidden', !isAgeBased);
+  const weightRangeEl = document.getElementById('weightRange');
+  const weightInputEl = document.getElementById('weightInput');
+  if (weightRangeEl) weightRangeEl.classList.toggle('opacity-40', isAgeBased);
+  if (weightInputEl) weightInputEl.classList.toggle('opacity-60', isAgeBased);
+
+  const weightRaw = document.getElementById('weightInput').value.trim();
+  const weight = parseFloat(weightRaw);
+  const ageRaw = document.getElementById('ageInput').value.trim();
+  const ageVal = parseFloat(ageRaw);
   const ageUnit = document.getElementById('ageUnit').value;
   const ageMonths = ageUnit === 'years' ? ageVal * 12 : ageVal;
 
-  let singleMg = weight * (med.mgPerKg || 0);
+  if (!isAgeBased && (weightRaw === '' || isNaN(weight) || weight < 3 || weight > 200)) {
+    lastCalc = null;
+    if (visualCard) visualCard.classList.add('hidden');
+    if (timelineCard) timelineCard.classList.add('hidden');
+    if (roundingBanner) { roundingBanner.classList.add('hidden'); roundingBanner.innerHTML = ''; }
+    renderClinicalCard(med, NaN);
+    alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
+    alertEl.innerHTML = '⚠️ <strong>يرجى إدخال وزن صحيح بين 3 و 200 كجم</strong> لحساب الجرعة بدقة (للرضع أقل من 3 كجم يجب استشارة الطبيب مباشرة).';
+    return;
+  }
+
+  if (ageRaw === '' || isNaN(ageVal) || ageVal < 0 || ageMonths > 1440) {
+    lastCalc = null;
+    if (visualCard) visualCard.classList.add('hidden');
+    if (timelineCard) timelineCard.classList.add('hidden');
+    if (roundingBanner) { roundingBanner.classList.add('hidden'); roundingBanner.innerHTML = ''; }
+    renderClinicalCard(med, NaN);
+    alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
+    alertEl.innerHTML = '⚠️ <strong>يرجى إدخال عمر صحيح</strong> (يمكن إدخال 0 لحديثي الولادة بوحدة الأشهر) للتحقق من أمان الدواء العمري.';
+    return;
+  }
+
+  const effectiveWeight = Number.isFinite(weight) && weight >= 3 ? weight : 0;
+  let singleMg = effectiveWeight * (med.mgPerKg || 0);
   let capped = false;
-  if (med.ageBased && med.ageBased.length) {
+  let effectiveCap = med.maxSingleMg;
+  let pedsCapped = false;
+
+  if (isAgeBased) {
     const tier = med.ageBased.find(t => ageMonths < t.maxM) || med.ageBased[med.ageBased.length - 1];
     singleMg = tier.mg;
-  } else if (singleMg > med.maxSingleMg) {
-    singleMg = med.maxSingleMg;
-    capped = true;
+  } else {
+    if (med.pedsMaxSingleMg && (ageMonths < (med.pedsMaxAgeMonths || 144) || effectiveWeight < (med.pedsMinAdultWeightKg || 50))) {
+      effectiveCap = Math.min(effectiveCap, med.pedsMaxSingleMg);
+      pedsCapped = effectiveCap < med.maxSingleMg;
+    }
+    if (singleMg > effectiveCap) {
+      singleMg = effectiveCap;
+      capped = true;
+    }
   }
 
   const singleMl = singleMg / med.mgPerMl;
   const dropsCount = Math.round(singleMl * 20);
+  const roundInfo = window.pvFormatDose(singleMl);
+  const usePractical = pvSettings.rounding === 'practical';
 
   document.getElementById('resMl').textContent = med.isDrops ? `${singleMl.toFixed(2)} مل` : `${singleMl.toFixed(1)} مل`;
   document.getElementById('resMg').textContent = `${Math.round(singleMg)} ملجم`;
   document.getElementById('resFreq').textContent = med.intervalH === 24 ? 'مرة يومياً' : `كل ${med.intervalH} ساعات`;
   document.getElementById('maxDailyNote').textContent = med.maxDailyMg
-    ? `الحد الأقصى: ${med.maxDailyDoses} جرعات (${med.maxDailyMg} ملجم) / 24 ساعة`
+    ? `الحد الأقصى: ${med.maxDailyDoses} جرعات (${pedsCapped ? effectiveCap * med.maxDailyDoses : med.maxDailyMg} ملجم) / 24 ساعة`
     : `الحد الأقصى: ${med.maxDailyDoses} جرعات / 24 ساعة`;
 
+  let practicalNote = '';
+  if (roundingBanner) {
+    if (usePractical && !med.isDrops) {
+      roundingBanner.classList.remove('hidden');
+      if (singleMl < 2) {
+        practicalNote = `أمان (< 2 مل): بدون تقريب (${singleMl.toFixed(1)} مل)`;
+        roundingBanner.innerHTML = `<div class="pv-round-note pv-round-safe !mt-0">🛡️ ${practicalNote}</div>`;
+      } else {
+        practicalNote = roundInfo.rounded
+          ? `عملياً: ≈ ${roundInfo.display} مل (الدقيق: ${singleMl.toFixed(1)} مل)`
+          : `سحب عملي دقيق: ${roundInfo.display} مل`;
+        roundingBanner.innerHTML = `<div class="pv-round-note pv-round-ok !mt-0">💉 ${practicalNote}</div>`;
+      }
+    } else {
+      roundingBanner.classList.add('hidden');
+      roundingBanner.innerHTML = '';
+    }
+  }
+
+  let alertLevel = 'ok';
+  let alertPlain = '';
   if (ageMonths < (med.minAgeMonths || 0)) {
+    alertLevel = 'danger';
+    const minAgeText = med.minAgeMonths >= 24 ? `${Math.round(med.minAgeMonths / 12)} سنوات` : `${med.minAgeMonths} أشهر`;
+    alertPlain = `تحذير عمري مهم: هذا الدواء لا يُنصح به عادة لعمر أقل من ${minAgeText} إلا بإشراف طبيب مباشر.`;
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
-    alertEl.innerHTML = `🚨 <strong>تحذير عمري مهم:</strong> هذا الدواء لا يُنصح به عادة لعمر أقل من ${med.minAgeMonths} أشهر إلا بإشراف طبيب مباشر. ${escHtml(med.note)}`;
-  } else if (capped) {
+    alertEl.innerHTML = `🚨 <strong>${escHtml(alertPlain)}</strong> ${escHtml(med.note)}`;
+  } else if (!isAgeBased && med.minWeightKg && effectiveWeight < med.minWeightKg) {
+    alertLevel = 'danger';
+    alertPlain = `تحذير وزن مهم: لا يُنصح بهذا الدواء لمن يقل وزنهم عن ${med.minWeightKg} كجم إلا بإشراف طبيب مختص.`;
+    alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
+    alertEl.innerHTML = `🚨 <strong>${escHtml(alertPlain)}</strong> ${escHtml(med.note)}`;
+  } else if (!isAgeBased && med.maxWeightKg && effectiveWeight >= med.maxWeightKg) {
+    alertLevel = 'warn';
+    alertPlain = `تنبيه وزن: هذا التركيز مخصص عادةً لمن يقل وزنهم عن ${med.maxWeightKg} كجم؛ استشر الطبيب لاختيار البديل المناسب.`;
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
-    alertEl.innerHTML = `⚠️ <strong>تم ضبط السقف الآمن:</strong> وصلت الجرعة للحد الأقصى للجرعة الواحدة (${med.maxSingleMg} ملجم). ${escHtml(med.note)}`;
+    alertEl.innerHTML = `⚠️ <strong>${escHtml(alertPlain)}</strong> ${escHtml(med.note)}`;
+  } else if (capped) {
+    alertLevel = 'warn';
+    alertPlain = pedsCapped
+      ? `تم ضبط السقف الآمن للأطفال: وصلت الجرعة للحد الأقصى الموصى به (${effectiveCap} ملجم للجرعة الواحدة).`
+      : `تم ضبط السقف الآمن: وصلت الجرعة للحد الأقصى للجرعة الواحدة (${effectiveCap} ملجم).`;
+    alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
+    alertEl.innerHTML = `⚠️ <strong>${escHtml(alertPlain)}</strong> ${escHtml(med.note)}`;
   } else {
+    alertLevel = 'ok';
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-teal-500/10 border-teal-500/30 text-teal-200';
     alertEl.innerHTML = `✅ <strong>إرشاد الاستخدام:</strong> ${escHtml(med.note)}`;
   }
 
-  updateVisualTool(singleMl, dropsCount, med);
-  renderClinicalCard(med);
-  pvApplyRoundingBadges();
+  updateVisualTool(singleMl, dropsCount, med, roundInfo, usePractical);
+  renderClinicalCard(med, ageMonths);
 
   lastCalc = {
     patient: document.getElementById('patientName').value.trim() || 'المريض',
-    weight,
+    weight: isAgeBased ? 'حسب العمر' : `${effectiveWeight} كجم`,
     medName: med.name,
     mlText: med.isDrops ? `${singleMl.toFixed(2)} مل (≈ ${dropsCount} نقطة)` : `${singleMl.toFixed(1)} مل`,
+    practicalNote,
     mgText: `${Math.round(singleMg)} ملجم`,
     freqText: med.intervalH === 24 ? 'مرة واحدة كل 24 ساعة' : `كل ${med.intervalH} ساعات`,
     intervalH: med.intervalH,
     dosesCount: med.maxDailyDoses,
+    alertLevel,
+    alertPlain,
     times: renderTimeline(med.intervalH, med.maxDailyDoses)
   };
 }
 
-function updateVisualTool(ml, drops, med) {
-  if (!med.color) med.color = ({ fever: '#14b8a6', antibiotic: '#f59e0b', allergy: '#a855f7', gi: '#38bdf8', vitamins: '#22c55e' }[med.cat] || '#14b8a6');
+function updateVisualTool(ml, drops, med, roundInfo, usePractical) {
+  const medColor = med.color || ({ fever: '#14b8a6', antibiotic: '#f59e0b', allergy: '#a855f7', gi: '#38bdf8', vitamins: '#22c55e' }[med.cat] || '#14b8a6');
 
   const syrBox = document.getElementById('syringeBox');
   const drpBox = document.getElementById('dropperBox');
@@ -1322,26 +1472,31 @@ function updateVisualTool(ml, drops, med) {
     const liq = document.getElementById('dropperLiquid');
     liq.setAttribute('y', (112 - h).toFixed(1));
     liq.setAttribute('height', h.toFixed(1));
-    liq.setAttribute('fill', med.color);
-    document.getElementById('dropperNote').textContent = `الكمية: ${ml.toFixed(2)} مل (تعادل تقريباً ${drops} نقطة)`;
+    liq.setAttribute('fill', medColor);
+    document.getElementById('dropperNote').textContent = `الكمية: ${ml.toFixed(2)} مل (≈ ${drops} نقطة افتراضياً بمعدل 20 نقطة/مل — اعتمد على تدريج المل بالقطّارة المرفقة لاختلاف حجم القطرة بين الشركات).`;
   } else {
     drpBox.classList.add('hidden');
     syrBox.classList.remove('hidden');
-    const maxScale = ml <= 5 ? 5 : (ml <= 10 ? 10 : 15);
-    badge.textContent = `محقن فموي (${maxScale} مل)`;
-    const ratio = Math.min(1, ml / maxScale);
+    const maxScale = ml <= 5 ? 5 : (ml <= 10 ? 10 : (ml <= 15 ? 15 : 20));
+    const overMax = ml > 20;
+    badge.textContent = overMax ? 'أكبر من المحقن (20 مل)' : `محقن فموي (${maxScale} مل)`;
+    const displayMl = (usePractical && roundInfo && roundInfo.rounded && ml >= 2) ? roundInfo.display : ml;
+    const ratio = Math.min(1, displayMl / maxScale);
     const barW = Math.max(6, ratio * 200);
     const liq = document.getElementById('syrLiquid');
     liq.setAttribute('width', barW.toFixed(1));
-    liq.setAttribute('fill', med.color);
+    liq.setAttribute('fill', overMax ? '#f59e0b' : medColor);
     const px = 50 + barW;
+    const rodX = px + 10;
+    const endX = Math.min(395, px + 125);
     document.getElementById('syrPlungerHead').setAttribute('x', px.toFixed(1));
-    document.getElementById('syrPlungerRod').setAttribute('x', (px + 10).toFixed(1));
-    document.getElementById('syrPlungerEnd').setAttribute('x', Math.min(345, px + 105).toFixed(1));
+    document.getElementById('syrPlungerRod').setAttribute('x', rodX.toFixed(1));
+    document.getElementById('syrPlungerRod').setAttribute('width', Math.max(4, endX - rodX).toFixed(1));
+    document.getElementById('syrPlungerEnd').setAttribute('x', endX.toFixed(1));
 
     const ticksG = document.getElementById('syrTicks');
     let ticksHtml = '';
-    const steps = 5;
+    const steps = maxScale === 20 ? 4 : 5;
     for (let i = 0; i <= steps; i++) {
       const x = 50 + (i / steps) * 200;
       const val = ((i / steps) * maxScale).toFixed(maxScale === 5 ? 1 : 0);
@@ -1349,8 +1504,16 @@ function updateVisualTool(ml, drops, med) {
       ticksHtml += `<text x="${x}" y="98" stroke="none">${val}</text>`;
     }
     ticksG.innerHTML = ticksHtml;
-    const tsp = (ml / 5).toFixed(1);
-    document.getElementById('syrNote').textContent = `اسحب حتى علامة ${ml.toFixed(1)} مل (تعادل تقريباً ${tsp} ملعقة قياسية سعة 5 مل).`;
+    const tsp = (displayMl / 5).toFixed(1);
+    if (overMax) {
+      const draws = Math.ceil(displayMl / 15);
+      const each = (displayMl / draws).toFixed(1);
+      document.getElementById('syrNote').textContent = `⚠️ الجرعة (${ml.toFixed(1)} مل) أكبر من محقن واحد — قسّمها إلى ${draws} سحبات متساوية (≈ ${each} مل لكل سحبة) أو استخدم كوب القياس المدرّج.`;
+    } else if (usePractical && roundInfo && roundInfo.rounded && ml >= 2) {
+      document.getElementById('syrNote').textContent = `اسحب عملياً حتى علامة ${displayMl} مل (الدقيق: ${ml.toFixed(1)} مل ≈ ${tsp} ملعقة قياسية 5 مل).`;
+    } else {
+      document.getElementById('syrNote').textContent = `اسحب حتى علامة ${ml.toFixed(1)} مل (تعادل تقريباً ${tsp} ملعقة قياسية سعة 5 مل).`;
+    }
   }
 }
 
@@ -1393,7 +1556,7 @@ function renderProfiles() {
   box.innerHTML = list.map((p, idx) => `
     <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs">
       <button onclick="loadProfile(${idx})" class="font-bold text-slate-100 hover:text-teal-400">👤 ${escHtml(p.name)} (${p.weight} كجم)</button>
-      <button onclick="deleteProfile(${idx})" class="text-rose-400 hover:text-rose-300 mr-1 font-bold">×</button>
+      <button onclick="deleteProfile(${idx})" aria-label="حذف ملف ${escHtml(p.name)}" class="text-rose-400 hover:text-rose-300 mr-1 font-bold">×</button>
     </div>
   `).join('');
 }
@@ -1427,62 +1590,114 @@ function deleteProfile(idx) {
   renderProfiles();
 }
 
+function drawWrappedRtl(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
+  const words = String(text || '').split(/\s+/);
+  let line = '';
+  let lines = 0;
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? `${line} ${words[i]}` : words[i];
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines++;
+      if (lines >= maxLines) {
+        ctx.fillText(line + '…', x, y, maxWidth);
+        return y + lineHeight;
+      }
+      ctx.fillText(line, x, y, maxWidth);
+      y += lineHeight;
+      line = words[i];
+    } else {
+      line = test;
+    }
+  }
+  if (line) {
+    ctx.fillText(line, x, y, maxWidth);
+    return y + lineHeight;
+  }
+  return y;
+}
+
 function exportDoseCardPNG() {
+  if (!lastCalc) {
+    showToast('⚠️ يرجى اختيار دواء وحساب جرعة صالحة أولاً');
+    return;
+  }
+  const hasAlert = lastCalc.alertLevel && lastCalc.alertLevel !== 'ok' && lastCalc.alertPlain;
   const c = document.createElement('canvas');
-  c.width = 900; c.height = 600;
+  c.width = 900; c.height = hasAlert ? 680 : 610;
   const ctx = c.getContext('2d');
 
-  const g = ctx.createLinearGradient(0, 0, 900, 600);
+  const g = ctx.createLinearGradient(0, 0, 900, c.height);
   g.addColorStop(0, '#0f172a');
   g.addColorStop(1, '#115e59');
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 900, 600);
+  ctx.fillRect(0, 0, 900, c.height);
 
   ctx.strokeStyle = 'rgba(45, 212, 191, 0.45)';
   ctx.lineWidth = 4;
-  ctx.strokeRect(24, 24, 852, 552);
+  ctx.strokeRect(24, 24, 852, c.height - 48);
 
   ctx.direction = 'rtl';
   ctx.textAlign = 'right';
 
   ctx.fillStyle = '#2dd4bf';
   ctx.font = 'bold 34px Cairo, sans-serif';
-  ctx.fillText('بطاقة الجرعة الدوائية | PharmaVision 2.2', 840, 88);
+  ctx.fillText('بطاقة الجرعة الدوائية | PharmaVision 2.2', 840, 84, 780);
 
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '22px Cairo, sans-serif';
-  ctx.fillText(`المريض: ${lastCalc.patient}   |   الوزن: ${lastCalc.weight} كجم`, 840, 140);
+  ctx.fillText(`المريض: ${lastCalc.patient}   |   الوزن: ${lastCalc.weight}`, 840, 132, 780);
 
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
-  ctx.fillRect(60, 170, 780, 175);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.68)';
+  ctx.fillRect(60, 158, 780, lastCalc.practicalNote ? 210 : 185);
 
   ctx.fillStyle = '#38bdf8';
-  ctx.font = 'bold 26px Cairo, sans-serif';
-  ctx.fillText(`الدواء: ${lastCalc.medName}`, 815, 220);
+  ctx.font = 'bold 24px Cairo, sans-serif';
+  drawWrappedRtl(ctx, `الدواء: ${lastCalc.medName}`, 815, 200, 730, 32, 2);
 
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 42px Cairo, sans-serif';
-  ctx.fillText(`الجرعة: ${lastCalc.mlText}`, 815, 285);
+  ctx.font = 'bold 40px Cairo, sans-serif';
+  ctx.fillText(`الجرعة: ${lastCalc.mlText}`, 815, 272, 730);
+
+  let metaY = 316;
+  if (lastCalc.practicalNote) {
+    ctx.fillStyle = '#6ee7b7';
+    ctx.font = 'bold 20px Cairo, sans-serif';
+    ctx.fillText(lastCalc.practicalNote, 815, metaY, 730);
+    metaY += 32;
+  }
 
   ctx.fillStyle = '#fbbf24';
-  ctx.font = 'bold 22px Cairo, sans-serif';
-  ctx.fillText(`المادة الفعالة: ${lastCalc.mgText}   •   التكرار: ${lastCalc.freqText}`, 815, 326);
+  ctx.font = 'bold 21px Cairo, sans-serif';
+  ctx.fillText(`المادة الفعالة: ${lastCalc.mgText}   •   التكرار: ${lastCalc.freqText}`, 815, metaY, 730);
 
+  let nextY = lastCalc.practicalNote ? 412 : 390;
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = 'bold 24px Cairo, sans-serif';
-  ctx.fillText('مواعيد الجرعات خلال 24 ساعة:', 840, 395);
+  ctx.font = 'bold 23px Cairo, sans-serif';
+  ctx.fillText('مواعيد الجرعات خلال 24 ساعة:', 840, nextY, 780);
 
   ctx.fillStyle = '#2dd4bf';
-  ctx.font = 'bold 26px Cairo, sans-serif';
-  ctx.fillText(lastCalc.times.join('   ←   '), 840, 442);
+  ctx.font = 'bold 25px Cairo, sans-serif';
+  drawWrappedRtl(ctx, lastCalc.times.join('   ←   '), 840, nextY + 42, 780, 34, 2);
+
+  if (hasAlert) {
+    const ay = nextY + 86;
+    ctx.fillStyle = lastCalc.alertLevel === 'danger' ? 'rgba(244, 63, 94, 0.25)' : 'rgba(245, 158, 11, 0.22)';
+    ctx.fillRect(60, ay, 780, 68);
+    ctx.strokeStyle = lastCalc.alertLevel === 'danger' ? '#fb7185' : '#fbbf24';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(60, ay, 780, 68);
+    ctx.fillStyle = lastCalc.alertLevel === 'danger' ? '#fecdd3' : '#fef3c7';
+    ctx.font = 'bold 18px Cairo, sans-serif';
+    drawWrappedRtl(ctx, `${lastCalc.alertLevel === 'danger' ? '🚨 ' : '⚠️ '}${lastCalc.alertPlain}`, 818, ay + 29, 736, 26, 2);
+  }
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '18px Cairo, sans-serif';
-  ctx.fillText('تنبيه: بطاقة مساعدة وتوعوية لا تغني عن استشارة الطبيب أو الصيدلي.', 840, 505);
+  ctx.fillText('تنبيه: بطاقة مساعدة وتوعوية لا تغني عن استشارة الطبيب أو الصيدلي.', 840, c.height - 86, 780);
 
   ctx.fillStyle = '#2dd4bf';
-  ctx.font = 'bold 22px Cairo, sans-serif';
-  ctx.fillText('ابتكار وتطوير: أحمد المخلافي  |  ahmed-almekhlafi.github.io/pharmavision', 840, 548);
+  ctx.font = 'bold 21px Cairo, sans-serif';
+  ctx.fillText('ابتكار وتطوير: أحمد المخلافي  |  ahmed-almekhlafi.github.io/pharmavision', 840, c.height - 44, 780);
 
   const link = document.createElement('a');
   link.download = `PharmaVision-Dose-${Date.now()}.png`;
@@ -1540,22 +1755,24 @@ function findInteraction(a, b) {
 
 function renderRadar() {
   const svg = document.getElementById('radarSvg');
-  const cx = 160, cy = 160, r = 105;
+  const cx = 190, cy = 170, r = 112;
   let content = `
-    <circle cx="${cx}" cy="${cy}" r="125" fill="none" stroke="rgba(45,212,191,0.12)" stroke-width="1.5" stroke-dasharray="4 4"/>
-    <circle cx="${cx}" cy="${cy}" r="85" fill="none" stroke="rgba(45,212,191,0.18)" stroke-width="1.5"/>
-    <circle cx="${cx}" cy="${cy}" r="42" fill="none" stroke="rgba(45,212,191,0.22)" stroke-width="1.5"/>
-    <line x1="${cx}" y1="30" x2="${cx}" y2="290" stroke="rgba(148,163,184,0.12)"/>
-    <line x1="30" y1="${cy}" x2="290" y2="${cy}" stroke="rgba(148,163,184,0.12)"/>
+    <circle cx="${cx}" cy="${cy}" r="132" fill="none" stroke="rgba(45,212,191,0.14)" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle cx="${cx}" cy="${cy}" r="88" fill="none" stroke="rgba(45,212,191,0.2)" stroke-width="1.5"/>
+    <circle cx="${cx}" cy="${cy}" r="44" fill="none" stroke="rgba(45,212,191,0.24)" stroke-width="1.5"/>
+    <line x1="${cx}" y1="26" x2="${cx}" y2="314" stroke="rgba(148,163,184,0.14)"/>
+    <line x1="46" y1="${cy}" x2="334" y2="${cy}" stroke="rgba(148,163,184,0.14)"/>
   `;
 
   const validSelected = selectedDrugs.filter(id => DRUGS_DB.some(d => d.id === id));
   const nodes = validSelected.map((id, idx) => {
     const angle = (idx / Math.max(1, validSelected.length)) * Math.PI * 2 - Math.PI / 2;
     const drug = DRUGS_DB.find(d => d.id === id);
+    const shortLabel = drug.name.replace(/\s*\(.*?\)/g, '').trim();
     return {
       id,
       name: drug.name,
+      shortLabel,
       x: cx + r * Math.cos(angle),
       y: cy + r * Math.sin(angle)
     };
@@ -1574,10 +1791,12 @@ function renderRadar() {
   }
 
   nodes.forEach(n => {
+    const pillW = Math.max(78, Math.min(136, n.shortLabel.length * 7.2 + 24));
+    const pillH = 30;
     content += `
       <g>
-        <circle cx="${n.x}" cy="${n.y}" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="2.5"/>
-        <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700" font-family="Cairo">${escHtml(n.name.split(' ')[0])}</text>
+        <rect x="${(n.x - pillW / 2).toFixed(1)}" y="${(n.y - pillH / 2).toFixed(1)}" width="${pillW.toFixed(1)}" height="${pillH}" rx="15" fill="#0f172a" stroke="#2dd4bf" stroke-width="2.2"/>
+        <text x="${n.x.toFixed(1)}" y="${(n.y + 4).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="700" font-family="Cairo, system-ui, sans-serif">${escHtml(n.shortLabel)}</text>
       </g>`;
   });
 
@@ -1618,7 +1837,12 @@ const ADME_STEPS = [
   { title: '4. الإطراح / الإخراج (Excretion)', text: 'تتخلص الكليتان (عبر البول) أو الصفراء من بقايا الدواء خارج الجسم. ضعف وظائف الكلى قد يسبب تراكم الدواء وسميته إذا لم تُعدّل الجرعة.' }
 ];
 
-function selectAdme(idx) {
+let admeTimer = null;
+function selectAdme(idx, fromTour = false) {
+  if (!fromTour && admeTimer) {
+    clearInterval(admeTimer);
+    admeTimer = null;
+  }
   document.querySelectorAll('.adme-card').forEach((el, i) => {
     el.classList.toggle('border-teal-400', i === idx);
     el.classList.toggle('bg-teal-500/15', i === idx);
@@ -1629,15 +1853,14 @@ function selectAdme(idx) {
   document.getElementById('admeDetail').innerHTML = `<strong class="text-teal-400 block mb-1">${s.title}</strong>${s.text}`;
 }
 
-let admeTimer = null;
 function playAdmeTour() {
-  clearInterval(admeTimer);
+  if (admeTimer) clearInterval(admeTimer);
   let i = 0;
-  selectAdme(0);
+  selectAdme(0, true);
   admeTimer = setInterval(() => {
     i++;
-    if (i >= ADME_STEPS.length) { clearInterval(admeTimer); return; }
-    selectAdme(i);
+    if (i >= ADME_STEPS.length) { clearInterval(admeTimer); admeTimer = null; return; }
+    selectAdme(i, true);
   }, 1900);
 }
 
@@ -1658,35 +1881,41 @@ function drawCurve(mode) {
   const W = canvas.width, H = canvas.height;
   ctx.clearRect(0, 0, W, H);
 
-  const yToxic = 75;
-  const yEff = 205;
+  // Scale: y = 270 - conc * 2.25 | MTC at conc=65 -> y=123.75 | MEC at conc=16 -> y=234
+  const yOf = (c) => Math.max(20, Math.min(H - 22, 270 - c * 2.25));
+  const yToxic = yOf(65);
+  const yEff = yOf(16);
+
   ctx.fillStyle = 'rgba(244, 63, 94, 0.14)';
-  ctx.fillRect(40, 15, W - 60, yToxic - 15);
+  ctx.fillRect(30, 15, W - 50, yToxic - 15);
   ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
-  ctx.fillRect(40, yToxic, W - 60, yEff - yToxic);
+  ctx.fillRect(30, yToxic, W - 50, yEff - yToxic);
 
   ctx.setLineDash([7, 6]);
   ctx.strokeStyle = '#fb7185';
-  ctx.beginPath(); ctx.moveTo(40, yToxic); ctx.lineTo(W - 20, yToxic); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(30, yToxic); ctx.lineTo(W - 20, yToxic); ctx.stroke();
   ctx.strokeStyle = '#34d399';
-  ctx.beginPath(); ctx.moveTo(40, yEff); ctx.lineTo(W - 20, yEff); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(30, yEff); ctx.lineTo(W - 20, yEff); ctx.stroke();
   ctx.setLineDash([]);
 
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
   ctx.font = 'bold 14px Cairo, sans-serif';
-  ctx.fillStyle = '#fb7185'; ctx.fillText('حد السمية (MTC)', 50, yToxic - 8);
-  ctx.fillStyle = '#34d399'; ctx.fillText('النطاق العلاجي الآمن والفعّال', 50, (yToxic + yEff) / 2);
-  ctx.fillStyle = '#94a3b8'; ctx.fillText('الحد الأدنى الفعّال (MEC)', 50, yEff + 22);
+  ctx.fillStyle = '#fb7185'; ctx.fillText('حد السمية (MTC)', W - 30, yToxic - 9);
+  ctx.fillStyle = '#34d399'; ctx.fillText('النطاق العلاجي الآمن والفعّال', W - 30, (yToxic + yEff) / 2 + 5);
+  ctx.fillStyle = '#94a3b8'; ctx.fillText('الحد الأدنى الفعّال (MEC)', W - 30, yEff + 22);
 
+  // Loading-equivalent steady state so optimal remains strictly inside therapeutic window
   const points = [];
-  let conc = 0;
-  const doseSteps = mode === 'optimal' ? [0, 24, 48, 72] : mode === 'double' ? [0, 24, 48, 72] : [0, 24, 72];
+  let conc = 17;
+  const doseSteps = mode === 'missed' ? [0, 24, 72] : [0, 24, 48, 72];
   for (let t = 0; t <= 96; t++) {
     if (doseSteps.includes(t)) {
-      conc += (mode === 'double' && t === 48) ? 72 : 36;
+      conc += (mode === 'double' && t === 48) ? 68 : 34;
     }
-    conc *= 0.945;
-    const x = 40 + (t / 96) * (W - 70);
-    const y = Math.max(22, Math.min(H - 25, (H - 35) - conc * 2.45));
+    if (t > 0) conc *= 0.965;
+    const x = 30 + (t / 96) * (W - 60);
+    const y = yOf(conc);
     points.push({ x, y });
   }
 
@@ -1710,34 +1939,54 @@ function drawCurve(mode) {
 }
 
 // ==================== TAB 4: PHARMACY EQUATIONS LAB ====================
+function readLabVal(id, minVal) {
+  const raw = document.getElementById(id).value.trim();
+  if (raw === '') return null;
+  const num = parseFloat(raw);
+  if (!Number.isFinite(num) || num < minVal) return null;
+  return num;
+}
+
 function calcLab() {
-  const cKg = Math.max(1, parseFloat(document.getElementById('clarkKg').value) || 20);
-  const cAdult = Math.max(1, parseFloat(document.getElementById('clarkAdult').value) || 500);
-  const lbs = cKg * 2.20462;
-  const cDose = (lbs / 150) * cAdult;
-  document.getElementById('clarkRes').innerHTML = `
-    <div>الوزن بالباوند: <strong>${lbs.toFixed(1)} lb</strong></div>
-    <div>المعادلة: (${lbs.toFixed(1)} ÷ 150) × ${cAdult}</div>
-    <div class="text-sm font-black text-teal-400 pt-1">النتيجة: ${cDose.toFixed(1)} ملجم</div>`;
+  const cKg = readLabVal('clarkKg', 0.5);
+  const cAdult = readLabVal('clarkAdult', 0.1);
+  if (cKg === null || cAdult === null) {
+    document.getElementById('clarkRes').innerHTML = '<div class="text-rose-400 font-bold">⚠️ أدخل قيماً موجبة صحيحة للوزن (≥ 0.5 كجم) والجرعة.</div>';
+  } else {
+    const lbs = cKg * 2.20462;
+    const cDose = (lbs / 150) * cAdult;
+    document.getElementById('clarkRes').innerHTML = `
+      <div>الوزن بالباوند: <strong>${lbs.toFixed(1)} lb</strong></div>
+      <div>المعادلة: (${lbs.toFixed(1)} ÷ 150) × ${cAdult}</div>
+      <div class="text-sm font-black text-teal-400 pt-1">النتيجة: ${cDose.toFixed(1)} ملجم</div>`;
+  }
 
-  const cm = Math.max(30, parseFloat(document.getElementById('bsaCm').value) || 110);
-  const kg = Math.max(2, parseFloat(document.getElementById('bsaKg').value) || 20);
-  const bAdult = Math.max(1, parseFloat(document.getElementById('bsaAdult').value) || 500);
-  const bsa = Math.sqrt((cm * kg) / 3600);
-  const bDose = (bsa / 1.73) * bAdult;
-  document.getElementById('bsaRes').innerHTML = `
-    <div>مساحة السطح (BSA): <strong>${bsa.toFixed(2)} m²</strong></div>
-    <div>النسبة للبالغ: (${bsa.toFixed(2)} ÷ 1.73) × ${bAdult}</div>
-    <div class="text-sm font-black text-sky-400 pt-1">النتيجة: ${bDose.toFixed(1)} ملجم</div>`;
+  const cm = readLabVal('bsaCm', 20);
+  const kg = readLabVal('bsaKg', 0.5);
+  const bAdult = readLabVal('bsaAdult', 0.1);
+  if (cm === null || kg === null || bAdult === null) {
+    document.getElementById('bsaRes').innerHTML = '<div class="text-rose-400 font-bold">⚠️ أدخل قيماً موجبة صحيحة للطول (≥ 20 سم) والوزن والجرعة.</div>';
+  } else {
+    const bsa = Math.sqrt((cm * kg) / 3600);
+    const bDose = (bsa / 1.73) * bAdult;
+    document.getElementById('bsaRes').innerHTML = `
+      <div>مساحة السطح (BSA): <strong>${bsa.toFixed(2)} m²</strong></div>
+      <div>النسبة للبالغ: (${bsa.toFixed(2)} ÷ 1.73) × ${bAdult}</div>
+      <div class="text-sm font-black text-sky-400 pt-1">النتيجة: ${bDose.toFixed(1)} ملجم</div>`;
+  }
 
-  const vol = Math.max(10, parseFloat(document.getElementById('ivVol').value) || 500);
-  const hrs = Math.max(0.5, parseFloat(document.getElementById('ivHrs').value) || 4);
-  const fac = parseFloat(document.getElementById('ivFactor').value) || 20;
-  const mlHr = vol / hrs;
-  const gttMin = (vol * fac) / (hrs * 60);
-  document.getElementById('ivRes').innerHTML = `
-    <div>معدل الضخ: <strong>${mlHr.toFixed(1)} مل / ساعة</strong></div>
-    <div class="text-sm font-black text-amber-400 pt-1">التقطير: ${Math.round(gttMin)} نقطة / دقيقة</div>`;
+  const vol = readLabVal('ivVol', 1);
+  const hrs = readLabVal('ivHrs', 0.1);
+  const fac = readLabVal('ivFactor', 1);
+  if (vol === null || hrs === null || fac === null) {
+    document.getElementById('ivRes').innerHTML = '<div class="text-rose-400 font-bold">⚠️ أدخل قيماً موجبة صحيحة للحجم (مل) والمدة (ساعات).</div>';
+  } else {
+    const mlHr = vol / hrs;
+    const gttMin = (vol * fac) / (hrs * 60);
+    document.getElementById('ivRes').innerHTML = `
+      <div>معدل الضخ: <strong>${mlHr.toFixed(1)} مل / ساعة</strong></div>
+      <div class="text-sm font-black text-amber-400 pt-1">التقطير: ${Math.round(gttMin)} نقطة / دقيقة</div>`;
+  }
 }
 
 // ==================== TAB 5: COMMON ERRORS CARDS ====================
@@ -1771,7 +2020,25 @@ function renderErrorCards() {
 function copyErrorCard(i) {
   const e = ERRORS_DATA[i];
   const msg = `⚠️ خطأ دوائي شائع: ${e.title}\n${e.text}\n\n— من تطبيق المساعد الدوائي البصري (PharmaVision) | تطوير: أحمد المخلافي`;
-  navigator.clipboard.writeText(msg).then(() => showToast('تم نسخ البطاقة للمشاركة ✅'));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg)
+      .then(() => showToast('تم نسخ البطاقة للمشاركة ✅'))
+      .catch(() => showToast('⚠️ تعذّر النسخ التلقائي — يرجى التحقق من أذونات المتصفح'));
+  } else {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = msg;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('تم نسخ البطاقة للمشاركة ✅');
+    } catch (err) {
+      showToast('⚠️ المتصفح لا يدعم النسخ التلقائي');
+    }
+  }
 }
 
 function saveErrorCardPNG(i) {
@@ -1786,24 +2053,16 @@ function saveErrorCardPNG(i) {
 
   ctx.direction = 'rtl'; ctx.textAlign = 'right';
   ctx.fillStyle = '#fb7185'; ctx.font = 'bold 28px Cairo, sans-serif';
-  ctx.fillText('⚠️ معلومة دوائية تهم أسرتك', 740, 88);
+  ctx.fillText('⚠️ معلومة دوائية تهم أسرتك', 740, 84, 680);
 
-  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 32px Cairo, sans-serif';
-  ctx.fillText(e.title, 740, 155);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Cairo, sans-serif';
+  const bodyStartY = drawWrappedRtl(ctx, e.title, 740, 146, 680, 40, 2);
 
-  ctx.fillStyle = '#cbd5e1'; ctx.font = '24px Cairo, sans-serif';
-  const words = e.text.split(' ');
-  let line = '', y = 225;
-  words.forEach(w => {
-    const test = line + w + ' ';
-    if (ctx.measureText(test).width > 660) {
-      ctx.fillText(line, 740, y); line = w + ' '; y += 42;
-    } else line = test;
-  });
-  ctx.fillText(line, 740, y);
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '23px Cairo, sans-serif';
+  drawWrappedRtl(ctx, e.text, 740, bodyStartY + 26, 680, 38, 4);
 
   ctx.fillStyle = '#2dd4bf'; ctx.font = 'bold 20px Cairo, sans-serif';
-  ctx.fillText('PharmaVision 2.2  •  ابتكار وتطوير: أحمد المخلافي', 740, 445);
+  ctx.fillText('PharmaVision 2.2  •  ابتكار وتطوير: أحمد المخلافي', 740, 445, 680);
 
   const link = document.createElement('a');
   link.download = `PharmaVision-Tip-${i + 1}.png`;
@@ -1855,6 +2114,8 @@ function closeFeedbackModal() {
 }
 
 async function sendFeedback() {
+  const gotcha = document.getElementById('fbGotcha')?.value || '';
+  if (gotcha) { closeFeedbackModal(); return; }
   const type = document.getElementById('fbType').value;
   const text = document.getElementById('fbText').value.trim();
   if (!text) {
@@ -1940,9 +2201,9 @@ function ensurePvStudentBanner() {
   banner.innerHTML = `
     <div class="flex items-center justify-between gap-2 mb-2">
       <span class="text-xs font-extrabold text-sky-400">🎓 وضع الطالب والمصطلحات العلمية مفعّل</span>
-      <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">Academic Mode</span>
+      <span class="pv-acad-badge text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 whitespace-nowrap shrink-0">Academic Mode</span>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] opacity-90 leading-relaxed">
+    <div dir="ltr" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] opacity-90 leading-relaxed text-left">
       <div>• <b>Clark's Rule:</b> (Weight<sub>lb</sub> ÷ 150) × Adult Dose</div>
       <div>• <b>Young's Rule:</b> [Age ÷ (Age + 12)] × Adult Dose</div>
       <div>• <b>BSA (Mosteller):</b> √[(H<sub>cm</sub> × W<sub>kg</sub>) ÷ 3600]</div>
@@ -1979,49 +2240,11 @@ window.pvFormatDose = function(ml) {
   };
 };
 
-function pvApplyRoundingBadges() {
-  document.querySelectorAll('.pv-round-note').forEach(el => el.remove());
-  if (pvSettings.rounding !== 'practical') return;
-
-  const candidates = document.querySelectorAll('main [id*="Res"], main [id*="res"], main [id*="Dose"], main [id*="dose"], main [id*="Result"], main [id*="result"]');
-  candidates.forEach(el => {
-    const tag = el.tagName;
-    if (['SECTION', 'FORM', 'INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'LABEL', 'OPTION'].includes(tag)) return;
-    if (el.id === 'ivRes' || el.id === 'pvStudentBanner') return;
-    if (el.offsetParent === null) return;
-    if (el.querySelector('[id*="Res"], [id*="res"], [id*="Result"], [id*="result"]')) return;
-
-    const cleanText = (el.textContent || '')
-      .replace(/\/\s*\d+(?:\.\d+)?\s*(?:ملل?|ml)(?![\u0600-\u06FFa-zA-Z])/gi, '')
-      .replace(/لكل\s*\d+(?:\.\d+)?\s*(?:ملل?|ml)(?![\u0600-\u06FFa-zA-Z])/gi, '');
-
-    if (cleanText.length > 500) return;
-    const match = cleanText.match(/(\d+(?:\.\d+)?)\s*(?:ملل?|ml)(?![\u0600-\u06FFa-zA-Z])/i);
-    if (!match) return;
-
-    const num = parseFloat(match[1]);
-    if (isNaN(num) || num <= 0) return;
-
-    const note = document.createElement('div');
-    if (num < 2) {
-      note.className = 'pv-round-note pv-round-safe';
-      note.textContent = `🛡️ أمان (< 2 مل): بدون تقريب (${num} مل)`;
-    } else {
-      const rounded = Math.round(num * 2) / 2;
-      note.className = 'pv-round-note pv-round-ok';
-      note.textContent = rounded !== num
-        ? `💉 عملياً: ≈ ${rounded} مل (الدقيق: ${num})`
-        : `💉 سحب عملي: ${num} مل`;
-    }
-    el.appendChild(note);
-  });
-}
-
 function setPvRounding(mode) {
   pvSettings.rounding = mode;
   savePvSettings();
   syncPvSettingsUI();
-  pvApplyRoundingBadges();
+  calculateDose();
   pvToast(mode === 'practical' ? 'تم تفعيل التقريب العملي (مع أمان تحت 2 مل)' : 'تم اختيار الوضع الدقيق (0.1 مل)');
 }
 
@@ -2048,17 +2271,16 @@ function resetPvSettings() {
   setPvTheme(PV_DEFAULTS.theme);
   setPvFontSize(PV_DEFAULTS.fontSize);
   document.body.classList.remove('student-mode');
-  pvApplyRoundingBadges();
+  calculateDose();
   syncPvSettingsUI();
   pvToast('تمت إعادة ضبط جميع الإعدادات');
 }
 
 function clearPvSavedData() {
-  if (!confirm('هل تريد مسح جميع البيانات المحفوظة (مثل ملفات العائلة والسجل)؟')) return;
+  if (!confirm('هل تريد مسح بيانات PharmaVision المحفوظة (ملفات العائلة والأدوية المخصّصة)؟')) return;
   try {
-    const keepSettings = localStorage.getItem(PV_SETTINGS_KEY);
-    localStorage.clear();
-    if (keepSettings) localStorage.setItem(PV_SETTINGS_KEY, keepSettings);
+    localStorage.removeItem('pv_profiles');
+    localStorage.removeItem(CUSTOM_MEDS_KEY);
     pvToast('تم مسح البيانات المحفوظة بنجاح');
     setTimeout(() => location.reload(), 600);
   } catch (e) {
@@ -2108,10 +2330,7 @@ function syncPvSettingsUI() {
   renderErrorCards();
   syncPvSettingsUI();
 
-  requestAnimationFrame(() => {
-    document.body.classList.add('pv-ready');
-  });
-})();
+  })();
 </script>
 </body>
 </html>
