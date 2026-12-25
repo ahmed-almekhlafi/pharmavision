@@ -7,6 +7,27 @@
   <title>المساعد الدوائي البصري | PharmaVision 2.2</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <!-- تطبيق المظهر وحجم الخط فوراً قبل أول رسمة لمنع الوميض والاهتزاز -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('pharmavision_settings_v1');
+        if (!raw) return;
+        var s = JSON.parse(raw);
+        if (s.theme === 'light') {
+          document.documentElement.classList.remove('dark');
+          var tm = document.querySelector('meta[name="theme-color"]');
+          if (tm) tm.setAttribute('content', '#f1f5f9');
+        }
+        var fMap = { normal: '100%', medium: '110%', large: '122%' };
+        if (s.fontSize && fMap[s.fontSize]) {
+          document.documentElement.style.fontSize = fMap[s.fontSize];
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -15,9 +36,13 @@
     }
   </script>
   <script data-goatcounter="https://pharmavision.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+  <!-- تحميل الخط بشكل غير حاجب للعرض لتسريع الفتح -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     if (window.tailwind) {
@@ -37,7 +62,20 @@
 
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Cairo', system-ui, sans-serif; overflow-x: hidden; }
+    html { scrollbar-gutter: stable; background-color: #020617; }
+    html:not(.dark) { background-color: #f1f5f9; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      opacity: 0;
+    }
+    body.pv-ready {
+      opacity: 1;
+      transition: opacity 0.14s ease-out, background-color 0.25s ease, color 0.25s ease;
+    }
+    #profilesList { min-height: 28px; }
+    #medCatTabs { min-height: 34px; }
+
     .glass {
       background: rgba(30, 41, 59, 0.72);
       backdrop-filter: blur(12px);
@@ -250,8 +288,10 @@
       #resFreq { font-size: 0.8rem !important; }
     }
   </style>
+  <noscript><style>body { opacity: 1 !important; }</style></noscript>
 </head>
-<body class="bg-slate-950 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 pb-24">
+<body class="bg-slate-950 text-slate-100 dark:bg-slate-950 dark:text-slate-100 min-h-screen pb-24">
+  <script>setTimeout(function () { document.body.classList.add('pv-ready'); }, 350);</script>
 
   <!-- Header -->
   <header class="sticky top-0 z-40 glass border-b border-slate-800/70">
@@ -473,7 +513,7 @@
       <div class="glass rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-extrabold text-teal-400">📡 رادار التداخلات الدوائية التفاعلي</h2>
+            <h2 class="text-base font-extrabold text-teal-400">📡 رادار التداخلات الدوائية التفاعلي <span id="radarCountBadge" class="text-[11px] font-bold text-slate-400"></span></h2>
             <p class="text-xs text-slate-400">اختر دوائين أو أكثر لكشف التداخلات فوراً عبر الرادار</p>
           </div>
           <button onclick="clearRadar()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700">مسح الكل</button>
@@ -482,6 +522,8 @@
         <div class="flex flex-wrap gap-2">
           <span class="text-xs font-bold text-slate-400 self-center">تجارب سريعة:</span>
           <button onclick="loadRadarPreset(['warfarin','ibuprofen','aspirin'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 حالة نزيف خطيرة</button>
+          <button onclick="loadRadarPreset(['acei','ibuprofen'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 الضغط والمسكن</button>
+          <button onclick="loadRadarPreset(['levothyroxine','calcium'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 الغدة والكالسيوم</button>
           <button onclick="loadRadarPreset(['cipro','calcium'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 إبطال المضاد</button>
           <button onclick="loadRadarPreset(['clopidogrel','omeprazole'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 القلب والمعدة</button>
           <button onclick="loadRadarPreset(['paracetamol','amoxicillin'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">🟢 مثال آمن</button>
@@ -502,7 +544,7 @@
 
         <div class="glass rounded-2xl p-4 sm:p-5 space-y-3">
           <h3 class="text-sm font-extrabold">تقرير التداخلات المكتشفة</h3>
-          <div id="interactionResults" class="space-y-3 max-h-[340px] overflow-y-auto pr-1"></div>
+          <div id="interactionResults" class="space-y-3 max-h-[380px] overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
@@ -828,17 +870,53 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-extrabold text-xs shadow-xl"></div>
 
 <script src="./drugs.js"></script>
+<script src="./interactions.js"></script>
 
 <script>
+// ==================== SETTINGS (EARLY LOAD) ====================
+const PV_SETTINGS_KEY = 'pharmavision_settings_v1';
+const PV_DEFAULTS = {
+  theme: 'dark',
+  fontSize: 'normal',
+  studentMode: false,
+  rounding: 'exact'
+};
+
+function loadPvSettings() {
+  try {
+    const raw = localStorage.getItem(PV_SETTINGS_KEY);
+    return raw ? { ...PV_DEFAULTS, ...JSON.parse(raw) } : { ...PV_DEFAULTS };
+  } catch (e) {
+    return { ...PV_DEFAULTS };
+  }
+}
+
+let pvSettings = loadPvSettings();
+
+function savePvSettings() {
+  try { localStorage.setItem(PV_SETTINGS_KEY, JSON.stringify(pvSettings)); } catch (e) {}
+}
+
 // ==================== THEME & NAVIGATION ====================
-function toggleTheme() {
+function applyThemeClasses(isDark) {
   const html = document.documentElement;
-  const isDark = html.classList.toggle('dark');
+  html.classList.toggle('dark', isDark);
   document.body.classList.toggle('bg-slate-950', isDark);
   document.body.classList.toggle('text-slate-100', isDark);
   document.body.classList.toggle('bg-slate-100', !isDark);
   document.body.classList.toggle('text-slate-900', !isDark);
-  document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+  const icon = document.getElementById('themeIcon');
+  if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+  const tm = document.querySelector('meta[name="theme-color"]');
+  if (tm) tm.setAttribute('content', isDark ? '#0f172a' : '#f1f5f9');
+}
+
+function toggleTheme() {
+  const isDark = !document.documentElement.classList.contains('dark');
+  applyThemeClasses(isDark);
+  pvSettings.theme = isDark ? 'dark' : 'light';
+  savePvSettings();
+  syncPvSettingsUI();
 }
 
 function switchTab(id) {
@@ -1212,6 +1290,7 @@ function calculateDose() {
 
   updateVisualTool(singleMl, dropsCount, med);
   renderClinicalCard(med);
+  pvApplyRoundingBadges();
 
   lastCalc = {
     patient: document.getElementById('patientName').value.trim() || 'المريض',
@@ -1225,10 +1304,6 @@ function calculateDose() {
     times: renderTimeline(med.intervalH, med.maxDailyDoses)
   };
 }
-
-renderMedCategories();
-filterMedsList('para120', true);
-setTimeout(() => calculateDose(), 0);
 
 function updateVisualTool(ml, drops, med) {
   if (!med.color) med.color = ({ fever: '#14b8a6', antibiotic: '#f59e0b', allergy: '#a855f7', gi: '#38bdf8', vitamins: '#22c55e' }[med.cat] || '#14b8a6');
@@ -1317,7 +1392,7 @@ function renderProfiles() {
   }
   box.innerHTML = list.map((p, idx) => `
     <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs">
-      <button onclick="loadProfile(${idx})" class="font-bold text-slate-100 hover:text-teal-400">👤 ${p.name} (${p.weight} كجم)</button>
+      <button onclick="loadProfile(${idx})" class="font-bold text-slate-100 hover:text-teal-400">👤 ${escHtml(p.name)} (${p.weight} كجم)</button>
       <button onclick="deleteProfile(${idx})" class="text-rose-400 hover:text-rose-300 mr-1 font-bold">×</button>
     </div>
   `).join('');
@@ -1416,40 +1491,26 @@ function exportDoseCardPNG() {
   showToast('تم حفظ بطاقة الجرعة كصورة بتوقيعك 📸');
 }
 
-// ==================== TAB 2: INTERACTION RADAR ====================
-const DRUGS_DB = [
+// ==================== TAB 2: INTERACTION RADAR (من interactions.js) ====================
+const DRUGS_DB = (typeof RADAR_DRUGS_DB !== 'undefined') ? RADAR_DRUGS_DB : [
   { id: 'warfarin', name: 'وارفارين (مسيل)' },
-  { id: 'aspirin', name: 'أسبرين' },
-  { id: 'ibuprofen', name: 'إيبوبروفين' },
-  { id: 'paracetamol', name: 'باراسيتامول' },
-  { id: 'amoxicillin', name: 'أموكسيسيلين' },
-  { id: 'cipro', name: 'سيبروفلوكساسين' },
-  { id: 'calcium', name: 'كالسيوم / حديد' },
-  { id: 'clopidogrel', name: 'كلوبيدوجريل' },
-  { id: 'omeprazole', name: 'أوميبرازول' },
-  { id: 'simvastatin', name: 'سيمفاستاتين' },
-  { id: 'azithro', name: 'أزيثروميسين' },
-  { id: 'metformin', name: 'ميتفورمين' }
+  { id: 'ibuprofen', name: 'إيبوبروفين' }
 ];
 
-const INTERACTIONS = [
-  { pair: ['warfarin', 'ibuprofen'], level: 'high', title: 'خطر نزيف شديد', desc: 'الجمع بين مسيل الدم وارفارين ومضادات الالتهاب مثل الإيبوبروفين يرفع خطر نزيف المعدة بشكل خطير. استشر الطبيب فوراً لبديل آمن.' },
-  { pair: ['warfarin', 'aspirin'], level: 'high', title: 'تضاعف سيولة الدم والنزيف', desc: 'كلاهما يمنع التجلط بآليتين مختلفتين مما يزيد احتمالية النزيف الداخلي إلا تحت إشراف طبي دقيق.' },
-  { pair: ['aspirin', 'ibuprofen'], level: 'mod', title: 'تآكل المعدة وإضعاف الأسبرين', desc: 'الإيبوبروفين قد يقلل من التأثير الوقائي لأسبرين القلب ويزيد تهيج وقرحة المعدة.' },
-  { pair: ['cipro', 'calcium'], level: 'mod', title: 'إبطال امتصاص المضاد الحيوي', desc: 'الكالسيوم أو الحديد يرتبطان بالسيبروفلوكساسين في المعدة ويمنعان امتصاصه. يجب المباعدة بساعتين إلى 4 ساعات.' },
-  { pair: ['clopidogrel', 'omeprazole'], level: 'mod', title: 'إضعاف مفعول مسيل القلب', desc: 'أوميبرازول يثبط إنزيم CYP2C19 اللازم لتنشيط كلوبيدوجريل؛ غالباً ما يفضّل الأطباء بديلاً مثل بانتوبرازول.' },
-  { pair: ['warfarin', 'azithro'], level: 'mod', title: 'ارتفاع مؤشر السيولة INR', desc: 'أزيثروميسين قد يزيد مفعول الوارفارين؛ يلزم مراقبة فحص السيولة INR.' },
-  { pair: ['simvastatin', 'azithro'], level: 'mod', title: 'زيادة خطر آلام العضلات', desc: 'قد يرفع مستوى دواء الكوليسترول قليلاً؛ راقب أي ألم عضلي غير معتاد.' },
-  { pair: ['warfarin', 'paracetamol'], level: 'mod', title: 'مراقبة عند الجرعات العالية', desc: 'الجرعات العالية والمتكررة من الباراسيتامول لعدة أيام قد ترفع سيولة الدم مع الوارفارين.' }
+const INTERACTIONS = (typeof DRUG_INTERACTIONS !== 'undefined') ? DRUG_INTERACTIONS : [
+  { pair: ['warfarin', 'ibuprofen'], level: 'high', title: 'خطر نزيف شديد', desc: 'الجمع بين مسيل الدم وارفارين والإيبوبروفين يرفع خطر نزيف المعدة بشكل خطير.' }
 ];
 
 let selectedDrugs = ['warfarin', 'ibuprofen'];
 
 function renderDrugChips() {
+  const badge = document.getElementById('radarCountBadge');
+  if (badge) badge.textContent = `(${DRUGS_DB.length} دواء • ${INTERACTIONS.length} تداخل)`;
+
   const box = document.getElementById('drugChips');
   box.innerHTML = DRUGS_DB.map(d => {
     const active = selectedDrugs.includes(d.id);
-    return `<button onclick="toggleDrug('${d.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-md shadow-teal-500/20' : 'bg-slate-900/60 text-slate-300 border-slate-700/70 hover:border-teal-400/50'}">${active ? '✓ ' : '+ '}${d.name}</button>`;
+    return `<button onclick="toggleDrug('${d.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-md shadow-teal-500/20' : 'bg-slate-900/60 text-slate-300 border-slate-700/70 hover:border-teal-400/50'}">${active ? '✓ ' : '+ '}${escHtml(d.name)}</button>`;
   }).join('');
 }
 
@@ -1462,7 +1523,7 @@ function toggleDrug(id) {
 }
 
 function loadRadarPreset(arr) {
-  selectedDrugs = [...arr];
+  selectedDrugs = arr.filter(id => DRUGS_DB.some(d => d.id === id));
   renderDrugChips();
   renderRadar();
 }
@@ -1488,11 +1549,13 @@ function renderRadar() {
     <line x1="30" y1="${cy}" x2="290" y2="${cy}" stroke="rgba(148,163,184,0.12)"/>
   `;
 
-  const nodes = selectedDrugs.map((id, idx) => {
-    const angle = (idx / Math.max(1, selectedDrugs.length)) * Math.PI * 2 - Math.PI / 2;
+  const validSelected = selectedDrugs.filter(id => DRUGS_DB.some(d => d.id === id));
+  const nodes = validSelected.map((id, idx) => {
+    const angle = (idx / Math.max(1, validSelected.length)) * Math.PI * 2 - Math.PI / 2;
+    const drug = DRUGS_DB.find(d => d.id === id);
     return {
       id,
-      name: DRUGS_DB.find(d => d.id === id).name,
+      name: drug.name,
       x: cx + r * Math.cos(angle),
       y: cy + r * Math.sin(angle)
     };
@@ -1514,7 +1577,7 @@ function renderRadar() {
     content += `
       <g>
         <circle cx="${n.x}" cy="${n.y}" r="22" fill="#0f172a" stroke="#2dd4bf" stroke-width="2.5"/>
-        <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700" font-family="Cairo">${n.name.split(' ')[0]}</text>
+        <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700" font-family="Cairo">${escHtml(n.name.split(' ')[0])}</text>
       </g>`;
   });
 
@@ -1530,12 +1593,18 @@ function renderRadar() {
     resBox.innerHTML = `<div class="rounded-xl p-4 bg-emerald-500/15 border border-emerald-500/35 text-xs text-emerald-300 leading-relaxed">✅ <strong>لا يوجد تداخل دوائي مباشر معروف</strong> بين الأدوية المختارة في قاعدة البيانات المرجعية.</div>`;
   } else {
     resBox.innerHTML = foundList.map(item => `
-      <div class="rounded-xl p-3.5 border ${item.level === 'high' ? 'bg-rose-500/15 border-rose-500/40' : 'bg-amber-500/15 border-amber-500/40'} space-y-1">
-        <div class="flex items-center justify-between text-xs font-extrabold">
-          <span>${item.level === 'high' ? '🔴' : '🟠'} ${item.title}</span>
-          <span class="text-[10px] opacity-85">${item.a} + ${item.b}</span>
+      <div class="rounded-xl p-3.5 border ${item.level === 'high' ? 'bg-rose-500/15 border-rose-500/40' : 'bg-amber-500/15 border-amber-500/40'} space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-1 text-xs font-extrabold">
+          <span>${item.level === 'high' ? '🔴' : '🟠'} ${escHtml(item.title)}</span>
+          <span class="text-[10px] opacity-85">${escHtml(item.a)} + ${escHtml(item.b)}</span>
         </div>
-        <p class="text-xs text-slate-200 leading-relaxed">${item.desc}</p>
+        <p class="text-xs text-slate-200 leading-relaxed">${escHtml(item.desc)}</p>
+        ${item.advice ? `
+          <div class="rounded-lg px-2.5 py-2 bg-slate-900/50 border border-slate-700/40 text-[11px] leading-relaxed">
+            <strong class="text-teal-400">💡 النصيحة الآمنة:</strong> ${escHtml(item.advice)}
+          </div>
+        ` : ''}
+        ${item.ref ? `<div class="text-[10px] font-bold text-slate-400">📚 المرجع: ${escHtml(item.ref)}</div>` : ''}
       </div>
     `).join('');
   }
@@ -1743,15 +1812,6 @@ function saveErrorCardPNG(i) {
   showToast('تم حفظ البطاقة التوعوية كصورة 📸');
 }
 
-// ==================== INIT ====================
-renderProfiles();
-calculateDose();
-renderDrugChips();
-renderRadar();
-selectAdme(0);
-calcLab();
-renderErrorCards();
-
 // ==================== PWA INSTALL & FEEDBACK ====================
 let deferredInstallPrompt = null;
 
@@ -1839,32 +1899,7 @@ async function sendFeedback() {
   }
 }
 
-// ===== PharmaVision Settings Module (v2.1) =====
-const PV_SETTINGS_KEY = 'pharmavision_settings_v1';
-const PV_DEFAULTS = {
-  theme: 'dark',
-  fontSize: 'normal',
-  studentMode: false,
-  rounding: 'exact'
-};
-
-let pvSettings = loadPvSettings();
-
-function loadPvSettings() {
-  try {
-    const raw = localStorage.getItem(PV_SETTINGS_KEY);
-    return raw ? { ...PV_DEFAULTS, ...JSON.parse(raw) } : { ...PV_DEFAULTS };
-  } catch (e) {
-    return { ...PV_DEFAULTS };
-  }
-}
-
-function savePvSettings() {
-  try {
-    localStorage.setItem(PV_SETTINGS_KEY, JSON.stringify(pvSettings));
-  } catch (e) {}
-}
-
+// ===== PharmaVision Settings Module =====
 function pvToast(msg) {
   if (typeof showToast === 'function') showToast(msg);
 }
@@ -1880,21 +1915,10 @@ function closeSettingsModal() {
   if (modal) modal.classList.add('hidden');
 }
 
-function isPvCurrentlyDark() {
-  const icon = document.getElementById('themeIcon');
-  if (icon && icon.textContent.trim() === '🌙') return false;
-  if (document.body.classList.contains('light') || document.body.classList.contains('light-mode')) return false;
-  return document.documentElement.classList.contains('dark');
-}
-
 function setPvTheme(mode) {
   pvSettings.theme = mode;
   savePvSettings();
-  const wantDark = mode === 'dark';
-  if (isPvCurrentlyDark() !== wantDark) {
-    const btn = document.getElementById('themeBtn');
-    if (btn) btn.click();
-  }
+  applyThemeClasses(mode === 'dark');
   syncPvSettingsUI();
 }
 
@@ -1993,8 +2017,6 @@ function pvApplyRoundingBadges() {
   });
 }
 
-window.addEventListener('load', () => setTimeout(pvApplyRoundingBadges, 500));
-
 function setPvRounding(mode) {
   pvSettings.rounding = mode;
   savePvSettings();
@@ -2068,35 +2090,28 @@ function syncPvSettingsUI() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+// ==================== CLEAN SINGLE INIT (بدون هزّة) ====================
+(function initApp() {
+  applyThemeClasses(pvSettings.theme !== 'light');
   setPvFontSize(pvSettings.fontSize);
   ensurePvStudentBanner();
   document.body.classList.toggle('student-mode', !!pvSettings.studentMode);
 
-  if (pvSettings.theme === 'light' && isPvCurrentlyDark()) {
-    const btn = document.getElementById('themeBtn');
-    if (btn) btn.click();
-  }
-
-  const headerThemeBtn = document.getElementById('themeBtn');
-  if (headerThemeBtn) {
-    headerThemeBtn.addEventListener('click', () => {
-      setTimeout(() => {
-        pvSettings.theme = isPvCurrentlyDark() ? 'dark' : 'light';
-        savePvSettings();
-        syncPvSettingsUI();
-      }, 40);
-    });
-  }
-
-  const mainEl = document.querySelector('main');
-  if (mainEl) {
-    mainEl.addEventListener('click', () => setTimeout(pvApplyRoundingBadges, 90));
-    mainEl.addEventListener('input', () => setTimeout(pvApplyRoundingBadges, 90));
-  }
-
+  renderProfiles();
+  renderMedCategories();
+  filterMedsList('para120', true);
+  calculateDose();
+  renderDrugChips();
+  renderRadar();
+  selectAdme(0);
+  calcLab();
+  renderErrorCards();
   syncPvSettingsUI();
-});
+
+  requestAnimationFrame(() => {
+    document.body.classList.add('pv-ready');
+  });
+})();
 </script>
 </body>
 </html>
