@@ -85,6 +85,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'safe', text: 'آمن عموماً في جميع أشهر الحمل عند وجود داعٍ طبي وبإشراف الطبيب.' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يُراقَب الرضيع فقط لأي إسهال خفيف أو فطريات فموية نادرة.' },
     ref: 'BNFc / Lexicomp / LactMed',
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [60, 75, 100], stabilityDays: 14,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 14 يوماً بعد الحلّ بالماء (بعض العلامات التجارية تحدّد 7 أيام — راجع نشرة العبوة).',
     note: 'مضاد حيوي (45 ملجم/كجم/يوم مقسمة كل 8 ساعات؛ وقد يرفعها الطبيب لالتهاب الأذن الحاد). يُرج جيداً ويُكمل الكورس كاملاً.'
   },
   amox250: {
@@ -95,6 +97,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'safe', text: 'آمن عموماً في جميع أشهر الحمل عند وجود داعٍ طبي وبإشراف الطبيب.' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يمر بكميات قليلة جداً في الحليب.' },
     ref: 'BNFc / Lexicomp / LactMed',
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [60, 75, 100], stabilityDays: 14,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 14 يوماً بعد الحلّ بالماء (بعض العلامات التجارية تحدّد 7 أيام — راجع نشرة العبوة).',
     note: 'يُرج جيداً قبل الاستعمال. تأكد من عدم وجود حساسية من البنسلين قبل الإعطاء.'
   },
   aug156: {
@@ -105,6 +109,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل بوصفة طبية (يُتجنب فقط في حالات التمزق المبكر للأغشية قبل الأوان PPROM).' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ قد يسبب أحياناً إسهالاً خفيفاً لدى الرضيع.' },
     ref: 'BNFc / Lexicomp / LactMed',
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [30, 60, 75, 100], stabilityDays: 7,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 7 أيام فقط بعد الحلّ بالماء، ثم يُتلف الباقي (راجع نشرة العبوة).',
     note: 'الحساب على أساس مادة الأموكسيسيلين (125 ملجم/5 مل). يُعطى مع الطعام ويُحفظ بالثلاجة بعد الحل لمدة 7 أيام.'
   },
   aug312: {
@@ -115,6 +121,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل بوصفة طبية (يُتجنب في حالات التمزق المبكر للأغشية PPROM).' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية مع مراقبة الرضيع لأي إسهال خفيف.' },
     ref: 'BNFc / Lexicomp / LactMed',
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [30, 60, 75, 100], stabilityDays: 7,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 7 أيام فقط بعد الحلّ بالماء، ثم يُتلف الباقي (راجع نشرة العبوة).',
     note: 'الحساب على أساس الأموكسيسيلين (250 ملجم/5 مل). يُعطى مع بداية الأكل لتقليل الإسهال واضطراب المعدة.'
   },
   aug228: {
@@ -125,6 +133,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل بوصفة طبية (يُتجنب في حالات التمزق المبكر للأغشية PPROM).' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية مع مراقبة الرضيع لأي إسهال خفيف.' },
     ref: 'BNFc / Lexicomp / LactMed',
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [30, 60, 70, 75, 100], stabilityDays: 7,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 7 أيام فقط بعد الحلّ بالماء (تصل بعض العلامات إلى 10 أيام — راجع نشرة العبوة).',
     note: 'الحساب على أساس الأموكسيسيلين (200 ملجم/5 مل) بمعدل كل 12 ساعة. يُحفظ في الثلاجة بعد التحضير.'
   },
   aug457: {
@@ -135,6 +145,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل بوصفة طبية (يُتجنب في حالات التمزق المبكر للأغشية PPROM).' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية مع مراقبة الرضيع لأي إسهال خفيف.' },
     ref: 'BNFc / Lexicomp / LactMed',
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [30, 60, 70, 75, 100], stabilityDays: 7,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 7 أيام فقط بعد الحلّ بالماء (تصل بعض العلامات إلى 10 أيام — راجع نشرة العبوة).',
     note: 'الحساب على أساس الأموكسيسيلين (400 ملجم/5 مل) كل 12 ساعة. يُرج جيداً ويُعطى مع الطعام.'
   },
   aug600: {
@@ -145,6 +157,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'safe', text: 'آمن عموماً عند الحاجة بوصفة طبية (وهذا التركيز مخصص أساساً للأطفال أقل من 40 كجم).' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية.' },
     ref: 'FDA / BNFc / Lexicomp',
+    defaultCourseDays: 10, courseOptions: [5, 7, 10], bottleSizes: [50, 75, 100], stabilityDays: 7,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 7 أيام بعد الحلّ بالماء (تصل بعض النشرات المعتمدة إلى 10 أيام — راجع نشرة العبوة).',
     note: 'تركيز الجرعة العالية (90 ملجم/كجم/يوم كل 12 ساعة) لالتهاب الأذن الوسطى الحاد للأطفال أقل من 40 كجم بإشراف الطبيب.'
   },
   azith200: {
@@ -155,6 +169,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل عند وجود داعٍ طبي (يُعد من أكثر الماكروليدات أماناً في الحمل).' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يُفرز بكميات قليلة ويُراقَب الرضيع لأي اضطراب هضمي خفيف.' },
     ref: 'BNFc / Lexicomp / LactMed',
+    defaultCourseDays: 3, courseOptions: [3, 5], bottleSizes: [15, 30], stabilityDays: 10,
+    reconstitutionStability: 'تُحفظ في درجة حرارة الغرفة المعتدلة (أقل من 30°م) أو بالثلاجة حسب الشركة وتُستخدم خلال 10 أيام بعد الحلّ (بعض العلامات 5 أيام — راجع نشرة العبوة).',
     note: 'جرعة قياسية 10 ملجم/كجم مرة واحدة يومياً لمدة 3 أيام (أو 5 أيام بنظام نصف الجرعة من اليوم الثاني حسب الطبيب).'
   },
   cefix100: {
@@ -165,6 +181,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'safe', text: 'آمن عموماً أثناء الحمل عند وجود داعٍ طبي وبإشراف الطبيب (من السيفالوسبورينات المتوافقة مع الحمل).' },
     lactation: { status: 'safe', text: 'آمن أثناء الرضاعة الطبيعية؛ يُفرز بكميات ضئيلة جداً مع مراقبة الرضيع لأي إسهال خفيف نادر.' },
     ref: 'BNFc / Lexicomp / LactMed',
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [30, 60, 100], stabilityDays: 14,
+    reconstitutionStability: 'تُحفظ في درجة حرارة الغرفة أو بالثلاجة وتُستخدم خلال 14 يوماً بعد الحلّ بالماء (راجع نشرة العبوة).',
     note: '8 ملجم/كجم مرة يومياً (أو تقسم كل 12 ساعة حسب وصفة الطبيب). يُرج جيداً قبل الاستخدام.'
   },
   cefdin125: {
@@ -172,6 +190,8 @@ const DEFAULT_MEDS = {
     name: 'سيفدينير معلق 125 ملجم/5 مل',
     brands: 'Cefdinir Omnicef Adcef سيفدينير أومنيسيف أدسيف',
     mgPerKg: 7, mgPerMl: 25, maxSingleMg: 300, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 6, isDrops: false,
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [30, 60, 100], stabilityDays: 10,
+    reconstitutionStability: 'تُحفظ في درجة حرارة الغرفة المعتدلة (15–25°م) محكمة الإغلاق وتُستخدم خلال 10 أيام بعد الحلّ بالماء (راجع نشرة العبوة).',
     note: '7 ملجم/كجم كل 12 ساعة (أو 14 ملجم/كجم مرة يومياً). قد يتلون البراز بلون مائل للأحمر عند إعطائه مع مكملات الحديد.'
   },
   cefdin250: {
@@ -179,6 +199,8 @@ const DEFAULT_MEDS = {
     name: 'سيفدينير معلق 250 ملجم/5 مل',
     brands: 'Cefdinir 250 Omnicef سيفدينير 250 أومنيسيف',
     mgPerKg: 7, mgPerMl: 50, maxSingleMg: 300, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 12, isDrops: false,
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [30, 60, 100], stabilityDays: 10,
+    reconstitutionStability: 'تُحفظ في درجة حرارة الغرفة المعتدلة (15–25°م) محكمة الإغلاق وتُستخدم خلال 10 أيام بعد الحلّ بالماء (راجع نشرة العبوة).',
     note: 'يُفصل بينه وبين مكملات الحديد ومضادات الحموضة بساعتين على الأقل.'
   },
   cefalex125: {
@@ -186,6 +208,8 @@ const DEFAULT_MEDS = {
     name: 'سيفاليكسين معلق 125 ملجم/5 مل',
     brands: 'Cephalexin Cefalexin Keflex Ospexin سيفاليكسين كفلكس أوسبيكسين',
     mgPerKg: 12.5, mgPerMl: 25, maxSingleMg: 500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 1, isDrops: false,
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [60, 75, 100], stabilityDays: 14,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 14 يوماً بعد الحلّ بالماء (راجع نشرة العبوة).',
     note: 'مضاد حيوي من الجيل الأول للسيفالوسبورينات (25–50 ملجم/كجم/يوم). يُحفظ في الثلاجة بعد التحضير.'
   },
   cefalex250: {
@@ -193,6 +217,8 @@ const DEFAULT_MEDS = {
     name: 'سيفاليكسين معلق 250 ملجم/5 مل',
     brands: 'Cephalexin 250 Keflex Ospexin سيفاليكسين 250 كفلكس',
     mgPerKg: 12.5, mgPerMl: 50, maxSingleMg: 500, intervalH: 8, maxDailyDoses: 3, minAgeMonths: 6, isDrops: false,
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [60, 75, 100], stabilityDays: 14,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 14 يوماً بعد الحلّ بالماء (راجع نشرة العبوة).',
     note: 'يُرج جيداً قبل كل جرعة ويُستكمل طوال المدة الموصوفة.'
   },
   cefadrox250: {
@@ -200,6 +226,8 @@ const DEFAULT_MEDS = {
     name: 'سيفادروكسيل معلق 250 ملجم/5 مل',
     brands: 'Cefadroxil Duricef Biodroxil سيفادروكسيل ديوريسيف بيودروكسيل',
     mgPerKg: 15, mgPerMl: 50, maxSingleMg: 1000, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 6, isDrops: false,
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [60, 100], stabilityDays: 14,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) محكمة الإغلاق وتُستخدم خلال 14 يوماً بعد الحلّ؛ تجنّب تركها خارج الثلاجة بالأجواء الحارة (راجع نشرة العبوة).',
     note: '30 ملجم/كجم/يوم مقسمة كل 12 ساعة. يُؤخذ مع الطعام أو بدونه.'
   },
   cefurox125: {
@@ -207,6 +235,8 @@ const DEFAULT_MEDS = {
     name: 'سيفوروكسيم معلق 125 ملجم/5 مل',
     brands: 'Cefuroxime Zinnat Zinoximor سيفوروكسيم زينات',
     mgPerKg: 10, mgPerMl: 25, maxSingleMg: 250, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 3, isDrops: false,
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [50, 70, 100], stabilityDays: 10,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 10 أيام بعد الحلّ بماء بارد/مغلي ومبرّد (راجع نشرة العبوة).',
     note: 'يجب إعطاؤه مع الطعام أو الحليب لتحسين الامتصاص. طعمه مر قليلاً؛ لا يُخلط مع مشروبات ساخنة.'
   },
   cefurox250: {
@@ -214,6 +244,8 @@ const DEFAULT_MEDS = {
     name: 'سيفوروكسيم معلق 250 ملجم/5 مل',
     brands: 'Cefuroxime 250 Zinnat سيفوروكسيم 250 زينات',
     mgPerKg: 10, mgPerMl: 50, maxSingleMg: 500, intervalH: 12, maxDailyDoses: 2, minAgeMonths: 12, isDrops: false,
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [50, 70, 100], stabilityDays: 10,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 10 أيام بعد الحلّ بماء بارد/مغلي ومبرّد (راجع نشرة العبوة).',
     note: 'يُعطى مع الطعام كل 12 ساعة ويُحفظ مبرداً بعد الحل.'
   },
   clarith125: {
@@ -224,6 +256,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'caution', text: 'يُفضّل اختيار بدائل أكثر أماناً أثناء الحمل عند توفرها (مثل البنسلينات أو أزيثرومايسين) واستشارة الطبيب.' },
     lactation: { status: 'safe', text: 'مقبول أثناء الرضاعة الطبيعية (كمية ضئيلة جداً في الحليب) مع مراقبة الرضيع لأي إسهال أو فطريات فموية.' },
     ref: 'NHS / LactMed / BNFc',
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [60, 70, 100], stabilityDays: 14,
+    reconstitutionStability: 'تُحفظ في درجة حرارة الغرفة (أقل من 25°م) ولا تُوضع بالثلاجة (التبريد يزيد سماكة المعلّق)، وتُستخدم خلال 14 يوماً بعد الحلّ (راجع نشرة العبوة).',
     note: '7.5 ملجم/كجم كل 12 ساعة. لا يُحفظ في الثلاجة بعد التحضير (يُحفظ في حرارة الغرفة).'
   },
   clarith250: {
@@ -234,6 +268,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'caution', text: 'يُفضّل اختيار بدائل أكثر أماناً أثناء الحمل عند توفرها (مثل البنسلينات أو أزيثرومايسين) واستشارة الطبيب.' },
     lactation: { status: 'safe', text: 'مقبول أثناء الرضاعة الطبيعية (كمية ضئيلة جداً في الحليب) مع مراقبة الرضيع لأي إسهال أو فطريات فموية.' },
     ref: 'NHS / LactMed / BNFc',
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [60, 70, 100], stabilityDays: 14,
+    reconstitutionStability: 'تُحفظ في درجة حرارة الغرفة (أقل من 25°م) ولا تُوضع بالثلاجة، وتُستخدم خلال 14 يوماً بعد الحلّ (راجع نشرة العبوة).',
     note: 'يُرج جيداً قبل الإعطاء ويُحفظ بدرجة حرارة الغرفة لمدة أقصاها 14 يوماً بعد التحضير.'
   },
   metro125: {
@@ -244,6 +280,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'caution', text: 'يُستخدم بحذر وبوصفة طبية فقط؛ تُتجنب الجرعات العالية خصوصاً في الثلث الأول من الحمل ما لم تكن الفائدة تفوق المخاطر.' },
     lactation: { status: 'caution', text: 'ينتقل إلى حليب الأم وقد يكسبه طعماً معدنياً خفيفاً؛ مقبول عموماً بالجرعات الاعتيادية بإشراف الطبيب مع تجنّب الجرعة المفردة العالية.' },
     ref: 'BNFc / Lexicomp / LactMed',
+    defaultCourseDays: 7, courseOptions: [3, 5, 7, 10], bottleSizes: [60, 100, 120], stabilityDays: 30,
+    reconstitutionStability: 'معلّق جاهز غالباً (لا يحتاج حلاً بالماء)؛ يُحفظ بدرجة حرارة الغرفة (أقل من 25–30°م) بعيداً عن الضوء، ويُستخدم خلال المدة المدونة على العبوة (عادةً حتى 30 يوماً بعد الفتح — راجع نشرة العبوة).',
     note: '7.5 ملجم/كجم كل 8 ساعات (للأميبا قد يصف الطبيب جرعة أعلى). يُعطى مع الطعام أو بعده لتقليل طعمه المعدني.'
   },
   metro200: {
@@ -254,6 +292,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'caution', text: 'يُستخدم بحذر وبوصفة طبية فقط؛ تُتجنب الجرعات العالية خصوصاً في الثلث الأول من الحمل.' },
     lactation: { status: 'caution', text: 'يمر إلى حليب الأم بكميات ملحوظة؛ يُستخدم بالجرعات الاعتيادية تحت إشراف طبي مع مراقبة الرضيع.' },
     ref: 'BNFc / Lexicomp / LactMed',
+    defaultCourseDays: 7, courseOptions: [3, 5, 7, 10], bottleSizes: [60, 100, 120], stabilityDays: 30,
+    reconstitutionStability: 'معلّق جاهز غالباً (لا يحتاج حلاً بالماء)؛ يُحفظ بدرجة حرارة الغرفة (أقل من 25–30°م) بعيداً عن الضوء، ويُستخدم خلال المدة المدونة على العبوة (عادةً حتى 30 يوماً بعد الفتح — راجع نشرة العبوة).',
     note: 'قد يغمق لون البول قليلاً أثناء الاستخدام وهذا طبيعي وغير مقلق.'
   },
   erythro200: {
@@ -261,6 +301,8 @@ const DEFAULT_MEDS = {
     name: 'إريثرومايسين معلق 200 ملجم/5 مل',
     brands: 'Erythromycin Erythrocin إريثرومايسين إريثروسين',
     mgPerKg: 10, mgPerMl: 40, maxSingleMg: 500, intervalH: 6, maxDailyDoses: 4, minAgeMonths: 1, isDrops: false,
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [60, 100], stabilityDays: 10,
+    reconstitutionStability: 'تُحفظ بالثلاجة (2–8°م) وتُستخدم خلال 10 أيام بعد الحلّ بالماء (راجع نشرة العبوة).',
     note: 'بديل شائع لمن لديهم حساسية البنسلين. قد يسبب مغصاً خفيفاً لذا يُفضل إعطاؤه مع الطعام.'
   },
   cotrim240: {
@@ -271,6 +313,8 @@ const DEFAULT_MEDS = {
     pregnancy: { status: 'avoid', text: 'يُتجنب أثناء الحمل خصوصاً في الثلث الأول (تداخله مع حمض الفوليك) وفي أواخر الحمل (خطر اليرقان لدى المولود)، ولا يُستخدم إلا عند عدم وجود بديل وبإشراف طبي.' },
     lactation: { status: 'caution', text: 'مقبول لرضيع سليم مكتمل النمو بعد الشهرين؛ يُتجنب إذا كان الرضيع مصاباً بأنيميا الفول (G6PD) أو اليرقان أو خديجاً.' },
     ref: 'BNFc / LactMed / StatPearls',
+    defaultCourseDays: 7, courseOptions: [5, 7, 10], bottleSizes: [60, 100], stabilityDays: 30,
+    reconstitutionStability: 'معلّق جاهز غالباً (لا يحتاج حلاً بالماء)؛ يُحفظ بدرجة حرارة الغرفة (15–25°م) بعيداً عن الضوء، ويُتبع تاريخ الفتح/الانتهاء الموضح على العبوة (راجع نشرة العبوة).',
     note: 'الحساب على أساس تريميثوبريم (40 ملجم/5 مل). يُمنع تماماً لمرضى أنيميا الفول (G6PD) والرضع أقل من شهرين.'
   },
 
