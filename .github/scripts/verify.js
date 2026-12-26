@@ -232,7 +232,7 @@ if (exists('interactions.js')) {
     const normPair = [...inter.pair].sort().join('|');
     if (seenPairs.has(normPair)) fail(`interactions.js duplicate pair: ${normPair}`);
     seenPairs.add(normPair);
-    if (!['high', 'mod'].includes(inter.level)) {
+    if (!['high', 'mod', 'low'].includes(inter.level)) {
       fail(`interactions.js invalid severity level for ${normPair}: ${inter.level}`);
     }
     if (!inter.title || !inter.desc) fail(`interactions.js missing title/desc for ${normPair}`);
@@ -255,7 +255,7 @@ if (exists('pharmacy-lab-data.js')) {
       if (!e.icon || !e.title || !e.text) fail(`ERRORS_DATA[${i}] missing icon/title/text`);
     });
   }
-  const requiredFormulaIds = ['clark', 'young', 'fried', 'bsa', 'iv'];
+  const requiredFormulaIds = ['clark', 'young', 'fried', 'cowling', 'bsa', 'iv'];
   const actualFormulaIds = new Set((ctx.PHARMACY_FORMULAS || []).map(f => f.id));
   for (const id of requiredFormulaIds) {
     if (!actualFormulaIds.has(id)) fail(`PHARMACY_FORMULAS missing required formula: ${id}`);

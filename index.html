@@ -115,8 +115,10 @@
     html:not(.dark) .text-slate-200,
     html:not(.dark) .text-slate-400 { color: #475569 !important; }
     html:not(.dark) .text-teal-400,
+    html:not(.dark) .text-teal-300,
     html:not(.dark) .text-teal-200 { color: #0f766e !important; }
-    html:not(.dark) .text-sky-400 { color: #0369a1 !important; }
+    html:not(.dark) .text-sky-400,
+    html:not(.dark) .text-sky-300 { color: #0369a1 !important; }
     html:not(.dark) .text-amber-400,
     html:not(.dark) .text-amber-200 { color: #b45309 !important; }
     html:not(.dark) .text-rose-400,
@@ -238,6 +240,94 @@
 
     .sci-only { display: none; }
     body.student-mode .sci-only { display: block; }
+    .pv-hidden, body.student-mode .sci-only.pv-hidden { display: none !important; }
+    .pv-math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    span.pv-math-ltr { display: inline-block; }
+    .pv-student-header-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6) !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 3px 12px rgba(14, 165, 233, 0.38);
+    }
+    .sm-rule-btn, .pv-sev-filter, .pv-radar-cat {
+      padding: 0.38rem 0.65rem;
+      border-radius: 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(15, 23, 42, 0.52);
+      color: #cbd5e1;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .sm-rule-btn.active {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(14, 165, 233, 0.32);
+    }
+    .pv-radar-cat.active {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      border-color: #2dd4bf;
+      color: #042f2e;
+    }
+    .pv-sev-filter.active[data-sev="all"] { background: #334155; border-color: #64748b; color: #f8fafc; }
+    .pv-sev-filter.active[data-sev="high"] { background: #e11d48; border-color: #fb7185; color: #ffffff; }
+    .pv-sev-filter.active[data-sev="mod"] { background: #d97706; border-color: #fbbf24; color: #ffffff; }
+    .pv-sev-filter.active[data-sev="low"] { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+    .pv-sev-low-card { background: rgba(14, 165, 233, 0.13); border-color: rgba(56, 189, 248, 0.42); }
+    .pv-sev-mod-card { background: rgba(245, 158, 11, 0.13); border-color: rgba(251, 191, 36, 0.42); }
+    .pv-sev-high-card { background: rgba(244, 63, 94, 0.15); border-color: rgba(251, 113, 133, 0.48); }
+    .pv-safe-alt-box {
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #d1fae5;
+    }
+    .pv-nav-wrap {
+      position: relative;
+    }
+    .pv-nav-wrap nav {
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pv-nav-wrap .tab-btn {
+      scroll-snap-align: center;
+    }
+    html:not(.dark) .sm-rule-btn,
+    html:not(.dark) .pv-sev-filter,
+    html:not(.dark) .pv-radar-cat {
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    html:not(.dark) .sm-rule-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0369a1) !important;
+      border-color: #0369a1 !important;
+      color: #ffffff !important;
+    }
+    html:not(.dark) .pv-radar-cat.active {
+      background: linear-gradient(135deg, #0d9488, #0f766e) !important;
+      border-color: #0f766e !important;
+      color: #ffffff !important;
+    }
+    html:not(.dark) .pv-sev-filter.active[data-sev="all"] { background: #1e293b !important; color: #ffffff !important; border-color: #1e293b !important; }
+    html:not(.dark) .pv-sev-filter.active[data-sev="high"] { background: #be123c !important; color: #ffffff !important; border-color: #be123c !important; }
+    html:not(.dark) .pv-sev-filter.active[data-sev="mod"] { background: #b45309 !important; color: #ffffff !important; border-color: #b45309 !important; }
+    html:not(.dark) .pv-sev-filter.active[data-sev="low"] { background: #0369a1 !important; color: #ffffff !important; border-color: #0369a1 !important; }
+    html:not(.dark) .pv-sev-low-card { background: #f0f9ff !important; border-color: #38bdf8 !important; color: #0c4a6e !important; }
+    html:not(.dark) .pv-sev-mod-card { background: #fffbeb !important; border-color: #f59e0b !important; color: #78350f !important; }
+    html:not(.dark) .pv-sev-high-card { background: #fff1f2 !important; border-color: #f43f5e !important; color: #881337 !important; }
+    html:not(.dark) .pv-safe-alt-box { background: #ecfdf5 !important; border-color: #34d399 !important; color: #065f46 !important; }
+    html:not(.dark) #pvStudentBanner,
+    html:not(.dark) #studentDoseStepsCard {
+      border-color: #7dd3fc !important;
+    }
+
     .pv-setting-card {
       background: rgba(148, 163, 184, 0.1);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -326,16 +416,16 @@
       main {
         padding-left: 10px !important;
         padding-right: 10px !important;
-        padding-top: 14px !important;
+        padding-top: 12px !important;
       }
       header nav {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-        gap: 6px !important;
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        gap: 4px !important;
       }
       .tab-btn {
-        padding: 0.45rem 0.75rem !important;
-        font-size: 0.75rem !important;
+        padding: 0.38rem 0.44rem !important;
+        font-size: 0.68rem !important;
       }
       main .glass {
         border-radius: 1.15rem !important;
@@ -366,7 +456,11 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="headerStudentBtn" onclick="togglePvStudentMode(!pvSettings.studentMode)" title="تفعيل/إيقاف وضع الطالب" aria-label="وضع الطالب" aria-pressed="false" class="pv-student-header-btn w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
+          🎓
+        </button>
+
         <button id="settingsBtn" onclick="openSettingsModal()" title="الإعدادات" aria-label="الإعدادات" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
           ⚙️
         </button>
@@ -377,14 +471,16 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
-    <nav role="tablist" aria-label="أقسام التطبيق" class="max-w-4xl mx-auto px-3 pb-2.5 flex gap-2 overflow-x-auto no-scrollbar">
-      <button role="tab" aria-selected="true" aria-controls="tab-dose" onclick="switchTab('dose')" id="nav-dose" class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">💉 حاسبة الجرعات</button>
-      <button role="tab" aria-selected="false" aria-controls="tab-radar" onclick="switchTab('radar')" id="nav-radar" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">📡 رادار التداخلات</button>
-      <button role="tab" aria-selected="false" aria-controls="tab-adme" onclick="switchTab('adme')" id="nav-adme" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧬 رحلة الدواء</button>
-      <button role="tab" aria-selected="false" aria-controls="tab-lab" onclick="switchTab('lab')" id="nav-lab" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧮 مختبر الصيدلة</button>
-      <button role="tab" aria-selected="false" aria-controls="tab-errors" onclick="switchTab('errors')" id="nav-errors" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚠️ أخطاء شائعة</button>
-    </nav>
+    <!-- Navigation Tabs (scalable horizontal scroll-snap for Month 2 expansion) -->
+    <div class="pv-nav-wrap max-w-4xl mx-auto">
+      <nav id="mainNavTabs" role="tablist" aria-label="أقسام التطبيق" class="px-2 sm:px-3 pb-2.5 flex items-center sm:justify-start justify-between gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
+        <button role="tab" aria-selected="true" aria-controls="tab-dose" onclick="switchTab('dose')" id="nav-dose" class="tab-btn active shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">💉 <span class="hidden sm:inline">حاسبة الجرعات</span><span class="sm:hidden">جرعات</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-radar" onclick="switchTab('radar')" id="nav-radar" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">📡 <span class="hidden sm:inline">رادار التداخلات</span><span class="sm:hidden">تداخلات</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-adme" onclick="switchTab('adme')" id="nav-adme" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧬 <span class="hidden sm:inline">رحلة الدواء</span><span class="sm:hidden">رحلة</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-lab" onclick="switchTab('lab')" id="nav-lab" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧮 <span class="hidden sm:inline">مختبر الصيدلة</span><span class="sm:hidden">مختبر</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-errors" onclick="switchTab('errors')" id="nav-errors" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚠️ <span class="hidden sm:inline">أخطاء شائعة</span><span class="sm:hidden">أخطاء</span></button>
+      </nav>
+    </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-4 sm:pt-5 space-y-4 sm:space-y-6">
@@ -553,6 +649,9 @@
         </div>
       </div>
 
+      <!-- Student Mode: 3-Step Dose Calculation Derivation -->
+      <div id="studentDoseStepsCard" class="sci-only pv-hidden glass rounded-2xl p-3.5 sm:p-4 space-y-2.5 border border-sky-400/35"></div>
+
       <!-- Antibiotic Course & Bottles Calculator (liquid antibiotics only) -->
       <div id="antibioticCourseCard" class="hidden glass rounded-2xl p-3.5 sm:p-4 space-y-3 border border-amber-500/30"></div>
 
@@ -571,42 +670,59 @@
 
     <!-- ==================== TAB 2: DRUG INTERACTION RADAR ==================== -->
     <section id="tab-radar" class="hidden space-y-4 sm:space-y-5">
-      <div class="glass rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="glass rounded-2xl p-4 sm:p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-teal-400">📡 رادار التداخلات الدوائية التفاعلي <span id="radarCountBadge" class="text-[11px] font-bold text-slate-400"></span></h2>
-            <p class="text-xs text-slate-400">اختر دوائين أو أكثر لكشف التداخلات فوراً عبر الرادار</p>
+            <p class="text-xs text-slate-400">ابحث بالاسم العلمي أو التجاري (عربي/إنجليزي) واختر دوائين أو أكثر لكشف التداخلات والبديل الآمن فوراً</p>
           </div>
-          <button id="clearRadarBtn" onclick="clearRadar()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">مسح الكل</button>
+          <button id="clearRadarBtn" onclick="clearRadar()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">مسح الكل</button>
         </div>
 
-        <div class="flex flex-wrap gap-2">
-          <span class="text-xs font-bold text-slate-400 self-center">تجارب سريعة:</span>
-          <button onclick="loadRadarPreset(['nitrates','sildenafil'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 النترات + سيلدينافيل</button>
-          <button onclick="loadRadarPreset(['warfarin','ibuprofen','aspirin'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 حالة نزيف خطيرة</button>
-          <button onclick="loadRadarPreset(['acei','ibuprofen'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 الضغط والمسكن</button>
-          <button onclick="loadRadarPreset(['levothyroxine','calcium'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 الغدة والكالسيوم</button>
-          <button onclick="loadRadarPreset(['cipro','calcium'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 إبطال المضاد</button>
-          <button onclick="loadRadarPreset(['clopidogrel','omeprazole'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 القلب والمعدة</button>
-          <button onclick="loadRadarPreset(['paracetamol','amoxicillin'])" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">🟢 مثال آمن</button>
+        <!-- Quick Search (Arabic/English Generic & Brand) -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="radarSearchInput" aria-label="البحث عن دواء في رادار التداخلات" type="search" oninput="onRadarSearchInput()" placeholder="🔍 ابحث بالاسم العلمي أو التجاري (بروفين، Brufen، مالوكس، Maalox، كلاسيد، أماريل، فلاجيل)..." class="flex-1 rounded-xl px-3.5 py-2.5 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+          <button id="radarBrowseBtn" type="button" onclick="toggleRadarBrowseAll()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold border border-sky-400/40 bg-sky-500/15 text-sky-400 hover:bg-sky-500/25 transition">📚 دليل كل التداخلات</button>
         </div>
 
-        <div id="drugChips" class="flex flex-wrap gap-2 pt-1"></div>
+        <!-- Category quick filter pills -->
+        <div id="radarCatStrip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Selected drugs strip -->
+        <div id="radarSelectedStrip" class="hidden flex flex-wrap items-center gap-1.5 rounded-xl px-2.5 py-2 bg-slate-900/45 border border-teal-500/25"></div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-[11px] font-bold text-slate-400 self-center">تجارب سريعة:</span>
+          <button onclick="loadRadarPreset(['nitrates','sildenafil'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 النترات + سيلدينافيل</button>
+          <button onclick="loadRadarPreset(['clarithro','simvastatin'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 كلاريثروميسين + سيمفاستاتين</button>
+          <button onclick="loadRadarPreset(['acei','spironolactone'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 ضغط + سبيرونولاكتون</button>
+          <button onclick="loadRadarPreset(['cipro','glimepiride'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 سيبرو + جليميبرايد</button>
+          <button onclick="loadRadarPreset(['antacids','cipro'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 مضاد حموضة + سيبرو</button>
+          <button onclick="loadRadarPreset(['clopidogrel','omeprazole'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 كلوبيدوجريل + أوميبرازول</button>
+          <button onclick="loadRadarPreset(['omeprazole','levothyroxine'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30">🔵 أوميبرازول + غدة (بسيط)</button>
+          <button onclick="loadRadarPreset(['clopidogrel','pantoprazole'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">🟢 بديل آمن</button>
+        </div>
+
+        <div id="drugChips" class="flex flex-wrap gap-1.5 pt-1 max-h-[210px] overflow-y-auto pr-0.5"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         <div class="glass rounded-2xl p-4 flex flex-col items-center justify-center">
           <svg id="radarSvg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto" role="img" aria-label="رسم رادار التداخلات الدوائية"></svg>
-          <div class="flex items-center gap-4 text-[11px] mt-2">
+          <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] mt-2">
             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> خطير</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> تحذير/مباعدة</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> متوسط</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> بسيط</span>
             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> آمن نسبياً</span>
           </div>
         </div>
 
         <div class="glass rounded-2xl p-4 sm:p-5 space-y-3">
-          <h3 class="text-sm font-extrabold">تقرير التداخلات المكتشفة</h3>
-          <div id="interactionResults" class="space-y-3 max-h-[380px] overflow-y-auto pr-1"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="radarResultsTitle" class="text-sm font-extrabold">تقرير التداخلات المكتشفة</h3>
+          </div>
+          <div id="radarSeverityFilters" class="flex flex-wrap gap-1.5"></div>
+          <div id="interactionResults" class="space-y-3 max-h-[440px] overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
@@ -674,7 +790,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-teal-400">🧮 مختبر الحسابات الصيدلانية (للطلاب)</h2>
-            <p class="text-xs text-slate-400 mt-0.5">تطبيق عملي لقوانين جرعات الأطفال (كلارك، يونج، فريد)، مساحة سطح الجسم (Mosteller BSA)، ومعايرة القطرات الوريدية مع خطوات الحل والمراجع المعتمدة.</p>
+            <p class="text-xs text-slate-400 mt-0.5">تطبيق عملي لقوانين جرعات الأطفال (كلارك، يونج، فريد، كاولينج)، مساحة سطح الجسم (Mosteller BSA)، ومعايرة القطرات الوريدية مع خطوات الحل والمراجع المعتمدة.</p>
           </div>
         </div>
         <div id="labDisclaimerBox" class="rounded-xl px-3 py-2 text-[11px] leading-relaxed bg-amber-500/10 border border-amber-500/30 text-amber-200"></div>
@@ -684,12 +800,18 @@
         <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between">
           <div class="space-y-3">
             <div>
-              <h3 class="text-sm font-extrabold text-teal-400">1. قاعدة كلارك (Clark's Rule)</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">الجرعة = (الوزن بالباوند ÷ 150) × جرعة البالغ</p>
+              <h3 class="text-sm font-extrabold text-teal-400">1. قاعدة كلارك (<span dir="ltr">Clark's Rule</span>)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5 pv-math-ltr">Adult Dose × [Weight(lb) ÷ 150]</p>
             </div>
             <div>
-              <label for="clarkKg" class="text-[11px] text-slate-400">وزن الطفل (كجم)</label>
-              <input id="clarkKg" type="number" step="any" value="20" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label id="clarkWeightLabel" for="clarkKg" class="text-[11px] text-slate-400">وزن الطفل (كجم)</label>
+                <div class="flex gap-1">
+                  <button type="button" id="clarkUnitKg" onclick="setLabClarkUnit('kg')" class="sm-rule-btn active !py-0.5 !px-2 !text-[10px]">kg</button>
+                  <button type="button" id="clarkUnitLb" onclick="setLabClarkUnit('lb')" class="sm-rule-btn !py-0.5 !px-2 !text-[10px]">lb</button>
+                </div>
+              </div>
+              <input id="clarkKg" type="number" step="any" value="20" oninput="calcLab()" class="w-full rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
             </div>
             <div>
               <label for="clarkAdult" class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
@@ -703,8 +825,8 @@
         <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between">
           <div class="space-y-3">
             <div>
-              <h3 class="text-sm font-extrabold text-emerald-400">2. قاعدة يونج (Young's Rule)</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">الجرعة = [العمر ÷ (العمر + 12)] × جرعة البالغ</p>
+              <h3 class="text-sm font-extrabold text-emerald-400">2. قاعدة يونج (<span dir="ltr">Young's Rule</span>)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5 pv-math-ltr">Adult Dose × [Age(yrs) ÷ (Age(yrs) + 12)]</p>
             </div>
             <div>
               <label for="youngAge" class="text-[11px] text-slate-400">عمر الطفل (سنوات: 1–12)</label>
@@ -722,8 +844,8 @@
         <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between">
           <div class="space-y-3">
             <div>
-              <h3 class="text-sm font-extrabold text-purple-400">3. قاعدة فريد (Fried's Rule)</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">الجرعة = (العمر بالأشهر ÷ 150) × جرعة البالغ</p>
+              <h3 class="text-sm font-extrabold text-purple-400">3. قاعدة فريد (<span dir="ltr">Fried's Rule</span>)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5 pv-math-ltr">Adult Dose × [Age(months) ÷ 150]</p>
             </div>
             <div>
               <label for="friedMonths" class="text-[11px] text-slate-400">عمر الرضيع (أشهر: 1–24)</label>
@@ -741,8 +863,27 @@
         <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between">
           <div class="space-y-3">
             <div>
-              <h3 class="text-sm font-extrabold text-sky-400">4. مساحة سطح الجسم (BSA)</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">معادلة Mosteller = √((الطول × الوزن) ÷ 3600)</p>
+              <h3 class="text-sm font-extrabold text-rose-400">4. قاعدة كاولينج (<span dir="ltr">Cowling's Rule</span>)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5 pv-math-ltr">Adult Dose × [(Age(yrs) + 1) ÷ 24]</p>
+            </div>
+            <div>
+              <label for="cowlingAge" class="text-[11px] text-slate-400">عمر الطفل (سنوات — يُضاف 1 للقادم)</label>
+              <input id="cowlingAge" type="number" step="any" value="7" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+            </div>
+            <div>
+              <label for="cowlingAdult" class="text-[11px] text-slate-400">جرعة البالغ (ملجم)</label>
+              <input id="cowlingAdult" type="number" step="any" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
+            </div>
+            <div id="cowlingRes" class="rounded-xl p-3 bg-rose-500/10 border border-rose-500/30 text-xs space-y-1"></div>
+          </div>
+          <p id="cowlingRef" class="text-[10px] text-slate-400 pt-1"></p>
+        </div>
+
+        <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-sky-400">5. مساحة سطح الجسم (<span dir="ltr">Mosteller BSA</span>)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5 pv-math-ltr">BSA = √[(H<sub>cm</sub> × W<sub>kg</sub>) ÷ 3600]</p>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -763,13 +904,13 @@
           <p id="bsaRef" class="text-[10px] text-slate-400 pt-1"></p>
         </div>
 
-        <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+        <div class="glass rounded-2xl p-4 space-y-3 flex flex-col justify-between">
           <div class="space-y-3">
             <div>
-              <h3 class="text-sm font-extrabold text-amber-400">5. معايرة القطرات (IV Drops)</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">القطرات/دقيقة = (الحجم × معامل التقطير) ÷ الدقائق</p>
+              <h3 class="text-sm font-extrabold text-amber-400">6. معايرة القطرات (<span dir="ltr">IV Drip Rate</span>)</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5 pv-math-ltr">(Vol<sub>mL</sub> × Drop Factor) ÷ Time<sub>min</sub></p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <label for="ivVol" class="text-[11px] text-slate-400">الحجم (مل)</label>
                 <input id="ivVol" type="number" step="any" value="500" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
@@ -778,7 +919,7 @@
                 <label for="ivHrs" class="text-[11px] text-slate-400">المدة (ساعات)</label>
                 <input id="ivHrs" type="number" value="4" step="0.5" oninput="calcLab()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700" />
               </div>
-              <div>
+              <div class="sm:col-span-2">
                 <label for="ivFactor" class="text-[11px] text-slate-400">معامل التقطير (gtt/mL)</label>
                 <select id="ivFactor" onchange="calcLab()" class="w-full mt-1 rounded-lg px-3 py-1.5 text-sm bg-slate-900/70 border border-slate-700">
                   <option value="20" selected>20 نقطة/مل (قياسي Macro)</option>
@@ -1056,6 +1197,9 @@ function switchTab(id) {
     const nav = document.getElementById('nav-' + t);
     nav.classList.toggle('active', t === id);
     nav.setAttribute('aria-selected', String(t === id));
+    if (t === id && nav.scrollIntoView) {
+      try { nav.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+    }
   });
   if (id !== 'adme' && typeof admeTimer !== 'undefined' && admeTimer) {
     clearInterval(admeTimer);
@@ -1542,6 +1686,73 @@ function renderAntibioticCourseCard(medKey, med, singleMl) {
   `;
 }
 
+function hideStudentDoseStepsCard() {
+  const card = document.getElementById('studentDoseStepsCard');
+  if (!card) return;
+  card.classList.add('pv-hidden');
+  card.innerHTML = '';
+}
+
+function renderStudentDoseSteps(med, info) {
+  const card = document.getElementById('studentDoseStepsCard');
+  if (!card || !med) { hideStudentDoseStepsCard(); return; }
+  const { isAgeBased, weight, ageMonths, rawSingleMg, singleMg, capped, pedsCapped, effectiveCap, singleMl, dropsCount, roundInfo, usePractical } = info;
+  const concStr = `${Number(med.mgPerMl.toFixed(2))} mg/mL`;
+  const freqEn = med.intervalH === 24 ? 'OD (q24h)' : `q${med.intervalH}h`;
+  const freqAr = med.intervalH === 24 ? 'مرة يومياً' : `كل ${med.intervalH} ساعات`;
+  const dailyMg = Math.round(singleMg * med.maxDailyDoses);
+  const mlOut = med.isDrops ? singleMl.toFixed(2) : singleMl.toFixed(1);
+  const dropsPart = med.isDrops ? ` (≈ ${dropsCount} drops)` : '';
+  const ageLabel = ageMonths >= 24 ? `${Number((ageMonths / 12).toFixed(1))} yrs (${Math.round(ageMonths)} mo)` : `${Math.round(ageMonths)} mo`;
+
+  const step1 = isAgeBased
+    ? `Age-based Dose (mg) from pediatric table;  Volume (mL) = Dose (mg) ÷ Conc. (mg/mL)`
+    : `Dose (mg) = Weight (kg) × Rate (mg/kg);  Volume (mL) = Dose (mg) ÷ Conc. (mg/mL)`;
+
+  let step2 = '';
+  if (isAgeBased) {
+    step2 = `Age = ${ageLabel} → ${Math.round(singleMg)} mg;  ${Math.round(singleMg)} mg ÷ ${concStr} = ${mlOut} mL${dropsPart}`;
+  } else if (capped) {
+    const capLabel = pedsCapped ? 'Pediatric Max Single' : 'Max Single';
+    step2 = `${weight} kg × ${med.mgPerKg} mg/kg = ${Number(rawSingleMg.toFixed(1))} mg → min(..., ${effectiveCap} mg ${capLabel}) = ${Math.round(singleMg)} mg;  ${Math.round(singleMg)} ÷ ${concStr} = ${mlOut} mL${dropsPart}`;
+  } else {
+    step2 = `${weight} kg × ${med.mgPerKg} mg/kg = ${Math.round(singleMg)} mg;  ${Math.round(singleMg)} ÷ ${concStr} = ${mlOut} mL${dropsPart}`;
+  }
+
+  const practicalBit = (!med.isDrops && usePractical && roundInfo && roundInfo.rounded)
+    ? ` | تقريب عملي: ≈ ${roundInfo.display} mL`
+    : '';
+  const maxDailyCapText = med.maxDailyMg
+    ? ` (سقف الأمان: <span class="pv-math-ltr">${pedsCapped ? effectiveCap * med.maxDailyDoses : med.maxDailyMg} mg/day</span>)`
+    : '';
+
+  card.classList.remove('pv-hidden');
+  card.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="text-sm font-extrabold text-sky-400 flex items-center gap-1.5">
+        <span>📐</span> خطوات الحساب الرياضي للجرعة
+      </h3>
+      <span class="pv-acad-badge text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 whitespace-nowrap">Student Mode</span>
+    </div>
+    <ol class="space-y-2 text-xs leading-relaxed">
+      <li class="rounded-xl p-2.5 bg-slate-900/45 border border-sky-400/20">
+        <div class="font-extrabold text-sky-400 mb-0.5">1) القانون المستخدم</div>
+        <div class="pv-math-ltr text-[11.5px] font-bold opacity-95">${escHtml(step1)}</div>
+      </li>
+      <li class="rounded-xl p-2.5 bg-slate-900/45 border border-sky-400/20">
+        <div class="font-extrabold text-teal-400 mb-0.5">2) التعويض بالأرقام الفعلية</div>
+        <div class="pv-math-ltr text-[11.5px] font-bold opacity-95">${escHtml(step2)}</div>
+      </li>
+      <li class="rounded-xl p-2.5 bg-sky-500/10 border border-sky-400/35">
+        <div class="font-extrabold text-emerald-400 mb-0.5">3) الناتج النهائي</div>
+        <div class="text-[11.5px] font-extrabold leading-relaxed">
+          <span class="pv-math-ltr">${mlOut} mL${escHtml(dropsPart)} (${Math.round(singleMg)} mg)</span> — ${freqAr} (<span class="pv-math-ltr">${freqEn}</span>)${practicalBit} · الإجمالي اليومي: <span class="pv-math-ltr">${dailyMg} mg/day</span>${maxDailyCapText}
+        </div>
+      </li>
+    </ol>
+  `;
+}
+
 function calculateDose() {
   const key = document.getElementById('medSelect')?.value;
   const med = MEDS[key];
@@ -1564,6 +1775,7 @@ function calculateDose() {
     if (timelineCard) timelineCard.classList.add('hidden');
     if (roundingBanner) { roundingBanner.classList.add('hidden'); roundingBanner.innerHTML = ''; }
     hideAntibioticCourseCard();
+    hideStudentDoseStepsCard();
     renderClinicalCard(null);
     if (alertEl) {
       alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
@@ -1580,6 +1792,7 @@ function calculateDose() {
     if (ageBasedBadge) ageBasedBadge.classList.add('hidden');
     if (roundingBanner) { roundingBanner.classList.add('hidden'); roundingBanner.innerHTML = ''; }
     hideAntibioticCourseCard();
+    hideStudentDoseStepsCard();
     renderClinicalCard(med);
     if (topicalCard) {
       topicalCard.classList.remove('hidden');
@@ -1641,6 +1854,7 @@ function calculateDose() {
     if (timelineCard) timelineCard.classList.add('hidden');
     if (roundingBanner) { roundingBanner.classList.add('hidden'); roundingBanner.innerHTML = ''; }
     hideAntibioticCourseCard();
+    hideStudentDoseStepsCard();
     renderClinicalCard(med, NaN);
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
     alertEl.innerHTML = '⚠️ <strong>يرجى إدخال وزن صحيح بين 3 و 200 كجم</strong> لحساب الجرعة بدقة (للرضع أقل من 3 كجم يجب استشارة الطبيب مباشرة).';
@@ -1653,6 +1867,7 @@ function calculateDose() {
     if (timelineCard) timelineCard.classList.add('hidden');
     if (roundingBanner) { roundingBanner.classList.add('hidden'); roundingBanner.innerHTML = ''; }
     hideAntibioticCourseCard();
+    hideStudentDoseStepsCard();
     renderClinicalCard(med, NaN);
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
     alertEl.innerHTML = '⚠️ <strong>يرجى إدخال عمر صحيح</strong> (يمكن إدخال 0 لحديثي الولادة بوحدة الأشهر) للتحقق من أمان الدواء العمري.';
@@ -1660,7 +1875,8 @@ function calculateDose() {
   }
 
   const effectiveWeight = Number.isFinite(weight) && weight >= 3 ? weight : 0;
-  let singleMg = effectiveWeight * (med.mgPerKg || 0);
+  const rawSingleMg = effectiveWeight * (med.mgPerKg || 0);
+  let singleMg = rawSingleMg;
   let capped = false;
   let effectiveCap = med.maxSingleMg;
   let pedsCapped = false;
@@ -1742,6 +1958,10 @@ function calculateDose() {
   }
 
   updateVisualTool(singleMl, dropsCount, med, roundInfo, usePractical);
+  renderStudentDoseSteps(med, {
+    isAgeBased, weight: effectiveWeight, ageMonths, rawSingleMg, singleMg,
+    capped, pedsCapped, effectiveCap, singleMl, dropsCount, roundInfo, usePractical
+  });
   renderAntibioticCourseCard(key, med, singleMl);
   renderClinicalCard(med, ageMonths);
 
@@ -2026,14 +2246,112 @@ const INTERACTIONS = (typeof DRUG_INTERACTIONS !== 'undefined') ? DRUG_INTERACTI
 
 let selectedDrugs = ['warfarin', 'ibuprofen'];
 
+let radarCatFilter = 'all';
+let radarSevFilter = 'all';
+let radarBrowseAll = false;
+let radarSearchQuery = '';
+
+const RADAR_CATS = [
+  { id: 'all', label: 'الكل' },
+  { id: 'analgesic', label: '💊 مسكنات' },
+  { id: 'antibiotic', label: '🦠 مضادات' },
+  { id: 'gi', label: '🫃 حموضة/PPI' },
+  { id: 'bp', label: '❤️ ضغط وقلب' },
+  { id: 'diabetes', label: '🩸 سكري' },
+  { id: 'cardio', label: '🩺 تجلط/أخرى' }
+];
+
+const SEV_META = {
+  high: { rank: 0, label: 'خطير', icon: '🔴', stroke: '#f43f5e', width: 4, dash: '', cardCls: 'pv-sev-high-card', badgeCls: 'pv-badge-avoid' },
+  mod:  { rank: 1, label: 'متوسط', icon: '🟠', stroke: '#f59e0b', width: 3, dash: '', cardCls: 'pv-sev-mod-card', badgeCls: 'pv-badge-caution' },
+  low:  { rank: 2, label: 'بسيط', icon: '🔵', stroke: '#38bdf8', width: 2.5, dash: '7 3', cardCls: 'pv-sev-low-card', badgeCls: 'bg-sky-500/20 text-sky-400 border border-sky-400/40' }
+};
+
+function normSearch(s) {
+  return String(s || '').toLowerCase().trim()
+    .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+}
+
+function drugMatchesQuery(d, qNorm) {
+  if (!qNorm) return true;
+  const hay = normSearch(`${d.name} ${d.genericEn || ''} ${d.brands || ''} ${d.id}`);
+  return hay.includes(qNorm);
+}
+
+function setRadarCat(catId) {
+  radarCatFilter = catId;
+  renderDrugChips();
+  renderRadar();
+}
+
+function setRadarSeverity(sev) {
+  radarSevFilter = sev;
+  renderRadar();
+}
+
+function toggleRadarBrowseAll() {
+  radarBrowseAll = !radarBrowseAll;
+  const btn = document.getElementById('radarBrowseBtn');
+  if (btn) {
+    btn.textContent = radarBrowseAll ? '📡 العودة لنتائج الرادار' : `📚 دليل كل التداخلات (${INTERACTIONS.length})`;
+  }
+  renderRadar();
+}
+
+function onRadarSearchInput() {
+  const el = document.getElementById('radarSearchInput');
+  radarSearchQuery = el ? el.value : '';
+  renderDrugChips();
+  if (radarBrowseAll) renderRadar();
+}
+
 function renderDrugChips() {
   const badge = document.getElementById('radarCountBadge');
   if (badge) badge.textContent = `(${DRUGS_DB.length} دواء • ${INTERACTIONS.length} تداخل)`;
 
+  const browseBtn = document.getElementById('radarBrowseBtn');
+  if (browseBtn) {
+    browseBtn.textContent = radarBrowseAll ? '📡 العودة لنتائج الرادار' : `📚 دليل كل التداخلات (${INTERACTIONS.length})`;
+  }
+
+  const catStrip = document.getElementById('radarCatStrip');
+  if (catStrip) {
+    catStrip.innerHTML = RADAR_CATS.map(c =>
+      `<button type="button" onclick="setRadarCat('${c.id}')" class="pv-radar-cat shrink-0 ${radarCatFilter === c.id ? 'active' : ''}">${c.label}</button>`
+    ).join('');
+  }
+
+  const selStrip = document.getElementById('radarSelectedStrip');
+  if (selStrip) {
+    if (!selectedDrugs.length) {
+      selStrip.classList.add('hidden');
+      selStrip.innerHTML = '';
+    } else {
+      selStrip.classList.remove('hidden');
+      selStrip.innerHTML = `<span class="text-[11px] font-bold text-teal-400 shrink-0">المحددة (${selectedDrugs.length}/6):</span>` +
+        selectedDrugs.map(id => {
+          const d = DRUGS_DB.find(x => x.id === id);
+          if (!d) return '';
+          return `<button type="button" onclick="toggleDrug('${id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-400/40 hover:bg-rose-500/20 hover:text-rose-300 transition">${escHtml(d.name)} <span aria-hidden="true">×</span></button>`;
+        }).join('');
+    }
+  }
+
+  const qNorm = normSearch(radarSearchQuery);
+  const filtered = DRUGS_DB.filter(d => {
+    const catOk = radarCatFilter === 'all' || d.cat === radarCatFilter;
+    return catOk && drugMatchesQuery(d, qNorm);
+  });
+
   const box = document.getElementById('drugChips');
-  box.innerHTML = DRUGS_DB.map(d => {
+  if (!filtered.length) {
+    box.innerHTML = `<div class="text-xs text-slate-400 py-2">لا توجد أدوية مطابقة لـ «${escHtml(radarSearchQuery)}». جرّب مسح البحث أو تغيير الفئة.</div>`;
+    return;
+  }
+  box.innerHTML = filtered.map(d => {
     const active = selectedDrugs.includes(d.id);
-    return `<button onclick="toggleDrug('${d.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-md shadow-teal-500/20' : 'bg-slate-900/60 text-slate-300 border-slate-700/70 hover:border-teal-400/50'}">${active ? '✓ ' : '+ '}${escHtml(d.name)}</button>`;
+    const subEn = d.genericEn ? ` <span dir="ltr" class="opacity-65 text-[10px] font-semibold">(${escHtml(d.genericEn.split(' ')[0])})</span>` : '';
+    return `<button type="button" onclick="toggleDrug('${d.id}')" class="px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold border transition ${active ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-md shadow-teal-500/20' : 'bg-slate-900/60 text-slate-300 border-slate-700/70 hover:border-teal-400/50'}">${active ? '✓ ' : '+ '}${escHtml(d.name)}${subEn}</button>`;
   }).join('');
 }
 
@@ -2041,24 +2359,59 @@ function toggleDrug(id) {
   if (selectedDrugs.includes(id)) selectedDrugs = selectedDrugs.filter(x => x !== id);
   else if (selectedDrugs.length < 6) selectedDrugs.push(id);
   else showToast('الحد الأقصى 6 أدوية على الرادار في نفس الوقت');
+  radarBrowseAll = false;
   renderDrugChips();
   renderRadar();
 }
 
 function loadRadarPreset(arr) {
   selectedDrugs = arr.filter(id => DRUGS_DB.some(d => d.id === id));
+  radarBrowseAll = false;
+  radarSevFilter = 'all';
   renderDrugChips();
   renderRadar();
 }
 
 function clearRadar() {
   selectedDrugs = [];
+  radarSearchQuery = '';
+  radarCatFilter = 'all';
+  radarSevFilter = 'all';
+  radarBrowseAll = false;
+  const searchEl = document.getElementById('radarSearchInput');
+  if (searchEl) searchEl.value = '';
   renderDrugChips();
   renderRadar();
 }
 
 function findInteraction(a, b) {
   return INTERACTIONS.find(i => (i.pair[0] === a && i.pair[1] === b) || (i.pair[0] === b && i.pair[1] === a));
+}
+
+function renderInteractionCard(item) {
+  const m = SEV_META[item.level] || SEV_META.mod;
+  return `
+    <div class="rounded-xl p-3.5 border ${m.cardCls} space-y-2">
+      <div class="flex flex-wrap items-start justify-between gap-1.5 text-xs font-extrabold">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="shrink-0">${m.icon}</span>
+          <span>${escHtml(item.title)}</span>
+        </div>
+        <span class="pv-clin-badge ${m.badgeCls}">${m.label}</span>
+      </div>
+      <div class="text-[11px] font-bold opacity-85">${escHtml(item.a)} + ${escHtml(item.b)}</div>
+      <p class="text-xs leading-relaxed opacity-95">${escHtml(item.desc)}</p>
+      ${item.safeAlt ? `
+        <div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-[11px] leading-relaxed">
+          <strong>🛡️ البديل الآمن / الإجراء الصيدلاني:</strong> ${escHtml(item.safeAlt)}
+        </div>
+      ` : (item.advice ? `
+        <div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-[11px] leading-relaxed">
+          <strong>🛡️ البديل الآمن / النصيحة:</strong> ${escHtml(item.advice)}
+        </div>
+      ` : '')}
+      ${item.ref ? `<div class="text-[10px] font-bold text-slate-400">📚 المرجع: ${escHtml(item.ref)}</div>` : ''}
+    </div>`;
 }
 
 function renderRadar() {
@@ -2086,15 +2439,16 @@ function renderRadar() {
     };
   });
 
-  const foundList = [];
+  const selectedFound = [];
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {
       const inter = findInteraction(nodes[i].id, nodes[j].id);
-      const color = inter ? (inter.level === 'high' ? '#f43f5e' : '#f59e0b') : '#10b981';
-      const width = inter ? (inter.level === 'high' ? 4 : 3) : 1.8;
-      const dash = inter ? '' : 'stroke-dasharray="5 5"';
-      content += `<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${nodes[j].x}" y2="${nodes[j].y}" stroke="${color}" stroke-width="${width}" ${dash} opacity="0.9"/>`;
-      if (inter) foundList.push({ a: nodes[i].name, b: nodes[j].name, ...inter });
+      const m = inter ? (SEV_META[inter.level] || SEV_META.mod) : null;
+      const color = m ? m.stroke : '#10b981';
+      const width = m ? m.width : 1.8;
+      const dash = m ? (m.dash ? `stroke-dasharray="${m.dash}"` : '') : 'stroke-dasharray="5 5"';
+      content += `<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${nodes[j].x}" y2="${nodes[j].y}" stroke="${color}" stroke-width="${width}" ${dash} opacity="0.92"/>`;
+      if (inter) selectedFound.push({ a: nodes[i].name, b: nodes[j].name, ...inter });
     }
   }
 
@@ -2113,27 +2467,61 @@ function renderRadar() {
   }
   svg.innerHTML = content;
 
+  const qNorm = normSearch(radarSearchQuery);
+  const baseList = radarBrowseAll
+    ? INTERACTIONS.map(item => {
+        const dA = DRUGS_DB.find(d => d.id === item.pair[0]);
+        const dB = DRUGS_DB.find(d => d.id === item.pair[1]);
+        return { a: dA ? dA.name : item.pair[0], b: dB ? dB.name : item.pair[1], _dA: dA, _dB: dB, ...item };
+      }).filter(item => {
+        const catOk = radarCatFilter === 'all' || item.cat === radarCatFilter ||
+          (item._dA && item._dA.cat === radarCatFilter) || (item._dB && item._dB.cat === radarCatFilter);
+        if (!catOk) return false;
+        if (!qNorm) return true;
+        const textHay = normSearch(`${item.title} ${item.desc} ${item.safeAlt || ''}`);
+        return textHay.includes(qNorm) || (item._dA && drugMatchesQuery(item._dA, qNorm)) || (item._dB && drugMatchesQuery(item._dB, qNorm));
+      })
+    : selectedFound;
+
+  baseList.sort((x, y) => (SEV_META[x.level]?.rank ?? 9) - (SEV_META[y.level]?.rank ?? 9));
+
+  const counts = { all: baseList.length, high: 0, mod: 0, low: 0 };
+  baseList.forEach(it => { if (counts[it.level] !== undefined) counts[it.level]++; });
+
+  const titleEl = document.getElementById('radarResultsTitle');
+  if (titleEl) {
+    titleEl.textContent = radarBrowseAll
+      ? `📚 دليل التداخلات الموثّقة (${baseList.length} نتيجة)`
+      : `تقرير التداخلات المكتشفة (${baseList.length})`;
+  }
+
+  const sevBar = document.getElementById('radarSeverityFilters');
+  if (sevBar) {
+    const showFilters = radarBrowseAll || baseList.length > 0;
+    sevBar.classList.toggle('hidden', !showFilters);
+    if (showFilters) {
+      sevBar.innerHTML = [
+        { id: 'all', lbl: `الكل (${counts.all})` },
+        { id: 'high', lbl: `🔴 خطير (${counts.high})` },
+        { id: 'mod', lbl: `🟠 متوسط (${counts.mod})` },
+        { id: 'low', lbl: `🔵 بسيط (${counts.low})` }
+      ].map(f => `<button type="button" data-sev="${f.id}" onclick="setRadarSeverity('${f.id}')" class="pv-sev-filter ${radarSevFilter === f.id ? 'active' : ''}">${f.lbl}</button>`).join('');
+    } else {
+      sevBar.innerHTML = '';
+    }
+  }
+
+  const shownList = radarSevFilter === 'all' ? baseList : baseList.filter(it => it.level === radarSevFilter);
   const resBox = document.getElementById('interactionResults');
-  if (nodes.length < 2) {
-    resBox.innerHTML = `<p class="text-xs text-slate-400">اختر دوائين على الأقل من الأعلى لعرض تحليل التداخلات.</p>`;
-  } else if (!foundList.length) {
-    resBox.innerHTML = `<div class="rounded-xl p-4 bg-emerald-500/15 border border-emerald-500/35 text-xs text-emerald-300 leading-relaxed">✅ <strong>لا يوجد تداخل دوائي مباشر معروف</strong> بين الأدوية المختارة في قاعدة البيانات المرجعية.</div>`;
+
+  if (!radarBrowseAll && nodes.length < 2) {
+    resBox.innerHTML = `<p class="text-xs text-slate-400">اختر دوائين على الأقل من الأعلى لعرض تحليل التداخلات، أو اضغط «📚 دليل كل التداخلات (${INTERACTIONS.length})» لتصفّح جميع التداخلات حسب الخطورة.</p>`;
+  } else if (!radarBrowseAll && !baseList.length) {
+    resBox.innerHTML = `<div class="rounded-xl p-4 bg-emerald-500/15 border border-emerald-500/35 text-xs text-emerald-300 leading-relaxed">✅ <strong>لا يوجد تداخل دوائي مباشر معروف</strong> بين الأدوية المختارة في قاعدة البيانات المرجعية (${INTERACTIONS.length} تداخلاً موثّقاً).</div>`;
+  } else if (!shownList.length) {
+    resBox.innerHTML = `<div class="rounded-xl p-3.5 bg-slate-900/45 border border-slate-700/60 text-xs text-slate-400">لا توجد تداخلات مطابقة للتصفية الحالية. اختر «الكل» لعرض بقية النتائج.</div>`;
   } else {
-    resBox.innerHTML = foundList.map(item => `
-      <div class="rounded-xl p-3.5 border ${item.level === 'high' ? 'bg-rose-500/15 border-rose-500/40' : 'bg-amber-500/15 border-amber-500/40'} space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-1 text-xs font-extrabold">
-          <span>${item.level === 'high' ? '🔴' : '🟠'} ${escHtml(item.title)}</span>
-          <span class="text-[10px] opacity-85">${escHtml(item.a)} + ${escHtml(item.b)}</span>
-        </div>
-        <p class="text-xs text-slate-200 leading-relaxed">${escHtml(item.desc)}</p>
-        ${item.advice ? `
-          <div class="rounded-lg px-2.5 py-2 bg-slate-900/50 border border-slate-700/40 text-[11px] leading-relaxed">
-            <strong class="text-teal-400">💡 النصيحة الآمنة:</strong> ${escHtml(item.advice)}
-          </div>
-        ` : ''}
-        ${item.ref ? `<div class="text-[10px] font-bold text-slate-400">📚 المرجع: ${escHtml(item.ref)}</div>` : ''}
-      </div>
-    `).join('');
+    resBox.innerHTML = shownList.map(renderInteractionCard).join('');
   }
 }
 
@@ -2267,6 +2655,7 @@ function renderLabReferences() {
     teal: 'border-teal-500/30 bg-teal-500/10 text-teal-400',
     emerald: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
     purple: 'border-purple-500/30 bg-purple-500/10 text-purple-400',
+    rose: 'border-rose-500/30 bg-rose-500/10 text-rose-400',
     sky: 'border-sky-500/30 bg-sky-500/10 text-sky-400',
     amber: 'border-amber-500/30 bg-amber-500/10 text-amber-400'
   };
@@ -2279,11 +2668,116 @@ function renderLabReferences() {
           <strong class="text-xs font-extrabold ${titleCls}">${escHtml(f.order)}. ${escHtml(f.titleAr)} <span dir="ltr" class="opacity-85">(${escHtml(f.titleEn)})</span></strong>
           <span class="text-[10px] font-bold text-slate-400">${escHtml(f.ageGroupAr)}</span>
         </div>
-        <div dir="ltr" class="text-[11px] font-bold text-left opacity-95 bg-slate-900/40 rounded-lg px-2.5 py-1.5">${f.formulaHtml}</div>
+        <div class="pv-math-ltr text-[11px] font-bold opacity-95 bg-slate-900/40 rounded-lg px-2.5 py-1.5">${f.formulaHtml}</div>
         <p class="text-[11px] text-slate-300 leading-relaxed">${escHtml(f.clinicalNoteAr)}</p>
         <div class="text-[10px] font-bold text-slate-400">📚 ${escHtml(f.reference)}</div>
       </div>`;
   }).join('');
+}
+
+let labClarkUnit = 'kg';
+
+function setLabClarkUnit(unit) {
+  labClarkUnit = unit === 'lb' ? 'lb' : 'kg';
+  const input = document.getElementById('clarkKg');
+  const lbl = document.getElementById('clarkWeightLabel');
+  const bKg = document.getElementById('clarkUnitKg');
+  const bLb = document.getElementById('clarkUnitLb');
+  if (bKg) bKg.classList.toggle('active', labClarkUnit === 'kg');
+  if (bLb) bLb.classList.toggle('active', labClarkUnit === 'lb');
+  if (lbl) lbl.textContent = labClarkUnit === 'kg' ? 'وزن الطفل (كجم)' : 'وزن الطفل (باوند lb)';
+  if (input && input.value.trim() !== '') {
+    const val = parseFloat(input.value);
+    if (Number.isFinite(val) && val > 0) {
+      input.value = labClarkUnit === 'lb'
+        ? (val * 2.20462).toFixed(1)
+        : (val / 2.20462).toFixed(1);
+    }
+  }
+  calcLab();
+}
+
+function computePedRule(rule, p) {
+  const KG_TO_LB = 2.20462;
+  if (rule === 'young') {
+    const { age, adult } = p;
+    if (!Number.isFinite(age) || age < 0.5 || age > 18 || !Number.isFinite(adult) || adult <= 0) return null;
+    const denom = age + 12;
+    const factor = age / denom;
+    const dose = adult * factor;
+    return {
+      formula: 'Child Dose = Adult Dose × [Age(years) ÷ (Age(years) + 12)]',
+      sub: `${adult} mg × [${age} ÷ (${age} + 12)] = ${adult} × (${age} ÷ ${Number(denom.toFixed(2))}) = ${adult} × ${factor.toFixed(4)}`,
+      result: `${dose.toFixed(2)} mg`,
+      dose,
+      factor,
+      hint: age < 1 || age > 12 ? 'تنبيه: قاعدة يونج تُستخدم تقليدياً للأطفال من 1 إلى 12 سنة.' : ''
+    };
+  }
+  if (rule === 'clark') {
+    const { weight, unit, adult } = p;
+    const minW = unit === 'lb' ? 1 : 0.5;
+    if (!Number.isFinite(weight) || weight < minW || weight > 450 || !Number.isFinite(adult) || adult <= 0) return null;
+    const lbs = unit === 'lb' ? weight : weight * KG_TO_LB;
+    const dose = adult * (lbs / 150);
+    const convNote = unit === 'kg'
+      ? `${weight} kg × 2.20462 = ${lbs.toFixed(2)} lb;  `
+      : '';
+    return {
+      formula: 'Child Dose = Adult Dose × [Weight(lb) ÷ 150]',
+      sub: `${convNote}${adult} mg × [${lbs.toFixed(2)} ÷ 150] = ${adult} × ${(lbs / 150).toFixed(4)}`,
+      result: `${dose.toFixed(2)} mg`,
+      lbs,
+      dose,
+      hint: lbs > 150 ? 'تنبيه: تجاوز الوزن 150 باوند (مرجع البالغ) — استخدم جرعة البالغ كحد أقصى.' : ''
+    };
+  }
+  if (rule === 'fried') {
+    const { months, adult } = p;
+    if (!Number.isFinite(months) || months < 0.5 || months > 36 || !Number.isFinite(adult) || adult <= 0) return null;
+    const factor = months / 150;
+    const dose = adult * factor;
+    return {
+      formula: 'Infant Dose = Adult Dose × [Age(months) ÷ 150]',
+      sub: `${adult} mg × [${months} ÷ 150] = ${adult} × ${factor.toFixed(4)}`,
+      result: `${dose.toFixed(2)} mg`,
+      dose,
+      factor,
+      hint: months >= 24 ? 'تنبيه: قاعدة فريد مخصصة تاريخياً للرضّع أقل من سنتين (أقل من 24 شهراً).' : ''
+    };
+  }
+  if (rule === 'cowling') {
+    const { age, adult } = p;
+    if (!Number.isFinite(age) || age < 0 || age > 18 || !Number.isFinite(adult) || adult <= 0) return null;
+    const nextAge = age + 1;
+    const factor = nextAge / 24;
+    const dose = adult * factor;
+    return {
+      formula: 'Child Dose = Adult Dose × [(Age(years) + 1) ÷ 24]',
+      sub: `${adult} mg × [(${age} + 1) ÷ 24] = ${adult} × (${Number(nextAge.toFixed(2))} ÷ 24) = ${adult} × ${factor.toFixed(4)}`,
+      result: `${dose.toFixed(2)} mg`,
+      dose,
+      factor,
+      nextAge,
+      hint: age >= 15 ? 'تنبيه: قاعدة كاولينج تقديرية للأطفال قبل سن البلوغ فقط.' : ''
+    };
+  }
+  if (rule === 'bsa') {
+    const { cm, kg, adult } = p;
+    if (!Number.isFinite(cm) || cm < 20 || cm > 250 || !Number.isFinite(kg) || kg < 0.5 || kg > 300 || !Number.isFinite(adult) || adult <= 0) return null;
+    const prod = (cm * kg) / 3600;
+    const bsa = Math.sqrt(prod);
+    const dose = adult * (bsa / 1.73);
+    return {
+      formula: 'BSA(m²) = √[(Height(cm) × Weight(kg)) ÷ 3600];  Dose = Adult Dose × (BSA ÷ 1.73)',
+      sub: `BSA = √[(${cm} × ${kg}) ÷ 3600] = √${prod.toFixed(4)} = ${bsa.toFixed(3)} m²;  Dose = ${adult} × (${bsa.toFixed(3)} ÷ 1.73)`,
+      result: `${dose.toFixed(2)} mg  (BSA: ${bsa.toFixed(2)} m²)`,
+      bsa,
+      dose,
+      hint: ''
+    };
+  }
+  return null;
 }
 
 function readLabVal(id, minVal, maxVal = Infinity) {
@@ -2297,57 +2791,72 @@ function readLabVal(id, minVal, maxVal = Infinity) {
 }
 
 function calcLab() {
-  const cKg = readLabVal('clarkKg', 0.5);
+  const cW = readLabVal('clarkKg', labClarkUnit === 'lb' ? 1 : 0.5, 450);
   const cAdult = readLabVal('clarkAdult', 0.1);
-  if (cKg === null || cAdult === null) {
-    document.getElementById('clarkRes').innerHTML = '<div class="text-rose-400 font-bold">⚠️ أدخل قيماً موجبة صحيحة للوزن (≥ 0.5 كجم) والجرعة.</div>';
+  const cOut = (cW !== null && cAdult !== null) ? computePedRule('clark', { weight: cW, unit: labClarkUnit, adult: cAdult }) : null;
+  if (!cOut) {
+    document.getElementById('clarkRes').innerHTML = `<div class="text-rose-400 font-bold">⚠️ أدخل قيماً موجبة صحيحة للوزن (${labClarkUnit === 'lb' ? '≥ 1 lb' : '≥ 0.5 كجم'}) والجرعة.</div>`;
   } else {
-    const lbs = cKg * 2.20462;
-    const cDose = (lbs / 150) * cAdult;
     document.getElementById('clarkRes').innerHTML = `
-      <div>الوزن بالباوند: <strong>${lbs.toFixed(1)} lb</strong></div>
-      <div>المعادلة: (${lbs.toFixed(1)} ÷ 150) × ${cAdult}</div>
-      <div class="text-sm font-black text-teal-400 pt-1">النتيجة: ${cDose.toFixed(1)} ملجم</div>`;
+      <div>الوزن بالباوند: <strong class="pv-math-ltr">${cOut.lbs.toFixed(2)} lb</strong></div>
+      <div class="pv-math-ltr text-[11px] opacity-90">(${cOut.lbs.toFixed(2)} ÷ 150) × ${cAdult}</div>
+      <div class="text-sm font-black text-teal-400 pt-1">النتيجة: <span class="pv-math-ltr">${cOut.dose.toFixed(1)} mg</span></div>
+      ${cOut.hint ? `<div class="text-[10px] text-amber-400 font-bold">${escHtml(cOut.hint)}</div>` : ''}`;
   }
 
   const yAge = readLabVal('youngAge', 0.5, 18);
   const yAdult = readLabVal('youngAdult', 0.1);
-  if (yAge === null || yAdult === null) {
+  const yOut = (yAge !== null && yAdult !== null) ? computePedRule('young', { age: yAge, adult: yAdult }) : null;
+  if (!yOut) {
     document.getElementById('youngRes').innerHTML = '<div class="text-rose-400 font-bold">⚠️ أدخل عمراً صحيحاً بالسنوات (0.5–18) وجرعة موجبة.</div>';
   } else {
-    const yDose = (yAge / (yAge + 12)) * yAdult;
-    const yHint = yAge < 1 || yAge > 12 ? '<div class="text-[10px] text-amber-400 font-bold">تنبيه: قاعدة يونج تُستخدم تقليدياً لعمر 1–12 سنة.</div>' : '';
     document.getElementById('youngRes').innerHTML = `
-      <div>المعامل: <strong>${yAge} ÷ (${yAge} + 12) = ${(yAge / (yAge + 12)).toFixed(3)}</strong></div>
-      <div>المعادلة: [${yAge} ÷ ${(yAge + 12).toFixed(1)}] × ${yAdult}</div>
-      <div class="text-sm font-black text-emerald-400 pt-1">النتيجة: ${yDose.toFixed(1)} ملجم</div>${yHint}`;
+      <div>المعامل: <strong class="pv-math-ltr">${yAge} ÷ (${yAge} + 12) = ${yOut.factor.toFixed(3)}</strong></div>
+      <div class="pv-math-ltr text-[11px] opacity-90">[${yAge} ÷ ${Number((yAge + 12).toFixed(2))}] × ${yAdult}</div>
+      <div class="text-sm font-black text-emerald-400 pt-1">النتيجة: <span class="pv-math-ltr">${yOut.dose.toFixed(1)} mg</span></div>
+      ${yOut.hint ? `<div class="text-[10px] text-amber-400 font-bold">${escHtml(yOut.hint)}</div>` : ''}`;
   }
 
   const fMonths = readLabVal('friedMonths', 0.5, 36);
   const fAdult = readLabVal('friedAdult', 0.1);
-  if (fMonths === null || fAdult === null) {
+  const fOut = (fMonths !== null && fAdult !== null) ? computePedRule('fried', { months: fMonths, adult: fAdult }) : null;
+  if (!fOut) {
     document.getElementById('friedRes').innerHTML = '<div class="text-rose-400 font-bold">⚠️ أدخل عمراً صحيحاً بالأشهر (0.5–36) وجرعة موجبة.</div>';
   } else {
-    const fDose = (fMonths / 150) * fAdult;
-    const fHint = fMonths > 24 ? '<div class="text-[10px] text-amber-400 font-bold">تنبيه: قاعدة فريد تُستخدم تقليدياً للرضّع أقل من 24 شهراً.</div>' : '';
     document.getElementById('friedRes').innerHTML = `
-      <div>النسبة للبالغ: <strong>${fMonths} ÷ 150 = ${(fMonths / 150).toFixed(3)}</strong></div>
-      <div>المعادلة: (${fMonths} ÷ 150) × ${fAdult}</div>
-      <div class="text-sm font-black text-purple-400 pt-1">النتيجة: ${fDose.toFixed(1)} ملجم</div>${fHint}`;
+      <div>النسبة للبالغ: <strong class="pv-math-ltr">${fMonths} ÷ 150 = ${fOut.factor.toFixed(3)}</strong></div>
+      <div class="pv-math-ltr text-[11px] opacity-90">(${fMonths} ÷ 150) × ${fAdult}</div>
+      <div class="text-sm font-black text-purple-400 pt-1">النتيجة: <span class="pv-math-ltr">${fOut.dose.toFixed(1)} mg</span></div>
+      ${fOut.hint ? `<div class="text-[10px] text-amber-400 font-bold">${escHtml(fOut.hint)}</div>` : ''}`;
+  }
+
+  const cwEl = document.getElementById('cowlingRes');
+  if (cwEl) {
+    const cwAge = readLabVal('cowlingAge', 0, 18);
+    const cwAdult = readLabVal('cowlingAdult', 0.1);
+    const cwOut = (cwAge !== null && cwAdult !== null) ? computePedRule('cowling', { age: cwAge, adult: cwAdult }) : null;
+    if (!cwOut) {
+      cwEl.innerHTML = '<div class="text-rose-400 font-bold">⚠️ أدخل عمراً صحيحاً بالسنوات (0–18) وجرعة موجبة.</div>';
+    } else {
+      cwEl.innerHTML = `
+        <div>العمر القادم ÷ 24: <strong class="pv-math-ltr">${Number(cwOut.nextAge.toFixed(2))} ÷ 24 = ${cwOut.factor.toFixed(3)}</strong></div>
+        <div class="pv-math-ltr text-[11px] opacity-90">[(${cwAge} + 1) ÷ 24] × ${cwAdult}</div>
+        <div class="text-sm font-black text-rose-400 pt-1">النتيجة: <span class="pv-math-ltr">${cwOut.dose.toFixed(1)} mg</span></div>
+        ${cwOut.hint ? `<div class="text-[10px] text-amber-400 font-bold">${escHtml(cwOut.hint)}</div>` : ''}`;
+    }
   }
 
   const cm = readLabVal('bsaCm', 20);
   const kg = readLabVal('bsaKg', 0.5);
   const bAdult = readLabVal('bsaAdult', 0.1);
-  if (cm === null || kg === null || bAdult === null) {
+  const bOut = (cm !== null && kg !== null && bAdult !== null) ? computePedRule('bsa', { cm, kg, adult: bAdult }) : null;
+  if (!bOut) {
     document.getElementById('bsaRes').innerHTML = '<div class="text-rose-400 font-bold">⚠️ أدخل قيماً موجبة صحيحة للطول (≥ 20 سم) والوزن والجرعة.</div>';
   } else {
-    const bsa = Math.sqrt((cm * kg) / 3600);
-    const bDose = (bsa / 1.73) * bAdult;
     document.getElementById('bsaRes').innerHTML = `
-      <div>مساحة السطح (BSA): <strong>${bsa.toFixed(2)} m²</strong></div>
-      <div>النسبة للبالغ: (${bsa.toFixed(2)} ÷ 1.73) × ${bAdult}</div>
-      <div class="text-sm font-black text-sky-400 pt-1">النتيجة: ${bDose.toFixed(1)} ملجم</div>`;
+      <div>مساحة السطح (BSA): <strong class="pv-math-ltr">${bOut.bsa.toFixed(3)} m²</strong></div>
+      <div class="pv-math-ltr text-[11px] opacity-90">(${bOut.bsa.toFixed(3)} ÷ 1.73) × ${bAdult}</div>
+      <div class="text-sm font-black text-sky-400 pt-1">النتيجة: <span class="pv-math-ltr">${bOut.dose.toFixed(1)} mg</span></div>`;
   }
 
   const vol = readLabVal('ivVol', 1);
@@ -2359,8 +2868,8 @@ function calcLab() {
     const mlHr = vol / hrs;
     const gttMin = (vol * fac) / (hrs * 60);
     document.getElementById('ivRes').innerHTML = `
-      <div>معدل الضخ: <strong>${mlHr.toFixed(1)} مل / ساعة</strong></div>
-      <div class="text-sm font-black text-amber-400 pt-1">التقطير: ${Math.round(gttMin)} نقطة / دقيقة</div>`;
+      <div>معدل الضخ: <strong class="pv-math-ltr">${mlHr.toFixed(1)} mL/hr</strong></div>
+      <div class="text-sm font-black text-amber-400 pt-1">التقطير: <span class="pv-math-ltr">${Math.round(gttMin)} gtt/min</span></div>`;
   }
 }
 
@@ -2556,27 +3065,195 @@ function setPvFontSize(size) {
   syncPvSettingsUI();
 }
 
+let smActiveRule = 'young';
+let smClarkUnit = 'kg';
+
+const SM_RULE_META = {
+  young: {
+    label: "Young's",
+    titleAr: 'قاعدة يونج (1–12 سنة)',
+    titleEn: "Young's Rule",
+    when: 'تُستخدم تقديرياً للأطفال من عمر 1 إلى 12 سنة اعتماداً على العمر بالسنوات.',
+    ref: "Ansel's Pharmaceutical Calculations / Remington"
+  },
+  clark: {
+    label: "Clark's",
+    titleAr: 'قاعدة كلارك (بالوزن)',
+    titleEn: "Clark's Rule",
+    when: 'تُستخدم تقديرياً للأطفال اعتماداً على الوزن (يدعم الكيلوجرام مع تحويله تلقائياً × 2.20462 إلى باوند، أو الإدخال المباشر بالباوند).',
+    ref: "Ansel's Pharmaceutical Calculations / StatPearls (NBK541104)"
+  },
+  fried: {
+    label: "Fried's",
+    titleAr: 'قاعدة فريد (الرضّع)',
+    titleEn: "Fried's Rule",
+    when: 'تُستخدم تاريخياً وتقديرياً للرضّع أقل من سنتين (العمر بالأشهر).',
+    ref: 'Remington / StatPearls (NBK541104)'
+  },
+  cowling: {
+    label: "Cowling's",
+    titleAr: 'قاعدة كاولينج',
+    titleEn: "Cowling's Rule",
+    when: 'تُستخدم تقديرياً للأطفال بالاعتماد على عمر الطفل في عيد ميلاده القادم (العمر + 1).',
+    ref: "Ansel's Pharmaceutical Calculations / Remington"
+  },
+  bsa: {
+    label: 'Mosteller BSA',
+    titleAr: 'مساحة سطح الجسم (BSA)',
+    titleEn: 'Mosteller BSA Formula',
+    when: 'الأدق نسبياً مقارنةً بقواعد العمر وحدها لارتباطها بمعدل الأيض؛ تُعتمد في أدوية الأورام وبعض الأدوية التخصصية (البالغ القياسي: 1.73 m²).',
+    ref: 'Mosteller RD, N Engl J Med 1987; 317:1098'
+  }
+};
+
+function selectSmRule(rule) {
+  smActiveRule = SM_RULE_META[rule] ? rule : 'young';
+  document.querySelectorAll('.sm-rule-btn[data-sm-rule]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-sm-rule') === smActiveRule);
+  });
+  renderSmRuleInputs();
+  calcSmRule();
+}
+
+function setSmClarkUnit(unit) {
+  smClarkUnit = unit === 'lb' ? 'lb' : 'kg';
+  const el = document.getElementById('smClarkWeight');
+  const prev = el ? parseFloat(el.value) : NaN;
+  renderSmRuleInputs();
+  const nextEl = document.getElementById('smClarkWeight');
+  if (nextEl && Number.isFinite(prev) && prev > 0) {
+    nextEl.value = smClarkUnit === 'lb' ? (prev * 2.20462).toFixed(1) : (prev / 2.20462).toFixed(1);
+  }
+  calcSmRule();
+}
+
+function renderSmRuleInputs() {
+  const box = document.getElementById('smCalcInputs');
+  const metaEl = document.getElementById('smCalcWhen');
+  if (!box) return;
+  const meta = SM_RULE_META[smActiveRule] || SM_RULE_META.young;
+  if (metaEl) {
+    metaEl.innerHTML = `<strong class="text-sky-400">متى يُستخدم (${escHtml(meta.titleAr)}):</strong> ${escHtml(meta.when)} <span class="block text-[10px] text-slate-400 mt-0.5">📚 ${escHtml(meta.ref)}</span>`;
+  }
+
+  const inpCls = 'w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700/70 focus:border-sky-400 focus:outline-none pv-math-ltr';
+  if (smActiveRule === 'young') {
+    box.innerHTML = `<div><label for="smYoungAge" class="text-[11px] text-slate-400 font-bold">العمر (سنوات: 1–12)</label><input id="smYoungAge" type="number" step="any" value="6" oninput="calcSmRule()" class="${inpCls}" /></div>`;
+  } else if (smActiveRule === 'clark') {
+    box.innerHTML = `
+      <div>
+        <div class="flex items-center justify-between gap-1">
+          <label for="smClarkWeight" class="text-[11px] text-slate-400 font-bold">الوزن (${smClarkUnit === 'lb' ? 'lb' : 'kg'})</label>
+          <span class="flex gap-1">
+            <button type="button" onclick="setSmClarkUnit('kg')" class="sm-rule-btn !py-0.5 !px-1.5 !text-[10px] ${smClarkUnit === 'kg' ? 'active' : ''}">kg</button>
+            <button type="button" onclick="setSmClarkUnit('lb')" class="sm-rule-btn !py-0.5 !px-1.5 !text-[10px] ${smClarkUnit === 'lb' ? 'active' : ''}">lb</button>
+          </span>
+        </div>
+        <input id="smClarkWeight" type="number" step="any" value="${smClarkUnit === 'lb' ? '44.1' : '20'}" oninput="calcSmRule()" class="${inpCls}" />
+      </div>`;
+  } else if (smActiveRule === 'fried') {
+    box.innerHTML = `<div><label for="smFriedMonths" class="text-[11px] text-slate-400 font-bold">العمر (أشهر: &lt; 24)</label><input id="smFriedMonths" type="number" step="any" value="9" oninput="calcSmRule()" class="${inpCls}" /></div>`;
+  } else if (smActiveRule === 'cowling') {
+    box.innerHTML = `<div><label for="smCowlingAge" class="text-[11px] text-slate-400 font-bold">العمر الحالي (سنوات — يُضاف 1 للقادم)</label><input id="smCowlingAge" type="number" step="any" value="7" oninput="calcSmRule()" class="${inpCls}" /></div>`;
+  } else if (smActiveRule === 'bsa') {
+    box.innerHTML = `
+      <div class="grid grid-cols-2 gap-2">
+        <div><label for="smBsaCm" class="text-[11px] text-slate-400 font-bold">الطول (cm)</label><input id="smBsaCm" type="number" step="any" value="110" oninput="calcSmRule()" class="${inpCls}" /></div>
+        <div><label for="smBsaKg" class="text-[11px] text-slate-400 font-bold">الوزن (kg)</label><input id="smBsaKg" type="number" step="any" value="20" oninput="calcSmRule()" class="${inpCls}" /></div>
+      </div>`;
+  }
+}
+
+function calcSmRule() {
+  const resBox = document.getElementById('smCalcResult');
+  if (!resBox) return;
+  const adult = readLabVal('smAdultDose', 0.1);
+  let out = null;
+  if (smActiveRule === 'young') {
+    const age = readLabVal('smYoungAge', 0.5, 18);
+    if (age !== null && adult !== null) out = computePedRule('young', { age, adult });
+  } else if (smActiveRule === 'clark') {
+    const weight = readLabVal('smClarkWeight', smClarkUnit === 'lb' ? 1 : 0.5, 450);
+    if (weight !== null && adult !== null) out = computePedRule('clark', { weight, unit: smClarkUnit, adult });
+  } else if (smActiveRule === 'fried') {
+    const months = readLabVal('smFriedMonths', 0.5, 36);
+    if (months !== null && adult !== null) out = computePedRule('fried', { months, adult });
+  } else if (smActiveRule === 'cowling') {
+    const age = readLabVal('smCowlingAge', 0, 18);
+    if (age !== null && adult !== null) out = computePedRule('cowling', { age, adult });
+  } else if (smActiveRule === 'bsa') {
+    const cm = readLabVal('smBsaCm', 20, 250);
+    const kg = readLabVal('smBsaKg', 0.5, 300);
+    if (cm !== null && kg !== null && adult !== null) out = computePedRule('bsa', { cm, kg, adult });
+  }
+
+  if (!out) {
+    resBox.innerHTML = '<div class="text-xs font-bold text-rose-400">⚠️ أدخل قيماً رقمية صحيحة وموجبة لعرض القانون والتعويض والناتج.</div>';
+    return;
+  }
+
+  resBox.innerHTML = `
+    <div class="space-y-1.5 text-xs">
+      <div><span class="font-extrabold text-sky-400">القانون:</span> <span class="pv-math-ltr block text-[11px] font-bold mt-0.5">${escHtml(out.formula)}</span></div>
+      <div><span class="font-extrabold text-teal-400">التعويض:</span> <span class="pv-math-ltr block text-[11px] font-bold mt-0.5">${escHtml(out.sub)}</span></div>
+      <div class="pt-1 border-t border-sky-400/20"><span class="font-extrabold text-emerald-400">الناتج:</span> <span class="pv-math-ltr inline-block text-sm font-black text-sky-400">${escHtml(out.result)}</span></div>
+      ${out.hint ? `<div class="text-[10.5px] font-bold text-amber-400">⚠️ ${escHtml(out.hint)}</div>` : ''}
+    </div>`;
+}
+
 function ensurePvStudentBanner() {
   if (document.getElementById('pvStudentBanner')) return;
   const main = document.querySelector('main');
   if (!main) return;
   const banner = document.createElement('div');
   banner.id = 'pvStudentBanner';
-  banner.className = 'sci-only pv-student-bar glass rounded-2xl p-3.5 mb-4 border border-sky-400/30';
+  banner.className = 'sci-only pv-student-bar glass rounded-2xl p-3.5 sm:p-4 mb-4 border border-sky-400/35 space-y-3';
   const itemsHtml = PV_FORMULAS.map(f => `
       <div class="rounded-xl bg-slate-900/40 border border-sky-400/20 px-2.5 py-2 space-y-0.5">
-        <div dir="ltr" class="text-[11px] leading-relaxed text-left"><b>${escHtml(f.titleEn)}:</b> ${f.formulaHtml}</div>
+        <div class="pv-math-ltr text-[11px] leading-relaxed"><b>${escHtml(f.titleEn)}:</b> ${f.formulaHtml}</div>
         <div class="text-[10px] text-slate-400 text-right">${escHtml(f.ageGroupAr)} — 📚 ${escHtml(f.reference)}</div>
       </div>`).join('');
+  const ruleTabsHtml = Object.entries(SM_RULE_META).map(([k, m]) =>
+    `<button type="button" data-sm-rule="${k}" onclick="selectSmRule('${k}')" class="sm-rule-btn shrink-0 ${k === smActiveRule ? 'active' : ''}" dir="ltr">${escHtml(m.label)}</button>`
+  ).join('');
+
   banner.innerHTML = `
-    <div class="flex items-center justify-between gap-2 mb-2.5">
-      <span class="text-xs font-extrabold text-sky-400">🎓 وضع الطالب والمصطلحات العلمية مفعّل</span>
-      <span class="pv-acad-badge text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 whitespace-nowrap shrink-0">Academic Mode</span>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs sm:text-sm font-extrabold text-sky-400">🎓 وضع الطالب والمصطلحات العلمية مفعّل</span>
+        <span class="pv-acad-badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 whitespace-nowrap shrink-0">Academic Mode</span>
+      </div>
+      <button type="button" onclick="togglePvStudentMode(false)" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg bg-slate-800/70 text-slate-300 border border-slate-600/40 hover:border-rose-400/50 transition">إيقاف ×</button>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsHtml}</div>
-    <p class="text-[10px] text-slate-400 mt-2 leading-relaxed">💡 ${escHtml(PV_LAB_DISCLAIMER)}</p>
+
+    <!-- Mini Interactive 5-Rule & BSA Calculator -->
+    <div id="smCalcBox" class="rounded-xl p-3 bg-slate-900/45 border border-sky-400/25 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-xs font-extrabold text-sky-400">🧮 حاسبة القوانين الصيدلانية و BSA المصغّرة</h3>
+        <span class="text-[10px] text-slate-400 font-bold" dir="ltr">5 Rules</span>
+      </div>
+      <div class="flex flex-wrap gap-1.5">${ruleTabsHtml}</div>
+      <div id="smCalcInputs"></div>
+      <div>
+        <label for="smAdultDose" class="text-[11px] text-slate-400 font-bold">جرعة البالغ القياسية — Adult Dose (mg)</label>
+        <input id="smAdultDose" type="number" step="any" value="500" oninput="calcSmRule()" class="w-full mt-1 rounded-lg px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700/70 focus:border-sky-400 focus:outline-none pv-math-ltr" />
+      </div>
+      <div id="smCalcResult" class="rounded-xl p-2.5 bg-sky-500/10 border border-sky-400/30"></div>
+      <p id="smCalcWhen" class="text-[11px] leading-relaxed text-slate-300"></p>
+    </div>
+
+    <div class="rounded-xl px-3 py-2 text-[10.5px] leading-relaxed bg-amber-500/10 border border-amber-500/30 text-amber-200">
+      💡 ${escHtml(PV_LAB_DISCLAIMER)}
+    </div>
+
+    <details class="rounded-xl border border-sky-400/20 bg-slate-900/25 px-3 py-2">
+      <summary class="text-[11px] font-extrabold text-sky-400 cursor-pointer select-none">📚 عرض بطاقات المرجع السريع لجميع القوانين (${PV_FORMULAS.length})</summary>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2.5">${itemsHtml}</div>
+    </details>
   `;
   main.prepend(banner);
+  renderSmRuleInputs();
+  calcSmRule();
 }
 
 function togglePvStudentMode(enabled) {
@@ -2585,6 +3262,7 @@ function togglePvStudentMode(enabled) {
   ensurePvStudentBanner();
   document.body.classList.toggle('student-mode', pvSettings.studentMode);
   syncPvSettingsUI();
+  calculateDose();
   showToast(pvSettings.studentMode ? 'تم تفعيل وضع الطالب والمصطلحات العلمية 🎓' : 'تم العودة للوضع المبسط');
 }
 
@@ -2669,6 +3347,11 @@ function syncPvSettingsUI() {
 
   const stToggle = document.getElementById('pvStudentToggle');
   if (stToggle) stToggle.checked = !!pvSettings.studentMode;
+  const hdrStBtn = document.getElementById('headerStudentBtn');
+  if (hdrStBtn) {
+    hdrStBtn.classList.toggle('active', !!pvSettings.studentMode);
+    hdrStBtn.setAttribute('aria-pressed', String(!!pvSettings.studentMode));
+  }
 
   const statusEl = document.getElementById('pvOfflineStatus');
   if (statusEl) {
