@@ -173,9 +173,38 @@
       color: #fef3c7;
     }
     .pv-clin-avoid {
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.42);
+      background: rgba(244, 63, 94, 0.16);
+      border: 1.5px solid rgba(244, 63, 94, 0.6);
       color: #ffe4e6;
+    }
+    .pv-clin-card-avoid {
+      border: 2px solid rgba(244, 63, 94, 0.78) !important;
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.2), 0 10px 26px rgba(244, 63, 94, 0.14) !important;
+    }
+    .pv-clin-avoid-banner {
+      background: rgba(225, 29, 72, 0.22);
+      border: 1px solid rgba(251, 113, 133, 0.65);
+      color: #ffe4e6;
+    }
+    .pv-clin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pv-badge-safe { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .pv-badge-caution { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.5); }
+    .pv-badge-avoid { background: #e11d48; color: #ffffff; border: 1px solid #fb7185; }
+    .pv-clin-trim-caution {
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
     }
     html:not(.dark) .pv-clin-safe {
       background: #ecfdf5 !important;
@@ -189,9 +218,23 @@
     }
     html:not(.dark) .pv-clin-avoid {
       background: #fff1f2 !important;
-      border-color: #fda4af !important;
-      color: #9f1239 !important;
+      border-color: #f43f5e !important;
+      color: #881337 !important;
     }
+    html:not(.dark) .pv-clin-card-avoid {
+      background: #fff5f6 !important;
+      border: 2px solid #e11d48 !important;
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.14) !important;
+    }
+    html:not(.dark) .pv-clin-avoid-banner {
+      background: #ffe4e6 !important;
+      border-color: #e11d48 !important;
+      color: #881337 !important;
+    }
+    html:not(.dark) .pv-badge-safe { background: #d1fae5 !important; color: #065f46 !important; border-color: #34d399 !important; }
+    html:not(.dark) .pv-badge-caution { background: #fef3c7 !important; color: #92400e !important; border-color: #f59e0b !important; }
+    html:not(.dark) .pv-badge-avoid { background: #be123c !important; color: #ffffff !important; border-color: #9f1239 !important; }
+    html:not(.dark) .pv-clin-trim-caution { background: #fef3c7 !important; color: #92400e !important; border-color: #d97706 !important; }
 
     .sci-only { display: none; }
     body.student-mode .sci-only { display: block; }
@@ -1285,29 +1328,45 @@ function renderClinicalCard(med, ageMonths) {
   if (!card) return;
   if (!med || (!med.pregnancy && !med.lactation && !med.maxDailyMg)) {
     card.classList.add('hidden');
+    card.classList.remove('pv-clin-card-avoid');
     card.innerHTML = '';
     return;
   }
   const isChildContext = med.type === 'oral' && Number.isFinite(ageMonths) && ageMonths < 144;
+  const isPregAvoid = !!(med.pregnancy && med.pregnancy.status === 'avoid');
 
   const statusMeta = {
-    safe:    { cls: 'pv-clin-safe',    badge: '🟢 آمن عموماً' },
-    caution: { cls: 'pv-clin-caution', badge: '🟡 يُستخدم بحذر' },
-    avoid:   { cls: 'pv-clin-avoid',   badge: '🔴 يُتجنب / ممنوع' }
+    safe:    { cls: 'pv-clin-safe',    badgeCls: 'pv-badge-safe',    badge: '🟢 آمن عموماً' },
+    caution: { cls: 'pv-clin-caution', badgeCls: 'pv-badge-caution', badge: '🟡 يُستخدم بحذر' },
+    avoid:   { cls: 'pv-clin-avoid',   badgeCls: 'pv-badge-avoid',   badge: '🔴 يُتجنب / ممنوع' }
   };
 
   const pMeta = med.pregnancy ? (statusMeta[med.pregnancy.status] || statusMeta.caution) : null;
   const lMeta = med.lactation ? (statusMeta[med.lactation.status] || statusMeta.caution) : null;
 
   card.classList.remove('hidden');
+  card.classList.toggle('pv-clin-card-avoid', isPregAvoid);
   card.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h3 class="text-sm font-extrabold text-teal-400 flex items-center gap-1.5">
-        <span>🩺</span> التوثيق السريري (الحمل والرضاعة${med.maxDailyMg ? ' والحد الأقصى' : ''})
-        ${isChildContext ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-400">مرجع للبالغات</span>' : ''}
-      </h3>
-      ${med.ref ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/25">📚 ${escHtml(med.ref)}</span>` : ''}
+      <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+        <h3 class="text-sm font-extrabold ${isPregAvoid ? 'text-rose-400' : 'text-teal-400'} flex items-center gap-1.5">
+          <span>${isPregAvoid ? '🚨' : '🩺'}</span>
+          <span>الأمان في الحمل والرضاعة${med.maxDailyMg ? ' والحد الأقصى' : ''}</span>
+        </h3>
+        ${isChildContext ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-400 whitespace-nowrap">مرجع للبالغات</span>' : ''}
+      </div>
+      ${med.ref ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/25 whitespace-nowrap">📚 ${escHtml(med.ref)}</span>` : ''}
     </div>
+
+    ${isPregAvoid ? `
+      <div class="pv-clin-avoid-banner rounded-xl px-3 py-2 text-xs leading-relaxed flex flex-col gap-1">
+        <div class="font-extrabold flex items-start gap-1.5">
+          <span class="shrink-0">⛔</span>
+          <span>تحذير حمل بارز: ممنوع / يُتجنب في الحمل</span>
+        </div>
+        ${med.pregnancy.trimester ? `<div class="text-[11px] font-bold opacity-95">🗓️ الفترة الحرجة: ${escHtml(med.pregnancy.trimester)}</div>` : ''}
+      </div>
+    ` : ''}
 
     ${med.maxDailyMg ? `
       <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2 bg-slate-900/60 border border-slate-800 text-xs">
@@ -1319,20 +1378,21 @@ function renderClinicalCard(med, ageMonths) {
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
       ${med.pregnancy ? `
         <div class="rounded-xl p-3 text-xs leading-relaxed ${pMeta.cls}">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <strong class="font-extrabold">🤰 الحمل</strong>
-            <span class="text-[10px] font-extrabold">${pMeta.badge}</span>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+            <strong class="font-extrabold text-[12.5px]">🤰 الحمل</strong>
+            <span class="pv-clin-badge ${pMeta.badgeCls}">${pMeta.badge}</span>
           </div>
-          <p class="opacity-95">${escHtml(med.pregnancy.text)}</p>
+          ${!isPregAvoid && med.pregnancy.trimester ? `<div class="mb-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold pv-clin-trim-caution">🗓️ ${escHtml(med.pregnancy.trimester)}</span></div>` : ''}
+          <p class="opacity-95 leading-relaxed">${escHtml(med.pregnancy.text)}</p>
         </div>
       ` : ''}
       ${med.lactation ? `
         <div class="rounded-xl p-3 text-xs leading-relaxed ${lMeta.cls}">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <strong class="font-extrabold">🤱 الرضاعة الطبيعية</strong>
-            <span class="text-[10px] font-extrabold">${lMeta.badge}</span>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+            <strong class="font-extrabold text-[12.5px]">🤱 الرضاعة الطبيعية</strong>
+            <span class="pv-clin-badge ${lMeta.badgeCls}">${lMeta.badge}</span>
           </div>
-          <p class="opacity-95">${escHtml(med.lactation.text)}</p>
+          <p class="opacity-95 leading-relaxed">${escHtml(med.lactation.text)}</p>
         </div>
       ` : ''}
     </div>
