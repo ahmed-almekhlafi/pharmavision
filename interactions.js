@@ -1,12 +1,15 @@
-// PharmaVision 2.2 — قاعدة بيانات رادار التداخلات الدوائية (33 تداخلاً موثّقاً)
-// مراجع علمية: BNF، Lexicomp، FDA
-// الفئات المغطاة: المسكنات، المضادات الحيوية، مضادات الحموضة/PPIs، أدوية الضغط والقلب، أدوية السكري
+// PharmaVision 2.8 — قاعدة بيانات رادار التداخلات الدوائية (48 تداخلاً موثّقاً)
+// مراجع علمية: BNF، Lexicomp، FDA، ADA، ACR
+// الفئات المغطاة: المسكنات، المضادات الحيوية، مضادات الحموضة/PPIs، أدوية الضغط والقلب، أدوية السكري، والأمراض المزمنة
 
 const RADAR_DRUGS_DB = [
-  // ===== مضادات التجلط والصفائح =====
+  // ===== مضادات التجلط والصفائح والقلب =====
   { id: 'warfarin', name: 'وارفارين (مسيل)', cat: 'cardio', genericEn: 'Warfarin', brands: 'ماريفان Marevan كومادين Coumadin مسيل دم' },
+  { id: 'apixaban', name: 'أبيكسابان (مسيل DOAC)', cat: 'cardio', genericEn: 'Apixaban Rivaroxaban DOAC', brands: 'إليكويس Eliquis زاريلتو Xarelto مسيل' },
   { id: 'clopidogrel', name: 'كلوبيدوجريل', cat: 'cardio', genericEn: 'Clopidogrel', brands: 'بلافيكس Plavix مسيل قلب' },
   { id: 'simvastatin', name: 'سيمفاستاتين', cat: 'cardio', genericEn: 'Simvastatin', brands: 'زوكور Zocor كوليسترول' },
+  { id: 'atorvastatin', name: 'أتورفاستاتين', cat: 'cardio', genericEn: 'Atorvastatin', brands: 'ليبيتور أتورفا تورفا Lipitor Atorva كوليسترول' },
+  { id: 'amiodarone', name: 'أميودارون', cat: 'cardio', genericEn: 'Amiodarone', brands: 'كوردارون Cordarone نظم قلب' },
   { id: 'nitrates', name: 'نيتروجلسرين (نترات)', cat: 'cardio', genericEn: 'Nitroglycerin Nitrates', brands: 'أنجيسيد Angised مونوماك تحت اللسان ذبحة' },
   { id: 'sildenafil', name: 'سيلدينافيل', cat: 'cardio', genericEn: 'Sildenafil', brands: 'فياجرا Viagra سنافي' },
 
@@ -18,32 +21,35 @@ const RADAR_DRUGS_DB = [
 
   // ===== المضادات الحيوية ومضادات الفطريات =====
   { id: 'amoxicillin', name: 'أموكسيسيلين', cat: 'antibiotic', genericEn: 'Amoxicillin', brands: 'أموكسيل هايموكس جلفاموكس Amoxil Hymox' },
-  { id: 'cipro', name: 'سيبروفلوكساسين', cat: 'antibiotic', genericEn: 'Ciprofloxacin', brands: 'سيبروباي سيبروكسين Ciprobay Ciproxin' },
-  { id: 'doxycycline', name: 'دوكسيسيكلين', cat: 'antibiotic', genericEn: 'Doxycycline', brands: 'فيبراميسين دكسيدار Vibramycin Doxydar' },
+  { id: 'cipro', name: 'سيبروفلوكساسين', cat: 'antibiotic', genericEn: 'Ciprofloxacin Levofloxacin', brands: 'سيبروباي سيبروكسين تافانيك Ciprobay Ciproxin Tavanic' },
+  { id: 'doxycycline', name: 'دوكسيسيكلين', cat: 'antibiotic', genericEn: 'Doxycycline Tetracycline', brands: 'فيبراميسين دكسيدار Vibramycin Doxydar' },
   { id: 'azithro', name: 'أزيثروميسين', cat: 'antibiotic', genericEn: 'Azithromycin', brands: 'زيثروماكس زوماكس أزوماكس Zithromax Zomax Azomax' },
   { id: 'clarithro', name: 'كلاريثروميسين', cat: 'antibiotic', genericEn: 'Clarithromycin', brands: 'كلاسيد كلاريت Klacid Claritt' },
   { id: 'metronidazole', name: 'ميترونيدازول', cat: 'antibiotic', genericEn: 'Metronidazole', brands: 'فلاجيل أمريزول نيدازول Flagyl Amrizole' },
   { id: 'fluconazole', name: 'فلوكونازول', cat: 'antibiotic', genericEn: 'Fluconazole', brands: 'ديفلوكان تريفلوكان Diflucan مضاد فطريات' },
 
   // ===== مضادات الحموضة و PPIs والمكملات =====
-  { id: 'omeprazole', name: 'أوميبرازول (PPI)', cat: 'gi', genericEn: 'Omeprazole', brands: 'لوسيك أوميز رايسك Losec Omez Risek معدة حموضة' },
+  { id: 'omeprazole', name: 'أوميبرازول (PPI)', cat: 'gi', genericEn: 'Omeprazole Esomeprazole', brands: 'لوسيك أوميز رايسك نيكسيوم Losec Omez Risek Nexium معدة حموضة' },
   { id: 'pantoprazole', name: 'بانتوبرازول (PPI)', cat: 'gi', genericEn: 'Pantoprazole', brands: 'بانتوزول كونترولوك Pantozol Controloc معدة' },
   { id: 'antacids', name: 'مضادات الحموضة', cat: 'gi', genericEn: 'Antacids Aluminum Magnesium Hydroxide', brands: 'مالوكس جافيسكون ريني موكسال Maalox Gaviscon Rennie Moxal' },
-  { id: 'calcium', name: 'كالسيوم / حديد', cat: 'gi', genericEn: 'Calcium Iron', brands: 'أوستيوكير فيروز مالتوفر Osteocare Ferose Maltofer حليب ألبان' },
+  { id: 'calcium', name: 'كالسيوم / حديد', cat: 'gi', genericEn: 'Calcium Iron', brands: 'أوستيوكير فيروز مالتوفر Osteocare Ferose Maltofer حليب ألبان حديد كالسيوم' },
   { id: 'levothyroxine', name: 'ليفوثيروكسين (الغدة)', cat: 'gi', genericEn: 'Levothyroxine', brands: 'إلتروكسين يوثايروكس Eltroxin Euthyrox غدة درقية' },
 
-  // ===== أدوية الضغط والمدرات =====
-  { id: 'acei', name: 'ليزينوبريل (ACEI)', cat: 'bp', genericEn: 'Lisinopril Enalapril ACEI', brands: 'زيستريل زستريل رينيتك Zestril Renitec ضغط' },
-  { id: 'losartan', name: 'لوزارتان (ARB)', cat: 'bp', genericEn: 'Losartan ARB', brands: 'كوزار لوزار Cozaar Lozar ضغط' },
+  // ===== أدوية الضغط والمدرات والأملاح =====
+  { id: 'acei', name: 'ليزينوبريل (ACEI)', cat: 'bp', genericEn: 'Lisinopril Enalapril Ramipril ACEI', brands: 'زيستريل زستريل رينيتك تريتاس Zestril Renitec Tritace ضغط' },
+  { id: 'losartan', name: 'لوزارتان (ARB)', cat: 'bp', genericEn: 'Losartan Valsartan ARB', brands: 'كوزار لوزار ديوفان Cozaar Lozar Diovan ضغط' },
   { id: 'amlodipine', name: 'أملوديبين', cat: 'bp', genericEn: 'Amlodipine', brands: 'نورفاسك أملور Norvasc Amlor ضغط' },
   { id: 'furosemide', name: 'فوروسيميد (مدر بول)', cat: 'bp', genericEn: 'Furosemide', brands: 'لازكس Lasix مدر بول' },
   { id: 'spironolactone', name: 'سبيرونولاكتون', cat: 'bp', genericEn: 'Spironolactone', brands: 'ألداكتون Aldactone مدر بوتاسيوم' },
+  { id: 'potassium', name: 'مكمل بوتاسيوم', cat: 'bp', genericEn: 'Potassium KCl', brands: 'سلو كيه Slow-K بوتاسيوم بدائل ملح' },
   { id: 'propranolol', name: 'بروبرانولول (حاصر بيتا)', cat: 'bp', genericEn: 'Propranolol Beta-Blocker', brands: 'إندرال Inderal خفقان ضغط' },
 
-  // ===== أدوية السكري =====
+  // ===== أدوية السكري وعوامل الخطر =====
   { id: 'metformin', name: 'ميتفورمين', cat: 'diabetes', genericEn: 'Metformin', brands: 'جلوكوفاج سيدوفاج Glucophage Cidophage سكري' },
-  { id: 'glimepiride', name: 'جليميبرايد', cat: 'diabetes', genericEn: 'Glimepiride Sulfonylurea', brands: 'أماريل دولسيل Amaryl سكري' },
-  { id: 'insulin', name: 'إنسولين', cat: 'diabetes', genericEn: 'Insulin', brands: 'لانتوس نوفورابيد أكترابيد ميكستارد Lantus NovoRapid Actrapid Mixtard' }
+  { id: 'glimepiride', name: 'جليميبرايد', cat: 'diabetes', genericEn: 'Glimepiride Glibenclamide Sulfonylurea', brands: 'أماريل دولسيل داونيل Amaryl Daonil سكري' },
+  { id: 'insulin', name: 'إنسولين', cat: 'diabetes', genericEn: 'Insulin', brands: 'لانتوس نوفورابيد أكترابيد ميكستارد Lantus NovoRapid Actrapid Mixtard' },
+  { id: 'contrast', name: 'صبغة الأشعة (Iodinated Contrast)', cat: 'diabetes', genericEn: 'Iodinated Contrast Dye CT', brands: 'صبغة أشعة مقطعية قسطرة تباين' },
+  { id: 'alcohol', name: 'الكحول (Alcohol)', cat: 'diabetes', genericEn: 'Alcohol Ethanol', brands: 'كحول مشروبات كحولية' }
 ];
 
 const DRUG_INTERACTIONS = [
@@ -388,5 +394,157 @@ const DRUG_INTERACTIONS = [
     safeAlt: 'مناقشة الطبيب للتحول إلى حاصر بيتا انتقائي (β1-selective مثل بيسوبرولول) إن أمكن، مع الالتزام بقياس السكر بانتظام.',
     advice: 'لا تعتمد على خفقان القلب كعلامة لهبوط السكر؛ راقب التعرق وقِس السكر بجهاز القياس بانتظام.',
     ref: 'BNF / Lexicomp'
+  },
+
+  // ===== 15 تداخلاً جديداً خاصاً بالأمراض المزمنة (الإجمالي: 48 تداخلاً موثّقاً) =====
+  {
+    pair: ['amiodarone', 'warfarin'],
+    level: 'high',
+    cat: 'cardio',
+    title: 'ارتفاع شديد ومطوّل في السيولة (INR)',
+    desc: 'يثبّط أميودارون استقلاب الوارفارين عبر إنزيم CYP2C9 بقوة، وقد يستمر أثره لأسابيع مما يضاعف خطر النزيف الخطير.',
+    safeAlt: 'خفض جرعة الوارفارين مبدئياً (30–50%) بقرار الطبيب مع مراقبة لصيقة لمؤشر INR أسبوعياً عند بدء أميودارون أو تعديله.',
+    advice: 'لا تبدأ أو توقف أميودارون مع الوارفارين دون خطة متابعة مبكرة لتحليل السيولة INR.',
+    ref: 'BNF / FDA'
+  },
+  {
+    pair: ['amiodarone', 'simvastatin'],
+    level: 'high',
+    cat: 'cardio',
+    title: 'خطر التهاب وانحلال العضلات مع أميودارون',
+    desc: 'يرفع أميودارون تركيز سيمفاستاتين في الدم بدرجة كبيرة مما يزيد احتمالية آلام وتلف العضلات (Rhabdomyolysis).',
+    safeAlt: 'عدم تجاوز 20 ملجم/يوم من سيمفاستاتين مع أميودارون (توصية FDA/BNF)، أو استبداله بـ برافاستاتين/روزوفاستاتين.',
+    advice: 'تأكد من الجرعة مع طبيب القلب وراجع فوراً عند أي ألم عضلي أو بول داكن اللون.',
+    ref: 'FDA / BNF'
+  },
+  {
+    pair: ['clarithro', 'atorvastatin'],
+    level: 'high',
+    cat: 'antibiotic',
+    title: 'ارتفاع أتورفاستاتين وخطر تسمّم العضلات',
+    desc: 'يثبّط كلاريثروميسين إنزيم CYP3A4 المسؤول عن تكسير أتورفاستاتين فيرفع مستواه وخطر آلام وضعف العضلات.',
+    safeAlt: 'استبدال كلاريثروميسين بـ أزيثروميسين إن كان ملائماً للعدوى، أو تعليق أتورفاستاتين مؤقتاً أثناء الكورس بقرار الطبيب.',
+    advice: 'أبلغ طبيبك قبل تناول كلاريثروميسين إذا كنت تستخدم أتورفاستاتين بجرعة متوسطة أو عالية.',
+    ref: 'BNF / FDA'
+  },
+  {
+    pair: ['metformin', 'contrast'],
+    level: 'high',
+    cat: 'diabetes',
+    title: 'خطر الحماض اللاكتيكي مع صبغة الأشعة باليود',
+    desc: 'قد تسبّب صبغات الأشعة المقطعية أو القسطرة هبوطاً مؤقتاً في وظائف الكلى، ما يؤدي لتراكم ميتفورمين وخطر الحماض اللاكتيكي.',
+    safeAlt: 'إيقاف ميتفورمين مؤقتاً قبل الفحص (خاصة مع ضعف الكلى eGFR)، وعدم إعادته إلا بعد 48 ساعة وتأكيد سلامة الكلى طبياً.',
+    advice: 'أخبر طبيب الأشعة أنك تتناول ميتفورمين/جلوكوفاج قبل أي أشعة بالصبغة.',
+    ref: 'FDA / ACR / BNF'
+  },
+  {
+    pair: ['metformin', 'alcohol'],
+    level: 'high',
+    cat: 'diabetes',
+    title: 'خطر الحماض اللاكتيكي وهبوط السكر',
+    desc: 'يضاعف الكحول تراكم حمض اللاكتيك ويعيق إنتاج الجلوكوز في الكبد، مما يرفع خطر الحماض اللاكتيكي وهبوط السكر.',
+    safeAlt: 'تجنّب الكحول نهائياً أثناء استخدام ميتفورمين والالتزام بالوجبات المنتظمة.',
+    advice: 'الامتناع التام عن الكحول يحمي مرضى السكري من مضاعفات إسعافية خطيرة.',
+    ref: 'BNF / FDA'
+  },
+  {
+    pair: ['losartan', 'spironolactone'],
+    level: 'high',
+    cat: 'bp',
+    title: 'خطر فرط بوتاسيوم الدم الخطير (ARB + سبيرونولاكتون)',
+    desc: 'يحبس كل من لوزارتان (ARB) وسبيرونولاكتون البوتاسيوم عبر الكلى مما قد يرفعه لمستوى يهدد نظم القلب لدى كبار السن.',
+    safeAlt: 'مراقبة مخبرية دورية للبوتاسيوم والكرياتينين وتجنّب بدائل الملح الغنية بالبوتاسيوم؛ أو استخدام فوروسيميد عند استدعاء الحالة.',
+    advice: 'لا يُجمع بينهما إلا بإشراف طبي وفحوصات دورية لمستوى البوتاسيوم (K+) ووظائف الكلى.',
+    ref: 'BNF / Lexicomp'
+  },
+  {
+    pair: ['acei', 'potassium'],
+    level: 'high',
+    cat: 'bp',
+    title: 'ارتفاع خطير في بوتاسيوم الدم مع مثبطات ACE',
+    desc: 'تقلّل أدوية الضغط من عائلة ACEI (مثل ليزينوبريل وإنالابريل) إطراح البوتاسيوم، وإضافة مكمل بوتاسيوم قد تسبب اضطراب نظم القلب.',
+    safeAlt: 'تجنّب مكملات البوتاسيوم وبدائل الملح المحتوية على كلوريد البوتاسيوم إلا عند نقص موثّق وبفحص مخبري.',
+    advice: 'راجع طبيبك قبل تناول أي مكمل أو ملح بديل يحتوي على بوتاسيوم.',
+    ref: 'BNF / Lexicomp'
+  },
+  {
+    pair: ['spironolactone', 'potassium'],
+    level: 'high',
+    cat: 'bp',
+    title: 'تراكم البوتاسيوم الخطير في الدم',
+    desc: 'سبيرونولاكتون مدر بول حافظ للبوتاسيوم؛ تناوله مع مكملات البوتاسيوم يرفع خطر فرط البوتاسيوم الشديد.',
+    safeAlt: 'إيقاف مكملات البوتاسيوم وبدائل الملح إلا بإشراف طبي دقيق مع متابعة دورية لمستوى K+ بالدم.',
+    advice: 'تجنّب الجمع العشوائي بين ألداكتون وحبوب/فوار البوتاسيوم.',
+    ref: 'BNF / Lexicomp'
+  },
+  {
+    pair: ['losartan', 'diclofenac'],
+    level: 'high',
+    cat: 'bp',
+    title: 'إضعاف لوزارتان وخطر قصور كلوي حاد',
+    desc: 'ديكلوفيناك يُقلل التروية الكلوية ويعاكس تأثير حاصرات مستقبلات الأنجيوتنسين (ARB)، ما يرفع الضغط ويرهق الكلى.',
+    safeAlt: 'الباراسيتامول لتسكين الألم الخفيف والمتوسط دون التأثير على ضغط الدم أو الكلى.',
+    advice: 'تجنّب فولتارين/كاتافلام الفموي مع أدوية الضغط خاصة مع الجفاف أو كبر السن.',
+    ref: 'BNF / Lexicomp'
+  },
+  {
+    pair: ['furosemide', 'diclofenac'],
+    level: 'mod',
+    cat: 'bp',
+    title: 'إضعاف مدر البول واحتباس السوائل',
+    desc: 'يُضعف ديكلوفيناك عمل فوروسيميد الكلوي مما يقلّل إدرار البول ويزيد احتباس السوائل وخطر إجهاد الكلى.',
+    safeAlt: 'الباراسيتامول كمسكن بديل أكثر أماناً؛ ومراقبة تورم القدمين والوزن ووظائف الكلى عند الاضطرار.',
+    advice: 'تجنّب مضادات الالتهاب الفموية مع لازكس قدر الإمكان وخصوصاً لمرضى القلب والكلى.',
+    ref: 'BNF / Lexicomp'
+  },
+  {
+    pair: ['aspirin', 'clopidogrel'],
+    level: 'high',
+    cat: 'cardio',
+    title: 'تضاعف خطر النزيف الهضمي (ثنائي الصفائح)',
+    desc: 'الجمع بين أسبرين وكلوبيدوجريل يضاعف خطر النزيف الهضمي والداخلي، لذا يقتصر على حالات قلبية محددة (مثل ما بعد الدعامات).',
+    safeAlt: 'إضافة حماية معدية آمنة مثل بانتوبرازول (Pantoprazole — وليس أوميبرازول) إذا كان الجمع موصوفاً من طبيب القلب.',
+    advice: 'لا يُجمع بينهما إلا بوصفة طبيب القلب مع مراقبة البراز الأسود أو النزيف غير المعتاد.',
+    ref: 'BNF / ACC-AHA'
+  },
+  {
+    pair: ['apixaban', 'ibuprofen'],
+    level: 'high',
+    cat: 'analgesic',
+    title: 'خطر نزيف شديد مع المسيل الفموي أبيكسابان',
+    desc: 'يرفع الإيبوبروفين خطر النزيف الهضمي والجهازي الشديد عند جمعه مع مسيلات الدم الحديثة مثل أبيكسابان وريفاروكسابان.',
+    safeAlt: 'الباراسيتامول كمسكن أول آمن، ومراجعة الطبيب عند الحاجة لتسكين التهاب المفاصل أو الألم المزمن.',
+    advice: 'تجنّب الإيبوبروفين وديكلوفيناك تماماً مع إليكويس أو زاريلتو دون موافقة الطبيب.',
+    ref: 'BNF / FDA'
+  },
+  {
+    pair: ['apixaban', 'aspirin'],
+    level: 'high',
+    cat: 'cardio',
+    title: 'ارتفاع ملحوظ في خطر النزيف الداخلي',
+    desc: 'جمع مسيل الدم أبيكسابان مع الأسبرين يزيد بوضوح احتمالية النزيف الهضمي أو الدماغي دون مبرر قلبي محدد.',
+    safeAlt: 'الاعتماد على مسيل واحد حسب تقييم طبيب القلب، أو إضافة PPI لحماية المعدة إذا كان الجمع ضرورياً مؤقتاً.',
+    advice: 'لا تأخذ أسبرين فوق أبيكسابان من تلقاء نفسك — راجع طبيب القلب لتحديد الجرعة الآمنة.',
+    ref: 'BNF / Lexicomp'
+  },
+  {
+    pair: ['glimepiride', 'insulin'],
+    level: 'mod',
+    cat: 'diabetes',
+    title: 'زيادة خطر هبوط سكر الدم المتكرر',
+    desc: 'الجمع بين السلفونيل يوريا (جليميبرايد) والإنسولين يرفع احتمالية هبوط السكر خصوصاً ليلاً ولدى كبار السن.',
+    safeAlt: 'استشارة الطبيب لمراجعة الجرعات أو استبدال جليميبرايد بخيار أقل خطراً للهبوط (مثل ميتفورمين أو DPP4i/SGLT2i).',
+    advice: 'قِس سكر الدم بانتظام واحتفظ بمصدر سكر سريع (عصير/تمر) عند استخدامهما معاً.',
+    ref: 'ADA / BNF'
+  },
+  {
+    pair: ['metformin', 'glimepiride'],
+    level: 'low',
+    cat: 'diabetes',
+    title: 'احتمال بسيط لهبوط السكر عند تأخير الوجبات',
+    desc: 'مزيج علاجي شائع ومفيد لضبط السكري، لكنه قد يسبّب هبوط سكر خفيفاً لدى كبار السن إذا تأخرت الوجبة أو أُلغيت.',
+    safeAlt: 'الجمع مقبول وموصى به طبياً؛ يُنصح بانتظام الوجبات (جليميبرايد قبل الفطور وميتفورمين بعد الأكل).',
+    advice: 'تداخل بسيط قابل للتحكم بانتظام الأكل ومراقبة أعراض الهبوط (تعرق، رجفة، دوخة).',
+    ref: 'ADA / BNF'
   }
 ];

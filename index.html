@@ -465,6 +465,59 @@
     html:not(.dark) .pv-food-any    { background: #f1f5f9 !important; color: #334155 !important; border-color: #cbd5e1 !important; }
     html:not(.dark) .org-sugg-btn   { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
     html:not(.dark) .org-sugg-btn:hover { background: #f0fdfa !important; border-color: #0d9488 !important; }
+    .org-sep-card {
+      background: rgba(99, 102, 241, 0.14);
+      border: 1.5px solid rgba(129, 140, 248, 0.5);
+      color: #e0e7ff;
+    }
+    .org-sep-same-pill {
+      background: #d97706;
+      color: #ffffff;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .org-action-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.16s ease;
+    }
+    html:not(.dark) .org-sep-card {
+      background: #eef2ff !important;
+      border-color: #6366f1 !important;
+      color: #312e81 !important;
+    }
+    html:not(.dark) .org-sep-same-pill { background: #b45309 !important; color: #ffffff !important; }
+
+    #orgPrintSheet { display: none; }
+    @media print {
+      @page { margin: 12mm; }
+      body { background: #ffffff !important; color: #0f172a !important; padding: 0 !important; }
+      body > *:not(#orgPrintSheet) { display: none !important; }
+      #orgPrintSheet {
+        display: block !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        direction: rtl;
+        font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      }
+      .ps-header { border-bottom: 3px solid #0d9488; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+      .ps-slot { border: 1.5px solid #94a3b8; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; break-inside: avoid; }
+      .ps-slot-title { font-size: 16px; font-weight: 900; margin-bottom: 8px; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+      .ps-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #cbd5e1; font-size: 13px; }
+      .ps-row:last-child { border-bottom: none; }
+      .ps-warn { border: 1.5px solid #dc2626; background: #fef2f2; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; break-inside: avoid; }
+      .ps-sep { border: 1.5px solid #4f46e5; background: #eef2ff; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; break-inside: avoid; }
+      .ps-footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid #94a3b8; text-align: center; font-size: 11px; color: #475569; }
+    }
 
     .pv-setting-card {
       background: rgba(148, 163, 184, 0.1);
@@ -1176,25 +1229,64 @@
         </div>
       </div>
 
+      <!-- Smart Actions: Conflict Check, WhatsApp Share, PNG Poster & Print -->
+      <div id="orgSmartActionsCard" class="glass rounded-2xl p-3.5 sm:p-4 space-y-2.5 border border-sky-500/30">
+        <div class="text-xs sm:text-sm font-extrabold text-sky-400">🛡️ الأمان والمشاركة وتجهيز الجدول للبيت (يعمل 100% أوفلاين)</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" onclick="runOrgSafetyCheckManual()" class="org-action-btn bg-rose-500/15 text-rose-400 border border-rose-500/40 hover:bg-rose-500/25">🔍 فحص تعارضات الجدول</button>
+          <button type="button" onclick="shareOrgWhatsApp()" class="org-action-btn bg-emerald-500/20 text-emerald-400 border border-emerald-500/45 hover:bg-emerald-500/30">💬 مشاركة واتساب</button>
+          <button type="button" onclick="exportOrgCardPNG()" class="org-action-btn bg-sky-500/20 text-sky-400 border border-sky-500/45 hover:bg-sky-500/30">🖼️ حفظ كصورة PNG</button>
+          <button type="button" onclick="printOrgSchedule()" class="org-action-btn bg-slate-800/75 text-slate-200 border border-slate-600/50 hover:border-teal-400/50">🖨️ طباعة للبيت</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <button type="button" onclick="copyOrgShareText()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800/70 text-slate-300 border border-slate-600/40 hover:border-teal-400/50 transition">📋 نسخ نص الجدول</button>
+          <button type="button" onclick="toggleOrgSharePreview()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800/70 text-sky-400 border border-sky-400/30 hover:bg-sky-500/15 transition">👁️ معاينة نص واتساب</button>
+        </div>
+        <div id="orgSharePreviewBox" class="hidden space-y-2 pt-1">
+          <textarea id="orgSharePreviewText" rows="7" readonly aria-label="معاينة نص الجدول للمشاركة" class="w-full rounded-xl px-3.5 py-2.5 text-xs leading-relaxed bg-slate-900/80 border border-slate-600/50 font-sans"></textarea>
+        </div>
+      </div>
+
+      <!-- Live Auto Safety Panel: Drug Conflicts & Smart Time-Separation Rules -->
+      <div id="orgSafetyAlertsCard" class="hidden space-y-3"></div>
+
       <!-- Add / Edit Chronic Medication Form -->
-      <div id="orgMedFormCard" class="hidden glass rounded-2xl p-4 sm:p-5 space-y-4 border-2 border-teal-400/50">
+      <div id="orgMedFormCard" class="hidden glass rounded-2xl p-4 sm:p-5 space-y-3.5 border-2 border-teal-400/50">
         <div class="flex items-center justify-between gap-2">
           <h3 id="orgMedFormTitle" class="text-base sm:text-lg font-black text-teal-400">➕ إضافة دواء مزمن للجدول</h3>
           <button type="button" onclick="closeOrgMedForm()" class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300">إغلاق ×</button>
         </div>
 
-        <!-- Name + Autocomplete -->
-        <div class="space-y-2">
-          <label for="orgMedName" class="block text-sm font-extrabold">اسم الدواء (ابحث بالاسم العربي أو الإنجليزي أو اكتب اسماً مخصّصاً)</label>
-          <input id="orgMedName" type="text" oninput="onOrgMedNameInput()" onfocus="onOrgMedNameInput()" autocomplete="off" placeholder="مثال: جلوكوفاج، أملوديبين، Amlodipine، إلتروكسين، لازكس..." class="w-full min-h-[48px] rounded-xl px-4 py-2.5 text-base bg-slate-900/75 border border-slate-600/60 focus:border-teal-400 focus:outline-none" />
-          <div id="orgMedCatStrip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-          <div id="orgMedSuggestions" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[240px] overflow-y-auto pr-0.5"></div>
+        <!-- Quick 1-Tap Popular Chips (reduces clicks) -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold text-teal-400">⚡ اختيار سريع لأشهر الأدوية والمكملات:</div>
+          <div id="orgQuickChipsRow" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
 
-        <!-- Dose -->
-        <div>
-          <label for="orgMedDose" class="block text-sm font-extrabold mb-1">الجرعة المكتوبة لك من الطبيب</label>
-          <input id="orgMedDose" type="text" placeholder="مثال: حبة واحدة 5 ملجم — أو نصف حبة" class="w-full min-h-[48px] rounded-xl px-4 py-2.5 text-base bg-slate-900/75 border border-slate-600/60 focus:border-teal-400 focus:outline-none" />
+        <!-- Name + Autocomplete -->
+        <div class="space-y-2">
+          <label for="orgMedName" class="block text-sm font-extrabold">اسم الدواء (ابحث عربي/إنجليزي أو اكتب اسماً مخصّصاً)</label>
+          <input id="orgMedName" type="text" oninput="onOrgMedNameInput()" onfocus="onOrgMedNameInput()" autocomplete="off" placeholder="مثال: جلوكوفاج، أملوديبين، فيروز، أوستيوكير، بروفين..." class="w-full min-h-[48px] rounded-xl px-4 py-2.5 text-base bg-slate-900/75 border border-slate-600/60 focus:border-teal-400 focus:outline-none" />
+          <div id="orgMedCatStrip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <div id="orgMedSuggestions" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[220px] overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <!-- Dose (Optional) & Food Relationship -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="orgMedDose" class="block text-sm font-extrabold mb-1">الجرعة <span class="text-xs font-normal text-slate-400">(اختيارية)</span></label>
+            <input id="orgMedDose" type="text" placeholder="مثال: حبة واحدة 5 ملجم" class="w-full min-h-[48px] rounded-xl px-3.5 py-2 text-base bg-slate-900/75 border border-slate-600/60 focus:border-teal-400 focus:outline-none" />
+          </div>
+          <div>
+            <label for="orgMedFood" class="block text-sm font-extrabold mb-1">علاقته بالأكل</label>
+            <select id="orgMedFood" class="w-full min-h-[48px] rounded-xl px-3.5 py-2 text-base bg-slate-900/75 border border-slate-600/60 focus:border-teal-400 focus:outline-none">
+              <option value="empty">🫙 على معدة فارغة</option>
+              <option value="before">⏳ قبل الأكل</option>
+              <option value="with">🍽️ مع الأكل</option>
+              <option value="after">✅ بعد الأكل</option>
+              <option value="any">🕒 مع أو بدون أكل</option>
+            </select>
+          </div>
         </div>
 
         <!-- Time Slots Multi-Select -->
@@ -1203,29 +1295,20 @@
           <div id="orgTimeSelectGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
 
-        <!-- Food Relationship -->
-        <div>
-          <label for="orgMedFood" class="block text-sm font-extrabold mb-1">علاقته بالأكل</label>
-          <select id="orgMedFood" class="w-full min-h-[48px] rounded-xl px-3.5 py-2.5 text-base bg-slate-900/75 border border-slate-600/60 focus:border-teal-400 focus:outline-none">
-            <option value="empty">🫙 على معدة فارغة</option>
-            <option value="before">⏳ قبل الأكل</option>
-            <option value="with">🍽️ مع الأكل</option>
-            <option value="after">✅ بعد الأكل</option>
-            <option value="any">🕒 مع أو بدون أكل</option>
-          </select>
-        </div>
-
-        <!-- Clinical Guidance (auto-filled when selecting a chronic drug, editable) -->
-        <div>
-          <label for="orgMedGuidance" class="block text-sm font-extrabold mb-1">إرشاد التوقيت المختصر (يُعبّأ تلقائياً عند اختيار دواء شائع)</label>
-          <textarea id="orgMedGuidance" rows="2" placeholder="مثال: يُؤخذ بعد الأكل مباشرة لتقليل اضطراب المعدة." class="w-full rounded-xl px-3.5 py-2.5 text-sm leading-relaxed bg-slate-900/75 border border-slate-600/60 focus:border-teal-400 focus:outline-none"></textarea>
-        </div>
-
-        <!-- Optional Note -->
-        <div>
-          <label for="orgMedNote" class="block text-sm font-extrabold mb-1">ملاحظة خاصة (اختيارية)</label>
-          <input id="orgMedNote" type="text" placeholder="مثال: قياس الضغط قبل الحبة، أو الحفظ بالثلاجة..." class="w-full min-h-[46px] rounded-xl px-4 py-2 text-sm bg-slate-900/75 border border-slate-600/60 focus:border-teal-400 focus:outline-none" />
-        </div>
+        <!-- Optional Details Collapsed for Fewer Clicks -->
+        <details class="rounded-xl border border-slate-600/40 bg-slate-900/35 px-3.5 py-2.5">
+          <summary class="text-xs sm:text-sm font-extrabold text-slate-300 cursor-pointer select-none">📝 تعديل إرشاد التوقيت أو إضافة ملاحظة خاصة (اختياري)</summary>
+          <div class="space-y-3 mt-3">
+            <div>
+              <label for="orgMedGuidance" class="block text-xs sm:text-sm font-bold mb-1">إرشاد التوقيت المختصر (يُعبّأ تلقائياً للأدوية الشائعة)</label>
+              <textarea id="orgMedGuidance" rows="2" placeholder="مثال: يُؤخذ بعد الأكل مباشرة لتقليل اضطراب المعدة." class="w-full rounded-xl px-3.5 py-2 text-sm leading-relaxed bg-slate-900/75 border border-slate-600/60 focus:border-teal-400 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label for="orgMedNote" class="block text-xs sm:text-sm font-bold mb-1">ملاحظة خاصة (اختيارية)</label>
+              <input id="orgMedNote" type="text" placeholder="مثال: قياس الضغط قبل الحبة، أو الحفظ بالثلاجة..." class="w-full min-h-[44px] rounded-xl px-3.5 py-2 text-sm bg-slate-900/75 border border-slate-600/60 focus:border-teal-400 focus:outline-none" />
+            </div>
+          </div>
+        </details>
 
         <div id="orgFormError" class="hidden rounded-xl p-3 bg-rose-500/15 border border-rose-500/45 text-sm font-bold text-rose-300"></div>
 
@@ -1427,6 +1510,9 @@
       <button onclick="closeInstallGuide()" class="w-full py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-extrabold mt-2">فهمت</button>
     </div>
   </div>
+
+  <!-- Dedicated Print Sheet (visible only in @media print) -->
+  <div id="orgPrintSheet" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-extrabold text-xs shadow-xl"></div>
@@ -3629,6 +3715,7 @@ function clearPvSavedData() {
 const PV_ORG_KEY = 'pharmavision_organizer_v1';
 const ORG_CATS = (typeof CHRONIC_CATEGORIES !== 'undefined') ? CHRONIC_CATEGORIES : [{ id: 'all', label: 'الكل' }];
 const ORG_MEDS_DB = (typeof CHRONIC_MEDS_DB !== 'undefined') ? CHRONIC_MEDS_DB : [];
+const ORG_SEP_RULES = (typeof SEPARATION_RULES_DB !== 'undefined') ? SEPARATION_RULES_DB : [];
 const ORG_FOOD = (typeof CHRONIC_FOOD_META !== 'undefined') ? CHRONIC_FOOD_META : {
   empty:  { label: 'على معدة فارغة', icon: '🫙', badgeCls: 'pv-food-empty' },
   before: { label: 'قبل الأكل',      icon: '⏳', badgeCls: 'pv-food-before' },
@@ -3879,6 +3966,7 @@ function openOrgMedForm(medId = null) {
     orgSelectedRefId = null;
   }
 
+  renderOrgQuickChips();
   renderOrgTimeSelect();
   renderOrgCatStrip();
   onOrgMedNameInput();
@@ -4064,6 +4152,617 @@ function toggleOrgDoseTaken(medId, slotId) {
   renderOrganizer();
 }
 
+// ===== 1) Quick 1-Tap Chips (reduces clicks) =====
+function renderOrgQuickChips() {
+  const row = document.getElementById('orgQuickChipsRow');
+  if (!row) return;
+  const ids = ['amlodipine', 'metformin', 'levothyroxine', 'iron', 'calcium', 'aspirin81', 'warfarin', 'simvastatin', 'omeprazole', 'losartan', 'alendronate', 'antacids'];
+  row.innerHTML = ids.map(id => {
+    const d = ORG_MEDS_DB.find(x => x.id === id);
+    if (!d) return '';
+    return `<button type="button" onclick="pickOrgSuggestion('${d.id}')" class="shrink-0 min-h-[34px] px-2.5 py-1 rounded-full text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/35 hover:bg-teal-500/25 transition">${escHtml(d.nameAr.split('(')[0].trim())}</button>`;
+  }).join('');
+}
+
+// ===== 2) Smart Matcher: Organizer Med <-> interactions.js (RADAR_DRUGS_DB) =====
+const ORG_TO_RADAR_MAP = {
+  amlodipine: ['amlodipine'],
+  losartan: ['losartan'],
+  bisoprolol: [],
+  furosemide: ['furosemide'],
+  hctz: [],
+  metformin: ['metformin'],
+  glimepiride: ['glimepiride'],
+  sitagliptin: [],
+  empagliflozin: [],
+  atorvastatin: ['atorvastatin'],
+  simvastatin: ['simvastatin'],
+  rosuvastatin: [],
+  aspirin81: ['aspirin'],
+  clopidogrel: ['clopidogrel'],
+  apixaban: ['apixaban'],
+  warfarin: ['warfarin'],
+  levothyroxine: ['levothyroxine'],
+  omeprazole: ['omeprazole'],
+  iron: ['calcium'],
+  calcium: ['calcium'],
+  zinc: [],
+  alendronate: [],
+  cholestyramine: [],
+  antacids: ['antacids'],
+  cipro: ['cipro'],
+  doxycycline: ['doxycycline']
+};
+
+const EXTRA_RADAR_ALIASES = {
+  ibuprofen: ['ايبوبروفين', 'بروفين', 'نوروفين', 'ادفيل', 'سابوفين', 'ibuprofen', 'brufen', 'nurofen', 'advil'],
+  diclofenac: ['ديكلوفيناك', 'فولتارين', 'اولفن', 'كاتافلام', 'روفيناك', 'diclofenac', 'voltaren', 'olfen', 'cataflam'],
+  aspirin: ['اسبرين', 'جوسبرين', 'اسبوسيد', 'aspirin', 'jusprin', 'aspocid'],
+  paracetamol: ['باراسيتامول', 'بنادول', 'ادول', 'فيفادول', 'تيمبرا', 'paracetamol', 'panadol', 'adol', 'acetaminophen'],
+  warfarin: ['وارفارين', 'ماريفان', 'كومادين', 'warfarin', 'marevan', 'coumadin'],
+  apixaban: ['ابيكسابان', 'اليكويس', 'ريفاروكسابان', 'زاريلتو', 'apixaban', 'eliquis', 'rivaroxaban', 'xarelto'],
+  clopidogrel: ['كلوبيدوجريل', 'بلافيكس', 'clopidogrel', 'plavix'],
+  simvastatin: ['سيمفاستاتين', 'زوكور', 'simvastatin', 'zocor'],
+  atorvastatin: ['اتورفاستاتين', 'ليبيتور', 'اتورفا', 'atorvastatin', 'lipitor', 'atorva'],
+  amiodarone: ['اميودارون', 'كوردارون', 'amiodarone', 'cordarone'],
+  nitrates: ['نيتروجلسرين', 'نترات', 'انجيسيد', 'مونوماك', 'nitrates', 'nitroglycerin', 'angised'],
+  sildenafil: ['سيلدينافيل', 'فياجرا', 'sildenafil', 'viagra'],
+  cipro: ['سيبروفلوكساسين', 'سيبرو', 'سيبروباي', 'ليفوفلوكساسين', 'تافانيك', 'ciprofloxacin', 'cipro', 'levofloxacin', 'tavanic'],
+  doxycycline: ['دوكسيسيكلين', 'فيبراميسين', 'دكسيدار', 'تتراسيكلين', 'doxycycline', 'vibramycin', 'tetracycline'],
+  azithro: ['ازيثروميسين', 'زيثروماكس', 'زوماكس', 'ازوماكس', 'azithromycin', 'zithromax'],
+  clarithro: ['كلاريثروميسين', 'كلاسيد', 'كلاريت', 'clarithromycin', 'klacid'],
+  metronidazole: ['ميترونيدازول', 'فلاجيل', 'امريزول', 'metronidazole', 'flagyl'],
+  fluconazole: ['فلوكونازول', 'ديفلوكان', 'fluconazole', 'diflucan'],
+  omeprazole: ['اوميبرازول', 'لوسيك', 'اوميز', 'رايسك', 'ايزوميبرازول', 'نيكسيوم', 'omeprazole', 'esomeprazole', 'losec', 'omez', 'nexium'],
+  pantoprazole: ['بانتوبرازول', 'بانتوزول', 'كونترولوك', 'pantoprazole', 'pantozol', 'controloc'],
+  antacids: ['مضاد حموضه', 'مضادات الحموضه', 'مالوكس', 'جافيسكون', 'ريني', 'موكسال', 'antacid', 'maalox', 'gaviscon', 'rennie'],
+  calcium: ['كالسيوم', 'اوستيوكير', 'كالترات', 'حديد', 'فيروز', 'مالتوفر', 'calcium', 'osteocare', 'iron', 'ferose', 'maltofer'],
+  levothyroxine: ['ليفوثيروكسين', 'التروكسين', 'يوثايروكس', 'غده', 'غدة', 'levothyroxine', 'eltroxin', 'euthyrox'],
+  acei: ['ليزينوبريل', 'اينالابريل', 'راميبريل', 'زيستريل', 'رينيتك', 'تريتاس', 'lisinopril', 'enalapril', 'ramipril', 'zestril', 'acei'],
+  losartan: ['لوزارتان', 'فالسارتان', 'كوزار', 'لوزار', 'ديوفان', 'losartan', 'valsartan', 'cozaar', 'diovan'],
+  amlodipine: ['املوديبين', 'نورفاسك', 'املور', 'amlodipine', 'norvasc', 'amlor'],
+  furosemide: ['فوروسيميد', 'لازكس', 'furosemide', 'lasix'],
+  spironolactone: ['سبيرونولاكتون', 'الداكتون', 'spironolactone', 'aldactone'],
+  potassium: ['بوتاسيوم', 'سلو كيه', 'بديل ملح', 'potassium', 'slow-k', 'kcl'],
+  propranolol: ['بروبرانولول', 'اندرال', 'propranolol', 'inderal'],
+  metformin: ['ميتفورمين', 'جلوكوفاج', 'سيدوفاج', 'metformin', 'glucophage', 'cidophage'],
+  glimepiride: ['جليميبرايد', 'اماريل', 'جليبنيكلاميد', 'داونيل', 'glimepiride', 'amaryl', 'glibenclamide', 'daonil'],
+  insulin: ['انسولين', 'لانتوس', 'نوفورابيد', 'اكترابيد', 'ميكستارد', 'insulin', 'lantus', 'novorapid', 'mixtard'],
+  contrast: ['صبغه', 'اشعه مقطعيه', 'قسطره', 'contrast'],
+  alcohol: ['كحول', 'alcohol']
+};
+
+function resolveOrgMedToRadarIds(med) {
+  const found = new Set();
+  if (med.refId && ORG_TO_RADAR_MAP[med.refId]) {
+    ORG_TO_RADAR_MAP[med.refId].forEach(id => found.add(id));
+  }
+  const hay = normSearch(med.name || '');
+  if (hay) {
+    Object.entries(EXTRA_RADAR_ALIASES).forEach(([radarId, kwList]) => {
+      if (kwList.some(kw => hay.includes(normSearch(kw)))) {
+        found.add(radarId);
+      }
+    });
+    DRUGS_DB.forEach(d => {
+      const tokens = `${d.genericEn || ''}`.split(/\s+/).filter(t => t.length >= 5);
+      if (tokens.some(t => hay.includes(normSearch(t)))) {
+        found.add(d.id);
+      }
+    });
+  }
+  return [...found];
+}
+
+function detectOrgConflicts(meds) {
+  const results = [];
+  const seenKeys = new Set();
+  const mapped = meds.map(m => ({ med: m, radarIds: resolveOrgMedToRadarIds(m) }));
+  for (let i = 0; i < mapped.length; i++) {
+    for (let j = i + 1; j < mapped.length; j++) {
+      const a = mapped[i];
+      const b = mapped[j];
+      for (const rA of a.radarIds) {
+        for (const rB of b.radarIds) {
+          if (rA === rB) continue; // Avoid false self-conflict (e.g. iron + calcium mapped to 'calcium' mineral group)
+          const inter = findInteraction(rA, rB);
+          if (!inter) continue;
+          const pairKey = [a.med.id, b.med.id, ...[rA, rB].sort()].sort().join('|');
+          if (seenKeys.has(pairKey)) continue;
+          seenKeys.add(pairKey);
+          const sharedSlots = (a.med.times || []).filter(s => (b.med.times || []).includes(s));
+          results.push({
+            medA: a.med,
+            medB: b.med,
+            sharedSlots,
+            ...inter
+          });
+        }
+      }
+    }
+  }
+  results.sort((x, y) => (SEV_META[x.level]?.rank ?? 9) - (SEV_META[y.level]?.rank ?? 9));
+  return results;
+}
+
+// ===== 3) Smart Time-Separation Checker (10 documented rules) =====
+function medMatchesSepSide(med, refIds, keywords) {
+  if (med.refId && Array.isArray(refIds) && refIds.includes(med.refId)) return true;
+  const nameHay = normSearch(med.name || '');
+  if (!nameHay) return false;
+  return (keywords || []).some(kw => {
+    const k = normSearch(kw);
+    return k && nameHay.includes(k);
+  });
+}
+
+function detectOrgSeparations(meds) {
+  const alerts = [];
+  const seen = new Set();
+  for (const rule of ORG_SEP_RULES) {
+    for (let i = 0; i < meds.length; i++) {
+      const mA = meds[i];
+      const matchA = medMatchesSepSide(mA, rule.refIdsA, rule.keywordsA);
+      if (!matchA) continue;
+      for (let j = 0; j < meds.length; j++) {
+        if (i === j) continue;
+        const mB = meds[j];
+        const matchB = rule.matchAnyOther
+          ? true
+          : medMatchesSepSide(mB, rule.refIdsB, rule.keywordsB);
+        if (!matchB) continue;
+        const pairKey = rule.id + '::' + [mA.id, mB.id].sort().join('|');
+        if (seen.has(pairKey)) continue;
+        seen.add(pairKey);
+        const sharedSlots = (mA.times || []).filter(s => (mB.times || []).includes(s));
+        alerts.push({
+          rule,
+          medA: mA,
+          medB: mB,
+          sharedSlots,
+          sameSlot: sharedSlots.length > 0
+        });
+      }
+    }
+  }
+  // Put same-slot alerts first for immediate attention
+  alerts.sort((x, y) => Number(y.sameSlot) - Number(x.sameSlot));
+  return alerts;
+}
+
+function renderOrgSafetyAlerts(prof) {
+  const box = document.getElementById('orgSafetyAlertsCard');
+  if (!box) return { conflicts: [], seps: [] };
+  if (!prof || !prof.meds || prof.meds.length < 2) {
+    box.classList.add('hidden');
+    box.innerHTML = '';
+    return { conflicts: [], seps: [] };
+  }
+
+  const conflicts = detectOrgConflicts(prof.meds);
+  const seps = detectOrgSeparations(prof.meds);
+  box.classList.remove('hidden');
+
+  if (!conflicts.length && !seps.length) {
+    box.innerHTML = `
+      <div class="rounded-2xl p-3.5 bg-emerald-500/15 border border-emerald-500/40 text-sm font-bold text-emerald-300 flex items-center gap-2">
+        <span class="text-lg">✅</span>
+        <span>فحص الأمان التلقائي: لا توجد تعارضات دوائية أو تنبيهات فصل زمني مكتشفة بين أدوية «${escHtml(prof.name)}» (ضمن ${INTERACTIONS.length} تداخلاً و${ORG_SEP_RULES.length} قواعد فصل زمني).</span>
+      </div>`;
+    return { conflicts, seps };
+  }
+
+  const conflictHtml = conflicts.length ? `
+    <div class="glass rounded-2xl p-3.5 sm:p-4 space-y-2.5 border-2 border-rose-500/55">
+      <h3 class="text-sm sm:text-base font-black text-rose-400 flex items-center gap-2">
+        <span>🚨</span>
+        <span>تعارضات دوائية مكتشفة في الجدول (${conflicts.length})</span>
+      </h3>
+      <div class="space-y-2.5">
+        ${conflicts.map(c => {
+          const m = SEV_META[c.level] || SEV_META.mod;
+          const sameNames = c.sharedSlots.map(tid => (ORG_SLOTS.find(s => s.id === tid) || {}).label).filter(Boolean).join('، ');
+          return `
+            <div class="rounded-xl p-3 border ${m.cardCls} space-y-1.5 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-start justify-between gap-1.5 font-extrabold">
+                <span>${m.icon} ${escHtml(c.title)}</span>
+                <span class="pv-clin-badge ${m.badgeCls}">${m.label}</span>
+              </div>
+              <div class="text-xs font-bold opacity-90">${escHtml(c.medA.name)} + ${escHtml(c.medB.name)}${sameNames ? ` <span class="org-sep-same-pill mr-1">⚠️ في نفس الفترة: ${escHtml(sameNames)}</span>` : ''}</div>
+              <p class="leading-relaxed opacity-95">${escHtml(c.desc)}</p>
+              <div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-xs leading-relaxed">
+                <strong>🛡️ البديل الآمن / الإجراء:</strong> ${escHtml(c.safeAlt || c.advice || '')}
+              </div>
+              ${c.ref ? `<div class="text-[10.5px] font-bold opacity-75">📚 المرجع: ${escHtml(c.ref)}</div>` : ''}
+            </div>`;
+        }).join('')}
+      </div>
+    </div>` : '';
+
+  const sepHtml = seps.length ? `
+    <div class="glass rounded-2xl p-3.5 sm:p-4 space-y-2.5 border-2 border-indigo-400/55">
+      <h3 class="text-sm sm:text-base font-black text-sky-400 flex items-center gap-2">
+        <span>⏱️</span>
+        <span>تنبيه فصل زمني ذكي (${seps.length})</span>
+      </h3>
+      <div class="space-y-2.5">
+        ${seps.map(item => {
+          const sameNames = item.sharedSlots.map(tid => (ORG_SLOTS.find(s => s.id === tid) || {}).label).filter(Boolean).join('، ');
+          return `
+            <div class="org-sep-card rounded-xl p-3 space-y-1.5 text-xs sm:text-sm leading-relaxed">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 font-extrabold">
+                <span>⏱️ ${escHtml(item.rule.titleAr)}</span>
+                ${item.sameSlot ? `<span class="org-sep-same-pill">⚠️ موضوعان في نفس الفترة (${escHtml(sameNames)})</span>` : `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-300/40">الفاصل: ${escHtml(item.rule.minGapLabel)}</span>`}
+              </div>
+              <div class="text-xs font-bold opacity-90">${escHtml(item.medA.name)} ↔ ${escHtml(item.medB.name)} · <strong>الفاصل المطلوب: ${escHtml(item.rule.minGapLabel)}</strong></div>
+              <p class="font-bold">${escHtml(item.rule.adviceSimple)}</p>
+              <p class="text-xs opacity-90">💡 ${escHtml(item.rule.suggestedSchedule)}</p>
+              <div class="text-[10.5px] font-bold opacity-75">📚 المرجع: ${escHtml(item.rule.ref)}</div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>` : '';
+
+  box.innerHTML = conflictHtml + sepHtml;
+  return { conflicts, seps };
+}
+
+function runOrgSafetyCheckManual() {
+  const prof = getActiveOrgProfile();
+  if (prof.meds.length < 2) {
+    showToast('أضف دواءين على الأقل في الجدول لفحص التعارضات والفصل الزمني');
+    return;
+  }
+  const { conflicts, seps } = renderOrgSafetyAlerts(prof);
+  const el = document.getElementById('orgSafetyAlertsCard');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (!conflicts.length && !seps.length) {
+    showToast('✅ لا توجد تعارضات دوائية أو تنبيهات فصل زمني في هذا الجدول!');
+  } else {
+    showToast(`⚠️ تم اكتشاف ${conflicts.length} تعارض و${seps.length} تنبيه فصل زمني`);
+  }
+}
+
+// ===== 4) WhatsApp Share + Copy Text + Print Sheet =====
+function buildOrgShareText(prof = getActiveOrgProfile()) {
+  const lines = [];
+  lines.push(`💊 *جدول أدوية: ${prof.icon || '🧑'} ${prof.name}*`);
+  lines.push(`📅 التاريخ: ${prof.trackingDate || getLocalDateKey()}`);
+  lines.push('━━━━━━━━━━━━━━━━━━');
+
+  if (!prof.meds.length) {
+    lines.push('لا توجد أدوية مضافة بعد في هذا الجدول.');
+  } else {
+    ORG_SLOTS.forEach(slot => {
+      const items = prof.meds.filter(m => Array.isArray(m.times) && m.times.includes(slot.id));
+      if (!items.length) return;
+      lines.push(`\n${slot.icon} *${slot.label} (${slot.hint}):*`);
+      items.forEach((m, idx) => {
+        const fMeta = ORG_FOOD[m.food] || ORG_FOOD.any;
+        const doseTxt = m.dose ? ` — ${m.dose}` : '';
+        lines.push(`${idx + 1}. ${m.name}${doseTxt} [${fMeta.label}]`);
+        if (m.note) lines.push(`   📝 ${m.note}`);
+      });
+    });
+
+    const conflicts = detectOrgConflicts(prof.meds);
+    const seps = detectOrgSeparations(prof.meds);
+    if (conflicts.length) {
+      lines.push('\n🚨 *تنبيهات تعارض دوائي للمراجعة مع الطبيب/الصيدلي:*');
+      conflicts.forEach(c => {
+        lines.push(`• ${c.medA.name} + ${c.medB.name}: ${c.title} (${SEV_META[c.level]?.label || c.level})`);
+      });
+    }
+    if (seps.length) {
+      lines.push('\n⏱️ *تنبيهات الفصل الزمني المهمة:*');
+      seps.forEach(s => {
+        lines.push(`• ${s.medA.name} ↔ ${s.medB.name}: ${s.rule.minGapLabel} — ${s.rule.adviceSimple}`);
+      });
+    }
+  }
+
+  lines.push('\n━━━━━━━━━━━━━━━━━━');
+  lines.push('⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي.');
+  lines.push('✨ تم الإعداد عبر *PharmaVision* — ابتكار: أحمد المخلافي');
+  return lines.join('\n');
+}
+
+function toggleOrgSharePreview() {
+  const box = document.getElementById('orgSharePreviewBox');
+  const ta = document.getElementById('orgSharePreviewText');
+  if (!box || !ta) return;
+  const opening = box.classList.contains('hidden');
+  box.classList.toggle('hidden', !opening);
+  if (opening) {
+    ta.value = buildOrgShareText(getActiveOrgProfile());
+  }
+}
+
+function shareOrgWhatsApp() {
+  const prof = getActiveOrgProfile();
+  const text = buildOrgShareText(prof);
+  const ta = document.getElementById('orgSharePreviewText');
+  if (ta) ta.value = text;
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  showToast('تم تجهيز نص الجدول للمشاركة عبر واتساب 💬');
+}
+
+function copyOrgShareText() {
+  const text = buildOrgShareText(getActiveOrgProfile());
+  const ta = document.getElementById('orgSharePreviewText');
+  if (ta) ta.value = text;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('تم نسخ نص الجدول بنجاح 📋'))
+      .catch(() => fallbackCopyText(text));
+  } else {
+    fallbackCopyText(text);
+  }
+}
+
+function fallbackCopyText(text) {
+  try {
+    const tmp = document.createElement('textarea');
+    tmp.value = text;
+    tmp.style.position = 'fixed';
+    tmp.style.opacity = '0';
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand('copy');
+    document.body.removeChild(tmp);
+    showToast('تم نسخ نص الجدول بنجاح 📋');
+  } catch (e) {
+    showToast('تعذّر النسخ — افتح «معاينة نص واتساب» وانسخه يدوياً');
+  }
+}
+
+function printOrgSchedule() {
+  const prof = getActiveOrgProfile();
+  const sheet = document.getElementById('orgPrintSheet');
+  if (!sheet) return;
+  const conflicts = detectOrgConflicts(prof.meds);
+  const seps = detectOrgSeparations(prof.meds);
+
+  const slotsHtml = ORG_SLOTS.map(slot => {
+    const items = prof.meds.filter(m => Array.isArray(m.times) && m.times.includes(slot.id));
+    if (!items.length) return '';
+    return `
+      <div class="ps-slot">
+        <div class="ps-slot-title">${slot.icon} ${slot.label} (${slot.hint})</div>
+        ${items.map(m => {
+          const fMeta = ORG_FOOD[m.food] || ORG_FOOD.any;
+          return `<div class="ps-row">
+            <div>
+              <strong>${escHtml(m.name)}</strong>${m.dose ? ` — ${escHtml(m.dose)}` : ''}
+              ${m.guidance ? `<div style="font-size:11px;color:#334155;margin-top:2px;">${escHtml(m.guidance)}</div>` : ''}
+              ${m.note ? `<div style="font-size:11px;color:#92400e;margin-top:2px;">ملاحظة: ${escHtml(m.note)}</div>` : ''}
+            </div>
+            <div style="white-space:nowrap;font-weight:800;font-size:12px;">${fMeta.icon} ${fMeta.label}</div>
+          </div>`;
+        }).join('')}
+      </div>`;
+  }).join('');
+
+  const warnHtml = [
+    ...conflicts.map(c => `<div class="ps-warn"><strong>🚨 تعارض (${SEV_META[c.level]?.label || c.level}):</strong> ${escHtml(c.medA.name)} + ${escHtml(c.medB.name)} — ${escHtml(c.title)}. ${escHtml(c.safeAlt || '')}</div>`),
+    ...seps.map(s => `<div class="ps-sep"><strong>⏱️ فصل زمني (${escHtml(s.rule.minGapLabel)}):</strong> ${escHtml(s.medA.name)} ↔ ${escHtml(s.medB.name)} — ${escHtml(s.rule.adviceSimple)}</div>`)
+  ].join('');
+
+  sheet.innerHTML = `
+    <div class="ps-header">
+      <div>
+        <div style="font-size:22px;font-weight:900;color:#0f766e;">💊 جدول أدوية: ${escHtml(prof.icon || '')} ${escHtml(prof.name)}</div>
+        <div style="font-size:12px;color:#475569;">التاريخ: ${escHtml(prof.trackingDate || getLocalDateKey())}</div>
+      </div>
+      <div style="text-align:left;font-size:12px;font-weight:800;color:#0d9488;">PharmaVision<br/><span style="color:#475569;font-weight:600;">أحمد المخلافي</span></div>
+    </div>
+    ${slotsHtml || '<p style="font-size:14px;">لا توجد أدوية مضافة بعد.</p>'}
+    ${warnHtml}
+    <div class="ps-footer">⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي — ahmed-almekhlafi.github.io/pharmavision</div>
+  `;
+  window.print();
+}
+
+// ===== 5) Pure Native Offline HTML5 Canvas PNG Poster (Fridge Card, RTL Arabic) =====
+function wrapCanvasText(ctx, text, maxWidth) {
+  const words = String(text || '').split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? `${line} ${w}` : w;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function roundRectFill(ctx, x, y, w, h, r, fill, stroke, lw = 2) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+
+function exportOrgCardPNG() {
+  const prof = getActiveOrgProfile();
+  if (!prof.meds.length) {
+    showToast('أضف دواءً واحداً على الأقل قبل حفظ صورة الجدول');
+    return;
+  }
+  const conflicts = detectOrgConflicts(prof.meds);
+  const seps = detectOrgSeparations(prof.meds);
+
+  const W = 1080;
+  const PAD = 48;
+  const innerW = W - PAD * 2;
+  const fontFam = "Cairo, system-ui, -apple-system, sans-serif";
+
+  // Pre-measure height cleanly on scratch context
+  const measureCanvas = document.createElement('canvas');
+  const mctx = measureCanvas.getContext('2d');
+  mctx.font = `700 26px ${fontFam}`;
+
+  const activeSlots = ORG_SLOTS.map(slot => ({
+    slot,
+    items: prof.meds.filter(m => Array.isArray(m.times) && m.times.includes(slot.id))
+  })).filter(g => g.items.length > 0);
+
+  let H = 220; // Header
+  activeSlots.forEach(g => {
+    H += 68; // Slot heading bar
+    g.items.forEach(m => {
+      H += 108;
+      if (m.note) {
+        mctx.font = `600 21px ${fontFam}`;
+        H += wrapCanvasText(mctx, `ملاحظة: ${m.note}`, innerW - 60).length * 30 + 8;
+      }
+    });
+    H += 34;
+  });
+  const warnLines = [];
+  conflicts.forEach(c => {
+    mctx.font = `700 22px ${fontFam}`;
+    warnLines.push({ type: 'conflict', lines: wrapCanvasText(mctx, `• تعارض (${SEV_META[c.level]?.label || c.level}): ${c.medA.name} + ${c.medB.name} — ${c.title}`, innerW - 64) });
+  });
+  seps.forEach(s => {
+    mctx.font = `700 22px ${fontFam}`;
+    warnLines.push({ type: 'sep', lines: wrapCanvasText(mctx, `• فصل زمني (${s.rule.minGapLabel}): ${s.medA.name} ↔ ${s.medB.name}`, innerW - 64) });
+  });
+  if (warnLines.length) {
+    H += 72 + warnLines.reduce((acc, wl) => acc + wl.lines.length * 32 + 12, 0) + 28;
+  }
+  H += 110; // Footer
+
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = Math.max(960, H);
+  const ctx = c.getContext('2d');
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'top';
+
+  // Crisp bright fridge-friendly background
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  // Header Banner
+  const grad = ctx.createLinearGradient(0, 0, W, 190);
+  grad.addColorStop(0, '#0f766e');
+  grad.addColorStop(1, '#0284c7');
+  roundRectFill(ctx, 0, 0, W, 185, 0, grad, null);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `900 42px ${fontFam}`;
+  ctx.fillText(`جدول أدوية: ${prof.icon || ''} ${prof.name}`, W - PAD, 42, innerW);
+
+  ctx.fillStyle = '#e0f2fe';
+  ctx.font = `700 24px ${fontFam}`;
+  ctx.fillText(`التاريخ: ${prof.trackingDate || getLocalDateKey()}  |  إجمالي الجرعات اليومية: ${prof.meds.reduce((s, m) => s + (m.times || []).length, 0)}`, W - PAD, 112, innerW);
+
+  let y = 216;
+  const slotPalette = {
+    morning: { bg: '#fffbeb', border: '#f59e0b', title: '#b45309' },
+    noon:    { bg: '#f0f9ff', border: '#0ea5e9', title: '#0369a1' },
+    evening: { bg: '#fff7ed', border: '#f97316', title: '#c2410c' },
+    bedtime: { bg: '#f5f3ff', border: '#8b5cf6', title: '#6d28d9' }
+  };
+
+  activeSlots.forEach(({ slot, items }) => {
+    const pal = slotPalette[slot.tone] || slotPalette.morning;
+    let blockH = 62;
+    const itemHeights = items.map(m => {
+      let ih = 96;
+      let noteLines = [];
+      if (m.note) {
+        ctx.font = `600 21px ${fontFam}`;
+        noteLines = wrapCanvasText(ctx, `ملاحظة: ${m.note}`, innerW - 60);
+        ih += noteLines.length * 30 + 6;
+      }
+      blockH += ih + 10;
+      return { m, ih, noteLines };
+    });
+    blockH += 14;
+
+    roundRectFill(ctx, PAD, y, innerW, blockH, 22, pal.bg, pal.border, 3);
+    ctx.fillStyle = pal.title;
+    ctx.font = `900 30px ${fontFam}`;
+    ctx.fillText(`${slot.icon} ${slot.label} (${slot.hint})`, W - PAD - 24, y + 18, innerW - 48);
+
+    let iy = y + 66;
+    itemHeights.forEach(({ m, ih, noteLines }) => {
+      const fMeta = ORG_FOOD[m.food] || ORG_FOOD.any;
+      roundRectFill(ctx, PAD + 20, iy, innerW - 40, ih, 16, '#ffffff', '#cbd5e1', 1.5);
+      // Drug Name
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `900 27px ${fontFam}`;
+      ctx.fillText(m.name, W - PAD - 40, iy + 16, innerW - 260);
+      // Dose
+      ctx.fillStyle = '#0369a1';
+      ctx.font = `700 22px ${fontFam}`;
+      ctx.fillText(m.dose ? `الجرعة: ${m.dose}` : 'حسب وصفة الطبيب', W - PAD - 40, iy + 56, innerW - 260);
+      // Food Pill on the left side
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#065f46';
+      ctx.font = `800 21px ${fontFam}`;
+      ctx.fillText(`${fMeta.icon} ${fMeta.label}`, PAD + 40, iy + 32, 220);
+      ctx.textAlign = 'right';
+      // Optional note
+      if (noteLines.length) {
+        ctx.fillStyle = '#92400e';
+        ctx.font = `600 21px ${fontFam}`;
+        noteLines.forEach((ln, idx) => {
+          ctx.fillText(ln, W - PAD - 40, iy + 92 + idx * 30, innerW - 80);
+        });
+      }
+      iy += ih + 10;
+    });
+
+    y += blockH + 22;
+  });
+
+  if (warnLines.length) {
+    const wh = 68 + warnLines.reduce((acc, wl) => acc + wl.lines.length * 32 + 10, 0) + 18;
+    roundRectFill(ctx, PAD, y, innerW, wh, 20, '#fef2f2', '#e11d48', 2.5);
+    ctx.fillStyle = '#9f1239';
+    ctx.font = `900 26px ${fontFam}`;
+    ctx.fillText('⚠️ تنبيهات الأمان والفصل الزمني للمراجعة:', W - PAD - 24, y + 18, innerW - 48);
+    let wy = y + 62;
+    ctx.font = `700 22px ${fontFam}`;
+    warnLines.forEach(wl => {
+      ctx.fillStyle = wl.type === 'conflict' ? '#881337' : '#312e81';
+      wl.lines.forEach(ln => {
+        ctx.fillText(ln, W - PAD - 24, wy, innerW - 48);
+        wy += 32;
+      });
+      wy += 10;
+    });
+    y += wh + 22;
+  }
+
+  // Footer
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#475569';
+  ctx.font = `700 20px ${fontFam}`;
+  ctx.fillText('⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي', W / 2, c.height - 76, innerW);
+  ctx.fillStyle = '#0f766e';
+  ctx.font = `800 22px ${fontFam}`;
+  ctx.fillText('PharmaVision — ابتكار وتطوير: أحمد المخلافي | ahmed-almekhlafi.github.io/pharmavision', W / 2, c.height - 42, innerW);
+
+  const dataUrl = c.toDataURL('image/png');
+  window.__lastOrgPngLength = dataUrl.length;
+  const link = document.createElement('a');
+  link.download = `PharmaVision-Schedule-${prof.trackingDate || getLocalDateKey()}.png`;
+  link.href = dataUrl;
+  link.click();
+  showToast('تم حفظ صورة الجدول عالية الدقة (PNG) لتعليقها في البيت 🖼️');
+}
+
 function renderOrganizer() {
   const prof = getActiveOrgProfile();
   const didReset = ensureOrgProfileDate(prof);
@@ -4118,11 +4817,19 @@ function renderOrganizer() {
     }
   }
 
+  renderOrgSafetyAlerts(prof);
+
+  const previewBox = document.getElementById('orgSharePreviewBox');
+  const previewTa = document.getElementById('orgSharePreviewText');
+  if (previewBox && previewTa && !previewBox.classList.contains('hidden')) {
+    previewTa.value = buildOrgShareText(prof);
+  }
+
   const container = document.getElementById('orgScheduleContainer');
   if (!container) return;
 
   if (!prof.meds.length) {
-    const starters = ['amlodipine', 'metformin', 'levothyroxine', 'simvastatin', 'aspirin81', 'omeprazole']
+    const starters = ['amlodipine', 'metformin', 'levothyroxine', 'iron', 'calcium', 'simvastatin', 'aspirin81', 'omeprazole']
       .map(id => ORG_MEDS_DB.find(d => d.id === id))
       .filter(Boolean);
     container.innerHTML = `
@@ -4130,10 +4837,10 @@ function renderOrganizer() {
         <div class="text-4xl">💊</div>
         <div class="space-y-1">
           <h3 class="text-base sm:text-lg font-black">جدول «${escHtml(prof.name)}» فارغ حالياً</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">ابدأ بإضافة أدويتك اليومية بالبحث، أو اختر بسرعة من أكثر الأدوية المزمنة شيوعاً:</p>
+          <p class="text-sm text-slate-400 leading-relaxed">ابدأ بإضافة أدويتك اليومية بالبحث، أو اختر بسرعة من أكثر الأدوية والمكملات شيوعاً:</p>
         </div>
         <div class="flex flex-wrap justify-center gap-2">
-          ${starters.map(s => `<button type="button" onclick="quickStartOrgMed('${s.id}')" class="min-h-[42px] px-3.5 py-2 rounded-xl text-sm font-bold bg-teal-500/15 text-teal-400 border border-teal-500/35 hover:bg-teal-500/25 transition">+ ${escHtml(s.nameAr)}</button>`).join('')}
+          ${starters.map(s => `<button type="button" onclick="quickStartOrgMed('${s.id}')" class="min-h-[42px] px-3.5 py-2 rounded-xl text-sm font-bold bg-teal-500/15 text-teal-400 border border-teal-500/35 hover:bg-teal-500/25 transition">+ ${escHtml(s.nameAr.split('(')[0].trim())}</button>`).join('')}
         </div>
       </div>`;
     return;
