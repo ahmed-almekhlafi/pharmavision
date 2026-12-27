@@ -471,12 +471,18 @@
       color: #e0e7ff;
     }
     .org-sep-same-pill {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.25;
       background: #d97706;
       color: #ffffff;
-      padding: 0.15rem 0.55rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 9999px;
       font-size: 0.7rem;
       font-weight: 800;
+    }
+    #orgMedFormCard, #orgSafetyAlertsCard {
+      scroll-margin-top: 120px;
     }
     .org-action-btn {
       min-height: 44px;
@@ -3971,7 +3977,7 @@ function openOrgMedForm(medId = null) {
   renderOrgCatStrip();
   onOrgMedNameInput();
   card.classList.remove('hidden');
-  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function closeOrgMedForm() {
@@ -4368,7 +4374,7 @@ function renderOrgSafetyAlerts(prof) {
                 <span>${m.icon} ${escHtml(c.title)}</span>
                 <span class="pv-clin-badge ${m.badgeCls}">${m.label}</span>
               </div>
-              <div class="text-xs font-bold opacity-90">${escHtml(c.medA.name)} + ${escHtml(c.medB.name)}${sameNames ? ` <span class="org-sep-same-pill mr-1">⚠️ في نفس الفترة: ${escHtml(sameNames)}</span>` : ''}</div>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold opacity-90 leading-relaxed"><span>${escHtml(c.medA.name)} + ${escHtml(c.medB.name)}</span>${sameNames ? `<span class="org-sep-same-pill">⚠️ في نفس الفترة: ${escHtml(sameNames)}</span>` : ''}</div>
               <p class="leading-relaxed opacity-95">${escHtml(c.desc)}</p>
               <div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-xs leading-relaxed">
                 <strong>🛡️ البديل الآمن / الإجراء:</strong> ${escHtml(c.safeAlt || c.advice || '')}
@@ -4663,7 +4669,18 @@ function exportOrgCardPNG() {
 
   ctx.fillStyle = '#e0f2fe';
   ctx.font = `700 24px ${fontFam}`;
-  ctx.fillText(`التاريخ: ${prof.trackingDate || getLocalDateKey()}  |  إجمالي الجرعات اليومية: ${prof.meds.reduce((s, m) => s + (m.times || []).length, 0)}`, W - PAD, 112, innerW);
+  const pngDateStr = prof.trackingDate || getLocalDateKey();
+  const pngTotalDoses = prof.meds.reduce((s, m) => s + (m.times || []).length, 0);
+  const datePrefix = 'التاريخ:';
+  ctx.fillText(datePrefix, W - PAD, 112);
+  const datePrefixW = ctx.measureText(datePrefix).width;
+  ctx.save();
+  ctx.direction = 'ltr';
+  ctx.textAlign = 'right';
+  ctx.fillText(pngDateStr, W - PAD - datePrefixW - 10, 112);
+  const dateValW = ctx.measureText(pngDateStr).width;
+  ctx.restore();
+  ctx.fillText(`|  إجمالي الجرعات اليومية: ${pngTotalDoses}`, W - PAD - datePrefixW - dateValW - 28, 112, Math.max(120, innerW - datePrefixW - dateValW - 28));
 
   let y = 216;
   const slotPalette = {
