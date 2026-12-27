@@ -47,8 +47,21 @@ const PHARMACY_FORMULAS = [
     reference: 'Remington / StatPearls (NBK541104)'
   },
   {
-    id: 'bsa',
+    id: 'cowling',
     order: 4,
+    color: 'rose',
+    titleAr: 'قاعدة كاولينج',
+    titleEn: "Cowling's Rule",
+    formulaAr: 'الجرعة = [(العمر + 1) ÷ 24] × جرعة البالغ',
+    formulaHtml: '[(Age<sub>yrs</sub> + 1) ÷ 24] × Adult Dose',
+    formulaNoteEn: 'Uses age at next birthday (Age + 1) ÷ 24',
+    ageGroupAr: 'الأطفال (العمر في عيد الميلاد القادم)',
+    clinicalNoteAr: 'تقدير تاريخي أكاديمي يستخدم عمر الطفل في عيد ميلاده القادم؛ لا يُغني عن الحساب بالوزن (mg/kg).',
+    reference: "Ansel's Pharmaceutical Calculations / Remington"
+  },
+  {
+    id: 'bsa',
+    order: 5,
     color: 'sky',
     titleAr: 'مساحة سطح الجسم (BSA)',
     titleEn: 'Mosteller BSA Formula',
@@ -61,7 +74,7 @@ const PHARMACY_FORMULAS = [
   },
   {
     id: 'iv',
-    order: 5,
+    order: 6,
     color: 'amber',
     titleAr: 'معايرة القطرات الوريدية',
     titleEn: 'IV Drip Rate',
