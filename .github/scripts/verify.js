@@ -32,7 +32,7 @@ function exists(rel) {
 }
 
 // 1. JS syntax checks
-const jsFiles = ['drugs.js', 'interactions.js', 'pharmacy-lab-data.js', 'sw.js'];
+const jsFiles = ['drugs.js', 'interactions.js', 'pharmacy-lab-data.js', 'chronic-meds-data.js', 'sw.js'];
 for (const file of jsFiles) {
   if (!exists(file)) {
     fail(`Missing required JS file: ${file}`);
@@ -267,6 +267,36 @@ if (exists('pharmacy-lab-data.js')) {
   }
   if (!ctx.LAB_CLINICAL_DISCLAIMER) fail('pharmacy-lab-data.js missing LAB_CLINICAL_DISCLAIMER');
   ok(`pharmacy-lab-data.js integrity validated (${ctx.PHARMACY_FORMULAS.length} formulas, ${ctx.ERRORS_DATA.length} error cards)`);
+}
+
+// 7b. chronic-meds-data.js integrity checks
+if (exists('chronic-meds-data.js')) {
+  const ctx = {};
+  vm.runInNewContext(
+    readText('chronic-meds-data.js') +
+      '\nthis.CHRONIC_CATEGORIES = CHRONIC_CATEGORIES; this.CHRONIC_FOOD_META = CHRONIC_FOOD_META; this.CHRONIC_TIME_SLOTS = CHRONIC_TIME_SLOTS; this.CHRONIC_MEDS_DB = CHRONIC_MEDS_DB;',
+    ctx
+  );
+  const cats = new Set((ctx.CHRONIC_CATEGORIES || []).map(c => c.id));
+  const foods = new Set(Object.keys(ctx.CHRONIC_FOOD_META || {}));
+  const slots = new Set((ctx.CHRONIC_TIME_SLOTS || []).map(s => s.id));
+  const seen = new Set();
+  if (!Array.isArray(ctx.CHRONIC_MEDS_DB) || ctx.CHRONIC_MEDS_DB.length < 15) {
+    fail(`chronic-meds-data.js expected >= 15 meds, got ${(ctx.CHRONIC_MEDS_DB || []).length}`);
+  }
+  for (const m of ctx.CHRONIC_MEDS_DB || []) {
+    if (!m.id || !m.nameAr || !m.nameEn || !m.guidance || !m.ref) {
+      fail(`chronic-meds-data.js [${m.id}] missing required fields`);
+    }
+    if (seen.has(m.id)) fail(`chronic-meds-data.js duplicate id: ${m.id}`);
+    seen.add(m.id);
+    if (!cats.has(m.cat)) fail(`chronic-meds-data.js [${m.id}] invalid cat: ${m.cat}`);
+    if (!foods.has(m.food)) fail(`chronic-meds-data.js [${m.id}] invalid food: ${m.food}`);
+    if (!Array.isArray(m.defaultTimes) || !m.defaultTimes.length || m.defaultTimes.some(t => !slots.has(t))) {
+      fail(`chronic-meds-data.js [${m.id}] invalid defaultTimes: ${JSON.stringify(m.defaultTimes)}`);
+    }
+  }
+  ok(`chronic-meds-data.js integrity validated (${ctx.CHRONIC_MEDS_DB.length} chronic meds)`);
 }
 
 // 8. Image asset weight guard (max 250 KB per image)

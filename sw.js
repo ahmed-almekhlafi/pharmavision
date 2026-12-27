@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pharmavision-v2.6.0';
+const CACHE_NAME = 'pharmavision-v2.7.0';
 
 const CORE_ASSETS = [
   './',
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   './drugs.js',
   './interactions.js',
   './pharmacy-lab-data.js',
+  './chronic-meds-data.js',
   './manifest.json',
   './me.jpg',
   './icon-192.png',
@@ -32,7 +33,7 @@ self.addEventListener('install', (e) => {
         console.warn('[SW] Failed to precache:', failed);
       }
       // Fail install only if critical app shell assets could not be cached
-      const critical = ['./index.html', './drugs.js', './interactions.js', './pharmacy-lab-data.js', './tailwind.css'];
+      const critical = ['./index.html', './drugs.js', './interactions.js', './pharmacy-lab-data.js', './chronic-meds-data.js', './tailwind.css'];
       if (failed.some((u) => critical.includes(u))) {
         throw new Error('Critical assets failed to cache: ' + failed.join(', '));
       }
