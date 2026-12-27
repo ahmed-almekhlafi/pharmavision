@@ -274,7 +274,7 @@ if (exists('chronic-meds-data.js')) {
   const ctx = {};
   vm.runInNewContext(
     readText('chronic-meds-data.js') +
-      '\nthis.CHRONIC_CATEGORIES = CHRONIC_CATEGORIES; this.CHRONIC_FOOD_META = CHRONIC_FOOD_META; this.CHRONIC_TIME_SLOTS = CHRONIC_TIME_SLOTS; this.CHRONIC_MEDS_DB = CHRONIC_MEDS_DB;',
+      '\nthis.CHRONIC_CATEGORIES = CHRONIC_CATEGORIES; this.CHRONIC_FOOD_META = CHRONIC_FOOD_META; this.CHRONIC_TIME_SLOTS = CHRONIC_TIME_SLOTS; this.CHRONIC_MEDS_DB = CHRONIC_MEDS_DB; this.SEPARATION_RULES_DB = SEPARATION_RULES_DB;',
     ctx
   );
   const cats = new Set((ctx.CHRONIC_CATEGORIES || []).map(c => c.id));
@@ -296,7 +296,18 @@ if (exists('chronic-meds-data.js')) {
       fail(`chronic-meds-data.js [${m.id}] invalid defaultTimes: ${JSON.stringify(m.defaultTimes)}`);
     }
   }
-  ok(`chronic-meds-data.js integrity validated (${ctx.CHRONIC_MEDS_DB.length} chronic meds)`);
+  const sepSeen = new Set();
+  if (!Array.isArray(ctx.SEPARATION_RULES_DB) || ctx.SEPARATION_RULES_DB.length < 10) {
+    fail(`chronic-meds-data.js expected >= 10 SEPARATION_RULES_DB rules, got ${(ctx.SEPARATION_RULES_DB || []).length}`);
+  }
+  for (const r of ctx.SEPARATION_RULES_DB || []) {
+    if (!r.id || !r.titleAr || !r.minGapLabel || !r.adviceSimple || !r.suggestedSchedule || !r.ref) {
+      fail(`SEPARATION_RULES_DB [${r.id}] missing required fields`);
+    }
+    if (sepSeen.has(r.id)) fail(`SEPARATION_RULES_DB duplicate id: ${r.id}`);
+    sepSeen.add(r.id);
+  }
+  ok(`chronic-meds-data.js integrity validated (${ctx.CHRONIC_MEDS_DB.length} chronic meds, ${ctx.SEPARATION_RULES_DB.length} separation rules)`);
 }
 
 // 8. Image asset weight guard (max 250 KB per image)
