@@ -1,12 +1,12 @@
 <div dir="rtl">
 
-# المساعد الدوائي البصري | PharmaVision 2.2
+# المساعد الدوائي البصري | PharmaVision 3.0
 
 مشروع تقني صحي تعليمي يهدف إلى تبسيط حساب الجرعات الدوائية، وفحص التداخلات، وتقديم إرشادات دوائية بصرية موثّقة لكل أسرة وطالب في المجال الصحي، بواجهة عربية مرنة تعمل مباشرة من الهاتف ودون الحاجة للإنترنت.
 
 <div dir="ltr" align="right">
 
-[![Launch App](https://img.shields.io/badge/PharmaVision-2.2-14b8a6?style=for-the-badge)](https://ahmed-almekhlafi.github.io/pharmavision)
+[![Launch App](https://img.shields.io/badge/PharmaVision-3.0-14b8a6?style=for-the-badge)](https://ahmed-almekhlafi.github.io/pharmavision)
 [![PWA](https://img.shields.io/badge/PWA-Offline_Ready-0284c7?style=for-the-badge)](https://ahmed-almekhlafi.github.io/pharmavision)
 [![Mobile First](https://img.shields.io/badge/UI-Arabic_RTL-0f172a?style=for-the-badge)](https://ahmed-almekhlafi.github.io/pharmavision)
 
@@ -17,7 +17,7 @@ https://ahmed-almekhlafi.github.io/pharmavision
 
 ---
 
-## أبرز المميزات في الإصدار 2.2
+## أبرز المميزات في الإصدار 3.0
 
 1. **حاسبة الجرعات البصرية الدقيقة:**
    - حساب الجرعات حسب الوزن (من 3 حتى 200 كجم) أو العمر والتركيز، مع ضبط تلقائي للسقف الآمن وتنبيهات الأمان العمرية.
@@ -74,7 +74,7 @@ https://ahmed-almekhlafi.github.io/pharmavision
 
 ## English Overview
 
-**PharmaVision 2.2** is a mobile-first, Arabic-RTL Progressive Web App (PWA) designed to simplify dosage calculations, drug interaction screening, and clinical pharmaceutical education for families and healthcare students.
+**PharmaVision 3.0** is a mobile-first, Arabic-RTL Progressive Web App (PWA) designed to simplify dosage calculations, drug interaction screening, and clinical pharmaceutical education for families and healthcare students.
 
 ### Key Capabilities
 
