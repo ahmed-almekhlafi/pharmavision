@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pharmavision-v2.9.0';
+const CACHE_NAME = 'pharmavision-v3.0.0';
 
 const CORE_ASSETS = [
   './',
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   './interactions.js',
   './pharmacy-lab-data.js',
   './chronic-meds-data.js',
+  './brands.js',
   './manifest.json',
   './me.jpg',
   './icon-192.png',
