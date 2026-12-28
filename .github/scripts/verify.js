@@ -32,7 +32,7 @@ function exists(rel) {
 }
 
 // 1. JS syntax checks
-const jsFiles = ['drugs.js', 'interactions.js', 'pharmacy-lab-data.js', 'chronic-meds-data.js', 'sw.js'];
+const jsFiles = ['drugs.js', 'interactions.js', 'pharmacy-lab-data.js', 'chronic-meds-data.js', 'brands.js', 'sw.js'];
 for (const file of jsFiles) {
   if (!exists(file)) {
     fail(`Missing required JS file: ${file}`);
@@ -308,6 +308,60 @@ if (exists('chronic-meds-data.js')) {
     sepSeen.add(r.id);
   }
   ok(`chronic-meds-data.js integrity validated (${ctx.CHRONIC_MEDS_DB.length} chronic meds, ${ctx.SEPARATION_RULES_DB.length} separation rules)`);
+}
+
+// 7c. brands.js integrity checks
+if (exists('brands.js')) {
+  const ctx = {};
+  vm.runInNewContext(
+    readText('brands.js') +
+      '\nthis.BRANDS_CATEGORIES = BRANDS_CATEGORIES; this.BRAND_FORM_META = BRAND_FORM_META; this.BRANDS_DB = BRANDS_DB;',
+    ctx
+  );
+  const drugKeys = new Set();
+  if (exists('drugs.js')) {
+    const dctx = {};
+    vm.runInNewContext(readText('drugs.js') + '\nthis.DEFAULT_MEDS = DEFAULT_MEDS;', dctx);
+    Object.keys(dctx.DEFAULT_MEDS || {}).forEach(k => drugKeys.add(k));
+  }
+  const chronicIds = new Set();
+  if (exists('chronic-meds-data.js')) {
+    const cctx = {};
+    vm.runInNewContext(readText('chronic-meds-data.js') + '\nthis.CHRONIC_MEDS_DB = CHRONIC_MEDS_DB;', cctx);
+    (cctx.CHRONIC_MEDS_DB || []).forEach(m => chronicIds.add(m.id));
+  }
+  const cats = new Set((ctx.BRANDS_CATEGORIES || []).map(c => c.id));
+  const forms = new Set(Object.keys(ctx.BRAND_FORM_META || {}));
+  const seenIds = new Set();
+  const seenGroups = new Set();
+  let linkedDose = 0;
+  let linkedChronic = 0;
+  if (!Array.isArray(ctx.BRANDS_DB) || ctx.BRANDS_DB.length < 50) {
+    fail(`brands.js expected >= 50 entries, got ${(ctx.BRANDS_DB || []).length}`);
+  }
+  for (const b of ctx.BRANDS_DB || []) {
+    for (const f of ['id', 'cat', 'brandAr', 'brandEn', 'genericAr', 'genericEn', 'strength', 'form', 'formId', 'groupKey', 'note', 'ref']) {
+      if (!b[f]) fail(`brands.js [${b.id || '?'}] missing required field: ${f}`);
+    }
+    if (seenIds.has(b.id)) fail(`brands.js duplicate id: ${b.id}`);
+    seenIds.add(b.id);
+    if (seenGroups.has(b.groupKey)) fail(`brands.js duplicate groupKey: ${b.groupKey}`);
+    seenGroups.add(b.groupKey);
+    if (!cats.has(b.cat)) fail(`brands.js [${b.id}] invalid cat: ${b.cat}`);
+    if (!forms.has(b.formId)) fail(`brands.js [${b.id}] invalid formId: ${b.formId}`);
+    if (!Array.isArray(b.equivalents) || b.equivalents.length === 0) {
+      fail(`brands.js [${b.id}] equivalents array is empty`);
+    }
+    if (b.drugId) {
+      if (!drugKeys.has(b.drugId)) fail(`brands.js [${b.id}] unknown drugId: ${b.drugId}`);
+      else linkedDose++;
+    }
+    if (b.chronicRefId) {
+      if (!chronicIds.has(b.chronicRefId)) fail(`brands.js [${b.id}] unknown chronicRefId: ${b.chronicRefId}`);
+      else linkedChronic++;
+    }
+  }
+  ok(`brands.js integrity validated (${ctx.BRANDS_DB.length} brands, ${linkedDose} linked to drugs.js, ${linkedChronic} linked to organizer)`);
 }
 
 // 8. Image asset weight guard (max 250 KB per image)

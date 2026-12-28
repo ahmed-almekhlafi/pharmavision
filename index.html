@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>المساعد الدوائي البصري | PharmaVision 2.9</title>
+  <title>المساعد الدوائي البصري | PharmaVision 3.0</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -630,6 +630,188 @@
       color: #0f172a !important;
     }
 
+    /* Brands Encyclopedia (Week 8 — PharmaVision 3.0) */
+    .br-search-input {
+      width: 100%;
+      border-radius: 0.9rem;
+      padding: 0.72rem 2.5rem 0.72rem 2.3rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      border: 1.5px solid rgba(45, 212, 191, 0.42);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .br-search-input:focus {
+      outline: none;
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+    }
+    .br-search-input::-webkit-search-cancel-button { display: none; }
+    .br-cat-btn {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 0.38rem 0.78rem;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: rgba(30, 41, 59, 0.7);
+      color: #cbd5e1;
+      border: 1px solid rgba(100, 116, 139, 0.4);
+      transition: all 0.15s ease;
+    }
+    .br-cat-btn.active {
+      background: #14b8a6;
+      color: #042f2e;
+      border-color: #2dd4bf;
+    }
+    .br-chip {
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.13);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      transition: all 0.14s ease;
+    }
+    .br-chip:hover { background: rgba(56, 189, 248, 0.24); }
+    .br-card {
+      border-radius: 1.1rem;
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.68);
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+    .br-card:hover { border-color: rgba(45, 212, 191, 0.48); }
+    .br-active-band {
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.36), rgba(2, 132, 199, 0.26));
+      border-bottom: 1px solid rgba(45, 212, 191, 0.28);
+      padding: 0.85rem 1rem;
+    }
+    .br-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .br-strength-pill { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.38); }
+    .br-form-pill { background: rgba(129, 140, 248, 0.2); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.42); }
+    .br-form-syrup, .br-form-suspension { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.42); }
+    .br-form-tablet, .br-form-capsule { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; border-color: rgba(129, 140, 248, 0.45); }
+    .br-form-supp { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); }
+    .br-form-cream, .br-form-ointment, .br-form-gel { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.42); }
+    .br-form-drops, .br-form-inhaler { background: rgba(20, 184, 166, 0.2); color: #5eead4; border-color: rgba(45, 212, 191, 0.42); }
+    .br-form-pen { background: rgba(244, 63, 94, 0.2); color: #fda4af; border-color: rgba(251, 113, 133, 0.42); }
+    .br-eq-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.65rem;
+      border-radius: 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(100, 116, 139, 0.42);
+    }
+    .br-note-box {
+      border-radius: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+    }
+    .br-calc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+      color: #042f2e;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .br-calc-btn:hover { opacity: 0.93; }
+    .br-org-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 42px;
+      padding: 0.48rem 0.9rem;
+      border-radius: 0.8rem;
+      font-size: 0.79rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      transition: all 0.15s ease;
+    }
+    .br-org-btn:hover { background: rgba(16, 185, 129, 0.3); }
+
+    html:not(.dark) .br-search-input {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #0d9488 !important;
+    }
+    html:not(.dark) .br-cat-btn {
+      background: #e2e8f0 !important;
+      color: #334155 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .br-cat-btn.active {
+      background: #0d9488 !important;
+      color: #ffffff !important;
+      border-color: #0f766e !important;
+    }
+    html:not(.dark) .br-chip {
+      background: #e0f2fe !important;
+      color: #0369a1 !important;
+      border-color: #7dd3fc !important;
+    }
+    html:not(.dark) .br-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    html:not(.dark) .br-active-band {
+      background: linear-gradient(135deg, #f0fdfa, #e0f2fe) !important;
+      border-bottom-color: #99f6e4 !important;
+    }
+    html:not(.dark) .br-strength-pill { background: #e0f2fe !important; color: #075985 !important; border-color: #7dd3fc !important; }
+    html:not(.dark) .br-form-syrup, html:not(.dark) .br-form-suspension { background: #e0f2fe !important; color: #0369a1 !important; border-color: #38bdf8 !important; }
+    html:not(.dark) .br-form-tablet, html:not(.dark) .br-form-capsule { background: #e0e7ff !important; color: #3730a3 !important; border-color: #818cf8 !important; }
+    html:not(.dark) .br-form-supp { background: #fef3c7 !important; color: #92400e !important; border-color: #f59e0b !important; }
+    html:not(.dark) .br-form-cream, html:not(.dark) .br-form-ointment, html:not(.dark) .br-form-gel { background: #d1fae5 !important; color: #065f46 !important; border-color: #34d399 !important; }
+    html:not(.dark) .br-form-drops, html:not(.dark) .br-form-inhaler { background: #ccfbf1 !important; color: #0f766e !important; border-color: #2dd4bf !important; }
+    html:not(.dark) .br-form-pen { background: #ffe4e6 !important; color: #9f1239 !important; border-color: #fb7185 !important; }
+    html:not(.dark) .br-eq-pill {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .br-note-box {
+      background: #fffbeb !important;
+      border-color: #fcd34d !important;
+      color: #78350f !important;
+    }
+    html:not(.dark) .br-org-btn {
+      background: #ecfdf5 !important;
+      color: #047857 !important;
+      border-color: #34d399 !important;
+    }
+    html:not(.dark) .br-calc-btn { color: #ffffff !important; }
+
     .pv-setting-card {
       background: rgba(148, 163, 184, 0.1);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -752,7 +934,7 @@
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">PharmaVision <span class="text-teal-400">2.9</span></h1>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">PharmaVision <span class="text-teal-400">3.0</span></h1>
           </div>
           <p class="text-[11px] text-slate-400">ابتكار وتطوير: <span class="text-teal-400 font-bold">أحمد المخلافي</span></p>
         </div>
@@ -779,6 +961,7 @@
         <button role="tab" aria-selected="true" aria-controls="tab-dose" onclick="switchTab('dose')" id="nav-dose" class="tab-btn active shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">💉 <span class="hidden sm:inline">حاسبة الجرعات</span><span class="sm:hidden">جرعات</span></button>
         <button role="tab" aria-selected="false" aria-controls="tab-organizer" onclick="switchTab('organizer')" id="nav-organizer" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🗓️ <span class="hidden sm:inline">أدوية العائلة</span><span class="sm:hidden">العائلة</span></button>
         <button role="tab" aria-selected="false" aria-controls="tab-radar" onclick="switchTab('radar')" id="nav-radar" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">📡 <span class="hidden sm:inline">رادار التداخلات</span><span class="sm:hidden">تداخلات</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-brands" onclick="switchTab('brands')" id="nav-brands" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🔁 <span class="hidden sm:inline">موسوعة البدائل</span><span class="sm:hidden">البدائل</span></button>
         <button role="tab" aria-selected="false" aria-controls="tab-adme" onclick="switchTab('adme')" id="nav-adme" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧬 <span class="hidden sm:inline">رحلة الدواء</span><span class="sm:hidden">رحلة</span></button>
         <button role="tab" aria-selected="false" aria-controls="tab-lab" onclick="switchTab('lab')" id="nav-lab" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧮 <span class="hidden sm:inline">مختبر الصيدلة</span><span class="sm:hidden">مختبر</span></button>
         <button role="tab" aria-selected="false" aria-controls="tab-errors" onclick="switchTab('errors')" id="nav-errors" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚠️ <span class="hidden sm:inline">أخطاء شائعة</span><span class="sm:hidden">أخطاء</span></button>
@@ -1030,7 +1213,57 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: ADME & BLOOD CONCENTRATION SIMULATOR ==================== -->
+    <!-- ==================== TAB: BRANDS ENCYCLOPEDIA (PharmaVision 3.0) ==================== -->
+    <section id="tab-brands" class="hidden space-y-4 sm:space-y-5">
+      <div class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/25">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-teal-400 flex items-center gap-2">
+              <span>🔁</span>
+              <span>موسوعة البدائل المحلية</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+              ابحث بالاسم التجاري المحلي أو المادة الفعالة (عربي أو إنجليزي) لاكتشاف البدائل المتكافئة بـ <strong>نفس المادة الفعالة والتركيز والشكل الصيدلاني تماماً</strong>.
+            </p>
+          </div>
+          <span id="brandsCountBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">50 صنفاً</span>
+        </div>
+
+        <!-- Smart Resilient Search -->
+        <div class="relative">
+          <span aria-hidden="true" style="position:absolute;right:0.85rem;top:50%;transform:translateY(-50%);pointer-events:none;font-size:1rem;">🔍</span>
+          <input id="brandsSearchInput" type="search" oninput="onBrandsSearchInput()" placeholder="مثال: أوجمنتين، اوقمنتين، بروفين، brufen، بنادول، نكسيوم، جلوكوفاج..." aria-label="ابحث في موسوعة البدائل المحلية" autocomplete="off" class="br-search-input" />
+          <button id="brandsClearBtn" type="button" onclick="clearBrandsSearch()" aria-label="مسح البحث" class="hidden" style="position:absolute;left:0.65rem;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9999px;background:rgba(148,163,184,0.22);font-size:0.75rem;font-weight:900;">✕</button>
+        </div>
+
+        <!-- Quick Sample Search Chips -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold text-slate-400">بحث سريع:</span>
+          <button type="button" onclick="quickSearchBrand('أوجمنتين')" class="br-chip">أوجمنتين</button>
+          <button type="button" onclick="quickSearchBrand('بنادول')" class="br-chip">بنادول</button>
+          <button type="button" onclick="quickSearchBrand('بروفين')" class="br-chip">بروفين</button>
+          <button type="button" onclick="quickSearchBrand('نيكسيوم')" class="br-chip">نيكسيوم</button>
+          <button type="button" onclick="quickSearchBrand('فيوسيدين')" class="br-chip">فيوسيدين</button>
+          <button type="button" onclick="quickSearchBrand('جلوكوفاج')" class="br-chip">جلوكوفاج</button>
+          <button type="button" onclick="quickSearchBrand('أوتوكالم')" class="br-chip">أوتوكالم</button>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="brandsCatStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- Safety Rule Reminder -->
+      <div class="br-note-box">
+        🛡️ <strong>قاعدة الأمان الصيدلاني:</strong> يُمنع استبدال دواء ببديل مختلف في <strong>التركيز</strong> أو <strong>الشكل الصيدلاني</strong> (مثل الشراب بدلاً من الأقراص أو التحاميل أو 120 بدلاً من 160 ملجم/5 مل) إلا بعد إعادة حساب الجرعة من قِبل الطبيب أو الصيدلي.
+      </div>
+
+      <!-- Search Status -->
+      <div id="brandsSearchMeta" class="text-xs font-bold text-slate-400 px-1"></div>
+
+      <!-- Cards List -->
+      <div id="brandsResults" class="space-y-3"></div>
+    </section>
+
     <section id="tab-adme" class="hidden space-y-4 sm:space-y-5">
       <div class="glass rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
@@ -1442,7 +1675,7 @@
     <footer class="glass rounded-2xl p-4 text-center space-y-1.5">
       <p class="text-xs text-slate-400">⚕️ <strong>تنبيه مهني:</strong> هذا التطبيق أداة بصرية مساعدة وتوعوية للتعليم والمتابعة، ولا يغني أبداً عن استشارة الطبيب أو الصيدلي.</p>
       <p class="text-[11px] text-slate-400">🔒 الخصوصية: بيانات المرضى والأدوية المخصّصة تُحفظ محلياً على جهازك فقط. يستخدم التطبيق إحصاءات زيارات مجهولة الهوية (GoatCounter) ونموذج الملاحظات عبر Formspree عند الإرسال.</p>
-      <p class="text-xs font-bold text-teal-400">PharmaVision 2.9 — ابتكار وتطوير: أحمد المخلافي</p>
+      <p class="text-xs font-bold text-teal-400">PharmaVision 3.0 — ابتكار وتطوير: أحمد المخلافي</p>
       <div class="pt-2 flex flex-wrap items-center justify-center gap-2">
         <button type="button" onclick="openQuickFeedbackModal()" class="qfb-trigger-btn">
           💬 شاركنا رأيك
@@ -1532,7 +1765,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v2.9</span>
+        <span class="font-bold">PharmaVision v3.0</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -1682,6 +1915,7 @@
 <script src="./interactions.js"></script>
 <script src="./pharmacy-lab-data.js"></script>
 <script src="./chronic-meds-data.js"></script>
+<script src="./brands.js"></script>
 
 <script>
 // ==================== SETTINGS (EARLY LOAD) ====================
@@ -1722,7 +1956,7 @@ function applyThemeClasses(isDark) {
   if (tm) tm.setAttribute('content', isDark ? '#0f172a' : '#f1f5f9');
 }
 
-const APP_TABS = ['dose', 'organizer', 'radar', 'adme', 'lab', 'errors'];
+const APP_TABS = ['dose', 'organizer', 'radar', 'brands', 'adme', 'lab', 'errors'];
 
 function toggleTheme() {
   const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
@@ -1745,6 +1979,7 @@ function switchTab(id) {
   }
   if (id === 'adme') drawCurve(currentCurveMode);
   if (id === 'organizer' && typeof renderOrganizer === 'function') renderOrganizer();
+  if (id === 'brands' && typeof renderBrands === 'function') renderBrands();
 }
 
 let toastTimer = null;
@@ -2708,7 +2943,7 @@ function exportDoseCardPNG() {
 
   ctx.fillStyle = '#2dd4bf';
   ctx.font = 'bold 34px Cairo, sans-serif';
-  ctx.fillText('بطاقة الجرعة الدوائية | PharmaVision 2.9', 840, 84, 780);
+  ctx.fillText('بطاقة الجرعة الدوائية | PharmaVision 3.0', 840, 84, 780);
 
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '22px Cairo, sans-serif';
@@ -3478,7 +3713,7 @@ function saveErrorCardPNG(i) {
   drawWrappedRtl(ctx, e.text, 740, bodyStartY + 26, 680, 38, 4);
 
   ctx.fillStyle = '#2dd4bf'; ctx.font = 'bold 20px Cairo, sans-serif';
-  ctx.fillText('PharmaVision 2.9  •  ابتكار وتطوير: أحمد المخلافي', 740, 445, 680);
+  ctx.fillText('PharmaVision 3.0  •  ابتكار وتطوير: أحمد المخلافي', 740, 445, 680);
 
   const link = document.createElement('a');
   link.download = `PharmaVision-Tip-${i + 1}.png`;
@@ -3557,7 +3792,7 @@ function buildQuickFeedbackText() {
   if (!best && !confusing && !missing) return '';
   const dateStr = (typeof getLocalDateKey === 'function') ? getLocalDateKey() : new Date().toISOString().slice(0, 10);
   return [
-    '💬 *ملاحظة اختبار ميداني — PharmaVision 2.9*',
+    '💬 *ملاحظة اختبار ميداني — PharmaVision 3.0*',
     `👤 صفة المستخدم: ${qfbSelectedRole}`,
     `📅 التاريخ: ${dateStr}`,
     '━━━━━━━━━━━━━━━━━━',
@@ -3571,7 +3806,7 @@ function buildQuickFeedbackText() {
     '3️⃣ *ما الذي ينقص التطبيق برأيك؟*',
     missing || '—',
     '━━━━━━━━━━━━━━━━━━',
-    '✨ أُرسلت من تطبيق *PharmaVision 2.9*'
+    '✨ أُرسلت من تطبيق *PharmaVision 3.0*'
   ].join('\n');
 }
 
@@ -4788,7 +5023,7 @@ function printOrgSchedule() {
         <div style="font-size:24px;font-weight:900;color:#0f766e;">💊 جدول أدوية: ${escHtml(prof.icon || '')} ${escHtml(prof.name)}</div>
         <div style="font-size:14px;color:#334155;margin-top:3px;">التاريخ: <span class="ps-date-ltr" dir="ltr">${escHtml(prof.trackingDate || getLocalDateKey())}</span></div>
       </div>
-      <div style="text-align:left;font-size:14px;font-weight:800;color:#0d9488;">PharmaVision 2.9<br/><span style="color:#475569;font-weight:600;font-size:13px;">أحمد المخلافي</span></div>
+      <div style="text-align:left;font-size:14px;font-weight:800;color:#0d9488;">PharmaVision 3.0<br/><span style="color:#475569;font-weight:600;font-size:13px;">أحمد المخلافي</span></div>
     </div>
     ${slotsHtml || '<p style="font-size:16px;">لا توجد أدوية مضافة بعد.</p>'}
     ${warnHtml}
@@ -5171,6 +5406,273 @@ function syncPvSettingsUI() {
   }
 }
 
+// ==================== TAB: LOCAL BRANDS ENCYCLOPEDIA (PharmaVision 3.0) ====================
+const BR_DB = (typeof BRANDS_DB !== 'undefined' && Array.isArray(BRANDS_DB)) ? BRANDS_DB : [];
+const BR_CATS = (typeof BRANDS_CATEGORIES !== 'undefined' && Array.isArray(BRANDS_CATEGORIES))
+  ? BRANDS_CATEGORIES
+  : [{ id: 'all', label: 'الكل' }];
+const BR_FORMS = (typeof BRAND_FORM_META !== 'undefined') ? BRAND_FORM_META : {};
+let activeBrandCat = 'all';
+
+function normBrandText(s) {
+  return String(s || '').toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/[ىی]/g, 'ي')
+    .replace(/ک/g, 'ك')
+    .replace(/ئ/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/[\/\-+(),._:]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function toBrandPhoneticToken(tok) {
+  const t = normBrandText(tok).replace(/[قغ]/g, 'ج');
+  if (t.length < 4) return t;
+  return t[0] + t.slice(1).replace(/[اوي]/g, '').replace(/(.)\1+/g, '$1');
+}
+
+function getBrandSearchFields(b) {
+  return {
+    brand: normBrandText(`${b.brandAr} ${b.brandEn}`),
+    generic: normBrandText(`${b.genericAr} ${b.genericEn}`),
+    eqs: normBrandText((b.equivalents || []).join(' ')),
+    aliases: normBrandText(b.aliases || ''),
+    meta: normBrandText(`${b.strength} ${b.form}`)
+  };
+}
+
+function matchBrandQuery(b, qTokens, allowPhonetic) {
+  if (!qTokens.length) return { matched: true, score: 0 };
+  const f = getBrandSearchFields(b);
+  const fullDirect = `${f.brand} ${f.generic} ${f.eqs} ${f.aliases} ${f.meta}`;
+  let score = 0;
+  let allDirect = true;
+  for (const t of qTokens) {
+    if (f.brand.includes(t)) score += 120;
+    else if (f.generic.includes(t)) score += 80;
+    else if (f.eqs.includes(t)) score += 60;
+    else if (f.aliases.includes(t)) score += 40;
+    else if (f.meta.includes(t)) score += 15;
+    else { allDirect = false; break; }
+  }
+  if (allDirect && fullDirect) return { matched: true, score };
+
+  if (!allowPhonetic) return { matched: false, score: 0 };
+  const targetTokens = normBrandText(`${b.brandAr} ${b.brandEn} ${b.genericAr} ${b.genericEn} ${(b.equivalents || []).join(' ')} ${b.aliases || ''}`)
+    .split(' ')
+    .filter(w => w.length >= 2)
+    .map(toBrandPhoneticToken);
+
+  let pScore = 0;
+  for (const t of qTokens) {
+    const pt = toBrandPhoneticToken(t);
+    const exact = targetTokens.includes(pt);
+    const pref = !exact && pt.length >= 4 && targetTokens.some(w => w.length >= 4 && w.startsWith(pt));
+    if (exact) pScore += 30;
+    else if (pref) pScore += 12;
+    else return { matched: false, score: 0 };
+  }
+  return { matched: true, score: pScore };
+}
+
+function renderBrandsCats() {
+  const strip = document.getElementById('brandsCatStrip');
+  if (!strip) return;
+  strip.innerHTML = BR_CATS.map(c => {
+    const count = c.id === 'all' ? BR_DB.length : BR_DB.filter(b => b.cat === c.id).length;
+    const active = activeBrandCat === c.id;
+    const label = c.id === 'all' ? `الكل (${count})` : `${c.label} (${count})`;
+    return `<button type="button" onclick="setBrandCat('${c.id}')" class="br-cat-btn${active ? ' active' : ''}" aria-pressed="${active}">${escHtml(label)}</button>`;
+  }).join('');
+}
+
+function setBrandCat(catId) {
+  activeBrandCat = catId;
+  renderBrandsCats();
+  renderBrandsResults();
+}
+
+function onBrandsSearchInput() {
+  const inp = document.getElementById('brandsSearchInput');
+  const clearBtn = document.getElementById('brandsClearBtn');
+  if (clearBtn) clearBtn.classList.toggle('hidden', !(inp && inp.value.trim()));
+  renderBrandsResults();
+}
+
+function clearBrandsSearch() {
+  const inp = document.getElementById('brandsSearchInput');
+  if (inp) inp.value = '';
+  onBrandsSearchInput();
+  if (inp) inp.focus();
+}
+
+function quickSearchBrand(term) {
+  const inp = document.getElementById('brandsSearchInput');
+  activeBrandCat = 'all';
+  if (inp) inp.value = term;
+  renderBrandsCats();
+  onBrandsSearchInput();
+}
+
+function renderBrandsResults() {
+  const box = document.getElementById('brandsResults');
+  const meta = document.getElementById('brandsSearchMeta');
+  const badge = document.getElementById('brandsCountBadge');
+  if (!box) return;
+
+  const qRaw = (document.getElementById('brandsSearchInput')?.value || '').trim();
+  const qNorm = normBrandText(qRaw);
+  const qTokens = qNorm ? qNorm.split(' ').filter(Boolean) : [];
+  const pool = activeBrandCat === 'all' ? BR_DB : BR_DB.filter(b => b.cat === activeBrandCat);
+
+  let results = pool
+    .map(b => ({ item: b, ...matchBrandQuery(b, qTokens, false) }))
+    .filter(r => r.matched);
+
+  let usedPhonetic = false;
+  if (!results.length && qTokens.length) {
+    results = pool
+      .map(b => ({ item: b, ...matchBrandQuery(b, qTokens, true) }))
+      .filter(r => r.matched);
+    usedPhonetic = results.length > 0;
+  }
+
+  // If still empty inside a specific category, search all categories cleanly as hint
+  if (!results.length && qTokens.length && activeBrandCat !== 'all') {
+    const allHits = BR_DB
+      .map(b => ({ item: b, ...matchBrandQuery(b, qTokens, true) }))
+      .filter(r => r.matched);
+    if (allHits.length) {
+      box.innerHTML = `
+        <div class="glass rounded-2xl p-5 text-center space-y-2.5 border border-teal-500/25">
+          <div class="text-sm font-extrabold">لا توجد نتائج داخل هذا التصنيف، لكن وُجد <strong>${allHits.length}</strong> صنف في تصنيفات أخرى.</div>
+          <button type="button" onclick="setBrandCat('all')" class="br-calc-btn">عرض كل النتائج (${allHits.length})</button>
+        </div>`;
+      if (meta) meta.textContent = '';
+      if (badge) badge.textContent = `0 / ${BR_DB.length}`;
+      return;
+    }
+  }
+
+  if (qTokens.length) {
+    results.sort((a, b) => b.score - a.score);
+  }
+
+  if (badge) badge.textContent = `${results.length} صنفاً`;
+  if (meta) {
+    meta.textContent = qTokens.length
+      ? `عرض ${results.length} من ${BR_DB.length} صنفاً للبحث «${qRaw}»${usedPhonetic ? ' (مطابقة ذكية لاختلاف التهجئة)' : ''}`
+      : `عرض ${results.length} من أصل ${BR_DB.length} صنفاً موثّقاً`;
+  }
+
+  if (!results.length) {
+    box.innerHTML = `
+      <div class="glass rounded-2xl p-6 text-center space-y-2 border border-slate-500/25">
+        <div class="text-2xl">🔎</div>
+        <div class="text-sm font-extrabold">لم نعثر على صنف مطابق لـ «${escHtml(qRaw)}»</div>
+        <p class="text-xs text-slate-400">جرّب كتابة جزء من الاسم التجاري أو المادة الفعالة (مثال: بروفين، اوجمنتين، paracetamol، nexium).</p>
+        <button type="button" onclick="clearBrandsSearch()" class="br-chip">عرض كل الأصناف (50)</button>
+      </div>`;
+    return;
+  }
+
+  box.innerHTML = results.map(({ item: b }) => {
+    const fm = BR_FORMS[b.formId] || { label: b.form, icon: '💊' };
+    const hasDoseCalc = !!(b.drugId && typeof MEDS !== 'undefined' && MEDS[b.drugId]);
+    const hasChronic = !!(b.chronicRefId && typeof CHRONIC_MEDS_DB !== 'undefined' && CHRONIC_MEDS_DB.some(x => x.id === b.chronicRefId));
+
+    let actionHtml = '';
+    if (hasDoseCalc) {
+      actionHtml = `
+        <button type="button" onclick="jumpToDoseCalc('${escHtml(b.drugId)}')" class="br-calc-btn w-full sm:w-auto">
+          🧮 احسب الجرعة
+        </button>`;
+    } else if (hasChronic) {
+      actionHtml = `
+        <button type="button" onclick="jumpToOrganizerWithBrand('${escHtml(b.chronicRefId)}')" class="br-org-btn w-full sm:w-auto">
+          ➕ أضف لمنظّم العائلة
+        </button>`;
+    } else {
+      actionHtml = `<span class="text-[11px] font-bold text-slate-400">ℹ️ إرشاد وتعريف بالبدائل (غير مدرج بحاسبة جرعات الأطفال)</span>`;
+    }
+
+    return `
+      <article class="br-card">
+        <div class="br-active-band space-y-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold text-teal-400">المادة الفعالة</div>
+              <h3 class="text-base sm:text-lg font-black leading-snug">${escHtml(b.genericAr)}</h3>
+              <div class="text-xs font-bold opacity-80" dir="ltr" style="text-align:right;unicode-bidi:isolate;">${escHtml(b.genericEn)}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="br-meta-pill br-strength-pill">⚖️ ${escHtml(b.strength)}</span>
+              <span class="br-meta-pill br-form-pill br-form-${escHtml(b.formId)}">${fm.icon} ${escHtml(b.form)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="text-xs sm:text-sm font-extrabold">
+              🏷️ الاسم التجاري المرجعي: <span class="text-teal-400">${escHtml(b.brandAr)}</span>
+            </div>
+            <span class="text-[11px] font-bold text-slate-400" dir="ltr">${escHtml(b.brandEn)}</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-xs font-extrabold text-slate-400">🔁 البدائل المتكافئة (نفس المادة الفعالة والتركيز والشكل):</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${(b.equivalents || []).map(eq => `<span class="br-eq-pill">${escHtml(eq)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="br-note-box">
+            💡 ${escHtml(b.note)}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            ${actionHtml}
+            <span class="text-[11px] font-bold text-slate-400">📚 ${escHtml(b.ref)}</span>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderBrands() {
+  renderBrandsCats();
+  renderBrandsResults();
+}
+
+function jumpToDoseCalc(drugId) {
+  if (!drugId || typeof MEDS === 'undefined' || !MEDS[drugId]) return;
+  activeMedCat = 'all';
+  const searchEl = document.getElementById('medSearchInput');
+  if (searchEl) searchEl.value = '';
+  renderMedCategories();
+  filterMedsList(drugId);
+  switchTab('dose');
+  const sel = document.getElementById('medSelect');
+  if (sel) {
+    sel.value = drugId;
+    calculateDose();
+    sel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  showToast(`تم اختيار: ${MEDS[drugId].name} 🧮`);
+}
+
+function jumpToOrganizerWithBrand(chronicRefId) {
+  if (!chronicRefId) return;
+  switchTab('organizer');
+  if (typeof openOrgMedForm === 'function') openOrgMedForm();
+  if (typeof pickOrgSuggestion === 'function') pickOrgSuggestion(chronicRefId);
+  showToast('تم فتح منظّم العائلة وتجهيز الدواء للإضافة 🗓️');
+}
+
 // ==================== CLEAN SINGLE INIT (بدون هزّة) ====================
 (function initApp() {
   applyThemeClasses(pvSettings.theme !== 'light');
@@ -5184,6 +5686,7 @@ function syncPvSettingsUI() {
   calculateDose();
   renderDrugChips();
   renderRadar();
+  renderBrands();
   selectAdme(0);
   renderLabReferences();
   calcLab();
