@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>المساعد الدوائي البصري | PharmaVision 2.2</title>
+  <title>المساعد الدوائي البصري | PharmaVision 2.9</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -505,7 +505,7 @@
 
     #orgPrintSheet { display: none; }
     @media print {
-      @page { margin: 12mm; }
+      @page { size: A4; margin: 12mm; }
       body { background: #ffffff !important; color: #0f172a !important; padding: 0 !important; }
       body > *:not(#orgPrintSheet) { display: none !important; }
       #orgPrintSheet {
@@ -513,16 +513,121 @@
         background: #ffffff !important;
         color: #0f172a !important;
         direction: rtl;
+        unicode-bidi: isolate;
         font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+        font-size: 15px;
       }
-      .ps-header { border-bottom: 3px solid #0d9488; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-      .ps-slot { border: 1.5px solid #94a3b8; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; break-inside: avoid; }
-      .ps-slot-title { font-size: 16px; font-weight: 900; margin-bottom: 8px; color: #0f172a; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
-      .ps-row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #cbd5e1; font-size: 13px; }
+      .ps-header { border-bottom: 3px solid #0d9488; padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      .ps-date-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+      .ps-slot { border: 1.5px solid #64748b; border-radius: 12px; padding: 13px 16px; margin-bottom: 14px; break-inside: avoid; }
+      .ps-slot-title { font-size: 19px; font-weight: 900; margin-bottom: 10px; color: #0f172a; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 6px; line-height: 1.5; }
+      .ps-time-range { display: inline-block; direction: rtl; unicode-bidi: isolate; font-size: 15px; font-weight: 700; color: #334155; margin-inline-start: 6px; }
+      .ps-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 9px 0; border-bottom: 1px dashed #cbd5e1; font-size: 16px; line-height: 1.6; }
       .ps-row:last-child { border-bottom: none; }
-      .ps-warn { border: 1.5px solid #dc2626; background: #fef2f2; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; break-inside: avoid; }
-      .ps-sep { border: 1.5px solid #4f46e5; background: #eef2ff; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; font-size: 12px; break-inside: avoid; }
-      .ps-footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid #94a3b8; text-align: center; font-size: 11px; color: #475569; }
+      .ps-row-sub { font-size: 13.5px; color: #334155; margin-top: 3px; line-height: 1.5; }
+      .ps-row-note { font-size: 13.5px; color: #92400e; margin-top: 3px; line-height: 1.5; }
+      .ps-food-tag { white-space: nowrap; font-weight: 800; font-size: 14.5px; padding: 3px 8px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; }
+      .ps-warn { border: 1.5px solid #dc2626; background: #fef2f2; border-radius: 10px; padding: 10px 13px; margin-bottom: 11px; font-size: 14px; line-height: 1.6; break-inside: avoid; }
+      .ps-sep { border: 1.5px solid #4f46e5; background: #eef2ff; border-radius: 10px; padding: 10px 13px; margin-bottom: 11px; font-size: 14px; line-height: 1.6; break-inside: avoid; }
+      .ps-footer { margin-top: 18px; padding-top: 10px; border-top: 1.5px solid #94a3b8; text-align: center; font-size: 13.5px; font-weight: 700; line-height: 1.6; color: #334155; }
+    }
+
+    /* Quick 3-Question Field-Test Feedback Modal (100% Offline WhatsApp) */
+    .qfb-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 42px;
+      padding: 0.55rem 1.05rem;
+      border-radius: 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(20, 184, 166, 0.16));
+      color: #6ee7b7;
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      transition: all 0.16s ease;
+    }
+    .qfb-trigger-btn:hover { background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(20, 184, 166, 0.26)); }
+    .qfb-role-btn {
+      min-height: 40px;
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.65);
+      color: #cbd5e1;
+      border: 1.5px solid rgba(100, 116, 139, 0.4);
+      transition: all 0.15s ease;
+    }
+    .qfb-role-btn.active {
+      background: rgba(20, 184, 166, 0.22);
+      color: #5eead4;
+      border-color: #2dd4bf;
+    }
+    .qfb-textarea {
+      width: 100%;
+      border-radius: 0.8rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      background: rgba(15, 23, 42, 0.72);
+      color: #f1f5f9;
+      border: 1.5px solid rgba(100, 116, 139, 0.42);
+      resize: vertical;
+    }
+    .qfb-textarea:focus { outline: none; border-color: #2dd4bf; }
+    .qfb-wa-btn {
+      min-height: 46px;
+      border-radius: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 900;
+      background: #10b981;
+      color: #052e16;
+      border: 1px solid #34d399;
+      transition: opacity 0.15s ease;
+    }
+    .qfb-wa-btn:hover { opacity: 0.92; }
+    .qfb-copy-btn {
+      min-height: 42px;
+      border-radius: 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: rgba(30, 41, 59, 0.8);
+      color: #e2e8f0;
+      border: 1px solid rgba(100, 116, 139, 0.45);
+      transition: all 0.15s ease;
+    }
+    .qfb-copy-btn:hover { border-color: #2dd4bf; color: #5eead4; }
+    html:not(.dark) .qfb-trigger-btn {
+      background: #ecfdf5 !important;
+      color: #047857 !important;
+      border-color: #34d399 !important;
+    }
+    html:not(.dark) .qfb-role-btn {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .qfb-role-btn.active {
+      background: #ccfbf1 !important;
+      color: #0f766e !important;
+      border-color: #0d9488 !important;
+    }
+    html:not(.dark) .qfb-textarea {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .qfb-textarea:focus { border-color: #0d9488 !important; }
+    html:not(.dark) .qfb-copy-btn {
+      background: #f1f5f9 !important;
+      color: #1e293b !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .qfb-close-btn {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
     }
 
     .pv-setting-card {
@@ -647,7 +752,7 @@
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">PharmaVision <span class="text-teal-400">2.2</span></h1>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">PharmaVision <span class="text-teal-400">2.9</span></h1>
           </div>
           <p class="text-[11px] text-slate-400">ابتكار وتطوير: <span class="text-teal-400 font-bold">أحمد المخلافي</span></p>
         </div>
@@ -1337,10 +1442,13 @@
     <footer class="glass rounded-2xl p-4 text-center space-y-1.5">
       <p class="text-xs text-slate-400">⚕️ <strong>تنبيه مهني:</strong> هذا التطبيق أداة بصرية مساعدة وتوعوية للتعليم والمتابعة، ولا يغني أبداً عن استشارة الطبيب أو الصيدلي.</p>
       <p class="text-[11px] text-slate-400">🔒 الخصوصية: بيانات المرضى والأدوية المخصّصة تُحفظ محلياً على جهازك فقط. يستخدم التطبيق إحصاءات زيارات مجهولة الهوية (GoatCounter) ونموذج الملاحظات عبر Formspree عند الإرسال.</p>
-      <p class="text-xs font-bold text-teal-400">PharmaVision 2.2 — ابتكار وتطوير: أحمد المخلافي</p>
-      <div class="pt-2">
-        <button onclick="openFeedbackModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
-          اقترح ميزة أو أرسل ملاحظة للتطوير
+      <p class="text-xs font-bold text-teal-400">PharmaVision 2.9 — ابتكار وتطوير: أحمد المخلافي</p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="openQuickFeedbackModal()" class="qfb-trigger-btn">
+          💬 شاركنا رأيك
+        </button>
+        <button type="button" onclick="openFeedbackModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
+          نموذج الملاحظات المباشر
         </button>
       </div>
     </footer>
@@ -1424,7 +1532,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v2.2</span>
+        <span class="font-bold">PharmaVision v2.9</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -1498,6 +1606,53 @@
         <div class="flex gap-2 pt-1">
           <button onclick="sendFeedback()" class="flex-1 py-2.5 rounded-xl bg-teal-500 text-slate-950 text-xs font-extrabold">إرسال الملاحظة</button>
           <button onclick="closeFeedbackModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick 3-Question Field-Test Feedback Modal (100% Offline WhatsApp) -->
+  <div id="quickFeedbackModal" role="dialog" aria-modal="true" aria-labelledby="quickFeedbackModalTitle" onclick="if(event.target===this) closeQuickFeedbackModal()" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full max-h-[88vh] overflow-y-auto p-5 space-y-4 relative border border-teal-500/30 shadow-2xl">
+      <button type="button" onclick="closeQuickFeedbackModal()" aria-label="إغلاق نافذة رأيك السريع" class="qfb-close-btn absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center text-sm font-bold">✕</button>
+      <div style="padding-left:2.25rem;">
+        <h3 id="quickFeedbackModalTitle" class="text-base font-extrabold text-teal-400">💬 شاركنا رأيك (دقيقة واحدة)</h3>
+        <p class="text-xs text-slate-400 mt-1 leading-relaxed">ثلاثة أسئلة سريعة تساعدنا في تحسين PharmaVision — تُجهَّز رسالتك محلياً دون أي سيرفر.</p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <span class="block text-xs font-bold text-slate-400 mb-1.5">صفتك كمستخدم</span>
+          <div class="grid grid-cols-3 gap-2" role="group" aria-label="اختر صفتك">
+            <button type="button" data-qfb-role="طالب صيدلة" aria-pressed="true" onclick="setQuickFeedbackRole('طالب صيدلة')" class="qfb-role-btn active">🎓 طالب صيدلة</button>
+            <button type="button" data-qfb-role="صيدلي" aria-pressed="false" onclick="setQuickFeedbackRole('صيدلي')" class="qfb-role-btn">💊 صيدلي</button>
+            <button type="button" data-qfb-role="من الأهالي" aria-pressed="false" onclick="setQuickFeedbackRole('من الأهالي')" class="qfb-role-btn">👨‍👩‍👧 من الأهالي</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="qfbBest" class="block text-xs font-bold text-slate-400 mb-1">1) ما أكثر ميزة أفادتك؟</label>
+          <textarea id="qfbBest" rows="2" placeholder="مثال: حاسبة الجرعات، عبوات المضاد، منظّم أدوية العائلة..." class="qfb-textarea"></textarea>
+        </div>
+
+        <div>
+          <label for="qfbConfusing" class="block text-xs font-bold text-slate-400 mb-1">2) ما الذي أربكك أو احتاج توضيحاً؟</label>
+          <textarea id="qfbConfusing" rows="2" placeholder="أي خطوة أو عبارة لم تكن واضحة تماماً..." class="qfb-textarea"></textarea>
+        </div>
+
+        <div>
+          <label for="qfbMissing" class="block text-xs font-bold text-slate-400 mb-1">3) ما الذي ينقص التطبيق برأيك؟</label>
+          <textarea id="qfbMissing" rows="2" placeholder="دواء، ميزة، أو تحسين تتمنى إضافته..." class="qfb-textarea"></textarea>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <button type="button" onclick="sendQuickFeedbackWhatsApp()" class="qfb-wa-btn w-full flex items-center justify-center gap-2">
+            <span>💬 إرسال الملاحظة عبر واتساب</span>
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="copyQuickFeedbackText()" class="qfb-copy-btn flex-1">📋 نسخ النص</button>
+            <button type="button" onclick="closeQuickFeedbackModal()" class="qfb-copy-btn px-4">إغلاق</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1610,7 +1765,7 @@ function closeDevModal() { document.getElementById('devModal').classList.add('hi
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    ['settingsModal', 'devModal', 'feedbackModal', 'installGuideModal'].forEach(id => {
+    ['settingsModal', 'devModal', 'feedbackModal', 'quickFeedbackModal', 'installGuideModal'].forEach(id => {
       document.getElementById(id)?.classList.add('hidden');
     });
   }
@@ -2553,7 +2708,7 @@ function exportDoseCardPNG() {
 
   ctx.fillStyle = '#2dd4bf';
   ctx.font = 'bold 34px Cairo, sans-serif';
-  ctx.fillText('بطاقة الجرعة الدوائية | PharmaVision 2.2', 840, 84, 780);
+  ctx.fillText('بطاقة الجرعة الدوائية | PharmaVision 2.9', 840, 84, 780);
 
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '22px Cairo, sans-serif';
@@ -3323,7 +3478,7 @@ function saveErrorCardPNG(i) {
   drawWrappedRtl(ctx, e.text, 740, bodyStartY + 26, 680, 38, 4);
 
   ctx.fillStyle = '#2dd4bf'; ctx.font = 'bold 20px Cairo, sans-serif';
-  ctx.fillText('PharmaVision 2.2  •  ابتكار وتطوير: أحمد المخلافي', 740, 445, 680);
+  ctx.fillText('PharmaVision 2.9  •  ابتكار وتطوير: أحمد المخلافي', 740, 445, 680);
 
   const link = document.createElement('a');
   link.download = `PharmaVision-Tip-${i + 1}.png`;
@@ -3372,6 +3527,78 @@ function openFeedbackModal() {
 
 function closeFeedbackModal() {
   document.getElementById('feedbackModal').classList.add('hidden');
+}
+
+// ===== Quick 3-Question Field-Test Feedback Modal (100% Offline WhatsApp) =====
+let qfbSelectedRole = 'طالب صيدلة';
+
+function openQuickFeedbackModal() {
+  setQuickFeedbackRole(qfbSelectedRole || 'طالب صيدلة');
+  document.getElementById('quickFeedbackModal')?.classList.remove('hidden');
+}
+
+function closeQuickFeedbackModal() {
+  document.getElementById('quickFeedbackModal')?.classList.add('hidden');
+}
+
+function setQuickFeedbackRole(role) {
+  qfbSelectedRole = role;
+  document.querySelectorAll('[data-qfb-role]').forEach(btn => {
+    const active = btn.getAttribute('data-qfb-role') === role;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
+function buildQuickFeedbackText() {
+  const best = (document.getElementById('qfbBest')?.value || '').trim();
+  const confusing = (document.getElementById('qfbConfusing')?.value || '').trim();
+  const missing = (document.getElementById('qfbMissing')?.value || '').trim();
+  if (!best && !confusing && !missing) return '';
+  const dateStr = (typeof getLocalDateKey === 'function') ? getLocalDateKey() : new Date().toISOString().slice(0, 10);
+  return [
+    '💬 *ملاحظة اختبار ميداني — PharmaVision 2.9*',
+    `👤 صفة المستخدم: ${qfbSelectedRole}`,
+    `📅 التاريخ: ${dateStr}`,
+    '━━━━━━━━━━━━━━━━━━',
+    '',
+    '1️⃣ *ما أكثر ميزة أفادتك؟*',
+    best || '—',
+    '',
+    '2️⃣ *ما الذي أربكك أو احتاج توضيحاً؟*',
+    confusing || '—',
+    '',
+    '3️⃣ *ما الذي ينقص التطبيق برأيك؟*',
+    missing || '—',
+    '━━━━━━━━━━━━━━━━━━',
+    '✨ أُرسلت من تطبيق *PharmaVision 2.9*'
+  ].join('\n');
+}
+
+function sendQuickFeedbackWhatsApp() {
+  const text = buildQuickFeedbackText();
+  if (!text) {
+    showToast('اكتب إجابة واحدة على الأقل قبل الإرسال');
+    return;
+  }
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  showToast('تم تجهيز رسالتك للإرسال عبر واتساب 💬');
+}
+
+function copyQuickFeedbackText() {
+  const text = buildQuickFeedbackText();
+  if (!text) {
+    showToast('اكتب إجابة واحدة على الأقل قبل النسخ');
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('تم نسخ نص الملاحظة بنجاح 📋'))
+      .catch(() => fallbackCopyText(text, 'تم نسخ نص الملاحظة بنجاح 📋'));
+  } else {
+    fallbackCopyText(text, 'تم نسخ نص الملاحظة بنجاح 📋');
+  }
 }
 
 async function sendFeedback() {
@@ -4507,7 +4734,7 @@ function copyOrgShareText() {
   }
 }
 
-function fallbackCopyText(text) {
+function fallbackCopyText(text, okMsg = 'تم نسخ نص الجدول بنجاح 📋') {
   try {
     const tmp = document.createElement('textarea');
     tmp.value = text;
@@ -4517,9 +4744,9 @@ function fallbackCopyText(text) {
     tmp.select();
     document.execCommand('copy');
     document.body.removeChild(tmp);
-    showToast('تم نسخ نص الجدول بنجاح 📋');
+    showToast(okMsg);
   } catch (e) {
-    showToast('تعذّر النسخ — افتح «معاينة نص واتساب» وانسخه يدوياً');
+    showToast('تعذّر النسخ — يرجى تحديد النص ونسخه يدوياً');
   }
 }
 
@@ -4535,16 +4762,16 @@ function printOrgSchedule() {
     if (!items.length) return '';
     return `
       <div class="ps-slot">
-        <div class="ps-slot-title">${slot.icon} ${slot.label} (${slot.hint})</div>
+        <div class="ps-slot-title">${slot.icon} ${slot.label} <span class="ps-time-range" dir="rtl">(<bdi dir="rtl">${escHtml(slot.hint)}</bdi>)</span></div>
         ${items.map(m => {
           const fMeta = ORG_FOOD[m.food] || ORG_FOOD.any;
           return `<div class="ps-row">
             <div>
               <strong>${escHtml(m.name)}</strong>${m.dose ? ` — ${escHtml(m.dose)}` : ''}
-              ${m.guidance ? `<div style="font-size:11px;color:#334155;margin-top:2px;">${escHtml(m.guidance)}</div>` : ''}
-              ${m.note ? `<div style="font-size:11px;color:#92400e;margin-top:2px;">ملاحظة: ${escHtml(m.note)}</div>` : ''}
+              ${m.guidance ? `<div class="ps-row-sub">${escHtml(m.guidance)}</div>` : ''}
+              ${m.note ? `<div class="ps-row-note">ملاحظة: ${escHtml(m.note)}</div>` : ''}
             </div>
-            <div style="white-space:nowrap;font-weight:800;font-size:12px;">${fMeta.icon} ${fMeta.label}</div>
+            <div class="ps-food-tag">${fMeta.icon} ${fMeta.label}</div>
           </div>`;
         }).join('')}
       </div>`;
@@ -4558,14 +4785,14 @@ function printOrgSchedule() {
   sheet.innerHTML = `
     <div class="ps-header">
       <div>
-        <div style="font-size:22px;font-weight:900;color:#0f766e;">💊 جدول أدوية: ${escHtml(prof.icon || '')} ${escHtml(prof.name)}</div>
-        <div style="font-size:12px;color:#475569;">التاريخ: ${escHtml(prof.trackingDate || getLocalDateKey())}</div>
+        <div style="font-size:24px;font-weight:900;color:#0f766e;">💊 جدول أدوية: ${escHtml(prof.icon || '')} ${escHtml(prof.name)}</div>
+        <div style="font-size:14px;color:#334155;margin-top:3px;">التاريخ: <span class="ps-date-ltr" dir="ltr">${escHtml(prof.trackingDate || getLocalDateKey())}</span></div>
       </div>
-      <div style="text-align:left;font-size:12px;font-weight:800;color:#0d9488;">PharmaVision<br/><span style="color:#475569;font-weight:600;">أحمد المخلافي</span></div>
+      <div style="text-align:left;font-size:14px;font-weight:800;color:#0d9488;">PharmaVision 2.9<br/><span style="color:#475569;font-weight:600;font-size:13px;">أحمد المخلافي</span></div>
     </div>
-    ${slotsHtml || '<p style="font-size:14px;">لا توجد أدوية مضافة بعد.</p>'}
+    ${slotsHtml || '<p style="font-size:16px;">لا توجد أدوية مضافة بعد.</p>'}
     ${warnHtml}
-    <div class="ps-footer">⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي — ahmed-almekhlafi.github.io/pharmavision</div>
+    <div class="ps-footer">⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي — <span dir="ltr" style="unicode-bidi:isolate;">ahmed-almekhlafi.github.io/pharmavision</span></div>
   `;
   window.print();
 }
