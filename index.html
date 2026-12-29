@@ -1293,7 +1293,214 @@
       background: #f8fafc !important;
       border-color: #cbd5e1 !important;
     }
-    #proPctResultCard, #proDilResultCard, #proUnitResultCard { scroll-margin-top: 120px; }
+    #proPctResultCard, #proDilResultCard, #proUnitResultCard, #mrxReportWrap { scroll-margin-top: 120px; }
+
+    /* ===== Multi-Drug Interaction Radar (Pro — v3.6.0) ===== */
+    .mrx-mode-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      padding: 0.3rem;
+      border-radius: 1rem;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(100, 116, 139, 0.32);
+    }
+    .mrx-mode-btn {
+      min-height: 46px;
+      padding: 0.5rem 0.55rem;
+      border-radius: 0.78rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .mrx-mode-btn.active {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.25), rgba(14, 165, 233, 0.22));
+      color: #5eead4;
+      border: 1.5px solid #2dd4bf;
+    }
+    .mrx-ac-wrap { position: relative; }
+    .mrx-ac-list {
+      position: absolute;
+      top: calc(100% + 0.3rem);
+      inset-inline: 0;
+      z-index: 40;
+      max-height: 255px;
+      overflow-y: auto;
+      border-radius: 0.9rem;
+      background: #0f172a;
+      border: 1.5px solid rgba(45, 212, 191, 0.45);
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.55);
+      padding: 0.3rem;
+    }
+    .mrx-ac-item {
+      width: 100%;
+      text-align: right;
+      padding: 0.55rem 0.65rem;
+      border-radius: 0.68rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      transition: background 0.12s ease;
+    }
+    .mrx-ac-item:hover, .mrx-ac-item:focus {
+      background: rgba(20, 184, 166, 0.16);
+      outline: none;
+    }
+    .mrx-ac-src {
+      flex-shrink: 0;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 0.12rem 0.45rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+    .mrx-ac-src.eq { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.36); }
+    .mrx-ac-src.gen { background: rgba(20, 184, 166, 0.16); color: #5eead4; border-color: rgba(45, 212, 191, 0.34); }
+    .mrx-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      max-width: 100%;
+      padding: 0.36rem 0.65rem;
+      border-radius: 0.85rem;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1.5px solid rgba(45, 212, 191, 0.44);
+      color: #e2e8f0;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .mrx-chip-sub { font-size: 0.65rem; font-weight: 700; color: #5eead4; opacity: 0.9; }
+    .mrx-chip-rm {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: rgba(244, 63, 94, 0.22);
+      color: #fda4af;
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease;
+    }
+    .mrx-chip-rm:hover { background: rgba(244, 63, 94, 0.42); }
+    .mrx-dup-card {
+      border-radius: 0.95rem;
+      padding: 0.8rem 0.95rem;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1.5px solid rgba(192, 132, 252, 0.55);
+      color: #f3e8ff;
+      font-size: 0.78rem;
+      line-height: 1.65;
+    }
+    .mrx-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+    .mrx-sev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.42rem;
+    }
+    .mrx-stat {
+      border-radius: 0.85rem;
+      padding: 0.6rem 0.7rem;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      text-align: center;
+    }
+    .mrx-stat-num { font-size: 1.25rem; font-weight: 900; line-height: 1.15; }
+    .mrx-stat-lbl { font-size: 0.68rem; font-weight: 800; opacity: 0.86; margin-top: 0.12rem; }
+    .mrx-cnt-high { background: rgba(244, 63, 94, 0.18); border-color: rgba(251, 113, 133, 0.55); color: #fda4af; }
+    .mrx-cnt-mod  { background: rgba(249, 115, 22, 0.18); border-color: rgba(251, 146, 60, 0.55); color: #fdba74; }
+    .mrx-cnt-low  { background: rgba(234, 179, 8, 0.16); border-color: rgba(250, 204, 21, 0.52); color: #fde047; }
+    .mrx-clean-card {
+      border-radius: 0.95rem;
+      padding: 0.9rem 1rem;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1.5px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+    .mrx-card-high { background: rgba(244, 63, 94, 0.12); border: 1.5px solid rgba(251, 113, 133, 0.48); }
+    .mrx-card-mod  { background: rgba(249, 115, 22, 0.12); border: 1.5px solid rgba(251, 146, 60, 0.48); }
+    .mrx-card-low  { background: rgba(234, 179, 8, 0.12); border: 1.5px solid rgba(250, 204, 21, 0.48); }
+    .mrx-badge-high { background: rgba(225, 29, 72, 0.28); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.55); }
+    .mrx-badge-mod  { background: rgba(234, 88, 12, 0.28); color: #fed7aa; border: 1px solid rgba(251, 146, 60, 0.55); }
+    .mrx-badge-low  { background: rgba(202, 138, 4, 0.28); color: #fef08a; border: 1px solid rgba(250, 204, 21, 0.55); }
+    .mrx-check-btn {
+      min-height: 46px;
+      border-radius: 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+      color: #042f2e;
+      transition: opacity 0.15s ease;
+    }
+    .mrx-check-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mrx-preset-btn {
+      padding: 0.28rem 0.6rem;
+      border-radius: 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+    .mrx-clean-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      padding: 0.42rem 0.6rem;
+      border-radius: 0.6rem;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      font-size: 0.75rem;
+    }
+
+    html:not(.dark) .mrx-mode-bar { background: #e2e8f0 !important; border-color: #cbd5e1 !important; }
+    html:not(.dark) .mrx-mode-btn { color: #334155 !important; }
+    html:not(.dark) .mrx-mode-btn.active { background: #ffffff !important; color: #0f766e !important; border-color: #0d9488 !important; }
+    html:not(.dark) .mrx-ac-list { background: #ffffff !important; border-color: #0d9488 !important; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14) !important; }
+    html:not(.dark) .mrx-ac-item { color: #0f172a !important; }
+    html:not(.dark) .mrx-ac-item:hover { background: #f0fdfa !important; }
+    html:not(.dark) .mrx-ac-src { background: #e0f2fe !important; color: #0369a1 !important; border-color: #7dd3fc !important; }
+    html:not(.dark) .mrx-ac-src.eq { background: #f3e8ff !important; color: #7e22ce !important; border-color: #d8b4fe !important; }
+    html:not(.dark) .mrx-ac-src.gen { background: #ccfbf1 !important; color: #0f766e !important; border-color: #5eead4 !important; }
+    html:not(.dark) .mrx-chip { background: #f0fdfa !important; border-color: #14b8a6 !important; color: #0f172a !important; }
+    html:not(.dark) .mrx-chip-sub { color: #0f766e !important; }
+    html:not(.dark) .mrx-chip-rm { background: #ffe4e6 !important; color: #be123c !important; }
+    html:not(.dark) .mrx-dup-card { background: #faf5ff !important; border-color: #a855f7 !important; color: #581c87 !important; }
+    html:not(.dark) .mrx-stat { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+    html:not(.dark) .mrx-cnt-high { background: #fff1f2 !important; border-color: #fb7185 !important; color: #be123c !important; }
+    html:not(.dark) .mrx-cnt-mod  { background: #fff7ed !important; border-color: #fb923c !important; color: #c2410c !important; }
+    html:not(.dark) .mrx-cnt-low  { background: #fefce8 !important; border-color: #eab308 !important; color: #854d0e !important; }
+    html:not(.dark) .mrx-clean-card { background: #ecfdf5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+    html:not(.dark) .mrx-card-high { background: #fff1f2 !important; border-color: #fb7185 !important; color: #0f172a !important; }
+    html:not(.dark) .mrx-card-mod  { background: #fff7ed !important; border-color: #fb923c !important; color: #0f172a !important; }
+    html:not(.dark) .mrx-card-low  { background: #fefce8 !important; border-color: #eab308 !important; color: #0f172a !important; }
+    html:not(.dark) .mrx-badge-high { background: #ffe4e6 !important; color: #9f1239 !important; border-color: #fb7185 !important; }
+    html:not(.dark) .mrx-badge-mod  { background: #ffedd5 !important; color: #9a3412 !important; border-color: #fb923c !important; }
+    html:not(.dark) .mrx-badge-low  { background: #fef9c3 !important; color: #854d0e !important; border-color: #eab308 !important; }
+    html:not(.dark) .mrx-check-btn { color: #ffffff !important; }
+    html:not(.dark) .mrx-preset-btn { background: #e0f2fe !important; color: #0369a1 !important; border-color: #7dd3fc !important; }
+    html:not(.dark) .mrx-clean-row { background: #ecfdf5 !important; border-color: #6ee7b7 !important; color: #065f46 !important; }
 
     .pv-setting-card {
       background: rgba(148, 163, 184, 0.1);
@@ -1640,59 +1847,145 @@
 
     <!-- ==================== TAB 2: DRUG INTERACTION RADAR ==================== -->
     <section id="tab-radar" class="hidden space-y-4 sm:space-y-5">
-      <div class="glass rounded-2xl p-4 sm:p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-extrabold text-teal-400">📡 رادار التداخلات الدوائية التفاعلي <span id="radarCountBadge" class="text-[11px] font-bold text-slate-400"></span></h2>
-            <p class="text-xs text-slate-400">ابحث بالاسم العلمي أو التجاري (عربي/إنجليزي) واختر دوائين أو أكثر لكشف التداخلات والبديل الآمن فوراً</p>
-          </div>
-          <button id="clearRadarBtn" onclick="clearRadar()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">مسح الكل</button>
-        </div>
-
-        <!-- Quick Search (Arabic/English Generic & Brand) -->
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="radarSearchInput" aria-label="البحث عن دواء في رادار التداخلات" type="search" oninput="onRadarSearchInput()" placeholder="🔍 ابحث بالاسم العلمي أو التجاري (بروفين، Brufen، مالوكس، Maalox، كلاسيد، أماريل، فلاجيل)..." class="flex-1 rounded-xl px-3.5 py-2.5 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-          <button id="radarBrowseBtn" type="button" onclick="toggleRadarBrowseAll()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold border border-sky-400/40 bg-sky-500/15 text-sky-400 hover:bg-sky-500/25 transition">📚 دليل كل التداخلات</button>
-        </div>
-
-        <!-- Category quick filter pills -->
-        <div id="radarCatStrip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-
-        <!-- Selected drugs strip -->
-        <div id="radarSelectedStrip" class="hidden flex flex-wrap items-center gap-1.5 rounded-xl px-2.5 py-2 bg-slate-900/45 border border-teal-500/25"></div>
-
-        <div class="flex flex-wrap gap-1.5">
-          <span class="text-[11px] font-bold text-slate-400 self-center">تجارب سريعة:</span>
-          <button onclick="loadRadarPreset(['nitrates','sildenafil'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 النترات + سيلدينافيل</button>
-          <button onclick="loadRadarPreset(['clarithro','simvastatin'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 كلاريثروميسين + سيمفاستاتين</button>
-          <button onclick="loadRadarPreset(['acei','spironolactone'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 ضغط + سبيرونولاكتون</button>
-          <button onclick="loadRadarPreset(['cipro','glimepiride'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 سيبرو + جليميبرايد</button>
-          <button onclick="loadRadarPreset(['antacids','cipro'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 مضاد حموضة + سيبرو</button>
-          <button onclick="loadRadarPreset(['clopidogrel','omeprazole'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 كلوبيدوجريل + أوميبرازول</button>
-          <button onclick="loadRadarPreset(['omeprazole','levothyroxine'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30">🔵 أوميبرازول + غدة (بسيط)</button>
-          <button onclick="loadRadarPreset(['clopidogrel','pantoprazole'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">🟢 بديل آمن</button>
-        </div>
-
-        <div id="drugChips" class="flex flex-wrap gap-1.5 pt-1 max-h-[210px] overflow-y-auto pr-0.5"></div>
+      <!-- Mode Switcher: Classic 2-drug SVG Radar vs Pro Multi-Drug Prescription Check -->
+      <div class="mrx-mode-bar" role="tablist" aria-label="أوضاع رادار التداخلات الدوائية">
+        <button id="radarModeClassicBtn" type="button" role="tab" aria-selected="true" onclick="setRadarMode('classic')" class="mrx-mode-btn active">
+          <span>📡 الفحص التفاعلي الكلاسيكي</span>
+        </button>
+        <button id="radarModeMultiBtn" type="button" role="tab" aria-selected="false" onclick="setRadarMode('multi')" class="mrx-mode-btn">
+          <span>📋 فحص وصفة متعددة <span style="white-space:nowrap;">(<bdi dir="ltr">3–6</bdi> أدوية)</span></span>
+          <span class="pro-badge">Pro</span>
+        </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        <div class="glass rounded-2xl p-4 flex flex-col items-center justify-center">
-          <svg id="radarSvg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto" role="img" aria-label="رسم رادار التداخلات الدوائية"></svg>
-          <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] mt-2">
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> خطير</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> متوسط</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> بسيط</span>
-            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> آمن نسبياً</span>
+      <!-- Classic 2-Drug Radar (Preserved untouched) -->
+      <div id="radarClassicWrap" class="space-y-4 sm:space-y-5">
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-teal-400">📡 رادار التداخلات الدوائية التفاعلي <span id="radarCountBadge" class="text-[11px] font-bold text-slate-400"></span></h2>
+              <p class="text-xs text-slate-400">ابحث بالاسم العلمي أو التجاري (عربي/إنجليزي) واختر دوائين أو أكثر لكشف التداخلات والبديل الآمن فوراً</p>
+            </div>
+            <button id="clearRadarBtn" onclick="clearRadar()" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition shrink-0">مسح الكل</button>
+          </div>
+
+          <!-- Quick Search (Arabic/English Generic & Brand) -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="radarSearchInput" aria-label="البحث عن دواء في رادار التداخلات" type="search" oninput="onRadarSearchInput()" placeholder="🔍 ابحث بالاسم العلمي أو التجاري (بروفين، Brufen، مالوكس، Maalox، كلاسيد، أماريل، فلاجيل)..." class="flex-1 rounded-xl px-3.5 py-2.5 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <button id="radarBrowseBtn" type="button" onclick="toggleRadarBrowseAll()" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold border border-sky-400/40 bg-sky-500/15 text-sky-400 hover:bg-sky-500/25 transition">📚 دليل كل التداخلات</button>
+          </div>
+
+          <!-- Category quick filter pills -->
+          <div id="radarCatStrip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+          <!-- Selected drugs strip -->
+          <div id="radarSelectedStrip" class="hidden flex flex-wrap items-center gap-1.5 rounded-xl px-2.5 py-2 bg-slate-900/45 border border-teal-500/25"></div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-[11px] font-bold text-slate-400 self-center">تجارب سريعة:</span>
+            <button onclick="loadRadarPreset(['nitrates','sildenafil'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 النترات + سيلدينافيل</button>
+            <button onclick="loadRadarPreset(['clarithro','simvastatin'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 كلاريثروميسين + سيمفاستاتين</button>
+            <button onclick="loadRadarPreset(['acei','spironolactone'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 ضغط + سبيرونولاكتون</button>
+            <button onclick="loadRadarPreset(['cipro','glimepiride'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30">🔴 سيبرو + جليميبرايد</button>
+            <button onclick="loadRadarPreset(['antacids','cipro'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 مضاد حموضة + سيبرو</button>
+            <button onclick="loadRadarPreset(['clopidogrel','omeprazole'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30">🟠 كلوبيدوجريل + أوميبرازول</button>
+            <button onclick="loadRadarPreset(['omeprazole','levothyroxine'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/30">🔵 أوميبرازول + غدة (بسيط)</button>
+            <button onclick="loadRadarPreset(['clopidogrel','pantoprazole'])" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">🟢 بديل آمن</button>
+          </div>
+
+          <div id="drugChips" class="flex flex-wrap gap-1.5 pt-1 max-h-[210px] overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <div class="glass rounded-2xl p-4 flex flex-col items-center justify-center">
+            <svg id="radarSvg" viewBox="0 0 380 340" class="w-full max-w-[360px] h-auto" role="img" aria-label="رسم رادار التداخلات الدوائية"></svg>
+            <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] mt-2">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> خطير</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> متوسط</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> بسيط</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> آمن نسبياً</span>
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="radarResultsTitle" class="text-sm font-extrabold">تقرير التداخلات المكتشفة</h3>
+            </div>
+            <div id="radarSeverityFilters" class="flex flex-wrap gap-1.5"></div>
+            <div id="interactionResults" class="space-y-3 max-h-[440px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pro Multi-Drug Prescription Radar (3–6 Drugs All-Pairs Check) -->
+      <div id="radarMultiProPanel" class="hidden space-y-4 sm:space-y-5">
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-teal-400 flex flex-wrap items-center gap-2">
+                <span>📋 رادار التداخلات المتعدد</span>
+                <span class="pro-badge">Pro</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">أضف من <bdi dir="ltr">3</bdi> إلى <bdi dir="ltr">6</bdi> أدوية بالاسم التجاري أو البديل أو المادة الفعالة (عربي/إنجليزي) لفحص كل الأزواج الممكنة وكشف ازدواجية المادة الفعالة.</p>
+            </div>
+            <span id="mrxCounterBadge" class="shrink-0 px-3 py-1 rounded-full text-xs font-extrabold border border-teal-400/40 bg-teal-500/15 text-teal-400">المختار: <span style="white-space:nowrap;">0 من 6</span> أدوية</span>
+          </div>
+
+          <!-- Smart Autocomplete -->
+          <div class="mrx-ac-wrap">
+            <label for="mrxSearchInput" class="block text-xs font-bold mb-1.5 text-slate-300">ابحث وأضف دواءً للوصفة:</label>
+            <input id="mrxSearchInput" type="search" autocomplete="off" oninput="onMrxSearchInput()" onfocus="onMrxSearchInput()" onkeydown="onMrxSearchKeydown(event)" placeholder="مثال: Voltaren، Rofenac، فولتارين، بيدوفيكس، كلاسيد، وارفارين، ديوفان..." class="w-full rounded-xl px-3.5 py-3 text-xs sm:text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <div id="mrxDropdown" class="mrx-ac-list hidden" role="listbox" aria-label="نتائج البحث عن الأدوية"></div>
+          </div>
+
+          <!-- Quick Demo Presets -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-slate-400">أمثلة سريعة:</span>
+            <button type="button" onclick="loadMrxPreset('cardio5')" class="mrx-preset-btn">وصفة قلب وغدة (<bdi dir="ltr">5</bdi>)</button>
+            <button type="button" onclick="loadMrxPreset('dup')" class="mrx-preset-btn">ازدواجية <bdi dir="ltr">Voltaren + Rofenac</bdi></button>
+            <button type="button" onclick="loadMrxPreset('clean4')" class="mrx-preset-btn">وصفة آمنة (<bdi dir="ltr">4</bdi>)</button>
+          </div>
+
+          <!-- Selected Drug Chips -->
+          <div id="mrxChips" class="flex flex-wrap gap-2 min-h-[38px] items-center rounded-xl p-2.5 bg-slate-900/45 border border-slate-700/45">
+            <span class="text-xs text-slate-400">لم تُضف أدوية بعد — ابدأ بالكتابة في خانة البحث أعلاه.</span>
+          </div>
+
+          <!-- Max 6 Gentle Warning -->
+          <div id="mrxMaxWarn" class="hidden rounded-xl px-3 py-2 text-xs font-bold border border-amber-400/40 bg-amber-500/15 text-amber-400"></div>
+
+          <!-- Live Therapeutic Duplication Alert -->
+          <div id="mrxDupAlert" class="hidden"></div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="mrxCheckBtn" type="button" onclick="runMrxCheck()" disabled class="mrx-check-btn flex-1 px-4 py-2.5">🔍 فحص الوصفة الكاملة</button>
+            <button id="mrxClearBtn" type="button" onclick="clearMrx()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold border border-slate-600/50 bg-slate-800/70 text-slate-300 hover:bg-slate-700 transition">🗑️ مسح الكل</button>
           </div>
         </div>
 
-        <div class="glass rounded-2xl p-4 sm:p-5 space-y-3">
+        <!-- Report Output Card -->
+        <div id="mrxReportWrap" class="hidden glass rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 id="radarResultsTitle" class="text-sm font-extrabold">تقرير التداخلات المكتشفة</h3>
+            <h3 class="text-sm sm:text-base font-extrabold text-teal-400">📄 تقرير فحص الوصفة</h3>
+            <button type="button" onclick="copyMrxReport()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-teal-400/40 bg-teal-500/15 text-teal-400 hover:bg-teal-500/25 transition">📋 نسخ ملخص التقرير</button>
           </div>
-          <div id="radarSeverityFilters" class="flex flex-wrap gap-1.5"></div>
-          <div id="interactionResults" class="space-y-3 max-h-[440px] overflow-y-auto pr-1"></div>
+
+          <div id="mrxSummary" class="space-y-3"></div>
+          <div id="mrxReportDups" class="hidden space-y-2"></div>
+          <div id="mrxFindings" class="space-y-3"></div>
+
+          <details id="mrxCleanPairsBox" class="hidden rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3">
+            <summary class="cursor-pointer text-xs font-extrabold text-emerald-400 flex items-center justify-between gap-2">
+              <span>✅ الأزواج السليمة (لم يُرصد لها تداخل مسجّل)</span>
+              <span id="mrxCleanPairsCount" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-[11px]"></span>
+            </summary>
+            <div id="mrxCleanPairsList" class="mt-2.5 space-y-1.5"></div>
+          </details>
+
+          <p class="text-[11px] leading-relaxed text-slate-400 rounded-xl px-3 py-2.5 border border-slate-700/50 bg-slate-900/45">
+            ⚕️ أداة مساعدة للفحص السريري السريع؛ عدم ظهور تداخل لا ينفي احتمال وجود تداخلات نادرة غير مدرجة، يُرجى الرجوع للمراجع المعتمدة عند الشك.
+          </p>
         </div>
       </div>
     </section>
@@ -7859,6 +8152,817 @@ function copyProUnitsResult() {
   copyProText(lines.join('\n'), 'تم نسخ نتائج تحويل الوحدات بنجاح 📋');
 }
 
+// ==================== MULTI-DRUG INTERACTION RADAR (Pro — v3.6.0) ====================
+const MRX_MAX_DRUGS = 6;
+let mrxMode = 'classic';
+let mrxIndex = [];
+let mrxSelected = [];
+let mrxLastReport = null;
+let mrxCurrentAcHits = [];
+
+const MRX_EQUIV_EN = {
+  'فيفادول': 'Fevadol', 'بنادول': 'Panadol', 'تيمبرا': 'Tempra', 'ريفانين': 'Revanin',
+  'تايلينول': 'Tylenol', 'ادول': 'Adol', 'بارامول': 'Paramol', 'فيفورول': 'Feverol', 'فيفيرول': 'Feverol',
+  'سابوفين': 'Sapofen', 'نوروفين': 'Nurofen', 'بروفينال': 'Brufenal', 'بروفين': 'Brufen', 'ادفيل': 'Advil',
+  'ديكلوفين': 'Diclofen', 'اولفن': 'Olfen', 'ديكلوجيسك': 'Diclogesic', 'روفيناك': 'Rofenac',
+  'ديكلون': 'Diclon', 'رابيدوس': 'Rapidus', 'جوفلام': 'Joflam', 'ديكلوفاست': 'Diclofast',
+  'كلافوكس': 'Klavox', 'كورام': 'Curam', 'هاي بيوتك': 'Hibiotic', 'ميجاموكس': 'Megamox',
+  'اوجمنتين': 'Augmentin', 'اوسباموكس': 'Ospamox', 'هايوكسيل': 'Hymoxil', 'موكلين': 'Moxlin',
+  'ازومايسين': 'Azomycin', 'ازيميد': 'Azimed', 'زيثروكان': 'Zithrokan', 'زيثرون': 'Zithron',
+  'ازوماكس': 'Azomax', 'زوماكس': 'Zomax', 'زيتروسين': 'Zitrocin', 'زيثروماكس': 'Zithromax',
+  'سيفيم': 'Cefim', 'اوروكسيم': 'Oroxime', 'وينسيكس': 'Winsex', 'فيكسيم': 'Fixim', 'وينكس': 'Winex',
+  'سيبرودار': 'Ciprodar', 'سيبروماكس': 'Cipromax', 'سيبروكس': 'Ciprox', 'سيبروباي': 'Ciprobay',
+  'اميبيزول': 'Amibezole', 'اميباكس': 'Amibax', 'امريزول': 'Amrizole', 'ميتروزول': 'Metrozole', 'ريازول': 'Riazole',
+  'ليفوكس': 'Levox', 'تافاسين': 'Tavacin', 'ليفوفلوكس': 'Levoflox', 'تافانيك': 'Tavanic',
+  'كلاريدار': 'Claridar', 'كلاريكس': 'Klarix', 'كلاريباك': 'Claribac', 'كلاسيد': 'Klacid',
+  'سيلوكسيب': 'Celoxib', 'سيليبورج': 'Celeborg', 'كوكسيب': 'Coxib', 'سيليبريكس': 'Celebrex',
+  'ميلوكس': 'Melox', 'موبيتيل': 'Mobitil', 'انتي كوكس': 'Anti-Cox II', 'انتي كوكس 2': 'Anti-Cox II', 'موبيك': 'Mobic',
+  'بيوتالين': 'Butalin', 'سالبوفينت': 'Salbovent', 'اسثالين': 'Asthalin', 'ايرولين': 'Aerolin', 'بيوتامول': 'Butamol',
+  'اومسيت': 'Omcet', 'ارتيز': 'Artiz', 'هستازين': 'Histazine', 'سيترين': 'Cetrine', 'زيرتك': 'Zyrtec',
+  'فيكسو': 'Fexo', 'فاستل': 'Fastel', 'اليرفين': 'Allerfen', 'اليجرا': 'Allegra', 'فيكسون': 'Fexon', 'تلفاست': 'Telfast',
+  'ايرفاست': 'Airfast', 'مونتيل': 'Montel', 'كوكاست': 'Kokast', 'سنجولير': 'Singulair',
+  'لوراتان': 'Loratan', 'لوراداي': 'Loraday', 'كلاران': 'Claran', 'اليرجين': 'Allergin',
+  'ديسلور': 'Deslor', 'نيوكلاريتين': 'Neoclarityn', 'ايرين': 'Aerin', 'ديسلورا': 'Deslora', 'ديلاركس': 'Delarex',
+  'كودابار': 'Codapar', 'فلوتاب': 'Flutab', 'فلوستوب': 'Flustop', 'ميوكولايت': 'Mucolyte', 'ميوكوفري': 'Mucofree',
+  'ايزوفاج': 'Esofag', 'نكسيبراز': 'Nexipraz', 'ايزوبرازول': 'Esoprazole', 'نكسوكير': 'Nexocare', 'ايزوميب': 'Esomep', 'ايميبرازول': 'Imiprazole',
+  'لوسيك': 'Losec', 'جاسترولوك': 'Gastroloc', 'اوبيزول': 'Opezol', 'بانتوزول': 'Pantozol', 'بانتولوك': 'Pantoloc',
+  'زوركال': 'Zurcal', 'كنترولوك': 'Controloc', 'كونترولوك': 'Controloc', 'بانتوبي': 'Pantopi',
+  'فيرسيرك': 'Verserc', 'فيرتيسيرك': 'Vertiserc', 'بيتاهيست': 'Betahist', 'بيتاسيرك': 'Betaserc',
+  'موتيلات': 'Motilat', 'جاستروموتيل': 'Gastromotil', 'دومبي': 'Dompy', 'موتيليوم': 'Motilium',
+  'سكوبينال': 'Scopinal', 'سبازموبان': 'Spasmopan', 'هايوسبازمول': 'Hyospasmol', 'بسكوبان': 'Buscopan',
+  'فيوسيديرم': 'Fuciderm', 'فيوسيبكت': 'Fucibact', 'فيوسيدينال': 'Fucidinal', 'فيوسي': 'Fuci', 'فيوسيزون': 'Fucizone',
+  'بانديرم': 'Panderm', 'ميكوبان': 'Micoban', 'توبجين': 'Topigen', 'موبيروكس': 'Mupirox', 'باكتوديرم': 'Bactoderm',
+  'بيتنوفيت': 'Betnovate', 'بيتافال': 'Betaval', 'فليكسوفين': 'Flexofen', 'اوتريزال': 'Otrizal', 'اكسيميت': 'Eximet',
+  'توبرين': 'Tobrin', 'توبرامين': 'Tobramin', 'ريفريش تيرز': 'Refresh Tears', 'اوبتيف': 'Optive',
+  'سيدوفاج': 'Cidophage', 'ديافورمين': 'Diaformin', 'جلوكوكير': 'Glucocare', 'فورميت': 'Formit', 'ديالون': 'Dialon',
+  'بيسوكور': 'Bisocor', 'بيسو': 'Biso', 'كوربيس': 'Corbis', 'بيزوكارد': 'Bisocard', 'كونكور': 'Concor',
+  'املور': 'Amlor', 'املوكارد': 'Amlocard', 'املوفاس': 'Amlovas', 'املوبين': 'Amlopin', 'نورفاسك': 'Norvasc',
+  'تاريج': 'Tareg', 'فالزار': 'Valzaar', 'فالسر': 'Valsar', 'ديوفان': 'Diovan',
+  'لورفاست': 'Lorvast', 'ليبودار': 'Lipodar', 'اتورفا': 'Atorva', 'اتور': 'Ator', 'تورفاست': 'Torvast',
+  'روفاست': 'Rovast', 'روزوفاست': 'Rosuvast', 'سوفاست': 'Suvast', 'كريستور': 'Crestor',
+  'سالكس': 'Salex', 'فيوروكس': 'Furox', 'ديوسيميد': 'Diusemide', 'لازكس': 'Lasix',
+  'فالسامول': 'Valsamol', 'اكسفورج': 'Exforge',
+  'كلوبكس': 'Clopex', 'بيدوفيكس': 'Pedovex', 'بلاجريل': 'Plagrel', 'مايوجريل': 'Myogrel', 'بلافيكور': 'Plavicor', 'بلافيكس': 'Plavix',
+  'ازيرا': 'Ezira', 'كارديواسبرين': 'Cardioaspirin',
+  'التروكسين': 'Eltroxin', 'ليتروكس': 'Letrox', 'ليفوثيروكس': 'Levothyrox', 'يوثيروكس': 'Euthyrox',
+  'جليماريل': 'Glimaryl', 'ديابرايد': 'Diapride', 'جليمبيد': 'Glempid', 'دولسيل': 'Dolcyl', 'جليماكس': 'Glimax', 'اماريل': 'Amaryl',
+  'بازاجلار': 'Basaglar', 'اباساجلار': 'Abasaglar'
+};
+
+const MRX_DUP_LABELS = {
+  paracetamol: 'باراسيتامول (Paracetamol)',
+  codeine: 'كودايين (Codeine)',
+  caffeine: 'كافيين (Caffeine)',
+  pseudoephedrine: 'سودوإيفيدرين (Pseudoephedrine)',
+  chlorpheniramine: 'كلورفينيرامين (Chlorpheniramine)',
+  ibuprofen: 'إيبوبروفين (Ibuprofen)',
+  diclofenac_sodium: 'ديكلوفيناك صوديوم (Diclofenac Sodium)',
+  diclofenac_potassium: 'ديكلوفيناك بوتاسيوم (Diclofenac Potassium)',
+  diclofenac: 'ديكلوفيناك (Diclofenac — أملاح مختلفة)',
+  diclofenac_topical: 'ديكلوفيناك موضعي (Topical Diclofenac)',
+  celecoxib: 'سيليكوكسيب (Celecoxib)',
+  meloxicam: 'ميلوكسيكام (Meloxicam)',
+  aspirin: 'أسبرين (Aspirin / ASA)',
+  amoxicillin: 'أموكسيسيلين (Amoxicillin)',
+  clavulanic: 'حمض كلافولانيك (Clavulanic Acid)',
+  azithromycin: 'أزيثرومايسين (Azithromycin)',
+  ciprofloxacin: 'سيبروفلوكساسين (Ciprofloxacin)',
+  levofloxacin: 'ليفوفلوكساسين (Levofloxacin)',
+  clarithromycin: 'كلاريثروميسين (Clarithromycin)',
+  metronidazole: 'ميترونيدازول (Metronidazole)',
+  esomeprazole: 'إيزوميبرازول (Esomeprazole)',
+  omeprazole: 'أوميبرازول (Omeprazole)',
+  pantoprazole: 'بانتوبرازول (Pantoprazole)',
+  ppi_omep: 'مثبطات مضخة البروتون المتقاربة (Omeprazole / Esomeprazole)',
+  al_mg_antacid: 'مضاد حموضة (ألمنيوم/مغنيسيوم)',
+  gaviscon_alginate: 'ألجينات الصوديوم + كربونات الكالسيوم',
+  fusidic_acid: 'حمض فيوسيديك (Fusidic Acid)',
+  betamethasone_topical: 'بيتاميثازون موضعي (Betamethasone)',
+  metformin: 'ميتفورمين (Metformin)',
+  bisoprolol: 'بيسوبرولول (Bisoprolol)',
+  amlodipine: 'أملوديبين (Amlodipine)',
+  valsartan: 'فالسارتان (Valsartan)',
+  losartan: 'لوزارتان (Losartan)',
+  atorvastatin: 'أتورفاستاتين (Atorvastatin)',
+  rosuvastatin: 'روزوفاستاتين (Rosuvastatin)',
+  simvastatin: 'سيمفاستاتين (Simvastatin)',
+  furosemide: 'فوروسيميد (Furosemide)',
+  clopidogrel: 'كلوبيدوجريل (Clopidogrel)',
+  levothyroxine: 'ليفوثيروكسين (Levothyroxine)',
+  glimepiride: 'جليميبرايد (Glimepiride)',
+  insulin_glargine: 'إنسولين جلارجين (Insulin Glargine)',
+  insulin: 'إنسولين (Insulin)',
+  warfarin: 'وارفارين (Warfarin)',
+  apixaban: 'مضاد تخثر فموي (DOAC)',
+  acei: 'مثبطات الإنزيم المحول للأنجيوتنسين (ACEi)',
+  spironolactone: 'سبيرونولاكتون (Spironolactone)',
+  potassium: 'مكملات البوتاسيوم (Potassium)',
+  propranolol: 'بروبرانولول (Propranolol)',
+  amiodarone: 'أميودارون (Amiodarone)',
+  nitrates: 'النترات (Nitrates)',
+  sildenafil: 'سيلدينافيل (Sildenafil)',
+  doxycycline: 'دوكسيسيكلين (Doxycycline)',
+  fluconazole: 'فلوكونازول (Fluconazole)',
+  calcium_iron: 'مكملات الكالسيوم/الحديد',
+  contrast: 'صبغة الأشعة المقطعية (Contrast)',
+  alcohol: 'كحول (Alcohol)'
+};
+
+const MRX_GENERIC_EXACT_MAP = {
+  'paracetamol': { dupKeys: ['paracetamol'], baseKeys: ['paracetamol'], radarIds: ['paracetamol'] },
+  'paracetamol + codeine + caffeine': { dupKeys: ['paracetamol', 'codeine', 'caffeine'], baseKeys: ['paracetamol'], radarIds: ['paracetamol'] },
+  'paracetamol + pseudoephedrine + chlorpheniramine': { dupKeys: ['paracetamol', 'pseudoephedrine', 'chlorpheniramine'], baseKeys: ['paracetamol'], radarIds: ['paracetamol'] },
+  'ibuprofen': { dupKeys: ['ibuprofen'], baseKeys: ['ibuprofen'], radarIds: ['ibuprofen'] },
+  'diclofenac sodium': { dupKeys: ['diclofenac_sodium'], baseKeys: ['diclofenac'], radarIds: ['diclofenac'] },
+  'diclofenac potassium': { dupKeys: ['diclofenac_potassium'], baseKeys: ['diclofenac'], radarIds: ['diclofenac'] },
+  'diclofenac diethylamine': { dupKeys: ['diclofenac_topical'], baseKeys: ['diclofenac_topical'], radarIds: [] },
+  'celecoxib': { dupKeys: ['celecoxib'], baseKeys: ['celecoxib'], radarIds: [] },
+  'meloxicam': { dupKeys: ['meloxicam'], baseKeys: ['meloxicam'], radarIds: [] },
+  'amoxicillin + clavulanic acid': { dupKeys: ['amoxicillin', 'clavulanic'], baseKeys: ['amoxicillin'], radarIds: ['amoxicillin'] },
+  'amoxicillin': { dupKeys: ['amoxicillin'], baseKeys: ['amoxicillin'], radarIds: ['amoxicillin'] },
+  'azithromycin': { dupKeys: ['azithromycin'], baseKeys: ['azithromycin'], radarIds: ['azithro'] },
+  'ciprofloxacin': { dupKeys: ['ciprofloxacin'], baseKeys: ['ciprofloxacin'], radarIds: ['cipro'] },
+  'levofloxacin': { dupKeys: ['levofloxacin'], baseKeys: ['levofloxacin'], radarIds: ['cipro'] },
+  'clarithromycin': { dupKeys: ['clarithromycin'], baseKeys: ['clarithromycin'], radarIds: ['clarithro'] },
+  'metronidazole': { dupKeys: ['metronidazole'], baseKeys: ['metronidazole'], radarIds: ['metronidazole'] },
+  'esomeprazole': { dupKeys: ['esomeprazole'], baseKeys: ['ppi_omep'], radarIds: ['omeprazole'] },
+  'omeprazole': { dupKeys: ['omeprazole'], baseKeys: ['ppi_omep'], radarIds: ['omeprazole'] },
+  'pantoprazole': { dupKeys: ['pantoprazole'], baseKeys: ['pantoprazole'], radarIds: ['pantoprazole'] },
+  'sodium alginate + sodium bicarbonate + calcium carbonate': { dupKeys: ['gaviscon_alginate'], baseKeys: ['gaviscon_alginate'], radarIds: ['antacids'] },
+  'magnesium hydroxide + aluminum hydroxide + simethicone': { dupKeys: ['al_mg_antacid'], baseKeys: ['al_mg_antacid'], radarIds: ['antacids'] },
+  'fusidic acid': { dupKeys: ['fusidic_acid'], baseKeys: ['fusidic_acid'], radarIds: [] },
+  'fusidic acid + betamethasone valerate': { dupKeys: ['fusidic_acid', 'betamethasone_topical'], baseKeys: ['fusidic_acid', 'betamethasone_topical'], radarIds: [] },
+  'betamethasone valerate': { dupKeys: ['betamethasone_topical'], baseKeys: ['betamethasone_topical'], radarIds: [] },
+  'metformin hcl': { dupKeys: ['metformin'], baseKeys: ['metformin'], radarIds: ['metformin'] },
+  'bisoprolol fumarate': { dupKeys: ['bisoprolol'], baseKeys: ['bisoprolol'], radarIds: ['bisoprolol'] },
+  'amlodipine': { dupKeys: ['amlodipine'], baseKeys: ['amlodipine'], radarIds: ['amlodipine'] },
+  'valsartan': { dupKeys: ['valsartan'], baseKeys: ['valsartan'], radarIds: ['losartan'] },
+  'amlodipine + valsartan': { dupKeys: ['amlodipine', 'valsartan'], baseKeys: ['amlodipine', 'valsartan'], radarIds: ['amlodipine', 'losartan'] },
+  'atorvastatin': { dupKeys: ['atorvastatin'], baseKeys: ['atorvastatin'], radarIds: ['atorvastatin'] },
+  'rosuvastatin': { dupKeys: ['rosuvastatin'], baseKeys: ['rosuvastatin'], radarIds: [] },
+  'furosemide': { dupKeys: ['furosemide'], baseKeys: ['furosemide'], radarIds: ['furosemide'] },
+  'clopidogrel': { dupKeys: ['clopidogrel'], baseKeys: ['clopidogrel'], radarIds: ['clopidogrel'] },
+  'acetylsalicylic acid (aspirin)': { dupKeys: ['aspirin'], baseKeys: ['aspirin'], radarIds: ['aspirin'] },
+  'levothyroxine sodium': { dupKeys: ['levothyroxine'], baseKeys: ['levothyroxine'], radarIds: ['levothyroxine'] },
+  'glimepiride': { dupKeys: ['glimepiride'], baseKeys: ['glimepiride'], radarIds: ['glimepiride'] },
+  'insulin glargine': { dupKeys: ['insulin_glargine'], baseKeys: ['insulin'], radarIds: ['insulin'] }
+};
+
+const MRX_RADAR_KEY_MAP = {
+  warfarin: { dupKeys: ['warfarin'], baseKeys: ['warfarin'] },
+  apixaban: { dupKeys: ['apixaban'], baseKeys: ['apixaban'] },
+  clopidogrel: { dupKeys: ['clopidogrel'], baseKeys: ['clopidogrel'] },
+  simvastatin: { dupKeys: ['simvastatin'], baseKeys: ['simvastatin'] },
+  atorvastatin: { dupKeys: ['atorvastatin'], baseKeys: ['atorvastatin'] },
+  amiodarone: { dupKeys: ['amiodarone'], baseKeys: ['amiodarone'] },
+  nitrates: { dupKeys: ['nitrates'], baseKeys: ['nitrates'] },
+  sildenafil: { dupKeys: ['sildenafil'], baseKeys: ['sildenafil'] },
+  paracetamol: { dupKeys: ['paracetamol'], baseKeys: ['paracetamol'] },
+  ibuprofen: { dupKeys: ['ibuprofen'], baseKeys: ['ibuprofen'] },
+  diclofenac: { dupKeys: ['diclofenac'], baseKeys: ['diclofenac'] },
+  aspirin: { dupKeys: ['aspirin'], baseKeys: ['aspirin'] },
+  amoxicillin: { dupKeys: ['amoxicillin'], baseKeys: ['amoxicillin'] },
+  cipro: { dupKeys: ['ciprofloxacin'], baseKeys: ['ciprofloxacin', 'levofloxacin'] },
+  doxycycline: { dupKeys: ['doxycycline'], baseKeys: ['doxycycline'] },
+  azithro: { dupKeys: ['azithromycin'], baseKeys: ['azithromycin'] },
+  clarithro: { dupKeys: ['clarithromycin'], baseKeys: ['clarithromycin'] },
+  metronidazole: { dupKeys: ['metronidazole'], baseKeys: ['metronidazole'] },
+  fluconazole: { dupKeys: ['fluconazole'], baseKeys: ['fluconazole'] },
+  omeprazole: { dupKeys: ['omeprazole'], baseKeys: ['ppi_omep'] },
+  pantoprazole: { dupKeys: ['pantoprazole'], baseKeys: ['pantoprazole'] },
+  antacids: { dupKeys: ['al_mg_antacid'], baseKeys: ['al_mg_antacid'] },
+  calcium: { dupKeys: ['calcium_iron'], baseKeys: ['calcium_iron'] },
+  levothyroxine: { dupKeys: ['levothyroxine'], baseKeys: ['levothyroxine'] },
+  acei: { dupKeys: ['acei'], baseKeys: ['acei'] },
+  losartan: { dupKeys: ['losartan'], baseKeys: ['losartan'] },
+  amlodipine: { dupKeys: ['amlodipine'], baseKeys: ['amlodipine'] },
+  furosemide: { dupKeys: ['furosemide'], baseKeys: ['furosemide'] },
+  spironolactone: { dupKeys: ['spironolactone'], baseKeys: ['spironolactone'] },
+  potassium: { dupKeys: ['potassium'], baseKeys: ['potassium'] },
+  propranolol: { dupKeys: ['propranolol'], baseKeys: ['propranolol'] },
+  bisoprolol: { dupKeys: ['bisoprolol'], baseKeys: ['bisoprolol'] },
+  metformin: { dupKeys: ['metformin'], baseKeys: ['metformin'] },
+  glimepiride: { dupKeys: ['glimepiride'], baseKeys: ['glimepiride'] },
+  insulin: { dupKeys: ['insulin'], baseKeys: ['insulin'] },
+  contrast: { dupKeys: ['contrast'], baseKeys: ['contrast'] },
+  alcohol: { dupKeys: ['alcohol'], baseKeys: ['alcohol'] }
+};
+
+function resolveBrandToMrxMeta(b) {
+  const gLow = String(b.genericEn || '').toLowerCase().trim();
+  if (MRX_GENERIC_EXACT_MAP[gLow]) return MRX_GENERIC_EXACT_MAP[gLow];
+  const fallbackKey = gLow.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || b.id;
+  return { dupKeys: [fallbackKey], baseKeys: [fallbackKey], radarIds: [] };
+}
+
+function mrxIsTopicalForm(formId) {
+  return ['cream', 'ointment', 'gel', 'drops'].includes(formId);
+}
+
+function mrxExtractEqBaseName(rawEq) {
+  return String(rawEq || '')
+    .replace(/\(.*?\)/g, ' ')
+    .replace(/\s+\d[\d./\s%]*(ملجم|مكجم|جم|%|مل|وحدة).*$/u, '')
+    .replace(/\s+(مغلّف معوياً|مغلف معويا|شراب|معلق فموي|معلق|أقراص|اقراص|كبسولات|تحاميل|بخاخ|كريم|مرهم|جل|قطرة عين|قطرة أنف|قطرة أذن|قطرة مرطبة|قطرة|قلم|إس آر|اس ار).*$/u, '')
+    .replace(/\s+-\s*\d+.*$/u, '')
+    .trim();
+}
+
+function buildMrxIndex() {
+  const items = [];
+  const seenPrimaryBrands = new Set();
+  const seenEqKeys = new Set();
+
+  // 1) Primary brands from brands.js (96 entries)
+  BR_DB.forEach(b => {
+    const meta = resolveBrandToMrxMeta(b);
+    const isTopical = mrxIsTopicalForm(b.formId);
+    const labelAr = String(b.brandAr || '').trim();
+    const labelEn = String(b.brandEn || '').trim();
+    const activeAr = String(b.genericAr || '').trim();
+    const activeEn = String(b.genericEn || '').trim();
+    const aliases = Array.isArray(b.aliases) ? b.aliases.join(' ') : String(b.aliases || '');
+    const eqNames = Array.isArray(b.equivalents) ? b.equivalents.join(' ') : '';
+    items.push({
+      uid: `br:${b.id}`,
+      src: 'brand',
+      srcLabel: 'علامة تجارية',
+      display: labelAr,
+      displayEn: labelEn,
+      form: b.form || '',
+      strength: b.strength || '',
+      isTopical,
+      activeAr,
+      activeEn,
+      dupKeys: meta.dupKeys,
+      baseKeys: meta.baseKeys,
+      radarIds: meta.radarIds,
+      searchPrimary: normBrandText(`${labelAr} ${labelEn}`),
+      searchSecondary: normBrandText(`${activeAr} ${activeEn} ${aliases}`),
+      searchTertiary: normBrandText(eqNames)
+    });
+    const normB = normBrandText(labelAr.split('/')[0]);
+    if (normB) seenPrimaryBrands.add(`${normB}|${b.genericEn.toLowerCase()}|${isTopical ? 'top' : 'sys'}`);
+  });
+
+  // 2) Local equivalents extracted cleanly (e.g., Rofenac, Pedovex, Esofag, Formit...)
+  const sortedBrandsForEq = [...BR_DB].sort((a, b) => (mrxIsTopicalForm(a.formId) ? 1 : 0) - (mrxIsTopicalForm(b.formId) ? 1 : 0));
+  sortedBrandsForEq.forEach(b => {
+    if (!Array.isArray(b.equivalents)) return;
+    const meta = resolveBrandToMrxMeta(b);
+    const isTopical = mrxIsTopicalForm(b.formId);
+    const genNorm = normBrandText(b.genericAr || '');
+    const genParts = genNorm.split(' ').filter(Boolean);
+    b.equivalents.forEach(rawEq => {
+      const baseAr = mrxExtractEqBaseName(rawEq);
+      if (!baseAr || baseAr.length < 3) return;
+      const baseNorm = normBrandText(baseAr);
+      if (!baseNorm || baseNorm.includes('+')) return;
+      // Skip pure generic repeaters (like "ديكلوفيناك صوديوم", "أملوديبين")
+      if (genNorm === baseNorm || (genParts.length && baseNorm === genParts[0] && !MRX_EQUIV_EN[baseNorm])) return;
+      // Skip equivalents that already appear as primary brand with same generic & route
+      if (seenPrimaryBrands.has(`${baseNorm}|${b.genericEn.toLowerCase()}|${isTopical ? 'top' : 'sys'}`)) return;
+
+      const eqKey = `${baseNorm}|${meta.dupKeys.join(',')}|${isTopical ? 'top' : 'sys'}`;
+      if (seenEqKeys.has(eqKey)) return;
+      seenEqKeys.add(eqKey);
+
+      const enAlias = MRX_EQUIV_EN[baseNorm] || '';
+      const display = enAlias ? `${baseAr} (${enAlias})` : baseAr;
+      items.push({
+        uid: `eq:${baseNorm}|${meta.dupKeys[0]}|${isTopical ? 'top' : 'sys'}`,
+        src: 'eq',
+        srcLabel: 'بديل تجاري',
+        display,
+        displayEn: enAlias,
+        form: b.form || '',
+        strength: '',
+        isTopical,
+        activeAr: String(b.genericAr || '').trim(),
+        activeEn: String(b.genericEn || '').trim(),
+        dupKeys: meta.dupKeys,
+        baseKeys: meta.baseKeys,
+        radarIds: meta.radarIds,
+        searchPrimary: normBrandText(`${baseAr} ${enAlias}`),
+        searchSecondary: normBrandText(`${b.genericAr || ''} ${b.genericEn || ''}`),
+        searchTertiary: ''
+      });
+    });
+  });
+
+  // 3) Active ingredients from interactions.js (37 entries, covers Warfarin, Simvastatin, ACEi, etc.)
+  DRUGS_DB.forEach(d => {
+    const keyInfo = MRX_RADAR_KEY_MAP[d.id] || { dupKeys: [d.id], baseKeys: [d.id] };
+    items.push({
+      uid: `gen:${d.id}`,
+      src: 'gen',
+      srcLabel: 'مادة فعالة',
+      display: d.name,
+      displayEn: d.genericEn || '',
+      form: '',
+      strength: '',
+      isTopical: false,
+      activeAr: d.name,
+      activeEn: d.genericEn || '',
+      dupKeys: keyInfo.dupKeys,
+      baseKeys: keyInfo.baseKeys,
+      radarIds: [d.id],
+      searchPrimary: normBrandText(`${d.name} ${d.genericEn || ''}`),
+      searchSecondary: normBrandText(`${d.brands || ''} ${d.id}`),
+      searchTertiary: ''
+    });
+  });
+
+  return items;
+}
+
+function setRadarMode(mode) {
+  mrxMode = mode === 'multi' ? 'multi' : 'classic';
+  const classicWrap = document.getElementById('radarClassicWrap');
+  const multiPanel = document.getElementById('radarMultiProPanel');
+  const classicBtn = document.getElementById('radarModeClassicBtn');
+  const multiBtn = document.getElementById('radarModeMultiBtn');
+  const isMulti = mrxMode === 'multi';
+  if (classicWrap) classicWrap.classList.toggle('hidden', isMulti);
+  if (multiPanel) multiPanel.classList.toggle('hidden', !isMulti);
+  if (classicBtn) {
+    classicBtn.classList.toggle('active', !isMulti);
+    classicBtn.setAttribute('aria-selected', String(!isMulti));
+  }
+  if (multiBtn) {
+    multiBtn.classList.toggle('active', isMulti);
+    multiBtn.setAttribute('aria-selected', String(isMulti));
+  }
+  if (!isMulti) closeMrxDropdown();
+}
+
+function searchMrxIndex(rawQ) {
+  const q = normBrandText(rawQ);
+  if (!q) {
+    // Show curated popular picks when focused with empty query
+    const featuredUids = [
+      'gen:warfarin', 'br:plavix_75', 'br:aspirin_protect_100', 'br:voltaren_tab50',
+      'eq:روفيناك|diclofenac_sodium|sys', 'br:omez_cap20', 'br:diovan_80',
+      'br:glucophage_500', 'br:concor_5', 'br:klacid_tab500', 'br:thyroxine_50', 'br:exforge_5_160'
+    ];
+    return featuredUids.map(id => mrxIndex.find(x => x.uid === id)).filter(Boolean);
+  }
+  const qTokens = q.split(' ').filter(Boolean);
+  const qPh = qTokens.map(toBrandPhoneticToken);
+  const scored = [];
+  for (const item of mrxIndex) {
+    let score = 0;
+    const p = item.searchPrimary;
+    const s = item.searchSecondary;
+    const t = item.searchTertiary;
+    if (p === q) score = 120;
+    else if (p.startsWith(q)) score = 100;
+    else if (p.includes(q)) score = 85;
+    else if (qTokens.every(tok => p.includes(tok))) score = 78;
+    else if (s.includes(q)) score = 62;
+    else if (qTokens.every(tok => (p + ' ' + s).includes(tok))) score = 55;
+    else if (t && qTokens.every(tok => (p + ' ' + s + ' ' + t).includes(tok))) score = 40;
+    else {
+      // Light phonetic match for spelling variations
+      const itemWords = (p + ' ' + s).split(' ').filter(w => w.length >= 4).map(toBrandPhoneticToken);
+      if (qPh.every(ph => ph.length >= 3 && itemWords.some(w => w === ph || w.startsWith(ph)))) {
+        score = 32;
+      }
+    }
+    if (!score) continue;
+    // Prefer exact brand / equivalent over generic alias match, and systemic over topical on ties
+    if (item.src === 'brand') score += 6;
+    else if (item.src === 'eq') score += 4;
+    else score += 2;
+    if (item.isTopical) score -= 5;
+    scored.push({ item, score });
+  }
+  scored.sort((a, b) => b.score - a.score || a.item.display.length - b.item.display.length);
+  return scored.slice(0, 12).map(x => x.item);
+}
+
+function closeMrxDropdown() {
+  const dd = document.getElementById('mrxDropdown');
+  if (dd) dd.classList.add('hidden');
+}
+
+function onMrxSearchInput() {
+  const input = document.getElementById('mrxSearchInput');
+  const dd = document.getElementById('mrxDropdown');
+  if (!input || !dd) return;
+  const hits = searchMrxIndex(input.value);
+  mrxCurrentAcHits = hits;
+  if (!hits.length) {
+    dd.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400">لا توجد نتائج مطابقة لـ «${escHtml(input.value)}». جرّب الاسم العلمي أو التجاري.</div>`;
+    dd.classList.remove('hidden');
+    return;
+  }
+  const pickedSet = new Set(mrxSelected.map(x => x.uid));
+  dd.innerHTML = hits.map((it, idx) => {
+    const picked = pickedSet.has(it.uid);
+    const srcCls = it.src === 'eq' ? 'eq' : (it.src === 'gen' ? 'gen' : '');
+    const subParts = [];
+    if (it.activeEn) subParts.push(it.activeEn);
+    if (it.form) subParts.push(it.form);
+    if (it.isTopical) subParts.push('موضعي');
+    return `<button type="button" role="option" aria-selected="${picked}" onclick="addMrxDrugByIndex(${idx})" class="mrx-ac-item ${picked ? 'opacity-55' : ''}">
+      <div class="min-w-0">
+        <div class="text-xs font-extrabold leading-snug">${picked ? '✓ ' : ''}${escHtml(it.display)}</div>
+        <div class="text-[10.5px] text-slate-400 mt-0.5"><bdi dir="ltr">${escHtml(subParts[0] || '')}</bdi>${subParts.length > 1 ? ' • ' + escHtml(subParts.slice(1).join(' • ')) : ''}</div>
+      </div>
+      <span class="mrx-ac-src ${srcCls}">${escHtml(it.srcLabel)}</span>
+    </button>`;
+  }).join('');
+  dd.classList.remove('hidden');
+}
+
+function onMrxSearchKeydown(e) {
+  if (e.key === 'Escape') {
+    closeMrxDropdown();
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (mrxCurrentAcHits.length) addMrxDrugByIndex(0);
+  }
+}
+
+function addMrxDrugByIndex(idx) {
+  const it = mrxCurrentAcHits[idx];
+  if (it) addMrxDrug(it.uid);
+}
+
+function showMrxMaxWarn(msg) {
+  const el = document.getElementById('mrxMaxWarn');
+  if (!el) return;
+  if (!msg) {
+    el.classList.add('hidden');
+    el.textContent = '';
+    return;
+  }
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+function addMrxDrug(uid) {
+  const item = mrxIndex.find(x => x.uid === uid);
+  if (!item) return;
+  if (mrxSelected.some(x => x.uid === uid)) {
+    showToast(`«${item.display}» مضاف مسبقاً في الوصفة`);
+    closeMrxDropdown();
+    return;
+  }
+  if (mrxSelected.length >= MRX_MAX_DRUGS) {
+    const msg = `الحد الأقصى للوصفة هو ${MRX_MAX_DRUGS} أدوية في المرة الواحدة — احذف دواءً أولاً لإضافة غيره.`;
+    showMrxMaxWarn(msg);
+    showToast(msg);
+    closeMrxDropdown();
+    return;
+  }
+  mrxSelected.push(item);
+  showMrxMaxWarn('');
+  const input = document.getElementById('mrxSearchInput');
+  if (input) input.value = '';
+  closeMrxDropdown();
+  mrxLastReport = null;
+  hideMrxReport();
+  renderMrxState();
+}
+
+function removeMrxDrug(uid) {
+  mrxSelected = mrxSelected.filter(x => x.uid !== uid);
+  showMrxMaxWarn('');
+  mrxLastReport = null;
+  hideMrxReport();
+  renderMrxState();
+}
+
+function clearMrx() {
+  mrxSelected = [];
+  mrxLastReport = null;
+  showMrxMaxWarn('');
+  const input = document.getElementById('mrxSearchInput');
+  if (input) input.value = '';
+  closeMrxDropdown();
+  hideMrxReport();
+  renderMrxState();
+}
+
+function hideMrxReport() {
+  const rep = document.getElementById('mrxReportWrap');
+  if (rep) rep.classList.add('hidden');
+}
+
+function detectMrxDuplicates(list) {
+  const dups = [];
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      const a = list[i];
+      const b = list[j];
+      const exactShared = a.dupKeys.filter(k => b.dupKeys.includes(k));
+      if (exactShared.length) {
+        const labels = exactShared.map(k => MRX_DUP_LABELS[k] || (a.dupKeys.length === 1 && a.activeAr ? `${a.activeAr}${a.activeEn ? ` (${a.activeEn})` : ''}` : (b.dupKeys.length === 1 && b.activeAr ? `${b.activeAr}${b.activeEn ? ` (${b.activeEn})` : ''}` : k)));
+        dups.push({
+          kind: 'exact',
+          a, b,
+          keys: exactShared,
+          label: labels.join(' + '),
+          title: 'ازدواجية لنفس المادة الفعالة في الوصفة',
+          desc: `كلا الصنفين يحتويان على المادة الفعالة نفسها (${labels.join('، ')}). تكرار نفس المادة قد يؤدي إلى مضاعفة الجرعة وزيادة الآثار الجانبية أو السمّية — تحقّق مع الطبيب قبل الصرف.`
+        });
+        continue;
+      }
+      const baseShared = a.baseKeys.filter(k => b.baseKeys.includes(k));
+      if (baseShared.length) {
+        const labels = baseShared.map(k => MRX_DUP_LABELS[k] || k);
+        const isPpi = baseShared.includes('ppi_omep');
+        dups.push({
+          kind: 'salt',
+          a, b,
+          keys: baseShared,
+          label: labels.join(' + '),
+          title: isPpi ? 'تكرار دواءين من نفس عائلة مثبطات الحموضة المتقاربة' : 'ازدواجية ملح مختلف لنفس المادة الفعالة',
+          desc: isPpi
+            ? `الصنفان ينتميان لنفس المجموعة العلاجية المتطابقة تقريباً (${labels.join('، ')})؛ غالباً لا يوجد مبرر سريري للجمع بينهما معاً.`
+            : `كلا الصنفين يعتمدان على نفس المادة الأساسية (${labels.join('، ')}) بصيغة ملحية مختلفة؛ يُعاملان كازدواجية علاجية لتجنّب زيادة الجرعة.`
+        });
+      }
+    }
+  }
+  return dups;
+}
+
+function formatMrxBidiLabel(label) {
+  return escHtml(label).replace(/\(([^)]+)\)/g, '<bdi dir="ltr">($1)</bdi>');
+}
+
+function renderMrxDupHtml(dups) {
+  return dups.map(d => `
+    <div class="mrx-dup-card space-y-1">
+      <div class="font-extrabold">⚠️ ${escHtml(d.title)}</div>
+      <div class="text-[11.5px] font-bold opacity-95">${escHtml(d.a.display)} + ${escHtml(d.b.display)} — ${formatMrxBidiLabel(d.label)}</div>
+      <p class="text-[11.5px] opacity-90">${escHtml(d.desc)}</p>
+    </div>`).join('');
+}
+
+function renderMrxState() {
+  const counter = document.getElementById('mrxCounterBadge');
+  if (counter) {
+    counter.innerHTML = `المختار: <span style="white-space:nowrap;">${mrxSelected.length} من ${MRX_MAX_DRUGS}</span> أدوية`;
+  }
+  const checkBtn = document.getElementById('mrxCheckBtn');
+  if (checkBtn) checkBtn.disabled = mrxSelected.length < 2;
+
+  const chipsEl = document.getElementById('mrxChips');
+  if (chipsEl) {
+    if (!mrxSelected.length) {
+      chipsEl.innerHTML = `<span class="text-xs text-slate-400">لم تُضف أدوية بعد — ابدأ بالكتابة في خانة البحث أعلاه.</span>`;
+    } else {
+      chipsEl.innerHTML = mrxSelected.map(it => {
+        const sub = it.activeEn ? it.activeEn.split(' ')[0] : '';
+        const noSys = !it.radarIds.length ? ' • موضعي/خارج القاعدة' : '';
+        return `<span class="mrx-chip">
+          <span class="min-w-0 leading-tight">
+            <span class="block">${escHtml(it.display)}</span>
+            <span class="mrx-chip-sub block"><bdi dir="ltr">${escHtml(sub)}</bdi>${escHtml(noSys)}</span>
+          </span>
+          <button type="button" class="mrx-chip-rm" onclick="removeMrxDrug('${escHtml(it.uid)}')" aria-label="حذف ${escHtml(it.display)}">×</button>
+        </span>`;
+      }).join('');
+    }
+  }
+
+  const dups = detectMrxDuplicates(mrxSelected);
+  const dupAlert = document.getElementById('mrxDupAlert');
+  if (dupAlert) {
+    if (dups.length) {
+      dupAlert.innerHTML = renderMrxDupHtml(dups);
+      dupAlert.classList.remove('hidden');
+    } else {
+      dupAlert.innerHTML = '';
+      dupAlert.classList.add('hidden');
+    }
+  }
+}
+
+function evaluateMrxPrescription(list) {
+  const dups = detectMrxDuplicates(list);
+  const findings = [];
+  const cleanPairs = [];
+  const totalPairs = (list.length * (list.length - 1)) / 2;
+  const sevCounts = { high: 0, mod: 0, low: 0 };
+
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      const a = list[i];
+      const b = list[j];
+      const pairSeen = new Set();
+      const pairHits = [];
+      for (const rA of a.radarIds) {
+        for (const rB of b.radarIds) {
+          if (rA === rB) continue;
+          const inter = findInteraction(rA, rB);
+          if (!inter) continue;
+          const sig = [...inter.pair].sort().join('|');
+          if (pairSeen.has(sig)) continue;
+          pairSeen.add(sig);
+          pairHits.push({ a, b, ...inter });
+        }
+      }
+      if (pairHits.length) {
+        pairHits.forEach(h => {
+          findings.push(h);
+          if (sevCounts[h.level] !== undefined) sevCounts[h.level]++;
+        });
+      } else {
+        cleanPairs.push({ a, b, untested: (!a.radarIds.length || !b.radarIds.length) });
+      }
+    }
+  }
+
+  const rankMap = { high: 0, mod: 1, low: 2 };
+  findings.sort((x, y) => (rankMap[x.level] ?? 9) - (rankMap[y.level] ?? 9));
+
+  return { list: [...list], totalPairs, dups, findings, cleanPairs, sevCounts };
+}
+
+function mrxSevMeta(level) {
+  if (level === 'high') return { label: 'خطير Major', labelAr: 'خطير', labelEn: 'Major', icon: '🔴', cardCls: 'mrx-card-high', badgeCls: 'mrx-badge-high' };
+  if (level === 'mod')  return { label: 'متوسط Moderate', labelAr: 'متوسط', labelEn: 'Moderate', icon: '🟠', cardCls: 'mrx-card-mod', badgeCls: 'mrx-badge-mod' };
+  return { label: 'طفيف Minor', labelAr: 'طفيف', labelEn: 'Minor', icon: '🟡', cardCls: 'mrx-card-low', badgeCls: 'mrx-badge-low' };
+}
+
+function runMrxCheck(shouldScroll = true) {
+  if (mrxSelected.length < 2) {
+    showToast('اختر دواءين على الأقل لفحص الوصفة');
+    return;
+  }
+  const rep = evaluateMrxPrescription(mrxSelected);
+  mrxLastReport = rep;
+
+  const wrap = document.getElementById('mrxReportWrap');
+  const sumEl = document.getElementById('mrxSummary');
+  const dupEl = document.getElementById('mrxReportDups');
+  const findEl = document.getElementById('mrxFindings');
+  const cleanBox = document.getElementById('mrxCleanPairsBox');
+  const cleanCnt = document.getElementById('mrxCleanPairsCount');
+  const cleanList = document.getElementById('mrxCleanPairsList');
+  if (!wrap || !sumEl || !findEl) return;
+
+  const statHtml = `
+    <div class="mrx-stat-grid">
+      <div class="mrx-stat">
+        <div class="mrx-stat-num text-teal-400"><bdi dir="ltr">${rep.list.length}</bdi></div>
+        <div class="mrx-stat-lbl">الأدوية المفحوصة</div>
+      </div>
+      <div class="mrx-stat">
+        <div class="mrx-stat-num text-sky-400"><bdi dir="ltr">${rep.totalPairs}</bdi></div>
+        <div class="mrx-stat-lbl">الأزواج المفحوصة <bdi dir="ltr">N×(N−1)÷2</bdi></div>
+      </div>
+    </div>`;
+
+  if (!rep.findings.length) {
+    sumEl.innerHTML = statHtml + `
+      <div class="mrx-clean-card">
+        <div class="font-extrabold">✅ لم يُرصد تداخل رئيسي مسجّل</div>
+        <div class="text-xs opacity-90 mt-0.5">تم فحص جميع الأزواج (<bdi dir="ltr">${rep.totalPairs}</bdi> زوج) دون رصد تداخل دوائي مسجّل في القاعدة.${rep.dups.length ? ' يُرجى الانتباه لتنبيه ازدواجية المادة الفعالة أدناه.' : ''}</div>
+      </div>`;
+  } else {
+    sumEl.innerHTML = statHtml + `
+      <div class="mrx-sev-grid">
+        <div class="mrx-stat mrx-cnt-high">
+          <div class="mrx-stat-num"><bdi dir="ltr">${rep.sevCounts.high}</bdi></div>
+          <div class="mrx-stat-lbl"><span class="block">خطير</span><span class="block opacity-80" dir="ltr">Major</span></div>
+        </div>
+        <div class="mrx-stat mrx-cnt-mod">
+          <div class="mrx-stat-num"><bdi dir="ltr">${rep.sevCounts.mod}</bdi></div>
+          <div class="mrx-stat-lbl"><span class="block">متوسط</span><span class="block opacity-80" dir="ltr">Moderate</span></div>
+        </div>
+        <div class="mrx-stat mrx-cnt-low">
+          <div class="mrx-stat-num"><bdi dir="ltr">${rep.sevCounts.low}</bdi></div>
+          <div class="mrx-stat-lbl"><span class="block">طفيف</span><span class="block opacity-80" dir="ltr">Minor</span></div>
+        </div>
+      </div>`;
+  }
+
+  if (dupEl) {
+    if (rep.dups.length) {
+      dupEl.innerHTML = renderMrxDupHtml(rep.dups);
+      dupEl.classList.remove('hidden');
+    } else {
+      dupEl.innerHTML = '';
+      dupEl.classList.add('hidden');
+    }
+  }
+
+  if (rep.findings.length) {
+    findEl.innerHTML = rep.findings.map(item => {
+      const m = mrxSevMeta(item.level);
+      const rec = item.safeAlt || item.advice || '';
+      return `
+        <article class="rounded-xl p-3.5 space-y-2 ${m.cardCls}">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="font-extrabold text-xs sm:text-sm min-w-0">${m.icon} ${escHtml(item.title)}</div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${m.badgeCls}">${escHtml(m.labelAr)} <bdi dir="ltr">${escHtml(m.labelEn)}</bdi></span>
+          </div>
+          <div class="text-[11.5px] leading-relaxed">
+            <span class="font-extrabold">${escHtml(item.a.display)}</span>
+            <span class="opacity-75"> (<bdi dir="ltr">${escHtml(item.a.activeEn || item.a.activeAr)}</bdi>)</span>
+            <span class="font-black opacity-75"> + </span>
+            <span class="font-extrabold">${escHtml(item.b.display)}</span>
+            <span class="opacity-75"> (<bdi dir="ltr">${escHtml(item.b.activeEn || item.b.activeAr)}</bdi>)</span>
+          </div>
+          <p class="text-xs leading-relaxed opacity-95">${escHtml(item.desc)}</p>
+          ${rec ? `<div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-[11.5px] leading-relaxed"><strong>🛡️ التوصية الصيدلانية العملية:</strong> ${escHtml(rec)}</div>` : ''}
+          ${item.ref ? `<div class="text-[10.5px] font-bold opacity-75">📚 المرجع: <bdi dir="ltr">${escHtml(item.ref)}</bdi></div>` : ''}
+        </article>`;
+    }).join('');
+  } else {
+    findEl.innerHTML = '';
+  }
+
+  if (cleanBox && cleanCnt && cleanList) {
+    if (rep.cleanPairs.length) {
+      cleanCnt.innerHTML = `<bdi dir="ltr">${rep.cleanPairs.length}</bdi>`;
+      cleanList.innerHTML = rep.cleanPairs.map(cp => `
+        <div class="mrx-clean-row">
+          <span class="font-bold">✓ ${escHtml(cp.a.display)} + ${escHtml(cp.b.display)}</span>
+          ${cp.untested ? `<span class="text-[10px] opacity-80">يُراجع موضعياً/خارج القاعدة</span>` : `<span class="text-[10px] opacity-80">لا يوجد تداخل مسجّل</span>`}
+        </div>`).join('');
+      cleanBox.open = false;
+      cleanBox.classList.remove('hidden');
+    } else {
+      cleanBox.classList.add('hidden');
+    }
+  }
+
+  wrap.classList.remove('hidden');
+  if (shouldScroll) {
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function loadMrxPreset(key) {
+  const presets = {
+    cardio5: ['gen:warfarin', 'br:plavix_75', 'br:aspirin_protect_100', 'br:omez_cap20', 'br:thyroxine_50'],
+    dup: ['br:voltaren_tab50', 'eq:روفيناك|diclofenac_sodium|sys'],
+    clean4: ['br:norvasc_5', 'br:glucophage_500', 'br:thyroxine_50', 'br:panadol_tab500']
+  };
+  const uids = presets[key] || [];
+  mrxSelected = uids.map(id => mrxIndex.find(x => x.uid === id)).filter(Boolean);
+  showMrxMaxWarn('');
+  closeMrxDropdown();
+  renderMrxState();
+  runMrxCheck(true);
+}
+
+function copyMrxReport() {
+  if (!mrxLastReport) {
+    showToast('اضغط «فحص الوصفة الكاملة» أولاً لإنشاء التقرير');
+    return;
+  }
+  const r = mrxLastReport;
+  const lines = [
+    '*📋 تقرير فحص الوصفة المتعددة — PharmaVision Pro 3.6*',
+    `• الأدوية المفحوصة (${r.list.length}): ${r.list.map(x => x.display).join('، ')}`,
+    `• الأزواج المفحوصة: ${r.totalPairs} (N×(N-1)÷2)`,
+    '━━━━━━━━━━━━━━━━━━'
+  ];
+  if (r.dups.length) {
+    lines.push('*⚠️ تنبيه ازدواجية المادة الفعالة:*');
+    r.dups.forEach(d => lines.push(`• ${d.a.display} + ${d.b.display} → ${d.label}`));
+    lines.push('');
+  }
+  if (!r.findings.length) {
+    lines.push('✅ لم يُرصد تداخل رئيسي مسجّل بين الأزواج المفحوصة.');
+  } else {
+    lines.push(`*الملخص:* 🔴 خطير: ${r.sevCounts.high} | 🟠 متوسط: ${r.sevCounts.mod} | 🟡 طفيف: ${r.sevCounts.low}`);
+    lines.push('');
+    r.findings.forEach((f, idx) => {
+      const m = mrxSevMeta(f.level);
+      const rec = f.safeAlt || f.advice || '';
+      lines.push(`${idx + 1}) ${m.icon} *${f.title}* [${m.label}]`);
+      lines.push(`   ${f.a.display} (${f.a.activeEn || f.a.activeAr}) + ${f.b.display} (${f.b.activeEn || f.b.activeAr})`);
+      lines.push(`   • التأثير: ${f.desc}`);
+      if (rec) lines.push(`   • التوصية: ${rec}`);
+      lines.push('');
+    });
+  }
+  if (r.cleanPairs.length) {
+    lines.push(`✅ الأزواج السليمة (لم يُرصد تداخل مسجّل): ${r.cleanPairs.length}`);
+  }
+  lines.push('━━━━━━━━━━━━━━━━━━');
+  lines.push('⚕️ أداة مساعدة للفحص السريري السريع؛ عدم ظهور تداخل لا ينفي احتمال وجود تداخلات نادرة غير مدرجة، يُرجى الرجوع للمراجع المعتمدة عند الشك.');
+  copyProText(lines.join('\n'), 'تم نسخ ملخص تقرير الوصفة بنجاح 📋');
+}
+
+function initMrx() {
+  mrxIndex = buildMrxIndex();
+  renderMrxState();
+  document.addEventListener('click', (e) => {
+    const wrap = document.querySelector('#radarMultiProPanel .mrx-ac-wrap');
+    if (wrap && !wrap.contains(e.target)) closeMrxDropdown();
+  });
+}
+
 // ==================== CLEAN SINGLE INIT (بدون هزّة) ====================
 (function initApp() {
   applyThemeClasses(pvSettings.theme !== 'light');
@@ -7872,6 +8976,7 @@ function copyProUnitsResult() {
   calculateDose();
   renderDrugChips();
   renderRadar();
+  initMrx();
   renderBrands();
   selectAdme(0);
   renderLabReferences();
