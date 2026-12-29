@@ -819,6 +819,316 @@
     }
     html:not(.dark) .br-calc-btn { color: #ffffff !important; }
 
+    /* PharmaVision Pro — Advanced Clinical Tools (v3.1.0) */
+    .pro-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.16rem 0.58rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+      color: #042f2e;
+      box-shadow: 0 2px 8px rgba(20, 184, 166, 0.35);
+      line-height: 1.2;
+    }
+    .pro-nav-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.06rem 0.36rem;
+      border-radius: 9999px;
+      font-size: 0.6rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+      color: #042f2e;
+      margin-inline-start: 0.25rem;
+      line-height: 1.2;
+    }
+    .pro-tool-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(30, 41, 59, 0.72);
+      color: #cbd5e1;
+      border: 1.5px solid rgba(100, 116, 139, 0.38);
+      transition: all 0.15s ease;
+    }
+    .pro-tool-pill.active {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.24), rgba(14, 165, 233, 0.2));
+      color: #5eead4;
+      border-color: #2dd4bf;
+    }
+    .pro-tool-pill.soon {
+      opacity: 0.62;
+      cursor: pointer;
+    }
+    .pro-soon-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 0.1rem 0.4rem;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+    }
+    .pro-input {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 0.85rem;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      border: 1.5px solid rgba(100, 116, 139, 0.45);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pro-input:focus {
+      outline: none;
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+    }
+    .pro-seg-btn {
+      min-height: 46px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.7);
+      color: #cbd5e1;
+      border: 1.5px solid rgba(100, 116, 139, 0.4);
+      transition: all 0.15s ease;
+    }
+    .pro-seg-btn.active {
+      background: #14b8a6;
+      color: #042f2e;
+      border-color: #2dd4bf;
+    }
+    .pro-factor-btn {
+      min-height: 50px;
+      padding: 0.45rem 0.6rem;
+      border-radius: 0.85rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1.25;
+      background: rgba(15, 23, 42, 0.7);
+      color: #cbd5e1;
+      border: 1.5px solid rgba(100, 116, 139, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.12rem;
+      transition: all 0.15s ease;
+    }
+    .pro-factor-btn.active {
+      background: rgba(20, 184, 166, 0.22);
+      color: #5eead4;
+      border-color: #2dd4bf;
+    }
+    .pro-factor-num {
+      font-size: 0.96rem;
+      font-weight: 900;
+    }
+    .pro-factor-sub {
+      font-size: 0.68rem;
+      opacity: 0.85;
+    }
+    .pro-quick-vol {
+      padding: 0.22rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      transition: all 0.14s ease;
+    }
+    .pro-quick-vol:hover { background: rgba(56, 189, 248, 0.24); }
+    .pro-error-box {
+      border-radius: 0.9rem;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.55;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1.5px solid rgba(251, 113, 133, 0.48);
+      color: #fecdd3;
+    }
+    .pro-warn-inline {
+      border-radius: 0.85rem;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.55;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fde68a;
+    }
+    .pro-hero-metric {
+      border-radius: 1rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.32), rgba(2, 132, 199, 0.24));
+      border: 1.5px solid rgba(45, 212, 191, 0.42);
+    }
+    .pro-sub-metric {
+      border-radius: 0.95rem;
+      padding: 0.85rem;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .pro-steps-details {
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      overflow: hidden;
+    }
+    .pro-steps-details summary {
+      cursor: pointer;
+      padding: 0.72rem 0.95rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pro-steps-details summary::-webkit-details-marker { display: none; }
+    .pro-steps-body {
+      padding: 0.75rem 0.95rem 0.9rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+    .pro-eq-line {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 0.55rem;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(100, 116, 139, 0.28);
+      margin-top: 0.3rem;
+      overflow-x: auto;
+    }
+    .pro-safety-note {
+      border-radius: 0.9rem;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.6;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      color: #fde68a;
+    }
+    .pro-act-copy {
+      min-height: 44px;
+      border-radius: 0.85rem;
+      font-size: 0.83rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+      color: #042f2e;
+      transition: opacity 0.15s ease;
+    }
+    .pro-act-copy:hover { opacity: 0.92; }
+    .pro-act-reset {
+      min-height: 44px;
+      border-radius: 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(30, 41, 59, 0.82);
+      color: #e2e8f0;
+      border: 1.5px solid rgba(100, 116, 139, 0.45);
+      transition: all 0.15s ease;
+    }
+    .pro-act-reset:hover { border-color: #2dd4bf; color: #5eead4; }
+
+    html:not(.dark) .pro-badge,
+    html:not(.dark) .pro-nav-badge,
+    html:not(.dark) .pro-act-copy { color: #ffffff !important; }
+    html:not(.dark) .pro-tool-pill {
+      background: #e2e8f0 !important;
+      color: #334155 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .pro-tool-pill.active {
+      background: #ccfbf1 !important;
+      color: #0f766e !important;
+      border-color: #0d9488 !important;
+    }
+    html:not(.dark) .pro-soon-tag { background: #cbd5e1 !important; color: #334155 !important; }
+    html:not(.dark) .pro-input {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .pro-input:focus { border-color: #0d9488 !important; }
+    html:not(.dark) .pro-seg-btn,
+    html:not(.dark) .pro-factor-btn {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .pro-seg-btn.active {
+      background: #0d9488 !important;
+      color: #ffffff !important;
+      border-color: #0f766e !important;
+    }
+    html:not(.dark) .pro-factor-btn.active {
+      background: #ccfbf1 !important;
+      color: #0f766e !important;
+      border-color: #0d9488 !important;
+    }
+    html:not(.dark) .pro-quick-vol {
+      background: #e0f2fe !important;
+      color: #0369a1 !important;
+      border-color: #7dd3fc !important;
+    }
+    html:not(.dark) .pro-error-box {
+      background: #fff1f2 !important;
+      border-color: #fb7185 !important;
+      color: #9f1239 !important;
+    }
+    html:not(.dark) .pro-warn-inline,
+    html:not(.dark) .pro-safety-note {
+      background: #fffbeb !important;
+      border-color: #fcd34d !important;
+      color: #78350f !important;
+    }
+    html:not(.dark) .pro-hero-metric {
+      background: linear-gradient(135deg, #f0fdfa, #e0f2fe) !important;
+      border-color: #2dd4bf !important;
+    }
+    html:not(.dark) .pro-sub-metric,
+    html:not(.dark) .pro-steps-details {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .pro-steps-details summary { color: #0369a1 !important; }
+    html:not(.dark) .pro-steps-body { color: #1e293b !important; border-top-color: #cbd5e1 !important; }
+    html:not(.dark) .pro-eq-line {
+      background: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html:not(.dark) .pro-act-reset {
+      background: #f1f5f9 !important;
+      color: #1e293b !important;
+      border-color: #cbd5e1 !important;
+    }
+    #proIvResultCard { scroll-margin-top: 120px; }
+
     .pv-setting-card {
       background: rgba(148, 163, 184, 0.1);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -971,6 +1281,7 @@
         <button role="tab" aria-selected="false" aria-controls="tab-brands" onclick="switchTab('brands')" id="nav-brands" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🔁 <span class="hidden sm:inline">موسوعة البدائل</span><span class="sm:hidden">البدائل</span></button>
         <button role="tab" aria-selected="false" aria-controls="tab-adme" onclick="switchTab('adme')" id="nav-adme" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧬 <span class="hidden sm:inline">رحلة الدواء</span><span class="sm:hidden">رحلة</span></button>
         <button role="tab" aria-selected="false" aria-controls="tab-lab" onclick="switchTab('lab')" id="nav-lab" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧮 <span class="hidden sm:inline">مختبر الصيدلة</span><span class="sm:hidden">مختبر</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-pro" onclick="switchTab('pro')" id="nav-pro" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚡ <span class="hidden sm:inline">أدوات سريرية</span><span class="sm:hidden">سريرية</span><span class="pro-nav-badge">Pro</span></button>
         <button role="tab" aria-selected="false" aria-controls="tab-errors" onclick="switchTab('errors')" id="nav-errors" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚠️ <span class="hidden sm:inline">أخطاء شائعة</span><span class="sm:hidden">أخطاء</span></button>
       </nav>
     </div>
@@ -1488,6 +1799,191 @@
       </div>
     </section>
 
+    <!-- ==================== TAB: ADVANCED CLINICAL TOOLS (PharmaVision Pro) ==================== -->
+    <section id="tab-pro" class="hidden space-y-4 sm:space-y-5">
+      <!-- Pro Section Header & Extensible Tool Strip -->
+      <div class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/30">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-black text-teal-400">⚡ الأدوات السريرية المتقدمة</h2>
+              <span class="pro-badge">Pro</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+              حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.
+            </p>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.1</span>
+        </div>
+
+        <!-- Extensible Tool Selector (ready for CrCl / eGFR & Concentration tools) -->
+        <div id="proToolStrip" class="flex flex-wrap items-center gap-2 pb-0.5" role="tablist" aria-label="الأدوات السريرية المتقدمة">
+          <button type="button" id="proToolBtn-iv" role="tab" aria-selected="true" onclick="selectProTool('iv')" class="pro-tool-pill active">
+            <span>💧 معدل التسريب الوريدي</span>
+          </button>
+          <button type="button" id="proToolBtn-renal" role="tab" aria-selected="false" onclick="selectProTool('renal')" class="pro-tool-pill soon">
+            <span>🫘 وظائف الكلى (CrCl / eGFR)</span>
+            <span class="pro-soon-tag">قريباً</span>
+          </button>
+          <button type="button" id="proToolBtn-conc" role="tab" aria-selected="false" onclick="selectProTool('conc')" class="pro-tool-pill soon">
+            <span>⚗️ تحويل التركيزات</span>
+            <span class="pro-soon-tag">قريباً</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pro Tool #1: IV Drip Rate Calculator -->
+      <div id="proTool-iv" class="space-y-4">
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-400/20">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-sky-400">💧 حاسبة معدل التسريب الوريدي <span dir="ltr" style="unicode-bidi:isolate;display:inline-block;">(IV Drip Rate)</span></h3>
+              <p class="text-xs text-slate-400 mt-0.5">تحسب معدل التقطير ومعدل التدفق والفاصل الزمني بين القطرات فورياً</p>
+            </div>
+            <span class="pro-badge">Pro #1</span>
+          </div>
+
+          <!-- Input A: Total Volume (mL) -->
+          <div class="space-y-2">
+            <label for="proIvVolume" class="block text-xs sm:text-sm font-extrabold">
+              1) الحجم الكلي للمحلول <span class="text-teal-400" dir="ltr">(mL)</span>
+            </label>
+            <input id="proIvVolume" type="number" inputmode="decimal" min="0" step="any" value="500" placeholder="مثال: 500 أو 1000" oninput="calcProIvDrip()" class="pro-input" dir="ltr" />
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-slate-400">أحجام شائعة:</span>
+              <button type="button" onclick="setProIvVolumePreset(100)" class="pro-quick-vol" dir="ltr">100 mL</button>
+              <button type="button" onclick="setProIvVolumePreset(250)" class="pro-quick-vol" dir="ltr">250 mL</button>
+              <button type="button" onclick="setProIvVolumePreset(500)" class="pro-quick-vol" dir="ltr">500 mL</button>
+              <button type="button" onclick="setProIvVolumePreset(1000)" class="pro-quick-vol" dir="ltr">1000 mL</button>
+            </div>
+          </div>
+
+          <!-- Input B: Infusion Duration + Hours/Minutes Toggle -->
+          <div class="space-y-2">
+            <label for="proIvDuration" class="block text-xs sm:text-sm font-extrabold">
+              2) مدة التسريب
+            </label>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="proIvDuration" type="number" inputmode="decimal" min="0" step="any" value="4" placeholder="مثال: 4" oninput="calcProIvDrip()" class="pro-input flex-1" dir="ltr" style="min-width:130px;" />
+              <div class="grid grid-cols-2 gap-1.5 shrink-0" role="group" aria-label="وحدة الزمن" style="min-width:170px;">
+                <button type="button" id="proIvUnitHours" aria-pressed="true" onclick="setProIvUnit('hours')" class="pro-seg-btn active">ساعات</button>
+                <button type="button" id="proIvUnitMins" aria-pressed="false" onclick="setProIvUnit('minutes')" class="pro-seg-btn">دقائق</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input C: Drop Factor (gtt/mL) -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="text-xs sm:text-sm font-extrabold">
+                3) معامل التقطير <span class="text-teal-400" dir="ltr">(Drop Factor — gtt/mL)</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="اختيار معامل التقطير" style="grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));">
+              <button type="button" data-pro-factor="20" aria-pressed="true" onclick="setProIvFactor(20)" class="pro-factor-btn active">
+                <span class="pro-factor-num" dir="ltr">20</span>
+                <span class="pro-factor-sub">قياسي (افتراضي)</span>
+              </button>
+              <button type="button" data-pro-factor="15" aria-pressed="false" onclick="setProIvFactor(15)" class="pro-factor-btn">
+                <span class="pro-factor-num" dir="ltr">15</span>
+                <span class="pro-factor-sub">قياسي</span>
+              </button>
+              <button type="button" data-pro-factor="10" aria-pressed="false" onclick="setProIvFactor(10)" class="pro-factor-btn">
+                <span class="pro-factor-num" dir="ltr">10</span>
+                <span class="pro-factor-sub">دم / كبير</span>
+              </button>
+              <button type="button" data-pro-factor="60" aria-pressed="false" onclick="setProIvFactor(60)" class="pro-factor-btn">
+                <span class="pro-factor-num" dir="ltr">60</span>
+                <span class="pro-factor-sub">أطفال / Microdrip</span>
+              </button>
+              <button type="button" id="proIvFactorCustomBtn" data-pro-factor="custom" aria-pressed="false" onclick="setProIvFactor('custom')" class="pro-factor-btn">
+                <span class="pro-factor-num">✏️</span>
+                <span class="pro-factor-sub">رقم مخصص</span>
+              </button>
+            </div>
+            <div id="proIvCustomFactorWrap" class="hidden pt-1">
+              <label for="proIvCustomFactor" class="block text-xs font-bold text-slate-400 mb-1">أدخل معامل التقطير المخصص (<span dir="ltr">gtt/mL</span>)</label>
+              <input id="proIvCustomFactor" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 12 أو 18" oninput="calcProIvDrip()" class="pro-input" dir="ltr" />
+            </div>
+          </div>
+
+          <!-- Validation Box -->
+          <div id="proIvErrorWrap" class="hidden space-y-2">
+            <div id="proIvError" role="alert" class="pro-error-box"></div>
+            <button type="button" onclick="resetProIvDrip()" class="pro-act-reset w-full">🔄 مسح / حساب جديد</button>
+          </div>
+        </div>
+
+        <!-- Result Card -->
+        <div id="proIvResultCard" class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/30">
+          <!-- Primary Metric: Drip Rate (gtt/min) -->
+          <div class="pro-hero-metric">
+            <div class="text-xs font-extrabold text-teal-400">معدل التقطير المطلوب ضبطه</div>
+            <div class="flex flex-wrap justify-between gap-2 mt-1" style="align-items:baseline;">
+              <div class="flex flex-wrap gap-2" style="align-items:baseline;">
+                <span id="proIvRateRounded" class="font-black text-teal-400" dir="ltr" style="font-size:2.35rem;line-height:1.1;">42</span>
+                <span class="text-sm sm:text-base font-extrabold">قطرة/دقيقة <span class="opacity-75 text-xs" dir="ltr">(gtt/min)</span></span>
+              </div>
+              <span id="proIvRateExact" class="text-xs font-bold text-slate-400" dir="rtl">الدقيق قبل التقريب: <bdi dir="ltr">41.67 gtt/min</bdi></span>
+            </div>
+          </div>
+
+          <!-- Secondary Metrics: Flow Rate & Drop Interval -->
+          <div class="grid grid-cols-2" style="grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));gap:0.65rem;">
+            <div class="pro-sub-metric space-y-1">
+              <div class="text-[11px] font-bold text-slate-400">معدل التدفق (للمضخة)</div>
+              <div class="flex flex-wrap gap-1.5" style="align-items:baseline;">
+                <span id="proIvFlowRate" class="text-lg sm:text-xl font-black text-sky-400" dir="ltr">125</span>
+                <span class="text-xs font-bold opacity-85" dir="ltr">mL/hr</span>
+              </div>
+            </div>
+            <div class="pro-sub-metric space-y-1">
+              <div class="text-[11px] font-bold text-slate-400">الفاصل الزمني بين القطرات</div>
+              <div class="flex flex-wrap gap-1.5" style="align-items:baseline;">
+                <span id="proIvSeconds" class="text-lg sm:text-xl font-black text-teal-400" dir="ltr">1.44</span>
+                <span class="text-xs font-bold opacity-85">ثانية / قطرة</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional non-blocking extreme rate heads-up -->
+          <div id="proIvHighWarn" class="hidden pro-warn-inline"></div>
+
+          <!-- Expandable Equation Steps -->
+          <details id="proIvStepsBox" class="pro-steps-details">
+            <summary>
+              <span>📐 خطوات المعادلة المحسوبة (اضغط للعرض)</span>
+              <span aria-hidden="true">▾</span>
+            </summary>
+            <div id="proIvStepsBody" class="pro-steps-body space-y-2"></div>
+          </details>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="copyProIvResult()" class="pro-act-copy flex-1" style="min-width:140px;">📋 نسخ النتيجة</button>
+            <button type="button" onclick="resetProIvDrip()" class="pro-act-reset flex-1" style="min-width:140px;">🔄 مسح / حساب جديد</button>
+          </div>
+
+          <!-- Required Clinical Safety Note -->
+          <div class="pro-safety-note">
+            ⚕️ أداة مساعدة للحساب الصيدلاني؛ يرجى التحقق من معامل التقطير المطبوع على عبوة جهاز التسريب قبل الضبط
+          </div>
+        </div>
+      </div>
+
+      <!-- Future Extensible Tool Slots (Placeholder kept hidden until upcoming Pro tasks) -->
+      <div id="proTool-renal" class="hidden glass rounded-2xl p-5 text-center space-y-2 border border-slate-500/25">
+        <div class="text-2xl">🫘</div>
+        <h3 class="text-base font-black text-teal-400">حاسبة وظائف الكلى (CrCl / eGFR)</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">قريباً ضمن التحديثات القادمة لقسم الأدوات السريرية المتقدمة (Pro).</p>
+      </div>
+      <div id="proTool-conc" class="hidden glass rounded-2xl p-5 text-center space-y-2 border border-slate-500/25">
+        <div class="text-2xl">⚗️</div>
+        <h3 class="text-base font-black text-teal-400">حاسبة تحويل التركيزات والنسب</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">قريباً ضمن التحديثات القادمة لقسم الأدوات السريرية المتقدمة (Pro).</p>
+      </div>
+    </section>
+
     <!-- ==================== TAB 5: COMMON MEDICATION ERRORS ==================== -->
     <section id="tab-errors" class="hidden space-y-4">
       <div class="glass rounded-2xl p-4 border-r-4 border-rose-500">
@@ -1963,7 +2459,7 @@ function applyThemeClasses(isDark) {
   if (tm) tm.setAttribute('content', isDark ? '#0f172a' : '#f1f5f9');
 }
 
-const APP_TABS = ['dose', 'organizer', 'radar', 'brands', 'adme', 'lab', 'errors'];
+const APP_TABS = ['dose', 'organizer', 'radar', 'brands', 'adme', 'lab', 'pro', 'errors'];
 
 function toggleTheme() {
   const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
@@ -1987,6 +2483,7 @@ function switchTab(id) {
   if (id === 'adme') drawCurve(currentCurveMode);
   if (id === 'organizer' && typeof renderOrganizer === 'function') renderOrganizer();
   if (id === 'brands' && typeof renderBrands === 'function') renderBrands();
+  if (id === 'pro' && typeof calcProIvDrip === 'function' && !proIvClearedState) calcProIvDrip();
 }
 
 let toastTimer = null;
@@ -5680,6 +6177,266 @@ function jumpToOrganizerWithBrand(chronicRefId) {
   showToast('تم فتح منظّم العائلة وتجهيز الدواء للإضافة 🗓️');
 }
 
+// ==================== TAB: ADVANCED CLINICAL TOOLS (PharmaVision Pro — v3.1.0) ====================
+const PRO_TOOLS = ['iv', 'renal', 'conc'];
+let proIvUnit = 'hours';
+let proIvFactorMode = '20';
+let proIvClearedState = false;
+let lastProIvResult = null;
+
+function fmtProNum(val, maxDec = 2) {
+  if (!Number.isFinite(val)) return '—';
+  return Number(val.toFixed(maxDec)).toString();
+}
+
+function selectProTool(toolId) {
+  if (!PRO_TOOLS.includes(toolId)) return;
+  if (toolId !== 'iv') {
+    showToast('هذه الأداة قادمة قريباً ضمن تحديثات PharmaVision Pro ⚡');
+  }
+  PRO_TOOLS.forEach(t => {
+    const panel = document.getElementById('proTool-' + t);
+    const btn = document.getElementById('proToolBtn-' + t);
+    if (panel) panel.classList.toggle('hidden', t !== toolId);
+    if (btn) {
+      btn.classList.toggle('active', t === toolId);
+      btn.setAttribute('aria-selected', String(t === toolId));
+    }
+  });
+}
+
+function setProIvVolumePreset(ml) {
+  const el = document.getElementById('proIvVolume');
+  if (!el) return;
+  el.value = String(ml);
+  proIvClearedState = false;
+  calcProIvDrip(true);
+}
+
+function setProIvUnit(unit) {
+  proIvUnit = unit === 'minutes' ? 'minutes' : 'hours';
+  const hBtn = document.getElementById('proIvUnitHours');
+  const mBtn = document.getElementById('proIvUnitMins');
+  if (hBtn) {
+    hBtn.classList.toggle('active', proIvUnit === 'hours');
+    hBtn.setAttribute('aria-pressed', String(proIvUnit === 'hours'));
+  }
+  if (mBtn) {
+    mBtn.classList.toggle('active', proIvUnit === 'minutes');
+    mBtn.setAttribute('aria-pressed', String(proIvUnit === 'minutes'));
+  }
+  const hasAnyInput = ((document.getElementById('proIvVolume')?.value || '').trim() !== '') ||
+                      ((document.getElementById('proIvDuration')?.value || '').trim() !== '');
+  if (hasAnyInput) calcProIvDrip(true);
+}
+
+function setProIvFactor(mode) {
+  proIvFactorMode = String(mode);
+  document.querySelectorAll('[data-pro-factor]').forEach(btn => {
+    const active = btn.getAttribute('data-pro-factor') === proIvFactorMode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  const wrap = document.getElementById('proIvCustomFactorWrap');
+  if (wrap) wrap.classList.toggle('hidden', proIvFactorMode !== 'custom');
+  if (proIvFactorMode === 'custom') {
+    document.getElementById('proIvCustomFactor')?.focus();
+  }
+  const hasAnyInput = ((document.getElementById('proIvVolume')?.value || '').trim() !== '') ||
+                      ((document.getElementById('proIvDuration')?.value || '').trim() !== '');
+  if (hasAnyInput) calcProIvDrip(true);
+}
+
+function showProIvError(msg) {
+  const errWrap = document.getElementById('proIvErrorWrap');
+  const errEl = document.getElementById('proIvError');
+  const resCard = document.getElementById('proIvResultCard');
+  lastProIvResult = null;
+  if (resCard) resCard.classList.add('hidden');
+  if (errEl) errEl.textContent = `⚠️ ${msg}`;
+  if (errWrap) errWrap.classList.remove('hidden');
+}
+
+function calcProIvDrip(userTriggered = false) {
+  const volEl = document.getElementById('proIvVolume');
+  const durEl = document.getElementById('proIvDuration');
+  const customEl = document.getElementById('proIvCustomFactor');
+  const errWrap = document.getElementById('proIvErrorWrap');
+  const errEl = document.getElementById('proIvError');
+  const resCard = document.getElementById('proIvResultCard');
+  if (!volEl || !durEl || !resCard) return;
+
+  const volRaw = volEl.value.trim();
+  const durRaw = durEl.value.trim();
+  const isCustom = proIvFactorMode === 'custom';
+  const facRaw = isCustom ? (customEl?.value || '').trim() : proIvFactorMode;
+
+  if (userTriggered) proIvClearedState = false;
+
+  if (!volRaw && !durRaw) {
+    if (userTriggered) {
+      showProIvError('يرجى إدخال الحجم الكلي للمحلول (mL) ومدة التسريب لبدء الحساب.');
+    } else {
+      lastProIvResult = null;
+      resCard.classList.add('hidden');
+      if (errWrap) errWrap.classList.add('hidden');
+    }
+    return;
+  }
+  if (!volRaw) {
+    showProIvError('يرجى إدخال الحجم الكلي للمحلول (mL) كرقم موجب أكبر من صفر.');
+    return;
+  }
+  const volume = Number(volRaw);
+  if (!Number.isFinite(volume) || volume <= 0) {
+    showProIvError('قيمة الحجم الكلي غير صالحة — أدخل رقماً موجباً أكبر من صفر (mL).');
+    return;
+  }
+
+  if (!durRaw) {
+    showProIvError('يرجى إدخال مدة التسريب كرقم موجب أكبر من صفر.');
+    return;
+  }
+  const duration = Number(durRaw);
+  if (!Number.isFinite(duration) || duration <= 0) {
+    showProIvError('مدة التسريب يجب أن تكون رقماً موجباً أكبر من صفر (لا يُسمح بالصفر أو الأرقام السالبة).');
+    return;
+  }
+
+  if (!facRaw) {
+    showProIvError('يرجى إدخال قيمة موجبة لمعامل التقطير المخصص (gtt/mL).');
+    return;
+  }
+  const dropFactor = Number(facRaw);
+  if (!Number.isFinite(dropFactor) || dropFactor <= 0) {
+    showProIvError('معامل التقطير يجب أن يكون رقماً موجباً أكبر من صفر (gtt/mL).');
+    return;
+  }
+
+  if (errWrap) errWrap.classList.add('hidden');
+  if (errEl) errEl.textContent = '';
+
+  const totalMinutes = proIvUnit === 'hours' ? duration * 60 : duration;
+  const totalHours = totalMinutes / 60;
+  const exactDripRate = (volume * dropFactor) / totalMinutes;
+  const roundedDripRate = Math.round(exactDripRate);
+  const flowRateMlHr = volume / totalHours;
+  const secondsPerDrop = exactDripRate > 0 ? (60 / exactDripRate) : 0;
+
+  const exactStr = fmtProNum(exactDripRate, 2);
+  const flowStr = fmtProNum(flowRateMlHr, 1);
+  const secStr = fmtProNum(secondsPerDrop, 2);
+  const minStr = fmtProNum(totalMinutes, 2);
+  const hrStr = fmtProNum(totalHours, 2);
+  const volStr = fmtProNum(volume, 2);
+  const durStr = fmtProNum(duration, 2);
+  const facStr = fmtProNum(dropFactor, 2);
+  const unitLabel = proIvUnit === 'hours' ? 'ساعة' : 'دقيقة';
+
+  const rateRoundedEl = document.getElementById('proIvRateRounded');
+  const rateExactEl = document.getElementById('proIvRateExact');
+  const flowEl = document.getElementById('proIvFlowRate');
+  const secEl = document.getElementById('proIvSeconds');
+  const warnEl = document.getElementById('proIvHighWarn');
+  const stepsEl = document.getElementById('proIvStepsBody');
+
+  if (rateRoundedEl) rateRoundedEl.textContent = String(roundedDripRate);
+  if (rateExactEl) rateExactEl.innerHTML = `الدقيق قبل التقريب: <bdi dir="ltr">${escHtml(exactStr)} gtt/min</bdi>`;
+  if (flowEl) flowEl.textContent = flowStr;
+  if (secEl) secEl.textContent = secStr;
+
+  if (warnEl) {
+    if (exactDripRate > 300) {
+      warnEl.textContent = '⚠️ ملاحظة سريرية: معدل التقطير مرتفع جداً (> 300 قطرة/دقيقة) — يُرجى التحقق من وحدة الزمن (ساعات أم دقائق) ومن معامل التقطير قبل التنفيذ.';
+      warnEl.classList.remove('hidden');
+    } else if (exactDripRate > 0 && exactDripRate < 1) {
+      warnEl.textContent = 'ℹ️ ملاحظة: معدل التقطير أقل من قطرة واحدة في الدقيقة — يُفضّل استخدام مضخة تسريب (Infusion Pump) لضمان الدقة.';
+      warnEl.classList.remove('hidden');
+    } else {
+      warnEl.classList.add('hidden');
+      warnEl.textContent = '';
+    }
+  }
+
+  if (stepsEl) {
+    const step1Eq = proIvUnit === 'hours'
+      ? `${escHtml(durStr)} hr × 60 = ${escHtml(minStr)} min (${escHtml(hrStr)} hr)`
+      : `${escHtml(durStr)} min ÷ 60 = ${escHtml(hrStr)} hr (${escHtml(minStr)} min)`;
+    stepsEl.innerHTML = `
+      <div><strong>1) تحويل مدة التسريب:</strong></div>
+      <div class="pro-eq-line">${step1Eq}</div>
+      <div><strong>2) حساب معدل التقطير (Drip Rate):</strong></div>
+      <div class="pro-eq-line">(${escHtml(volStr)} mL × ${escHtml(facStr)} gtt/mL) ÷ ${escHtml(minStr)} min = ${escHtml(exactStr)} gtt/min → ≈ ${roundedDripRate} gtt/min</div>
+      <div><strong>3) حساب معدل التدفق (Flow Rate):</strong></div>
+      <div class="pro-eq-line">${escHtml(volStr)} mL ÷ ${escHtml(hrStr)} hr = ${escHtml(flowStr)} mL/hr</div>
+      <div><strong>4) الفاصل الزمني بين كل قطرة وأخرى:</strong></div>
+      <div class="pro-eq-line">60 ÷ ${escHtml(exactStr)} gtt/min = ${escHtml(secStr)} sec/drop</div>
+    `;
+  }
+
+  resCard.classList.remove('hidden');
+  lastProIvResult = {
+    volume: volStr, duration: durStr, unitLabel, dropFactor: facStr,
+    roundedDripRate, exactStr, flowStr, secStr, minStr, hrStr
+  };
+}
+
+function resetProIvDrip() {
+  const volEl = document.getElementById('proIvVolume');
+  const durEl = document.getElementById('proIvDuration');
+  const customEl = document.getElementById('proIvCustomFactor');
+  const errWrap = document.getElementById('proIvErrorWrap');
+  const errEl = document.getElementById('proIvError');
+  const warnEl = document.getElementById('proIvHighWarn');
+  const resCard = document.getElementById('proIvResultCard');
+  const stepsBox = document.getElementById('proIvStepsBox');
+
+  if (volEl) volEl.value = '';
+  if (durEl) durEl.value = '';
+  if (customEl) customEl.value = '';
+  if (errWrap) errWrap.classList.add('hidden');
+  if (errEl) errEl.textContent = '';
+  if (warnEl) { warnEl.classList.add('hidden'); warnEl.textContent = ''; }
+  if (resCard) resCard.classList.add('hidden');
+  if (stepsBox) stepsBox.removeAttribute('open');
+
+  proIvClearedState = true;
+  lastProIvResult = null;
+  setProIvUnit('hours');
+  setProIvFactor(20);
+  if (volEl) volEl.focus();
+  showToast('تم مسح القيم — أدخل بيانات الحساب الجديد 🔄');
+}
+
+function copyProIvResult() {
+  if (!lastProIvResult) {
+    calcProIvDrip(true);
+    if (!lastProIvResult) return;
+  }
+  const r = lastProIvResult;
+  const text = [
+    '💧 *نتيجة حاسبة التسريب الوريدي (IV Drip Rate) — PharmaVision Pro*',
+    `• الحجم الكلي: ${r.volume} mL`,
+    `• مدة التسريب: ${r.duration} ${r.unitLabel} (${r.minStr} دقيقة)`,
+    `• معامل التقطير: ${r.dropFactor} gtt/mL`,
+    '━━━━━━━━━━━━━━━━━━',
+    `✅ *معدل التقطير:* ${r.roundedDripRate} قطرة/دقيقة (gtt/min) [الدقيق: ${r.exactStr}]`,
+    `💉 *معدل التدفق:* ${r.flowStr} mL/hr`,
+    `⏱️ *الفاصل بين القطرات:* ${r.secStr} ثانية / قطرة`,
+    '━━━━━━━━━━━━━━━━━━',
+    '📐 المعادلة: (' + r.volume + ' × ' + r.dropFactor + ') ÷ ' + r.minStr + ' = ' + r.exactStr + ' gtt/min',
+    '⚕️ أداة مساعدة للحساب الصيدلاني؛ يرجى التحقق من معامل التقطير المطبوع على عبوة جهاز التسريب قبل الضبط.'
+  ].join('\n');
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('تم نسخ نتيجة التسريب الوريدي بنجاح 📋'))
+      .catch(() => fallbackCopyText(text, 'تم نسخ نتيجة التسريب الوريدي بنجاح 📋'));
+  } else {
+    fallbackCopyText(text, 'تم نسخ نتيجة التسريب الوريدي بنجاح 📋');
+  }
+}
+
 // ==================== CLEAN SINGLE INIT (بدون هزّة) ====================
 (function initApp() {
   applyThemeClasses(pvSettings.theme !== 'light');
@@ -5697,6 +6454,7 @@ function jumpToOrganizerWithBrand(chronicRefId) {
   selectAdme(0);
   renderLabReferences();
   calcLab();
+  calcProIvDrip();
   renderErrorCards();
   renderOrganizer();
   syncPvSettingsUI();
