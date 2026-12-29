@@ -1127,7 +1127,56 @@
       color: #1e293b !important;
       border-color: #cbd5e1 !important;
     }
-    #proIvResultCard { scroll-margin-top: 120px; }
+    #proIvResultCard, #proRenalResultCard { scroll-margin-top: 120px; }
+
+    .pro-hint {
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: #94a3b8;
+    }
+    html:not(.dark) .pro-hint { color: #475569 !important; }
+
+    .pro-renal-tier {
+      border-radius: 0.95rem;
+      padding: 0.85rem 0.95rem;
+      border: 1.5px solid transparent;
+      line-height: 1.6;
+    }
+    .pro-renal-tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 0.18rem 0.65rem;
+      border-radius: 9999px;
+      margin-bottom: 0.35rem;
+    }
+    /* Tier 1: >= 90 (Green) */
+    .pro-renal-tier-g1 { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.48); color: #a7f3d0; }
+    .pro-renal-tier-g1 .pro-renal-tier-badge { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+    html:not(.dark) .pro-renal-tier-g1 { background: #ecfdf5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+    html:not(.dark) .pro-renal-tier-g1 .pro-renal-tier-badge { background: #d1fae5 !important; color: #047857 !important; }
+    /* Tier 2: 60 - 89.9 (Blue / Light Green) */
+    .pro-renal-tier-g2 { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.48); color: #bae6fd; }
+    .pro-renal-tier-g2 .pro-renal-tier-badge { background: rgba(14, 165, 233, 0.25); color: #7dd3fc; }
+    html:not(.dark) .pro-renal-tier-g2 { background: #f0f9ff !important; border-color: #0ea5e9 !important; color: #0c4a6e !important; }
+    html:not(.dark) .pro-renal-tier-g2 .pro-renal-tier-badge { background: #e0f2fe !important; color: #0369a1 !important; }
+    /* Tier 3: 30 - 59.9 (Orange / Yellow) */
+    .pro-renal-tier-g3 { background: rgba(245, 158, 11, 0.15); border-color: rgba(251, 191, 36, 0.5); color: #fde68a; }
+    .pro-renal-tier-g3 .pro-renal-tier-badge { background: rgba(245, 158, 11, 0.26); color: #fcd34d; }
+    html:not(.dark) .pro-renal-tier-g3 { background: #fffbeb !important; border-color: #f59e0b !important; color: #78350f !important; }
+    html:not(.dark) .pro-renal-tier-g3 .pro-renal-tier-badge { background: #fef3c7 !important; color: #b45309 !important; }
+    /* Tier 4: 15 - 29.9 (Dark Orange / Light Red) */
+    .pro-renal-tier-g4 { background: rgba(249, 115, 22, 0.17); border-color: rgba(251, 146, 60, 0.58); color: #fed7aa; }
+    .pro-renal-tier-g4 .pro-renal-tier-badge { background: rgba(234, 88, 12, 0.3); color: #fdba74; }
+    html:not(.dark) .pro-renal-tier-g4 { background: #fff7ed !important; border-color: #ea580c !important; color: #7c2d12 !important; }
+    html:not(.dark) .pro-renal-tier-g4 .pro-renal-tier-badge { background: #ffedd5 !important; color: #c2410c !important; }
+    /* Tier 5: < 15 (Red) */
+    .pro-renal-tier-g5 { background: rgba(244, 63, 94, 0.18); border-color: rgba(251, 113, 133, 0.62); color: #fecdd3; }
+    .pro-renal-tier-g5 .pro-renal-tier-badge { background: rgba(225, 29, 72, 0.32); color: #fda4af; }
+    html:not(.dark) .pro-renal-tier-g5 { background: #fff1f2 !important; border-color: #e11d48 !important; color: #881337 !important; }
+    html:not(.dark) .pro-renal-tier-g5 .pro-renal-tier-badge { background: #ffe4e6 !important; color: #be123c !important; }
 
     .pv-setting-card {
       background: rgba(148, 163, 184, 0.1);
@@ -1813,17 +1862,16 @@
               حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.
             </p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.1</span>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.3</span>
         </div>
 
-        <!-- Extensible Tool Selector (ready for CrCl / eGFR & Concentration tools) -->
+        <!-- Extensible Tool Selector (ready for Concentration tools next) -->
         <div id="proToolStrip" class="flex flex-wrap items-center gap-2 pb-0.5" role="tablist" aria-label="الأدوات السريرية المتقدمة">
           <button type="button" id="proToolBtn-iv" role="tab" aria-selected="true" onclick="selectProTool('iv')" class="pro-tool-pill active">
             <span>💧 معدل التسريب الوريدي</span>
           </button>
-          <button type="button" id="proToolBtn-renal" role="tab" aria-selected="false" onclick="selectProTool('renal')" class="pro-tool-pill soon">
-            <span>🫘 وظائف الكلى (CrCl / eGFR)</span>
-            <span class="pro-soon-tag">قريباً</span>
+          <button type="button" id="proToolBtn-renal" role="tab" aria-selected="false" onclick="selectProTool('renal')" class="pro-tool-pill">
+            <span>🫘 وظائف الكلى (CrCl)</span>
           </button>
           <button type="button" id="proToolBtn-conc" role="tab" aria-selected="false" onclick="selectProTool('conc')" class="pro-tool-pill soon">
             <span>⚗️ تحويل التركيزات</span>
@@ -1972,10 +2020,107 @@
       </div>
 
       <!-- Future Extensible Tool Slots (Placeholder kept hidden until upcoming Pro tasks) -->
-      <div id="proTool-renal" class="hidden glass rounded-2xl p-5 text-center space-y-2 border border-slate-500/25">
-        <div class="text-2xl">🫘</div>
-        <h3 class="text-base font-black text-teal-400">حاسبة وظائف الكلى (CrCl / eGFR)</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">قريباً ضمن التحديثات القادمة لقسم الأدوات السريرية المتقدمة (Pro).</p>
+      <!-- Pro Tool #2: Renal Function Calculator (Creatinine Clearance — Cockcroft-Gault) -->
+      <div id="proTool-renal" class="hidden space-y-4">
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-400/20">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-sky-400">🫘 حاسبة وظائف الكلى <span dir="ltr" style="unicode-bidi:isolate;display:inline-block;">(Creatinine Clearance — Cockcroft-Gault)</span></h3>
+              <p class="text-xs text-slate-400 mt-0.5">تقدّر تصفية الكرياتينين للبالغين مع تصنيف دلالة تعديل الجرعات فورياً</p>
+            </div>
+            <span class="pro-badge">Pro #2</span>
+          </div>
+
+          <!-- Input 1: Sex -->
+          <div class="space-y-2">
+            <span class="block text-xs sm:text-sm font-extrabold">1) الجنس</span>
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="اختيار الجنس">
+              <button type="button" id="proRenalSexMale" aria-pressed="true" onclick="setProRenalSex('male')" class="pro-seg-btn active">👨 ذكر</button>
+              <button type="button" id="proRenalSexFemale" aria-pressed="false" onclick="setProRenalSex('female')" class="pro-seg-btn">👩 أنثى</button>
+            </div>
+          </div>
+
+          <!-- Input 2: Age (years, 18-120) -->
+          <div class="space-y-1.5">
+            <label for="proRenalAge" class="block text-xs sm:text-sm font-extrabold">
+              2) العمر (بالسنوات — للبالغين من 18 إلى 120)
+            </label>
+            <input id="proRenalAge" type="number" inputmode="decimal" min="0" max="150" step="1" value="40" placeholder="مثال: 40 أو 65" oninput="calcProRenal(true)" class="pro-input" dir="ltr" />
+          </div>
+
+          <!-- Input 3: Weight (kg) -->
+          <div class="space-y-1.5">
+            <label for="proRenalWeight" class="block text-xs sm:text-sm font-extrabold">
+              3) الوزن <span class="text-teal-400" dir="ltr">(kg)</span>
+            </label>
+            <input id="proRenalWeight" type="number" inputmode="decimal" min="0" step="any" value="70" placeholder="مثال: 70" oninput="calcProRenal(true)" class="pro-input" dir="ltr" />
+            <p class="pro-hint">ℹ️ للمرضى ذوي السمنة المفرطة يُفضّل استخدام الوزن المثالي أو المعدّل</p>
+          </div>
+
+          <!-- Input 4: Serum Creatinine + Unit Toggle -->
+          <div class="space-y-2">
+            <label for="proRenalScr" class="block text-xs sm:text-sm font-extrabold">
+              4) كرياتينين المصل <span class="text-teal-400" dir="ltr">(Serum Creatinine)</span>
+            </label>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="proRenalScr" type="number" inputmode="decimal" min="0" step="any" value="1.0" placeholder="مثال: 1.0 أو 1.4" oninput="calcProRenal(true)" class="pro-input flex-1" dir="ltr" style="min-width:130px;" />
+              <div class="grid grid-cols-2 gap-1.5 shrink-0" role="group" aria-label="وحدة كرياتينين المصل" style="min-width:170px;">
+                <button type="button" id="proRenalUnitMg" aria-pressed="true" onclick="setProRenalUnit('mgdl')" class="pro-seg-btn active" dir="ltr">mg/dL</button>
+                <button type="button" id="proRenalUnitUmol" aria-pressed="false" onclick="setProRenalUnit('umol')" class="pro-seg-btn" dir="ltr">µmol/L</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Validation Box -->
+          <div id="proRenalErrorWrap" class="hidden space-y-2">
+            <div id="proRenalError" role="alert" class="pro-error-box"></div>
+            <button type="button" onclick="resetProRenal()" class="pro-act-reset w-full">🔄 مسح / حساب جديد</button>
+          </div>
+        </div>
+
+        <!-- Result Card -->
+        <div id="proRenalResultCard" class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/30">
+          <!-- Primary Metric: CrCl (mL/min) -->
+          <div class="pro-hero-metric">
+            <div class="text-xs font-extrabold text-teal-400">تصفية الكرياتينين التقديرية <span dir="ltr">(CrCl)</span></div>
+            <div class="flex flex-wrap justify-between gap-2 mt-1" style="align-items:baseline;">
+              <div class="flex flex-wrap gap-2" dir="ltr" style="align-items:baseline;unicode-bidi:isolate;">
+                <span id="proRenalValue" class="font-black text-teal-400" style="font-size:2.35rem;line-height:1.1;">97.2</span>
+                <span class="text-sm sm:text-base font-extrabold">mL/min</span>
+              </div>
+              <span id="proRenalMeta" class="text-xs font-bold text-slate-400" dir="rtl">ذكر • <bdi dir="ltr">SCr = 1 mg/dL</bdi></span>
+            </div>
+          </div>
+
+          <!-- Clinical Dosing Interpretation Card (auto-colored g1-g5) -->
+          <div id="proRenalTierCard" class="pro-renal-tier pro-renal-tier-g1">
+            <div id="proRenalTierBadge" class="pro-renal-tier-badge">🟢 <bdi dir="ltr">≥ 90 mL/min</bdi> — طبيعية</div>
+            <div id="proRenalTierText" class="text-xs sm:text-sm font-bold">وظيفة كلوية طبيعية — الجرعات المعتادة في الغالب، مع مراعاة الحالة السريرية</div>
+          </div>
+
+          <!-- Optional non-blocking unit sanity heads-up -->
+          <div id="proRenalUnitWarn" class="hidden pro-warn-inline"></div>
+
+          <!-- Expandable Equation Steps -->
+          <details id="proRenalStepsBox" class="pro-steps-details">
+            <summary>
+              <span>📐 خطوات المعادلة المحسوبة (اضغط للعرض)</span>
+              <span aria-hidden="true">▾</span>
+            </summary>
+            <div id="proRenalStepsBody" class="pro-steps-body space-y-2"></div>
+          </details>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="copyProRenalResult()" class="pro-act-copy flex-1" style="min-width:140px;">📋 نسخ النتيجة</button>
+            <button type="button" onclick="resetProRenal()" class="pro-act-reset flex-1" style="min-width:140px;">🔄 مسح / حساب جديد</button>
+          </div>
+
+          <!-- Required Clinical Safety Note -->
+          <div class="pro-safety-note">
+            ⚕️ أداة مساعدة لتقدير تصفية الكرياتينين للبالغين؛ لا تغني عن التقييم السريري ومراجع تعديل الجرعات المعتمدة
+          </div>
+        </div>
       </div>
       <div id="proTool-conc" class="hidden glass rounded-2xl p-5 text-center space-y-2 border border-slate-500/25">
         <div class="text-2xl">⚗️</div>
@@ -6177,12 +6322,16 @@ function jumpToOrganizerWithBrand(chronicRefId) {
   showToast('تم فتح منظّم العائلة وتجهيز الدواء للإضافة 🗓️');
 }
 
-// ==================== TAB: ADVANCED CLINICAL TOOLS (PharmaVision Pro — v3.1.0) ====================
+// ==================== TAB: ADVANCED CLINICAL TOOLS (PharmaVision Pro — v3.3.0) ====================
 const PRO_TOOLS = ['iv', 'renal', 'conc'];
 let proIvUnit = 'hours';
 let proIvFactorMode = '20';
 let proIvClearedState = false;
 let lastProIvResult = null;
+let proRenalSex = 'male';
+let proRenalUnit = 'mgdl';
+let proRenalClearedState = false;
+let lastProRenalResult = null;
 
 function fmtProNum(val, maxDec = 2) {
   if (!Number.isFinite(val)) return '—';
@@ -6191,7 +6340,7 @@ function fmtProNum(val, maxDec = 2) {
 
 function selectProTool(toolId) {
   if (!PRO_TOOLS.includes(toolId)) return;
-  if (toolId !== 'iv') {
+  if (toolId === 'conc') {
     showToast('هذه الأداة قادمة قريباً ضمن تحديثات PharmaVision Pro ⚡');
   }
   PRO_TOOLS.forEach(t => {
@@ -6203,6 +6352,11 @@ function selectProTool(toolId) {
       btn.setAttribute('aria-selected', String(t === toolId));
     }
   });
+  if (toolId === 'renal' && !proRenalClearedState && typeof calcProRenal === 'function') {
+    calcProRenal(false);
+  } else if (toolId === 'iv' && !proIvClearedState && typeof calcProIvDrip === 'function') {
+    calcProIvDrip(false);
+  }
 }
 
 function setProIvVolumePreset(ml) {
@@ -6437,6 +6591,296 @@ function copyProIvResult() {
   }
 }
 
+// --- Pro Tool #2: Creatinine Clearance (Cockcroft-Gault) ---
+function getProRenalTier(crclRounded) {
+  if (crclRounded >= 90) {
+    return {
+      cls: 'pro-renal-tier-g1',
+      badgeHtml: '🟢 <bdi dir="ltr">≥ 90 mL/min</bdi> — طبيعية',
+      labelAr: 'وظيفة كلوية طبيعية',
+      text: 'وظيفة كلوية طبيعية — الجرعات المعتادة في الغالب، مع مراعاة الحالة السريرية.'
+    };
+  }
+  if (crclRounded >= 60) {
+    return {
+      cls: 'pro-renal-tier-g2',
+      badgeHtml: '🔵 <bdi dir="ltr">60–89.9 mL/min</bdi> — انخفاض طفيف',
+      labelAr: 'انخفاض طفيف',
+      text: 'انخفاض طفيف — جرعات اعتيادية غالباً، مع الانتباه للأدوية ضيقة المدى العلاجي.'
+    };
+  }
+  if (crclRounded >= 30) {
+    return {
+      cls: 'pro-renal-tier-g3',
+      badgeHtml: '🟡 <bdi dir="ltr">30–59.9 mL/min</bdi> — ضعف متوسط',
+      labelAr: 'ضعف كلوي متوسط',
+      text: 'ضعف كلوي متوسط — يُرجى مراجعة تعديل الجرعة أو إطالة الفاصل الزمني للأدوية المطروحة كلوياً.'
+    };
+  }
+  if (crclRounded >= 15) {
+    return {
+      cls: 'pro-renal-tier-g4',
+      badgeHtml: '🟠 <bdi dir="ltr">15–29.9 mL/min</bdi> — ضعف شديد',
+      labelAr: 'ضعف كلوي شديد',
+      text: 'ضعف كلوي شديد — يلزم تعديل صارم للجرعات وتجنب الأدوية السامة للكلى.'
+    };
+  }
+  return {
+    cls: 'pro-renal-tier-g5',
+    badgeHtml: '🔴 أقل من <bdi dir="ltr">15 mL/min</bdi> — فشل متقدم',
+    labelAr: 'فشل كلوي متقدم',
+    text: 'فشل كلوي متقدم — تتطلب الجرعات مراجعة طبية متخصصة ومراعاة حالة الغسيل الكلوي.'
+  };
+}
+
+function setProRenalSex(sex) {
+  proRenalSex = sex === 'female' ? 'female' : 'male';
+  const mBtn = document.getElementById('proRenalSexMale');
+  const fBtn = document.getElementById('proRenalSexFemale');
+  if (mBtn) {
+    mBtn.classList.toggle('active', proRenalSex === 'male');
+    mBtn.setAttribute('aria-pressed', String(proRenalSex === 'male'));
+  }
+  if (fBtn) {
+    fBtn.classList.toggle('active', proRenalSex === 'female');
+    fBtn.setAttribute('aria-pressed', String(proRenalSex === 'female'));
+  }
+  const hasAny = ['proRenalAge', 'proRenalWeight', 'proRenalScr'].some(id => (document.getElementById(id)?.value || '').trim() !== '');
+  if (hasAny) calcProRenal(true);
+}
+
+function setProRenalUnit(unit) {
+  proRenalUnit = unit === 'umol' ? 'umol' : 'mgdl';
+  const mgBtn = document.getElementById('proRenalUnitMg');
+  const uBtn = document.getElementById('proRenalUnitUmol');
+  const scrEl = document.getElementById('proRenalScr');
+  if (mgBtn) {
+    mgBtn.classList.toggle('active', proRenalUnit === 'mgdl');
+    mgBtn.setAttribute('aria-pressed', String(proRenalUnit === 'mgdl'));
+  }
+  if (uBtn) {
+    uBtn.classList.toggle('active', proRenalUnit === 'umol');
+    uBtn.setAttribute('aria-pressed', String(proRenalUnit === 'umol'));
+  }
+  if (scrEl) {
+    scrEl.placeholder = proRenalUnit === 'umol' ? 'مثال: 88.4 أو 120' : 'مثال: 1.0 أو 1.4';
+  }
+  const hasAny = ['proRenalAge', 'proRenalWeight', 'proRenalScr'].some(id => (document.getElementById(id)?.value || '').trim() !== '');
+  if (hasAny) calcProRenal(true);
+}
+
+function showProRenalError(msg) {
+  const errWrap = document.getElementById('proRenalErrorWrap');
+  const errEl = document.getElementById('proRenalError');
+  const resCard = document.getElementById('proRenalResultCard');
+  lastProRenalResult = null;
+  if (resCard) resCard.classList.add('hidden');
+  if (errEl) errEl.textContent = `⚠️ ${msg}`;
+  if (errWrap) errWrap.classList.remove('hidden');
+}
+
+function calcProRenal(userTriggered = false) {
+  const ageEl = document.getElementById('proRenalAge');
+  const wtEl = document.getElementById('proRenalWeight');
+  const scrEl = document.getElementById('proRenalScr');
+  const errWrap = document.getElementById('proRenalErrorWrap');
+  const errEl = document.getElementById('proRenalError');
+  const resCard = document.getElementById('proRenalResultCard');
+  if (!ageEl || !wtEl || !scrEl || !resCard) return;
+
+  const ageRaw = ageEl.value.trim();
+  const wtRaw = wtEl.value.trim();
+  const scrRaw = scrEl.value.trim();
+
+  if (userTriggered) proRenalClearedState = false;
+
+  if (!ageRaw && !wtRaw && !scrRaw) {
+    if (userTriggered) {
+      showProRenalError('يرجى إدخال العمر والوزن وقيمة كرياتينين المصل لبدء الحساب.');
+    } else {
+      lastProRenalResult = null;
+      resCard.classList.add('hidden');
+      if (errWrap) errWrap.classList.add('hidden');
+    }
+    return;
+  }
+
+  if (!ageRaw) {
+    showProRenalError('يرجى إدخال العمر بالسنوات (للبالغين من 18 إلى 120 سنة).');
+    return;
+  }
+  const age = Number(ageRaw);
+  if (!Number.isFinite(age) || age <= 0) {
+    showProRenalError('قيمة العمر غير صالحة — أدخل عمراً موجباً بين 18 و120 سنة.');
+    return;
+  }
+  if (age < 18) {
+    showProRenalError('معادلة Cockcroft-Gault مخصصة للبالغين فقط (من 18 إلى 120 سنة)؛ لتقدير وظائف الكلى للأطفال تُستخدم معادلات مخصصة مثل Schwartz.');
+    return;
+  }
+  if (age > 120) {
+    showProRenalError('قيمة العمر غير منطقية (الحد الأقصى المقبول 120 سنة) — يُرجى التحقق من الإدخال.');
+    return;
+  }
+
+  if (!wtRaw) {
+    showProRenalError('يرجى إدخال الوزن بالكيلوجرام (kg) كرقم موجب أكبر من صفر.');
+    return;
+  }
+  const weight = Number(wtRaw);
+  if (!Number.isFinite(weight) || weight <= 0) {
+    showProRenalError('قيمة الوزن غير صالحة — أدخل رقماً موجباً أكبر من صفر (kg).');
+    return;
+  }
+
+  if (!scrRaw) {
+    showProRenalError('يرجى إدخال قيمة كرياتينين المصل كرقم موجب أكبر من صفر.');
+    return;
+  }
+  const scrInput = Number(scrRaw);
+  if (!Number.isFinite(scrInput) || scrInput <= 0) {
+    showProRenalError('قيمة كرياتينين المصل يجب أن تكون رقماً موجباً أكبر من صفر (لا يُسمح بالصفر أو الأرقام السالبة).');
+    return;
+  }
+
+  if (errWrap) errWrap.classList.add('hidden');
+  if (errEl) errEl.textContent = '';
+
+  const isUmol = proRenalUnit === 'umol';
+  const scrMgDl = isUmol ? (scrInput / 88.4) : scrInput;
+  const rawCrCl = ((140 - age) * weight) / (72 * scrMgDl);
+  const finalCrCl = proRenalSex === 'female' ? (rawCrCl * 0.85) : rawCrCl;
+  const crclDisplayStr = finalCrCl.toFixed(1);
+  const crclRounded = Number(crclDisplayStr);
+  const tier = getProRenalTier(crclRounded);
+
+  const ageStr = fmtProNum(age, 1);
+  const wtStr = fmtProNum(weight, 2);
+  const scrInputStr = fmtProNum(scrInput, 2);
+  const scrMgStr = fmtProNum(scrMgDl, 3);
+  const rawStr = fmtProNum(rawCrCl, 2);
+  const exactFinalStr = fmtProNum(finalCrCl, 2);
+  const sexLabel = proRenalSex === 'female' ? 'أنثى' : 'ذكر';
+  const unitLabel = isUmol ? 'µmol/L' : 'mg/dL';
+
+  const valEl = document.getElementById('proRenalValue');
+  const metaEl = document.getElementById('proRenalMeta');
+  const tierCardEl = document.getElementById('proRenalTierCard');
+  const tierBadgeEl = document.getElementById('proRenalTierBadge');
+  const tierTextEl = document.getElementById('proRenalTierText');
+  const unitWarnEl = document.getElementById('proRenalUnitWarn');
+  const stepsEl = document.getElementById('proRenalStepsBody');
+
+  if (valEl) valEl.textContent = crclDisplayStr;
+  if (metaEl) {
+    metaEl.innerHTML = isUmol
+      ? `${sexLabel} • <bdi dir="ltr">SCr = ${escHtml(scrInputStr)} µmol/L (${escHtml(scrMgStr)} mg/dL)</bdi>`
+      : `${sexLabel} • <bdi dir="ltr">SCr = ${escHtml(scrMgStr)} mg/dL</bdi>`;
+  }
+  if (tierCardEl) tierCardEl.className = `pro-renal-tier ${tier.cls}`;
+  if (tierBadgeEl) tierBadgeEl.innerHTML = tier.badgeHtml;
+  if (tierTextEl) tierTextEl.textContent = tier.text;
+
+  if (unitWarnEl) {
+    if (!isUmol && scrInput >= 15) {
+      unitWarnEl.textContent = '⚠️ تنبيه اختيار الوحدة: القيمة المدخلة مرتفعة جداً بوحدة mg/dL — هل تقصد وحدة µmol/L؟ تحقّق من نتيجة المختبر.';
+      unitWarnEl.classList.remove('hidden');
+    } else if (isUmol && scrInput < 10) {
+      unitWarnEl.textContent = '⚠️ تنبيه اختيار الوحدة: القيمة المدخلة منخفضة جداً بوحدة µmol/L — هل تقصد وحدة mg/dL؟ تحقّق من نتيجة المختبر.';
+      unitWarnEl.classList.remove('hidden');
+    } else {
+      unitWarnEl.classList.add('hidden');
+      unitWarnEl.textContent = '';
+    }
+  }
+
+  if (stepsEl) {
+    const step1 = isUmol
+      ? `<div><strong>1) تحويل كرياتينين المصل من µmol/L إلى mg/dL:</strong></div>
+         <div class="pro-eq-line">${escHtml(scrInputStr)} µmol/L ÷ 88.4 = ${escHtml(scrMgStr)} mg/dL</div>`
+      : `<div><strong>1) قيمة كرياتينين المصل (بوحدة mg/dL):</strong></div>
+         <div class="pro-eq-line">SCr = ${escHtml(scrMgStr)} mg/dL</div>`;
+    const step3 = proRenalSex === 'female'
+      ? `<div><strong>3) معامل التصحيح للجنس (أنثى × 0.85):</strong></div>
+         <div class="pro-eq-line">${escHtml(rawStr)} × 0.85 = ${escHtml(exactFinalStr)} mL/min → ≈ ${crclDisplayStr} mL/min</div>`
+      : `<div><strong>3) النتيجة النهائية (ذكر — دون معامل تصحيح):</strong></div>
+         <div class="pro-eq-line">CrCl = ${escHtml(exactFinalStr)} mL/min → ≈ ${crclDisplayStr} mL/min</div>`;
+    stepsEl.innerHTML = `
+      ${step1}
+      <div><strong>2) تطبيق معادلة Cockcroft-Gault الأساسية:</strong></div>
+      <div class="pro-eq-line">[(140 − ${escHtml(ageStr)}) × ${escHtml(wtStr)}] ÷ (72 × ${escHtml(scrMgStr)}) = ${escHtml(rawStr)} mL/min</div>
+      ${step3}
+    `;
+  }
+
+  resCard.classList.remove('hidden');
+  lastProRenalResult = {
+    sex: sexLabel, age: ageStr, weight: wtStr, scrInput: scrInputStr,
+    unitLabel, isUmol, scrMgStr, rawStr, crclDisplayStr, exactFinalStr,
+    tierLabel: tier.labelAr, tierText: tier.text
+  };
+}
+
+function resetProRenal() {
+  const ageEl = document.getElementById('proRenalAge');
+  const wtEl = document.getElementById('proRenalWeight');
+  const scrEl = document.getElementById('proRenalScr');
+  const errWrap = document.getElementById('proRenalErrorWrap');
+  const errEl = document.getElementById('proRenalError');
+  const unitWarnEl = document.getElementById('proRenalUnitWarn');
+  const resCard = document.getElementById('proRenalResultCard');
+  const stepsBox = document.getElementById('proRenalStepsBox');
+
+  if (ageEl) ageEl.value = '';
+  if (wtEl) wtEl.value = '';
+  if (scrEl) scrEl.value = '';
+  if (errWrap) errWrap.classList.add('hidden');
+  if (errEl) errEl.textContent = '';
+  if (unitWarnEl) { unitWarnEl.classList.add('hidden'); unitWarnEl.textContent = ''; }
+  if (resCard) resCard.classList.add('hidden');
+  if (stepsBox) stepsBox.removeAttribute('open');
+
+  proRenalClearedState = true;
+  lastProRenalResult = null;
+  setProRenalSex('male');
+  setProRenalUnit('mgdl');
+  if (ageEl) ageEl.focus();
+  showToast('تم مسح القيم — أدخل بيانات الحساب الجديد 🔄');
+}
+
+function copyProRenalResult() {
+  if (!lastProRenalResult) {
+    calcProRenal(true);
+    if (!lastProRenalResult) return;
+  }
+  const r = lastProRenalResult;
+  const scrLine = r.isUmol
+    ? `• كرياتينين المصل: ${r.scrInput} µmol/L (= ${r.scrMgStr} mg/dL)`
+    : `• كرياتينين المصل: ${r.scrInput} mg/dL`;
+  const eqLine = r.sex === 'أنثى'
+    ? `((140 − ${r.age}) × ${r.weight}) ÷ (72 × ${r.scrMgStr}) × 0.85 = ${r.crclDisplayStr} mL/min`
+    : `((140 − ${r.age}) × ${r.weight}) ÷ (72 × ${r.scrMgStr}) = ${r.crclDisplayStr} mL/min`;
+  const text = [
+    '🫘 *نتيجة حاسبة وظائف الكلى (Cockcroft-Gault) — PharmaVision Pro*',
+    `• الجنس: ${r.sex} | العمر: ${r.age} سنة | الوزن: ${r.weight} kg`,
+    scrLine,
+    '━━━━━━━━━━━━━━━━━━',
+    `✅ *تصفية الكرياتينين (CrCl):* ${r.crclDisplayStr} mL/min`,
+    `📌 *الدلالة السريرية:* ${r.tierText}`,
+    '━━━━━━━━━━━━━━━━━━',
+    `📐 المعادلة: ${eqLine}`,
+    '⚕️ أداة مساعدة لتقدير تصفية الكرياتينين للبالغين؛ لا تغني عن التقييم السريري ومراجع تعديل الجرعات المعتمدة.'
+  ].join('\n');
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('تم نسخ نتيجة وظائف الكلى بنجاح 📋'))
+      .catch(() => fallbackCopyText(text, 'تم نسخ نتيجة وظائف الكلى بنجاح 📋'));
+  } else {
+    fallbackCopyText(text, 'تم نسخ نتيجة وظائف الكلى بنجاح 📋');
+  }
+}
+
 // ==================== CLEAN SINGLE INIT (بدون هزّة) ====================
 (function initApp() {
   applyThemeClasses(pvSettings.theme !== 'light');
@@ -6455,6 +6899,7 @@ function copyProIvResult() {
   renderLabReferences();
   calcLab();
   calcProIvDrip();
+  calcProRenal();
   renderErrorCards();
   renderOrganizer();
   syncPvSettingsUI();
