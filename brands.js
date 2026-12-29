@@ -1,12 +1,12 @@
 // ========================================================
-// PharmaVision 3.2 — موسوعة البدائل المحلية (67 صنفاً موثّقاً)
+// PharmaVision 3.4 — موسوعة البدائل المحلية (96 صنفاً موثّقاً)
 // تغطي أشهر الأسماء التجارية في الصيدليات اليمنية والعربية
 // مبدأ الأمان: البديل المتكافئ يطابق (المادة الفعالة + التركيز + الشكل الصيدلاني) تماماً
 // مراجع إرشادية: BNF / BNFc / FDA / SmPC / EMC / الأدلة الدوائية المحلية
 // ========================================================
 
 const BRANDS_CATEGORIES = [
-  { id: 'all',           label: 'الكل (67)' },
+  { id: 'all',           label: 'الكل (96)' },
   { id: 'pain_abx',      label: '🌡️ مسكنات ومضادات' },
   { id: 'resp_gi',       label: '🫁 تنفس وحساسية ومعدة' },
   { id: 'topical_drops', label: '🧴 موضعي وقطرات' },
@@ -28,7 +28,7 @@ const BRAND_FORM_META = {
 };
 
 const BRANDS_DB = [
-  // ==================== 1. مسكنات وخافضات حرارة ومضادات حيوية (22 صنفاً) ====================
+  // ==================== 1. مسكنات وخافضات حرارة ومضادات حيوية (32 صنفاً) ====================
   {
     id: 'adol_syr120',
     cat: 'pain_abx',
@@ -438,6 +438,52 @@ const BRANDS_DB = [
     ref: 'BNFc / SmPC'
   },
   {
+    id: 'suprax_cap200',
+    cat: 'pain_abx',
+    brandAr: 'سوبراكس كبسولات/أقراص 200',
+    brandEn: 'Suprax 200 mg',
+    genericAr: 'سيفكسيم',
+    genericEn: 'Cefixime',
+    strength: '200 ملجم',
+    form: 'كبسولات',
+    formId: 'capsule',
+    groupKey: 'cefixime|200mg|capsule',
+    equivalents: [
+      'فيكسيم 200 ملجم',
+      'وينكس 200 ملجم',
+      'سيفيم 200 ملجم',
+      'سيفيكسيم 200 ملجم'
+    ],
+    aliases: 'سوبراكس سيفكسيم سيفيكسيم فيكسيم وينكس سيفيم 200 كبسول اقراص suprax cefixime fixim winex cefim 200',
+    drugId: null,
+    chronicRefId: null,
+    note: 'قد يتوفر ككبسولات أو أقراص مغلّفة بنفس التركيز (200 ملجم) — تحقّق من العبوة. لا يُخلط مع تركيز 400 ملجم أو معلق الأطفال 100 ملجم/5 مل؛ حذر مع حساسية البنسلين/السيفالوسبورين.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'suprax_tab400',
+    cat: 'pain_abx',
+    brandAr: 'سوبراكس أقراص 400',
+    brandEn: 'Suprax 400 mg',
+    genericAr: 'سيفكسيم',
+    genericEn: 'Cefixime',
+    strength: '400 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'cefixime|400mg|tablet',
+    equivalents: [
+      'فيكسيم 400 ملجم',
+      'وينكس 400 ملجم',
+      'سيفيم 400 ملجم',
+      'سيفيكسيم 400 ملجم'
+    ],
+    aliases: 'سوبراكس سيفكسيم سيفيكسيم فيكسيم وينكس سيفيم 400 اقراص كبسول suprax cefixime fixim winex cefim 400',
+    drugId: null,
+    chronicRefId: null,
+    note: 'جرعة البالغين (غالباً مرة يومياً — يختلف عن تركيز 200 ملجم ومعلق الأطفال 100 ملجم/5 مل). تحقّق من وجود حساسية تجاه البنسلينات أو السيفالوسبورينات قبل الصرف.',
+    ref: 'BNF / SmPC'
+  },
+  {
     id: 'ciprobay_tab500',
     cat: 'pain_abx',
     brandAr: 'سيبروباي أقراص 500',
@@ -528,8 +574,192 @@ const BRANDS_DB = [
     note: 'للبالغين (يختلف عن أقراص 250 ملجم ومعلق الأطفال 125 ملجم/5 مل). يُؤخذ بعد الطعام لتقليل طعم المعدن والغثيان، ويُمنع الكحول تماماً أثناء الكورس ولمدة 48 ساعة بعده.',
     ref: 'BNF / SmPC'
   },
+  {
+    id: 'tavanic_tab500',
+    cat: 'pain_abx',
+    brandAr: 'تافانيك أقراص 500',
+    brandEn: 'Tavanic 500 mg',
+    genericAr: 'ليفوفلوكساسين',
+    genericEn: 'Levofloxacin',
+    strength: '500 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'levofloxacin|500mg|tablet',
+    equivalents: [
+      'ليفوكس 500 ملجم أقراص',
+      'تافاسين 500 ملجم أقراص',
+      'ليفوفلوكس 500 ملجم أقراص',
+      'ليفوفلوكساسين 500 ملجم أقراص'
+    ],
+    aliases: 'تافانيك ليفوفلوكساسين ليفوكس تافاسين ليفوفلوكس 500 tavanic levofloxacin levox tavacin levoflox 500',
+    drugId: null,
+    chronicRefId: null,
+    note: 'افصله ساعتين قبل أو 2–4 ساعات بعد الحديد/الكالسيوم/الزنك/المغنيسيوم ومضادات الحموضة. يُتجنّب في الحمل والأطفال؛ راجع الطبيب فوراً عند ألم الأوتار وحذر من إطالة QT.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'tavanic_tab750',
+    cat: 'pain_abx',
+    brandAr: 'تافانيك أقراص 750',
+    brandEn: 'Tavanic 750 mg',
+    genericAr: 'ليفوفلوكساسين',
+    genericEn: 'Levofloxacin',
+    strength: '750 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'levofloxacin|750mg|tablet',
+    equivalents: [
+      'ليفوكس 750 ملجم أقراص',
+      'تافاسين 750 ملجم أقراص',
+      'ليفوفلوكس 750 ملجم أقراص',
+      'ليفوفلوكساسين 750 ملجم أقراص'
+    ],
+    aliases: 'تافانيك ليفوفلوكساسين ليفوكس تافاسين ليفوفلوكس 750 tavanic levofloxacin levox tavacin levoflox 750',
+    drugId: null,
+    chronicRefId: null,
+    note: 'تركيز مرتفع (لا يُستبدل بتركيز 500 ملجم). يحتاج تعديل الجرعة مع ضعف الكلى، والفصل عن المعادن ومضادات الحموضة، وتنبيه تمزّق الأوتار وإطالة QT.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'klacid_tab250',
+    cat: 'pain_abx',
+    brandAr: 'كلاسيد أقراص 250',
+    brandEn: 'Klacid 250 mg',
+    genericAr: 'كلاريثروميسين',
+    genericEn: 'Clarithromycin',
+    strength: '250 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'clarithromycin|250mg|tablet',
+    equivalents: [
+      'كلاريدار 250 ملجم أقراص',
+      'كلاريكس 250 ملجم أقراص',
+      'كلاريباك 250 ملجم أقراص',
+      'كلاريثروميسين 250 ملجم أقراص'
+    ],
+    aliases: 'كلاسيد كلاريثروميسين كلاريدار كلاريكس كلاريباك 250 klacid clarithromycin claridar klarix claribac 250',
+    drugId: null,
+    chronicRefId: null,
+    note: '⚠️ مثبط قوي لإنزيم CYP3A4: تداخلات خطيرة مع سيمفاستاتين/أتورفاستاتين (خطر عضلي)، وارفارين، كولشيسين، وأدوية إطالة QT. يختلف عن تركيز 500 ملجم وشراب الأطفال.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'klacid_tab500',
+    cat: 'pain_abx',
+    brandAr: 'كلاسيد أقراص 500',
+    brandEn: 'Klacid 500 mg',
+    genericAr: 'كلاريثروميسين',
+    genericEn: 'Clarithromycin',
+    strength: '500 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'clarithromycin|500mg|tablet',
+    equivalents: [
+      'كلاريدار 500 ملجم أقراص',
+      'كلاريكس 500 ملجم أقراص',
+      'كلاريباك 500 ملجم أقراص',
+      'كلاريثروميسين 500 ملجم أقراص'
+    ],
+    aliases: 'كلاسيد كلاريثروميسين كلاريدار كلاريكس كلاريباك 500 klacid clarithromycin claridar klarix claribac 500',
+    drugId: null,
+    chronicRefId: null,
+    note: 'أقراص عادية (IR) تختلف عن أقراص Klacid XL ممتدة المفعول. ⚠️ تداخلات خطيرة مع الستاتينات (سيمفاستاتين/أتورفاستاتين) ووارفارين وكولشيسين وأدوية إطالة QT.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'celebrex_cap100',
+    cat: 'pain_abx',
+    brandAr: 'سيليبريكس كبسولات 100',
+    brandEn: 'Celebrex 100 mg',
+    genericAr: 'سيليكوكسيب',
+    genericEn: 'Celecoxib',
+    strength: '100 ملجم',
+    form: 'كبسولات',
+    formId: 'capsule',
+    groupKey: 'celecoxib|100mg|capsule',
+    equivalents: [
+      'سيلوكسيب 100 ملجم كبسولات',
+      'سيليبورج 100 ملجم كبسولات',
+      'كوكسيب 100 ملجم كبسولات',
+      'سيليكوكسيب 100 ملجم كبسولات'
+    ],
+    aliases: 'سيليبريكس سيليبركس سيليكوكسيب سيلوكسيب سيليبورج كوكسيب 100 مفاصل celebrex celecoxib celoxib celeborg coxib 100',
+    drugId: null,
+    chronicRefId: null,
+    note: 'مضاد التهاب انتقائي (COX-2): ألطف على المعدة نسبياً لكنه لا يخلو من مخاطر القلب والكلى والضغط. يُمنع في الثلث الثالث من الحمل ومع حساسية السلفوناميد وقصور القلب الشديد.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'celebrex_cap200',
+    cat: 'pain_abx',
+    brandAr: 'سيليبريكس كبسولات 200',
+    brandEn: 'Celebrex 200 mg',
+    genericAr: 'سيليكوكسيب',
+    genericEn: 'Celecoxib',
+    strength: '200 ملجم',
+    form: 'كبسولات',
+    formId: 'capsule',
+    groupKey: 'celecoxib|200mg|capsule',
+    equivalents: [
+      'سيلوكسيب 200 ملجم كبسولات',
+      'سيليبورج 200 ملجم كبسولات',
+      'كوكسيب 200 ملجم كبسولات',
+      'سيليكوكسيب 200 ملجم كبسولات'
+    ],
+    aliases: 'سيليبريكس سيليبركس سيليكوكسيب سيلوكسيب سيليبورج كوكسيب 200 مفاصل celebrex celecoxib celoxib celeborg coxib 200',
+    drugId: null,
+    chronicRefId: null,
+    note: 'تركيز 200 ملجم (يختلف عن 100 ملجم). ممنوع في الثلث الثالث من الحمل ومع حساسية السلفوناميد وأمراض القلب الإقفارية والقصور الكلوي الشديد.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'mobic_tab75',
+    cat: 'pain_abx',
+    brandAr: 'موبيك أقراص 7.5',
+    brandEn: 'Mobic 7.5 mg',
+    genericAr: 'ميلوكسيكام',
+    genericEn: 'Meloxicam',
+    strength: '7.5 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'meloxicam|7.5mg|tablet',
+    equivalents: [
+      'ميلوكس 7.5 ملجم أقراص',
+      'موبيتيل 7.5 ملجم أقراص',
+      'أنتي كوكس 2 (7.5 ملجم أقراص)',
+      'ميلوكسيكام 7.5 ملجم أقراص'
+    ],
+    aliases: 'موبيك ميلوكسيكام ميلوكس موبيتيل انتي كوكس أنتي كوكس 7.5 mobic meloxicam melox mobitil anti-cox anticox ii 7.5',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ مرة واحدة يومياً بعد الأكل (يختلف عن تركيز 15 ملجم). ممنوع في الثلث الثالث من الحمل وقرحة المعدة النشطة والقصور الكلوي أو القلبي الشديد.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'mobic_tab15',
+    cat: 'pain_abx',
+    brandAr: 'موبيك أقراص 15',
+    brandEn: 'Mobic 15 mg',
+    genericAr: 'ميلوكسيكام',
+    genericEn: 'Meloxicam',
+    strength: '15 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'meloxicam|15mg|tablet',
+    equivalents: [
+      'ميلوكس 15 ملجم أقراص',
+      'موبيتيل 15 ملجم أقراص',
+      'أنتي كوكس 2 (15 ملجم أقراص)',
+      'ميلوكسيكام 15 ملجم أقراص'
+    ],
+    aliases: 'موبيك ميلوكسيكام ميلوكس موبيتيل انتي كوكس أنتي كوكس 15 mobic meloxicam melox mobitil anti-cox anticox ii 15',
+    drugId: null,
+    chronicRefId: null,
+    note: 'أقصى جرعة يومية للبالغين (مرة واحدة بعد الأكل — ضعف تركيز 7.5 ملجم). ممنوع في الثلث الثالث من الحمل وقرحة المعدة النشطة ومع المسيلات أو قصور الكلى.',
+    ref: 'BNF / SmPC'
+  },
 
-  // ==================== 2. الجهاز التنفسي والحساسية والمعدة (20 صنفاً) ====================
+  // ==================== 2. الجهاز التنفسي والحساسية والمعدة (28 صنفاً) ====================
   {
     id: 'ventolin_syr2',
     cat: 'resp_gi',
@@ -625,6 +855,29 @@ const BRANDS_DB = [
     ref: 'BNF / SmPC'
   },
   {
+    id: 'telfast_tab120',
+    cat: 'resp_gi',
+    brandAr: 'تلفاست أقراص 120',
+    brandEn: 'Telfast 120 mg',
+    genericAr: 'فيكسوفينادين',
+    genericEn: 'Fexofenadine',
+    strength: '120 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'fexofenadine|120mg|tablet',
+    equivalents: [
+      'فيكسو 120 ملجم أقراص',
+      'فاستل 120 ملجم أقراص',
+      'أليرفين 120 ملجم أقراص',
+      'فيكسوفينادين 120 ملجم أقراص'
+    ],
+    aliases: 'تلفاست تيلفاست فيكسوفينادين فيكسو فاستل أليرفين اليرفين 120 حساسية telfast fexofenadine fexo fastel allerfen 120',
+    drugId: null,
+    chronicRefId: null,
+    note: 'لا يسبب النعاس (لحساسية الأنف للبالغين ≥12 سنة — يختلف عن تركيز 180 ملجم للشرى وشراب الأطفال 30 ملجم/5 مل). يُفضّل فصله عن عصائر البرتقال/التفاح/الجريب فروت.',
+    ref: 'BNF / FDA'
+  },
+  {
     id: 'telfast_tab180',
     cat: 'resp_gi',
     brandAr: 'تلفاست أقراص 180',
@@ -638,12 +891,83 @@ const BRANDS_DB = [
     equivalents: [
       'أليجرا 180 ملجم أقراص',
       'فيكسون 180 ملجم أقراص',
-      'فاستل 180 ملجم أقراص'
+      'فاستل 180 ملجم أقراص',
+      'فيكسو 180 ملجم أقراص',
+      'أليرفين 180 ملجم أقراص'
     ],
-    aliases: 'تلفاست تيلفاست فيكسوفينادين اليجرا فيكسون فاستل telfast fexofenadine allegra fexon fastel 180',
+    aliases: 'تلفاست تيلفاست فيكسوفينادين اليجرا فيكسون فيكسو فاستل أليرفين اليرفين telfast fexofenadine allegra fexon fexo fastel allerfen 180',
     drugId: null,
     chronicRefId: null,
     note: 'لا يسبب النعاس (للبالغين ≥12 سنة، لا يُخلط مع تركيز 120 ملجم أو شراب 30 ملجم/5 مل). يُفضّل فصله عن عصائر البرتقال/الجريب فروت.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'singulair_chew4',
+    cat: 'resp_gi',
+    brandAr: 'سنجولير أقراص مضغ 4',
+    brandEn: 'Singulair 4 mg Chewable',
+    genericAr: 'مونتيلوكاست',
+    genericEn: 'Montelukast',
+    strength: '4 ملجم',
+    form: 'أقراص مضغ',
+    formId: 'tablet',
+    groupKey: 'montelukast|4mg|chewable',
+    equivalents: [
+      'إيرفاست 4 ملجم مضغ',
+      'مونتيل 4 ملجم مضغ',
+      'كوكاست 4 ملجم مضغ',
+      'مونتيلوكاست 4 ملجم مضغ'
+    ],
+    aliases: 'سنجولير سينجولير سنقولير مونتيلوكاست ايرفاست إيرفاست مونتيل كوكاست 4 مضغ اطفال ربو singulair montelukast airfast montel kokast 4',
+    drugId: null,
+    chronicRefId: null,
+    note: 'للأطفال 2–5 سنوات (قرص مضغ مرة واحدة مساءً). ليس لإسعاف نوبات الربو الحادة! ⚠️ تنبيه FDA: راقب أي تغيّرات نفسية أو في المزاج والنوم.',
+    ref: 'BNFc / FDA'
+  },
+  {
+    id: 'singulair_chew5',
+    cat: 'resp_gi',
+    brandAr: 'سنجولير أقراص مضغ 5',
+    brandEn: 'Singulair 5 mg Chewable',
+    genericAr: 'مونتيلوكاست',
+    genericEn: 'Montelukast',
+    strength: '5 ملجم',
+    form: 'أقراص مضغ',
+    formId: 'tablet',
+    groupKey: 'montelukast|5mg|chewable',
+    equivalents: [
+      'إيرفاست 5 ملجم مضغ',
+      'مونتيل 5 ملجم مضغ',
+      'كوكاست 5 ملجم مضغ',
+      'مونتيلوكاست 5 ملجم مضغ'
+    ],
+    aliases: 'سنجولير سينجولير سنقولير مونتيلوكاست ايرفاست إيرفاست مونتيل كوكاست 5 مضغ اطفال ربو singulair montelukast airfast montel kokast 5',
+    drugId: null,
+    chronicRefId: null,
+    note: 'للأطفال 6–14 سنة (قرص مضغ مرة واحدة مساءً — يختلف عن تركيز 4 و10 ملجم). ليس لنوبات الربو الحادة! ⚠️ راقب أي تغيّرات في المزاج أو النوم.',
+    ref: 'BNFc / FDA'
+  },
+  {
+    id: 'singulair_tab10',
+    cat: 'resp_gi',
+    brandAr: 'سنجولير أقراص 10',
+    brandEn: 'Singulair 10 mg',
+    genericAr: 'مونتيلوكاست',
+    genericEn: 'Montelukast',
+    strength: '10 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'montelukast|10mg|tablet',
+    equivalents: [
+      'إيرفاست 10 ملجم أقراص',
+      'مونتيل 10 ملجم أقراص',
+      'كوكاست 10 ملجم أقراص',
+      'مونتيلوكاست 10 ملجم أقراص'
+    ],
+    aliases: 'سنجولير سينجولير سنقولير مونتيلوكاست ايرفاست إيرفاست مونتيل كوكاست 10 اقراص ربو حساسية singulair montelukast airfast montel kokast 10',
+    drugId: null,
+    chronicRefId: null,
+    note: 'للبالغين واليافعين ≥15 سنة (قرص مرة واحدة مساءً). ليس لإسعاف نوبات الربو الحادة! ⚠️ تنبيه FDA: راقب أي تغيّرات نفسية أو في المزاج أو النوم.',
     ref: 'BNF / FDA'
   },
   {
@@ -851,6 +1175,29 @@ const BRANDS_DB = [
     ref: 'BNF / FDA'
   },
   {
+    id: 'controloc_tab20',
+    cat: 'resp_gi',
+    brandAr: 'كونترولوك أقراص 20',
+    brandEn: 'Controloc 20 mg',
+    genericAr: 'بانتوبرازول',
+    genericEn: 'Pantoprazole',
+    strength: '20 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'pantoprazole|20mg|tablet',
+    equivalents: [
+      'بانتوزول 20 ملجم أقراص',
+      'بانتولوك 20 ملجم أقراص',
+      'زوركال 20 ملجم أقراص',
+      'بانتوبرازول 20 ملجم أقراص'
+    ],
+    aliases: 'كونترولوك كنترولوك بانتوبرازول بانتوزول بانتولوك زوركال 20 معدة حموضة controloc pantoprazole pantozol pantoloc zurcal 20',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ قبل الفطور بـ 30–60 دقيقة وتُبلع الحبة كاملة دون كسر أو مضغ (يختلف عن تركيز 40 ملجم). يُعدّ أفضل PPI مع كلوبيدوجريل (بلافيكس).',
+    ref: 'FDA / BNF'
+  },
+  {
     id: 'pantozol_tab40',
     cat: 'resp_gi',
     brandAr: 'بانتوزول أقراص 40',
@@ -865,9 +1212,10 @@ const BRANDS_DB = [
       'كنترولوك 40 ملجم أقراص',
       'بانتوبي 40 ملجم أقراص',
       'بانتولوك 40 ملجم أقراص',
+      'زوركال 40 ملجم أقراص',
       'بانتوبرازول 40 ملجم أقراص'
     ],
-    aliases: 'بانتوزول كنتورولوك كنترولوك بانتوبي بانتولوك بانتوبرازول pantozol controloc pantoprazole pantopi pantoloc',
+    aliases: 'بانتوزول كونترولوك كنتورولوك كنترولوك بانتوبي بانتولوك زوركال بانتوبرازول pantozol controloc pantoprazole pantopi pantoloc zurcal 40',
     drugId: null,
     chronicRefId: null,
     note: 'أفضل مثبط مضخة بروتون (PPI) للاستخدام مع كلوبيدوجريل (بلافيكس) لأن تداخله معه أقل بكثير من أوميبرازول.',
@@ -892,6 +1240,75 @@ const BRANDS_DB = [
     chronicRefId: null,
     note: 'يُؤخذ بعد الأكل وعند النوم لتكوين حاجز ضد الارتجاع (آمن في الحمل). انتبه: جافيسكون أدفانس يحتوي على ضعف الألجينات (500 ملجم/5 مل) ويختلف في التركيب.',
     ref: 'EMC / BNF'
+  },
+  {
+    id: 'betaserc_8',
+    cat: 'resp_gi',
+    brandAr: 'بيتاسيرك أقراص 8',
+    brandEn: 'Betaserc 8 mg',
+    genericAr: 'بيتاهيستين ثنائي هيدروكلوريد',
+    genericEn: 'Betahistine Dihydrochloride',
+    strength: '8 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'betahistine|8mg|tablet',
+    equivalents: [
+      'فيرسيرك 8 ملجم أقراص',
+      'فيرتيسيرك 8 ملجم أقراص',
+      'بيتاهيست 8 ملجم أقراص',
+      'بيتاهيستين 8 ملجم أقراص'
+    ],
+    aliases: 'بيتاسيرك بيتاهيستين بيتاهستين فيرسيرك فيرتيسيرك بيتاهيست 8 دوار دوخه طنين اذن betaserc betahistine verserc vertiserc betahist 8',
+    drugId: null,
+    chronicRefId: null,
+    note: 'لدوار مينيير والدوخة (يُؤخذ مع الطعام لتقليل ألم المعدة). حذر لمرضى قرحة المعدة والربو، وممنوع في ورم القواتم (Pheochromocytoma)؛ قد تُضعفه مضادات الهيستامين.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'betaserc_16',
+    cat: 'resp_gi',
+    brandAr: 'بيتاسيرك أقراص 16',
+    brandEn: 'Betaserc 16 mg',
+    genericAr: 'بيتاهيستين ثنائي هيدروكلوريد',
+    genericEn: 'Betahistine Dihydrochloride',
+    strength: '16 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'betahistine|16mg|tablet',
+    equivalents: [
+      'فيرسيرك 16 ملجم أقراص',
+      'فيرتيسيرك 16 ملجم أقراص',
+      'بيتاهيست 16 ملجم أقراص',
+      'بيتاهيستين 16 ملجم أقراص'
+    ],
+    aliases: 'بيتاسيرك بيتاهيستين بيتاهستين فيرسيرك فيرتيسيرك بيتاهيست 16 دوار دوخه طنين اذن betaserc betahistine verserc vertiserc betahist 16',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ مع الطعام (يختلف عن تراكيز 8 و24 ملجم). حذر مع قرحة المعدة والربو، وممنوع في ورم القواتم؛ قد تُضعفه مضادات الحساسية.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'betaserc_24',
+    cat: 'resp_gi',
+    brandAr: 'بيتاسيرك أقراص 24',
+    brandEn: 'Betaserc 24 mg',
+    genericAr: 'بيتاهيستين ثنائي هيدروكلوريد',
+    genericEn: 'Betahistine Dihydrochloride',
+    strength: '24 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'betahistine|24mg|tablet',
+    equivalents: [
+      'فيرسيرك 24 ملجم أقراص',
+      'فيرتيسيرك 24 ملجم أقراص',
+      'بيتاهيست 24 ملجم أقراص',
+      'بيتاهيستين 24 ملجم أقراص'
+    ],
+    aliases: 'بيتاسيرك بيتاهيستين بيتاهستين فيرسيرك فيرتيسيرك بيتاهيست 24 دوار دوخه طنين اذن betaserc betahistine verserc vertiserc betahist 24',
+    drugId: null,
+    chronicRefId: null,
+    note: 'تركيز 24 ملجم (غالباً مرتين يومياً مع الطعام — يختلف عن 8 و16 ملجم). حذر مع قرحة المعدة والربو، وممنوع في ورم القواتم.',
+    ref: 'BNF / SmPC'
   },
   {
     id: 'motilium_susp5',
@@ -983,7 +1400,7 @@ const BRANDS_DB = [
     ref: 'EMC / DailyMed'
   },
 
-  // ==================== 3. مضادات موضعية، قطرات وأدوية مزمنة (25 صنفاً) ====================
+  // ==================== 3. مضادات موضعية، قطرات وأدوية مزمنة (36 صنفاً) ====================
   // --- موضعي وقطرات (10 أصناف) ---
   {
     id: 'fucidin_cream',
@@ -1204,7 +1621,7 @@ const BRANDS_DB = [
     ref: 'SmPC / Altibbi'
   },
 
-  // --- أدوية مزمنة شائعة (15 صنفاً) ---
+  // --- أدوية مزمنة شائعة (26 صنفاً) ---
   {
     id: 'glucophage_500',
     cat: 'chronic',
@@ -1339,14 +1756,84 @@ const BRANDS_DB = [
     equivalents: [
       'أملور 5 ملجم أقراص',
       'أملوكارد 5 ملجم أقراص',
+      'أملوفاس 5 ملجم أقراص',
       'أملوبين 5 ملجم أقراص',
       'أملوديبين 5 ملجم أقراص'
     ],
-    aliases: 'نورفاسك املور أملور املوديبين أملوديبين املوكارد املوبين ضغط norvasc amlor amlodipine amlocard amlopin 5',
+    aliases: 'نورفاسك املور أملور املوديبين أملوديبين املوكارد املوفاس أملوفاس املوبين ضغط norvasc amlor amlodipine amlocard amlovas amlopin 5',
     drugId: null,
     chronicRefId: 'amlodipine',
     note: 'مرة واحدة يومياً في نفس الموعد (مع أو بدون أكل). قد يسبب تورماً خفيفاً بالكاحل لدى البعض؛ يختلف عن تركيز 10 ملجم.',
     ref: 'BNF / SmPC'
+  },
+  {
+    id: 'norvasc_10',
+    cat: 'chronic',
+    brandAr: 'نورفاسك أقراص 10',
+    brandEn: 'Norvasc 10 mg',
+    genericAr: 'أملوديبين',
+    genericEn: 'Amlodipine',
+    strength: '10 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'amlodipine|10mg|tablet',
+    equivalents: [
+      'أملور 10 ملجم أقراص',
+      'أملوكارد 10 ملجم أقراص',
+      'أملوفاس 10 ملجم أقراص',
+      'أملوديبين 10 ملجم أقراص'
+    ],
+    aliases: 'نورفاسك املور أملور املوديبين أملوديبين املوكارد املوفاس أملوفاس ضغط 10 norvasc amlor amlodipine amlocard amlovas 10',
+    drugId: null,
+    chronicRefId: 'amlodipine',
+    note: 'تركيز 10 ملجم (ضعف تركيز 5 ملجم — أقصى جرعة يومية عادةً). يُؤخذ مرة يومياً؛ احتمال تورّم الكاحل أعلى قليلاً من 5 ملجم.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'diovan_80',
+    cat: 'chronic',
+    brandAr: 'ديوفان أقراص 80',
+    brandEn: 'Diovan 80 mg',
+    genericAr: 'فالسارتان',
+    genericEn: 'Valsartan',
+    strength: '80 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'valsartan|80mg|tablet',
+    equivalents: [
+      'تاريج 80 ملجم أقراص',
+      'فالزار 80 ملجم أقراص',
+      'فالسر 80 ملجم أقراص',
+      'فالسارتان 80 ملجم أقراص'
+    ],
+    aliases: 'ديوفان فالسارتان تاريج فالزار فالسر 80 ضغط قلب diovan valsartan tareg valzaar valsar 80',
+    drugId: null,
+    chronicRefId: null,
+    note: '⚠️ ممنوع في الحمل! يُراقَب الضغط والبوتاسيوم ووظائف الكلى. تجنّب بدائل الملح الغنية بالبوتاسيوم والمسكنات (NSAIDs) دون استشارة طبيب. يختلف عن إكسفورج المركّب وعن تركيز 160 ملجم.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'diovan_160',
+    cat: 'chronic',
+    brandAr: 'ديوفان أقراص 160',
+    brandEn: 'Diovan 160 mg',
+    genericAr: 'فالسارتان',
+    genericEn: 'Valsartan',
+    strength: '160 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'valsartan|160mg|tablet',
+    equivalents: [
+      'تاريج 160 ملجم أقراص',
+      'فالزار 160 ملجم أقراص',
+      'فالسر 160 ملجم أقراص',
+      'فالسارتان 160 ملجم أقراص'
+    ],
+    aliases: 'ديوفان فالسارتان تاريج فالزار فالسر 160 ضغط قلب diovan valsartan tareg valzaar valsar 160',
+    drugId: null,
+    chronicRefId: null,
+    note: '⚠️ ممنوع في الحمل! تركيز 160 ملجم (ضعف تركيز 80 ملجم، ويختلف عن Co-Diovan الذي يحتوي على مدرّ بول أو إكسفورج). تجنّب البوتاسيوم الإضافي وNSAIDs.',
+    ref: 'BNF / FDA'
   },
   {
     id: 'lipitor_10',
@@ -1422,6 +1909,75 @@ const BRANDS_DB = [
     ref: 'BNF / FDA'
   },
   {
+    id: 'crestor_10',
+    cat: 'chronic',
+    brandAr: 'كريستور أقراص 10',
+    brandEn: 'Crestor 10 mg',
+    genericAr: 'روزوفاستاتين',
+    genericEn: 'Rosuvastatin',
+    strength: '10 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'rosuvastatin|10mg|tablet',
+    equivalents: [
+      'روفاست 10 ملجم أقراص',
+      'روزوفاست 10 ملجم أقراص',
+      'سوفاست 10 ملجم أقراص',
+      'روزوفاستاتين 10 ملجم أقراص'
+    ],
+    aliases: 'كريستور روزوفاستاتين روفاست روزوفاست سوفاست 10 كوليسترول crestor rosuvastatin rovast rosuvast suvast 10',
+    drugId: null,
+    chronicRefId: 'rosuvastatin',
+    note: 'يُؤخذ مرة يومياً في وقت ثابت. افصله ساعتين عن مضادات الحموضة (ألمنيوم/مغنيسيوم)؛ ممنوع في الحمل والرضاعة، وأبلغ طبيبك عند ألم عضلي غير مبرر.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'crestor_20',
+    cat: 'chronic',
+    brandAr: 'كريستور أقراص 20',
+    brandEn: 'Crestor 20 mg',
+    genericAr: 'روزوفاستاتين',
+    genericEn: 'Rosuvastatin',
+    strength: '20 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'rosuvastatin|20mg|tablet',
+    equivalents: [
+      'روفاست 20 ملجم أقراص',
+      'روزوفاست 20 ملجم أقراص',
+      'سوفاست 20 ملجم أقراص',
+      'روزوفاستاتين 20 ملجم أقراص'
+    ],
+    aliases: 'كريستور روزوفاستاتين روفاست روزوفاست سوفاست 20 كوليسترول crestor rosuvastatin rovast rosuvast suvast 20',
+    drugId: null,
+    chronicRefId: 'rosuvastatin',
+    note: 'تركيز 20 ملجم (ضعف تركيز 10 ملجم). افصله ساعتين عن مضادات الحموضة (ألمنيوم/مغنيسيوم)؛ ممنوع في الحمل والرضاعة.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'lasix_40',
+    cat: 'chronic',
+    brandAr: 'لازكس أقراص 40',
+    brandEn: 'Lasix 40 mg',
+    genericAr: 'فوروسيميد',
+    genericEn: 'Furosemide',
+    strength: '40 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'furosemide|40mg|tablet',
+    equivalents: [
+      'سالكس 40 ملجم أقراص',
+      'فيوروكس 40 ملجم أقراص',
+      'ديوسيميد 40 ملجم أقراص',
+      'فوروسيميد 40 ملجم أقراص'
+    ],
+    aliases: 'لازكس لازيكس فوروسيميد فروسيميد سالكس فيوروكس ديوسيميد مدر بول 40 lasix furosemide salex furox diusemide 40',
+    drugId: null,
+    chronicRefId: 'furosemide',
+    note: 'يُؤخذ صباحاً لتجنّب الاستيقاظ ليلاً للتبول. قُم ببطء لتفادي الدوخة، وتُراقَب الأملاح (خصوصاً البوتاسيوم) والكلى؛ حذر مع المسكنات (NSAIDs).',
+    ref: 'BNF / NHS'
+  },
+  {
     id: 'exforge_5_160',
     cat: 'chronic',
     brandAr: 'إكسفورج أقراص 5/160',
@@ -1490,6 +2046,29 @@ const BRANDS_DB = [
     ref: 'BNF / SmPC'
   },
   {
+    id: 'euthyrox_25',
+    cat: 'chronic',
+    brandAr: 'يوثيروكس / ثيروكسين 25',
+    brandEn: 'Euthyrox / L-Thyroxine 25 mcg',
+    genericAr: 'ليفوثيروكسين صوديوم',
+    genericEn: 'Levothyroxine Sodium',
+    strength: '25 مكجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'levothyroxine|25mcg|tablet',
+    equivalents: [
+      'إلتروكسين 25 مكجم أقراص',
+      'ليتروكس 25 مكجم أقراص',
+      'ليفوثيروكس 25 مكجم أقراص',
+      'ليفوثيروكسين 25 مكجم أقراص'
+    ],
+    aliases: 'يوثيروكس يوثايروكس ثيروكسين التروكسين إلتروكسين ليتروكس ليفوثيروكس ليفوثيروكسين 25 غدة درقية euthyrox eltroxin letrox levothyrox levothyroxine 25',
+    drugId: null,
+    chronicRefId: 'levothyroxine',
+    note: 'على معدة فارغة قبل الفطور بـ 30–60 دقيقة بماء فقط، وبفصل 4 ساعات عن الحديد والكالسيوم ومضادات الحموضة. يُفضّل الثبات على نفس الشركة أو إعادة فحص TSH بعد 6 أسابيع عند التبديل.',
+    ref: 'BNF / FDA'
+  },
+  {
     id: 'thyroxine_50',
     cat: 'chronic',
     brandAr: 'إلتروكسين / ثيروكسين 50',
@@ -1503,13 +2082,61 @@ const BRANDS_DB = [
     equivalents: [
       'يوثيروكس 50 مكجم أقراص',
       'ليفوثيروكسين 50 مكجم أقراص',
-      'إلتروكسين 50 مكجم أقراص'
+      'إلتروكسين 50 مكجم أقراص',
+      'ليتروكس 50 مكجم أقراص',
+      'ليفوثيروكس 50 مكجم أقراص'
     ],
-    aliases: 'ثيروكسين التروكسين إلتروكسين يوثيروكس ليفوثيروكسين غدة درقية eltroxin euthyrox thyroxine levothyroxine 50',
+    aliases: 'ثيروكسين التروكسين إلتروكسين يوثيروكس يوثايروكس ليتروكس ليفوثيروكس ليفوثيروكسين غدة درقية eltroxin euthyrox letrox levothyrox thyroxine levothyroxine 50',
     drugId: null,
     chronicRefId: 'levothyroxine',
     note: 'على معدة فارغة قبل الفطور بـ 30–60 دقيقة وبعيداً عن الحديد والكالسيوم بـ 4 ساعات. يُفضّل الثبات على نفس الشركة أو إعادة فحص TSH بعد 6 أسابيع عند التبديل.',
     ref: 'BNF / FDA'
+  },
+  {
+    id: 'euthyrox_100',
+    cat: 'chronic',
+    brandAr: 'يوثيروكس / ثيروكسين 100',
+    brandEn: 'Euthyrox / L-Thyroxine 100 mcg',
+    genericAr: 'ليفوثيروكسين صوديوم',
+    genericEn: 'Levothyroxine Sodium',
+    strength: '100 مكجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'levothyroxine|100mcg|tablet',
+    equivalents: [
+      'إلتروكسين 100 مكجم أقراص',
+      'ليتروكس 100 مكجم أقراص',
+      'ليفوثيروكس 100 مكجم أقراص',
+      'ليفوثيروكسين 100 مكجم أقراص'
+    ],
+    aliases: 'يوثيروكس يوثايروكس ثيروكسين التروكسين إلتروكسين ليتروكس ليفوثيروكس ليفوثيروكسين 100 غدة درقية euthyrox eltroxin letrox levothyrox levothyroxine 100',
+    drugId: null,
+    chronicRefId: 'levothyroxine',
+    note: 'تركيز 100 مكجم (ضعف تركيز 50 مكجم). على معدة فارغة قبل الفطور بـ 30–60 دقيقة، وبعيداً عن الحديد والكالسيوم ومضادات الحموضة بـ 4 ساعات. أعد فحص TSH بعد 6 أسابيع عند تغيير الشركة.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'amaryl_1',
+    cat: 'chronic',
+    brandAr: 'أماريل أقراص 1',
+    brandEn: 'Amaryl 1 mg',
+    genericAr: 'جليميبرايد',
+    genericEn: 'Glimepiride',
+    strength: '1 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'glimepiride|1mg|tablet',
+    equivalents: [
+      'جليماريل 1 ملجم أقراص',
+      'ديابرايد 1 ملجم أقراص',
+      'جليمبيد 1 ملجم أقراص',
+      'جليميبرايد 1 ملجم أقراص'
+    ],
+    aliases: 'اماريل أماريل جليميبرايد جليماريل ديابرايد جليمبيد سكر 1 amaryl glimepiride glimaryl diapride glempid 1',
+    drugId: null,
+    chronicRefId: 'glimepiride',
+    note: 'يُؤخذ مباشرة قبل الفطور لتفادي هبوط السكر (تختلف التركيزات 1 و2 و3 و4 ملجم تماماً — تحقّق من الرقم على العبوة).',
+    ref: 'BNF / ADA'
   },
   {
     id: 'amaryl_2',
@@ -1525,12 +2152,61 @@ const BRANDS_DB = [
     equivalents: [
       'دولسيل 2 ملجم أقراص',
       'جليماكس 2 ملجم أقراص',
+      'جليماريل 2 ملجم أقراص',
+      'ديابرايد 2 ملجم أقراص',
+      'جليمبيد 2 ملجم أقراص',
       'جليميبرايد 2 ملجم أقراص'
     ],
-    aliases: 'اماريل أماريل جليميبرايد دولسيل جليماكس سكر amaryl glimepiride dolcyl glimax 2',
+    aliases: 'اماريل أماريل جليميبرايد دولسيل جليماكس جليماريل ديابرايد جليمبيد سكر amaryl glimepiride dolcyl glimax glimaryl diapride glempid 2',
     drugId: null,
     chronicRefId: 'glimepiride',
     note: 'يُؤخذ مباشرة قبل الفطور لتفادي هبوط السكر (التركيزات 1، 2، 3، 4 ملجم مختلفة تماماً — تأكد من الرقم على العبوة).',
+    ref: 'BNF / ADA'
+  },
+  {
+    id: 'amaryl_3',
+    cat: 'chronic',
+    brandAr: 'أماريل أقراص 3',
+    brandEn: 'Amaryl 3 mg',
+    genericAr: 'جليميبرايد',
+    genericEn: 'Glimepiride',
+    strength: '3 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'glimepiride|3mg|tablet',
+    equivalents: [
+      'جليماريل 3 ملجم أقراص',
+      'ديابرايد 3 ملجم أقراص',
+      'جليمبيد 3 ملجم أقراص',
+      'جليميبرايد 3 ملجم أقراص'
+    ],
+    aliases: 'اماريل أماريل جليميبرايد جليماريل ديابرايد جليمبيد سكر 3 amaryl glimepiride glimaryl diapride glempid 3',
+    drugId: null,
+    chronicRefId: 'glimepiride',
+    note: 'يُؤخذ مباشرة قبل الفطور ولا يُتخطّى الفطور لتفادي هبوط السكر. انتبه: يختلف عن تراكيز 1 و2 و4 ملجم.',
+    ref: 'BNF / ADA'
+  },
+  {
+    id: 'amaryl_4',
+    cat: 'chronic',
+    brandAr: 'أماريل أقراص 4',
+    brandEn: 'Amaryl 4 mg',
+    genericAr: 'جليميبرايد',
+    genericEn: 'Glimepiride',
+    strength: '4 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'glimepiride|4mg|tablet',
+    equivalents: [
+      'جليماريل 4 ملجم أقراص',
+      'ديابرايد 4 ملجم أقراص',
+      'جليمبيد 4 ملجم أقراص',
+      'جليميبرايد 4 ملجم أقراص'
+    ],
+    aliases: 'اماريل أماريل جليميبرايد جليماريل ديابرايد جليمبيد سكر 4 amaryl glimepiride glimaryl diapride glempid 4',
+    drugId: null,
+    chronicRefId: 'glimepiride',
+    note: 'تركيز مرتفع — يُؤخذ مباشرة قبل الفطور مع الحرص على عدم تفويت الوجبات (خطر هبوط السكر أعلى مع كبار السن وضعف الكلى).',
     ref: 'BNF / ADA'
   },
   {
