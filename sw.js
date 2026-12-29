@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pharmavision-v3.2.0';
+const CACHE_NAME = 'pharmavision-v3.2.1';
 
 const CORE_ASSETS = [
   './',
@@ -25,7 +25,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       const results = await Promise.allSettled(
-        CORE_ASSETS.map((url) => cache.add(url))
+        CORE_ASSETS.map((url) => cache.add(new Request(url, { cache: 'reload' })))
       );
       const failed = results
         .map((r, i) => (r.status === 'rejected' ? CORE_ASSETS[i] : null))
@@ -34,7 +34,7 @@ self.addEventListener('install', (e) => {
         console.warn('[SW] Failed to precache:', failed);
       }
       // Fail install only if critical app shell assets could not be cached
-      const critical = ['./index.html', './drugs.js', './interactions.js', './pharmacy-lab-data.js', './chronic-meds-data.js', './tailwind.css'];
+      const critical = ['./index.html', './drugs.js', './interactions.js', './pharmacy-lab-data.js', './chronic-meds-data.js', './brands.js', './tailwind.css'];
       if (failed.some((u) => critical.includes(u))) {
         throw new Error('Critical assets failed to cache: ' + failed.join(', '));
       }
@@ -93,10 +93,13 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Network-First for core app files to prevent version skew between index.html, drugs.js, and interactions.js
+  // Network-First for core app files (bypassing stale HTTP cache via conditional ETag revalidation)
   e.respondWith(
-    caches.open(CACHE_NAME).then((cache) =>
-      fetch(e.request)
+    caches.open(CACHE_NAME).then((cache) => {
+      const netFetch = isSameOrigin
+        ? fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' })
+        : fetch(e.request);
+      return netFetch
         .then((res) => {
           if (res && (res.status === 200 || res.type === 'opaque')) {
             cache.put(e.request, res.clone());
@@ -111,7 +114,7 @@ self.addEventListener('fetch', (e) => {
             }
             return new Response('', { status: 503, statusText: 'Offline' });
           })
-        )
-    )
+        );
+    })
   );
 });
