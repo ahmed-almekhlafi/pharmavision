@@ -43,13 +43,13 @@
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
         navigator.serviceWorker.addEventListener('message', (ev) => {
           if (ev.data && ev.data.type === 'PV_SW_UPDATED' && hadController && typeof showToast === 'function') {
-            showToast('تم تحديث التطبيق إلى أحدث إصدار — أعد التحميل للتفعيل 🔄', 4500);
+            showToast('تم تجهيز تحديث جديد في الخلفية — أعد فتح التطبيق متى ما شئت لتطبيقه 🔄', 4500);
           }
         });
       });
     }
   </script>
-  <script data-goatcounter="https://pharmavision.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://pharmavision.goatcounter.com/count" async defer src="https://gc.zgo.at/count.js"></script>
 
   <!-- تحميل الخط بشكل غير حاجب للعرض لتسريع الفتح -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,8 +68,8 @@
       overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-    #profilesList { min-height: 28px; }
-    #medCatTabs { min-height: 34px; }
+    #profilesList:empty, #pvStudentBanner:empty { display: none; }
+    #medCatTabs { min-height: 30px; }
 
     .glass {
       background: rgba(30, 41, 59, 0.72);
@@ -2084,6 +2084,18 @@
         <button id="themeBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-teal-400/50 transition">
           <span id="themeIcon">☀️</span>
         </button>
+        <script>
+          (function () {
+            var isDark = document.documentElement.classList.contains('dark');
+            var ic = document.getElementById('themeIcon');
+            var bt = document.getElementById('themeBtn');
+            if (ic) ic.textContent = isDark ? '☀️' : '🌙';
+            if (bt) {
+              bt.setAttribute('aria-label', isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
+              bt.setAttribute('title', isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
+            }
+          })();
+        </script>
       </div>
     </div>
 
@@ -2117,11 +2129,11 @@
 
     <!-- ==================== TAB 1: VISUAL DOSE CALCULATOR ==================== -->
     <section id="tab-dose" class="space-y-4 sm:space-y-5">
-      <!-- Family Profiles Bar -->
-      <div class="glass rounded-2xl p-3.5 sm:p-4">
+      <!-- Family Profiles Bar (auto-hidden when empty so no blank card appears above Card 1) -->
+      <div id="familyProfilesCard" class="hidden glass rounded-2xl p-3.5 sm:p-4">
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <h2 class="text-sm font-extrabold flex items-center gap-1.5"><span>👨‍👩‍👧‍👦</span> ملفات العائلة المحفوظة</h2>
-          <button onclick="saveCurrentProfile()" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-teal-500/20 text-teal-400 border border-teal-500/30 hover:bg-teal-500/30 transition shrink-0">+ حفظ البيانات الحالية</button>
+          <button type="button" onclick="saveCurrentProfile()" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-teal-500/20 text-teal-400 border border-teal-500/30 hover:bg-teal-500/30 transition shrink-0">+ حفظ البيانات الحالية</button>
         </div>
         <div id="profilesList" class="flex flex-wrap gap-2"></div>
       </div>
@@ -2132,7 +2144,10 @@
           <h2 class="text-base font-extrabold text-teal-400">1. بيانات المريض والدواء</h2>
 
           <div>
-            <label for="patientName" class="block text-xs font-bold text-slate-400 mb-1">اسم المريض (اختياري لبطاقة الجرعة)</label>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="patientName" class="text-xs font-bold text-slate-400">اسم المريض (اختياري لبطاقة الجرعة)</label>
+              <button type="button" onclick="saveCurrentProfile()" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition shrink-0">+ حفظ كملف</button>
+            </div>
             <input id="patientName" type="text" placeholder="مثال: الطفل عمر" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
           </div>
 
@@ -2141,7 +2156,7 @@
               <label for="medSelect" class="text-xs font-bold text-slate-400">اختر الدواء أو ابحث عنه <span id="medCountBadge" class="text-teal-400"></span></label>
               <button type="button" onclick="toggleCustomMedBox()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30">+ إضافة دواء</button>
             </div>
-            <input id="medSearchInput" aria-label="البحث عن دواء" type="search" oninput="filterMedsList()" placeholder="ابحث باسم الدواء العلمي أو التجاري (باراسيتامول، بروفين...)" class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <input id="medSearchInput" aria-label="البحث عن دواء" type="search" oninput="filterMedsList()" placeholder="ابحث بالاسم العلمي أو التجاري..." class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             <div id="medCatTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-2"></div>
             <select id="medSelect" onchange="calculateDose()" class="w-full rounded-xl px-3 py-2.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></select>
             <div id="customMedActions" class="hidden mt-1.5 flex justify-end">
@@ -2743,7 +2758,7 @@
               حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.
             </p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.9.0</span>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.9.1</span>
         </div>
 
         <!-- Responsive 2x2 mobile / 4-col desktop thumb-friendly pharmacy navigation -->
@@ -3786,7 +3801,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.9.0</span>
+        <span class="font-bold">PharmaVision v3.9.1</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -4032,17 +4047,42 @@ function savePvSettings() {
 }
 
 // ==================== THEME & NAVIGATION ====================
-function applyThemeClasses(isDark) {
+function applyTheme(mode) {
+  let targetMode = mode;
+  if (targetMode !== 'light' && targetMode !== 'dark') {
+    try {
+      const raw = localStorage.getItem(PV_SETTINGS_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      targetMode = (parsed && parsed.theme === 'light') ? 'light' : (pvSettings && pvSettings.theme === 'light' ? 'light' : 'dark');
+    } catch {
+      targetMode = (pvSettings && pvSettings.theme === 'light') ? 'light' : 'dark';
+    }
+  }
+  const isDark = targetMode !== 'light';
   const html = document.documentElement;
   html.classList.toggle('dark', isDark);
-  document.body.classList.toggle('bg-slate-950', isDark);
-  document.body.classList.toggle('text-slate-100', isDark);
-  document.body.classList.toggle('bg-slate-100', !isDark);
-  document.body.classList.toggle('text-slate-900', !isDark);
+  if (document.body) {
+    document.body.classList.toggle('bg-slate-950', isDark);
+    document.body.classList.toggle('text-slate-100', isDark);
+    document.body.classList.toggle('bg-slate-100', !isDark);
+    document.body.classList.toggle('text-slate-900', !isDark);
+  }
+  // In Light Mode show Moon (🌙) to switch to Dark; in Dark Mode show Sun (☀️) to switch to Light
   const icon = document.getElementById('themeIcon');
   if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+  const btn = document.getElementById('themeBtn');
+  if (btn) {
+    const lbl = isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي';
+    btn.setAttribute('aria-label', lbl);
+    btn.setAttribute('title', lbl);
+  }
   const tm = document.querySelector('meta[name="theme-color"]');
   if (tm) tm.setAttribute('content', isDark ? '#0f172a' : '#f1f5f9');
+  return targetMode;
+}
+
+function applyThemeClasses(isDark) {
+  applyTheme(isDark ? 'dark' : 'light');
 }
 
 const APP_TABS = ['dose', 'organizer', 'radar', 'brands', 'adme', 'lab', 'pro', 'errors'];
@@ -4938,11 +4978,15 @@ function getProfiles() {
 
 function renderProfiles() {
   const list = getProfiles();
+  const card = document.getElementById('familyProfilesCard');
   const box = document.getElementById('profilesList');
+  if (!box) return;
   if (!list.length) {
-    box.innerHTML = `<span class="text-xs text-slate-400">لا توجد ملفات محفوظة بعد — أدخل الاسم والوزن واضغط "+ حفظ البيانات الحالية".</span>`;
+    box.innerHTML = '';
+    if (card) card.classList.add('hidden');
     return;
   }
+  if (card) card.classList.remove('hidden');
   box.innerHTML = list.map((p, idx) => `
     <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs">
       <button onclick="loadProfile(${idx})" class="font-bold text-slate-100 hover:text-teal-400">👤 ${escHtml(p.name)} (${p.weight} كجم)</button>
@@ -11685,39 +11729,85 @@ function orderProViaWhatsApp() {
   showToast('فُتحت رسالة طلب التفعيل في واتساب 💬');
 }
 
-// ==================== CLEAN SINGLE INIT (بدون هزّة) ====================
-(function initApp() {
-  applyThemeClasses(pvSettings.theme !== 'light');
-  setPvFontSize(pvSettings.fontSize);
-  ensurePvStudentBanner();
-  document.body.classList.toggle('student-mode', !!pvSettings.studentMode);
+// ==================== INSTANT NON-BLOCKING BOOT & 300ms GUARD (v3.9.1) ====================
+function safeInit(label, fn) {
+  try {
+    fn();
+  } catch (err) {
+    console.warn(`[PV Boot] ${label} failed:`, err);
+  }
+}
 
-  loadOrInitLicenseRecord();
-  renderProfiles();
-  renderMedCategories();
-  filterMedsList('para120', true);
-  calculateDose();
-  renderDrugChips();
-  renderRadar();
-  initMrx();
-  renderBrands();
-  selectAdme(0);
-  renderLabReferences();
-  calcLab();
-  calcProIvDrip();
-  calcProRenal();
-  renderProPctPresets();
-  calcProPct();
-  calcProMv();
-  calcProDil();
-  calcProUnits();
-  initPharmacyBrandAndCard();
-  renderErrorCards();
-  renderOrganizer();
-  syncPvSettingsUI();
-  applyProLicenseUI();
+let pvBooted = false;
 
-  })();
+function runPvBootGuard() {
+  safeInit('guard:theme', () => applyTheme());
+  safeInit('guard:profiles', () => {
+    const list = getProfiles();
+    const card = document.getElementById('familyProfilesCard');
+    if (card && !list.length) card.classList.add('hidden');
+  });
+  const sel = document.getElementById('medSelect');
+  const cats = document.getElementById('medCatTabs');
+  const badge = document.getElementById('medCountBadge');
+  if (cats && cats.children.length === 0) {
+    safeInit('guard:medCategories', () => renderMedCategories());
+  }
+  if ((sel && sel.options.length === 0) || (badge && !String(badge.textContent || '').trim())) {
+    safeInit('guard:medList', () => filterMedsList('para120', true));
+    safeInit('guard:calc', () => calculateDose());
+  }
+}
+
+function bootPharmaVision() {
+  if (pvBooted) return;
+  pvBooted = true;
+
+  // Priority 1: Theme, font, core dose calculator (71 meds, categories, guidance) immediately
+  safeInit('theme', () => applyTheme(pvSettings.theme === 'light' ? 'light' : 'dark'));
+  safeInit('fontSize', () => setPvFontSize(pvSettings.fontSize));
+  safeInit('profiles', () => renderProfiles());
+  safeInit('medCategories', () => renderMedCategories());
+  safeInit('medList', () => filterMedsList('para120', true));
+  safeInit('doseCalc', () => calculateDose());
+
+  // Priority 2: Remaining offline modules (fully isolated so one error never blocks another)
+  safeInit('studentBanner', () => ensurePvStudentBanner());
+  safeInit('studentMode', () => document.body.classList.toggle('student-mode', !!pvSettings.studentMode));
+  safeInit('licenseInit', () => loadOrInitLicenseRecord());
+  safeInit('radarChips', () => renderDrugChips());
+  safeInit('radar', () => renderRadar());
+  safeInit('mrx', () => initMrx());
+  safeInit('brands', () => renderBrands());
+  safeInit('adme', () => selectAdme(0));
+  safeInit('labRefs', () => renderLabReferences());
+  safeInit('labCalc', () => calcLab());
+  safeInit('proIv', () => calcProIvDrip());
+  safeInit('proRenal', () => calcProRenal());
+  safeInit('proPctPresets', () => renderProPctPresets());
+  safeInit('proPct', () => calcProPct());
+  safeInit('proMv', () => calcProMv());
+  safeInit('proDil', () => calcProDil());
+  safeInit('proUnits', () => calcProUnits());
+  safeInit('brandAndCard', () => initPharmacyBrandAndCard());
+  safeInit('errorCards', () => renderErrorCards());
+  safeInit('organizer', () => renderOrganizer());
+  safeInit('settingsUI', () => syncPvSettingsUI());
+  safeInit('proLicenseUI', () => applyProLicenseUI());
+
+  // 300ms Boot Guard: auto-recover if drug list/categories/theme ever remained blank
+  setTimeout(runPvBootGuard, 300);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootPharmaVision, { once: true });
+} else {
+  bootPharmaVision();
+}
+
+window.addEventListener('pageshow', () => {
+  safeInit('pageshow:theme', () => applyTheme());
+});
 </script>
 </body>
 </html>
