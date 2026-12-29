@@ -1898,6 +1898,159 @@
       #resMg { font-size: 1rem !important; }
       #resFreq { font-size: 0.8rem !important; }
     }
+
+    /* ===== Offline License System & Pro Subscription Modal (v3.9.0) ===== */
+    .pv-lic-strip-wrap {
+      padding: 0 8px 6px;
+    }
+    .pv-lic-strip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.34rem 0.72rem;
+      border-radius: 0.72rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      background: rgba(13, 148, 136, 0.14);
+      color: #5eead4;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .pv-lic-strip:hover { opacity: 0.94; }
+    .pv-lic-strip:active { transform: scale(0.99); }
+    .pv-lic-strip.is-pro {
+      border-color: rgba(16, 185, 129, 0.48);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+    .pv-lic-strip.is-trial {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+    }
+    .pv-lic-strip.is-expired {
+      border-color: rgba(251, 113, 133, 0.5);
+      background: rgba(244, 63, 94, 0.15);
+      color: #fecdd3;
+    }
+    .pv-lic-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      background: currentColor;
+    }
+    .pro-tool-pill { position: relative; }
+    .pro-tool-lock {
+      position: absolute;
+      top: 6px;
+      left: 7px;
+      font-size: 0.65rem;
+      line-height: 1;
+      opacity: 0.92;
+    }
+    .pro-gate-card {
+      border-radius: 1.15rem;
+      padding: 1.1rem;
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.92), rgba(19, 78, 74, 0.36));
+      color: #f8fafc;
+    }
+    .pro-gate-inline {
+      border-radius: 0.95rem;
+      padding: 0.75rem 0.9rem;
+      border: 1.5px solid rgba(251, 191, 36, 0.48);
+      background: rgba(245, 158, 11, 0.13);
+      color: #fef3c7;
+    }
+    .pb-fields-locked {
+      opacity: 0.48;
+      pointer-events: none;
+      filter: grayscale(0.25);
+    }
+    .pv-lic-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      min-height: 42px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .pv-lic-cta:hover { opacity: 0.94; }
+    .pv-lic-cta:active { transform: scale(0.99); }
+    .pv-lic-wa-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      border-radius: 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(135deg, #16a34a, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .pv-lic-wa-btn:hover { opacity: 0.95; }
+    .pv-lic-wa-btn:active { transform: scale(0.99); }
+    .pv-cmp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+    @media (min-width: 520px) {
+      .pv-cmp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pv-cmp-free {
+      border-radius: 0.95rem;
+      padding: 0.75rem 0.85rem;
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+    .pv-cmp-pro {
+      border-radius: 0.95rem;
+      padding: 0.75rem 0.85rem;
+      background: linear-gradient(155deg, rgba(13, 148, 136, 0.2), rgba(2, 132, 199, 0.14));
+      border: 1.5px solid rgba(45, 212, 191, 0.5);
+    }
+    .pv-lic-input {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 0.8rem;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1.5px solid rgba(45, 212, 191, 0.45);
+      color: #f8fafc;
+      outline: none;
+    }
+    .pv-lic-input:focus { border-color: #2dd4bf; box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18); }
+
+    /* Light Mode Overrides for Pro License System */
+    html:not(.dark) .pv-lic-strip.is-pro { background: #ecfdf5 !important; border-color: #10b981 !important; color: #047857 !important; }
+    html:not(.dark) .pv-lic-strip.is-trial { background: #fffbeb !important; border-color: #f59e0b !important; color: #92400e !important; }
+    html:not(.dark) .pv-lic-strip.is-expired { background: #fff1f2 !important; border-color: #f43f5e !important; color: #be123c !important; }
+    html:not(.dark) .pro-gate-card { background: linear-gradient(155deg, #fffbeb, #f0fdfa) !important; border-color: #f59e0b !important; color: #0f172a !important; }
+    html:not(.dark) .pro-gate-card p, html:not(.dark) .pro-gate-card li { color: #334155 !important; }
+    html:not(.dark) .pro-gate-inline { background: #fffbeb !important; border-color: #f59e0b !important; color: #78350f !important; }
+    html:not(.dark) .pv-cmp-free { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+    html:not(.dark) .pv-cmp-pro { background: linear-gradient(155deg, #f0fdfa, #eff6ff) !important; border-color: #0d9488 !important; color: #0f172a !important; }
+    html:not(.dark) .pv-lic-input { background: #ffffff !important; border-color: #0d9488 !important; color: #0f172a !important; }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen pb-24">
@@ -1932,6 +2085,17 @@
           <span id="themeIcon">☀️</span>
         </button>
       </div>
+    </div>
+
+    <!-- Compact Pro Trial / License Status Strip -->
+    <div class="pv-lic-strip-wrap max-w-4xl mx-auto">
+      <button id="headerProStatusBtn" type="button" onclick="openProLicenseModal()" class="pv-lic-strip is-trial" aria-label="حالة اشتراك PharmaVision Pro">
+        <span class="flex items-center gap-1.5 min-w-0">
+          <span class="pv-lic-dot" aria-hidden="true"></span>
+          <span id="headerProStatusText" class="truncate">تجربة Pro: متبقي 7 أيام</span>
+        </span>
+        <span id="headerProStatusAction" class="shrink-0 text-[10.5px] opacity-90">إدارة وتفعيل ◂</span>
+      </button>
     </div>
 
     <!-- Navigation Tabs (scalable horizontal scroll-snap for Month 2 expansion) -->
@@ -2254,6 +2418,16 @@
           <!-- Live Therapeutic Duplication Alert -->
           <div id="mrxDupAlert" class="hidden"></div>
 
+          <!-- Pro Lock Banner for 3rd–6th Drug -->
+          <div id="mrxProLockBanner" class="hidden pro-gate-inline space-y-2" role="status" aria-live="polite">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold leading-relaxed min-w-0">
+                🔒 انتهت الفترة التجريبية — فحص دواءين متاح مجاناً للأبد، وفعّل <bdi dir="ltr">Pro</bdi> لفحص وصفات متعددة (<bdi dir="ltr">3–6</bdi> أدوية دفعة واحدة).
+              </div>
+              <button type="button" onclick="openProLicenseModal()" class="pv-lic-cta shrink-0">⚡ تفعيل Pro الآن</button>
+            </div>
+          </div>
+
           <!-- Action Buttons -->
           <div class="flex flex-wrap gap-2 pt-1">
             <button id="mrxCheckBtn" type="button" onclick="runMrxCheck()" disabled class="mrx-check-btn flex-1 px-4 py-2.5">🔍 فحص الوصفة الكاملة</button>
@@ -2569,32 +2743,62 @@
               حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.
             </p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.8.1</span>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.9.0</span>
         </div>
 
         <!-- Responsive 2x2 mobile / 4-col desktop thumb-friendly pharmacy navigation -->
         <div id="proToolStrip" class="pro-tool-grid" role="tablist" aria-label="الأدوات السريرية المتقدمة">
           <button type="button" id="proToolBtn-iv" role="tab" aria-selected="true" onclick="selectProTool('iv')" class="pro-tool-pill active">
+            <span class="pro-tool-lock hidden" aria-hidden="true">🔒</span>
             <span class="pro-tool-ico" aria-hidden="true">💧</span>
             <span class="pro-tool-lbl">التسريب الوريدي</span>
             <span class="pro-tool-num" dir="ltr">1 • IV Drip</span>
           </button>
           <button type="button" id="proToolBtn-renal" role="tab" aria-selected="false" onclick="selectProTool('renal')" class="pro-tool-pill">
+            <span class="pro-tool-lock hidden" aria-hidden="true">🔒</span>
             <span class="pro-tool-ico" aria-hidden="true">🫘</span>
             <span class="pro-tool-lbl">وظائف الكلى</span>
             <span class="pro-tool-num" dir="ltr">2 • CrCl</span>
           </button>
           <button type="button" id="proToolBtn-conc" role="tab" aria-selected="false" onclick="selectProTool('conc')" class="pro-tool-pill">
+            <span class="pro-tool-lock hidden" aria-hidden="true">🔒</span>
             <span class="pro-tool-ico" aria-hidden="true">⚗️</span>
             <span class="pro-tool-lbl">التحويلات والتركيز</span>
             <span class="pro-tool-num" dir="ltr">3 • % / C1V1</span>
           </button>
           <button type="button" id="proToolBtn-card" role="tab" aria-selected="false" onclick="selectProTool('card')" class="pro-tool-pill">
+            <span class="pro-tool-lock hidden" aria-hidden="true">🔒</span>
             <span class="pro-tool-ico" aria-hidden="true">🏥</span>
             <span class="pro-tool-lbl">بطاقة إرشاد</span>
             <span class="pro-tool-num" dir="ltr">4 • Rx Card</span>
           </button>
         </div>
+      </div>
+
+      <!-- Gentle Trial-Expired Gate Card for Pro Tools -->
+      <div id="proGateCard" class="hidden pro-gate-card space-y-3.5 text-center sm:text-right">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-500/20 text-amber-400 border border-amber-400/40">
+              <span>🔒</span><span id="proGateBadgeText">انتهت الفترة التجريبية المجانية (7 أيام)</span>
+            </div>
+            <h3 id="proGateTitle" class="text-base sm:text-lg font-black mt-1">فعّل PharmaVision Pro لفتح الأدوات السريرية المتقدمة</h3>
+            <p class="text-xs opacity-85 leading-relaxed">
+              تبقى الميزات الأساسية مجانية للأبد (حاسبة الـ 71 جرعة، موسوعة الـ 121 بديلاً، وفحص التداخل بين دواءين). فعّل <bdi dir="ltr">Pro</bdi> لفتح حزمة الصيدلية الاحترافية بالكامل دون إنترنت.
+            </p>
+          </div>
+          <button type="button" onclick="openProLicenseModal()" class="pv-lic-cta shrink-0">
+            <span>⚡</span><span>تفعيل Pro الآن</span>
+          </button>
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs font-bold opacity-90 text-right pt-1 border-t border-slate-400/20">
+          <li>✓ حاسبة معدل التسريب الوريدي (<bdi dir="ltr">IV Drip Rate</bdi>)</li>
+          <li>✓ حاسبة وظائف الكلى (<bdi dir="ltr">Cockcroft-Gault</bdi>)</li>
+          <li>✓ حاسبة التركيزات والتخفيفات (<bdi dir="ltr">% / C1V1</bdi>)</li>
+          <li>✓ هوية الصيدلية وبطاقة الإرشاد الدوائي (<bdi dir="ltr">PNG / PDF</bdi>)</li>
+          <li>✓ رادار التداخلات المتعدد (<bdi dir="ltr">3–6</bdi> أدوية دفعة واحدة)</li>
+          <li>✓ تفعيل مشفّر يعمل 100% دون إنترنت</li>
+        </ul>
       </div>
 
       <!-- Pro Tool #1: IV Drip Rate Calculator -->
@@ -3483,6 +3687,17 @@
         <p class="text-[10px] opacity-75 mt-2 leading-relaxed">🛡️ شرط أمان صيدلاني: لا يُقرّب أي مقدار أقل من <b>2 مل</b>، ويظهر الرقم الدقيق دائماً بجانب المقرّب.</p>
       </div>
 
+      <!-- Pro License Status Summary inside Settings -->
+      <div id="settingsProCard" class="pv-setting-card flex flex-wrap items-center justify-between gap-2 border border-teal-500/35">
+        <div class="min-w-0">
+          <div id="settingsProTitle" class="text-xs font-extrabold text-teal-400">⚡ PharmaVision Pro</div>
+          <p id="settingsProSub" class="text-[10.5px] opacity-80 mt-0.5">تجربة مجانية لمدة 7 أيام</p>
+        </div>
+        <button type="button" onclick="closeSettingsModal(); openProLicenseModal();" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-teal-500/20 text-teal-400 border border-teal-400/45 hover:bg-teal-500/30 transition shrink-0">
+          إدارة وتفعيل Pro
+        </button>
+      </div>
+
       <!-- Pharmacy Identity (Pro) -->
       <div id="pharmacyBrandSection" class="pv-setting-card space-y-2.5 border border-teal-500/35">
         <div class="flex items-center justify-between gap-2">
@@ -3491,6 +3706,13 @@
         </div>
         <p class="text-[10.5px] opacity-80 leading-relaxed">تظهر هذه البيانات على بطاقات الإرشاد الدوائي التي تصدّرها أو تطبعها للمرضى (محفوظة محلياً 100%).</p>
 
+        <!-- Gentle lock banner when trial expired -->
+        <div id="pbProLockCard" class="hidden pro-gate-inline space-y-2">
+          <div class="text-[11px] font-extrabold leading-relaxed">🔒 انتهت الفترة التجريبية — فعّل <bdi dir="ltr">PharmaVision Pro</bdi> لتعديل هوية الصيدلية وتصدير بطاقات الإرشاد الدوائي.</div>
+          <button type="button" onclick="closeSettingsModal(); openProLicenseModal();" class="pv-lic-cta w-full text-xs">⚡ تفعيل Pro الآن</button>
+        </div>
+
+        <div id="pbFieldsWrap" class="space-y-2.5">
         <div class="space-y-2">
           <div>
             <label for="pbName" class="block text-[11px] font-bold mb-1">اسم الصيدلية</label>
@@ -3535,6 +3757,7 @@
           <button type="button" onclick="savePharmacyBrandFromUI()" class="flex-1 py-2 px-3 rounded-xl text-xs font-black bg-teal-500 text-slate-950 hover:opacity-95 transition">💾 حفظ الهوية</button>
           <button type="button" onclick="resetPharmacyBrandDefaults()" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/25 transition">↺ استعادة الافتراضي</button>
         </div>
+        </div>
       </div>
 
       <!-- Share & Data -->
@@ -3563,11 +3786,78 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.0</span>
+        <span class="font-bold">PharmaVision v3.9.0</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
         </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PharmaVision Pro Subscription & Offline Activation Modal -->
+  <div id="proLicenseModal" role="dialog" aria-modal="true" aria-labelledby="proLicenseModalTitle" onclick="if(event.target===this) closeProLicenseModal()" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="glass rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-4 sm:p-5 space-y-4 border border-teal-500/40 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-400/20">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-sky-600 flex items-center justify-center text-white text-base font-black shrink-0">⚡</span>
+          <div class="min-w-0">
+            <h3 id="proLicenseModalTitle" class="text-base font-black leading-tight">PharmaVision <span class="text-teal-400">Pro</span></h3>
+            <p class="text-[11px] opacity-75">نظام تفعيل مشفّر يعمل 100% بدون إنترنت</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeProLicenseModal()" aria-label="إغلاق نافذة PharmaVision Pro" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+      </div>
+
+      <!-- Current License Status Card -->
+      <div id="proLicStatusCard" class="rounded-2xl p-3.5 border border-teal-500/35 bg-teal-500/10 space-y-1"></div>
+
+      <!-- Free vs Pro Comparison -->
+      <div class="pv-cmp-grid">
+        <div class="pv-cmp-free space-y-1.5">
+          <div class="text-xs font-black">النسخة المجانية (للأبد)</div>
+          <ul class="space-y-1 text-[11px] opacity-85 leading-relaxed">
+            <li>✓ حاسبة الجرعات الوزنية (<bdi dir="ltr">71</bdi> دواءً)</li>
+            <li>✓ موسوعة البدائل المحلية (<bdi dir="ltr">121</bdi> صنفاً) ورابط الحاسبة</li>
+            <li>✓ فحص التداخل الدوائي بين دواءين (<bdi dir="ltr">2</bdi> أدوية فقط)</li>
+            <li>✓ منظّم أدوية العائلة ومختبر الصيدلة</li>
+          </ul>
+        </div>
+        <div class="pv-cmp-pro space-y-1.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-black text-teal-400">النسخة الاحترافية (Pro للصيدليات)</span>
+            <span class="pro-badge">Pro</span>
+          </div>
+          <ul class="space-y-1 text-[11px] font-bold leading-relaxed">
+            <li>★ هوية الصيدلية وبطاقة الإرشاد الدوائي باسم وشعار الصيدلية (<bdi dir="ltr">PNG / WhatsApp / PDF</bdi>).</li>
+            <li>★ رادار التداخلات المتعدد (فحص <bdi dir="ltr">3</bdi> إلى <bdi dir="ltr">6</bdi> أدوية دفعة واحدة).</li>
+            <li>★ حزمة الحاسبات السريرية (التسريب الوريدي، وظائف الكلى، والتركيزات والتخفيفات).</li>
+            <li>★ يعمل 100% بدون إنترنت وتحديثات مستمرة للأصناف المحلية.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Activation Code Input Section -->
+      <div class="pv-setting-card space-y-2.5 border border-teal-500/35">
+        <div>
+          <label for="proLicCodeInput" class="block text-xs font-black">لديك كود تفعيل؟</label>
+          <p class="text-[10.5px] opacity-75 mt-0.5">أدخل الكود مع أو بدون شرطات — يتم التحقق محلياً ببصمة مشفّرة <bdi dir="ltr">SHA-256</bdi> دون إنترنت.</p>
+        </div>
+        <input id="proLicCodeInput" type="text" dir="ltr" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();submitProLicenseFromUI();}" placeholder="PV3-XXXX-XXXX" class="pv-lic-input" />
+        <button id="proLicActivateBtn" type="button" onclick="submitProLicenseFromUI()" class="pv-lic-cta w-full min-h-[44px] text-xs sm:text-sm">
+          <span>🔓</span><span>تفعيل النسخة الاحترافية الآن</span>
+        </button>
+        <div id="proLicMsg" class="hidden rounded-xl px-3 py-2 text-xs font-bold leading-relaxed" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- WhatsApp Order CTA -->
+      <div class="space-y-2">
+        <button id="proLicWaBtn" type="button" onclick="orderProViaWhatsApp()" class="pv-lic-wa-btn">
+          <span>💬</span><span>اطلب كود التفعيل عبر واتساب</span>
+        </button>
+        <p class="text-[10.5px] text-center opacity-70 leading-relaxed">
+          بيانات التفعيل وهوية الصيدلية محفوظة محلياً داخل جهازك فقط — لا يُرسل أي شيء لأي خادم.
+        </p>
       </div>
     </div>
   </div>
@@ -3800,7 +4090,7 @@ function closeDevModal() { document.getElementById('devModal').classList.add('hi
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    ['settingsModal', 'devModal', 'feedbackModal', 'quickFeedbackModal', 'installGuideModal'].forEach(id => {
+    ['settingsModal', 'devModal', 'feedbackModal', 'quickFeedbackModal', 'installGuideModal', 'proLicenseModal'].forEach(id => {
       document.getElementById(id)?.classList.add('hidden');
     });
   }
@@ -7533,17 +7823,34 @@ function fmtProNum(val, maxDec = 2) {
   return Number(val.toFixed(maxDec)).toString();
 }
 
+let lastSelectedProTool = 'iv';
+const PRO_TOOL_TITLES = {
+  iv: 'فعّل PharmaVision Pro لفتح حاسبة معدل التسريب الوريدي',
+  renal: 'فعّل PharmaVision Pro لفتح حاسبة وظائف الكلى (Cockcroft-Gault)',
+  conc: 'فعّل PharmaVision Pro لفتح حاسبة التركيزات والتخفيفات السريعة',
+  card: 'فعّل PharmaVision Pro لفتح مولّد بطاقة الإرشاد الدوائي باسم الصيدلية'
+};
+
 function selectProTool(toolId) {
   if (!PRO_TOOLS.includes(toolId)) return;
+  lastSelectedProTool = toolId;
+  const unlocked = typeof hasProAccess === 'function' ? hasProAccess() : true;
+  const gate = document.getElementById('proGateCard');
+  const gateTitle = document.getElementById('proGateTitle');
   PRO_TOOLS.forEach(t => {
     const panel = document.getElementById('proTool-' + t);
     const btn = document.getElementById('proToolBtn-' + t);
-    if (panel) panel.classList.toggle('hidden', t !== toolId);
+    if (panel) panel.classList.toggle('hidden', !unlocked || t !== toolId);
     if (btn) {
       btn.classList.toggle('active', t === toolId);
       btn.setAttribute('aria-selected', String(t === toolId));
     }
   });
+  if (gate) gate.classList.toggle('hidden', unlocked);
+  if (!unlocked) {
+    if (gateTitle && PRO_TOOL_TITLES[toolId]) gateTitle.textContent = PRO_TOOL_TITLES[toolId];
+    return;
+  }
   if (toolId === 'renal' && !proRenalClearedState && typeof calcProRenal === 'function') {
     calcProRenal(false);
   } else if (toolId === 'iv' && !proIvClearedState && typeof calcProIvDrip === 'function') {
@@ -9388,6 +9695,14 @@ function addMrxDrug(uid) {
     closeMrxDropdown();
     return;
   }
+  const proUnlocked = typeof hasProAccess === 'function' ? hasProAccess() : true;
+  if (!proUnlocked && mrxSelected.length >= 2) {
+    const banner = document.getElementById('mrxProLockBanner');
+    if (banner) banner.classList.remove('hidden');
+    showToast('فحص دواءين مجاني للأبد — فعّل Pro لفحص 3 إلى 6 أدوية دفعة واحدة 🔒');
+    closeMrxDropdown();
+    return;
+  }
   if (mrxSelected.length >= MRX_MAX_DRUGS) {
     const msg = `الحد الأقصى للوصفة هو ${MRX_MAX_DRUGS} أدوية في المرة الواحدة — احذف دواءً أولاً لإضافة غيره.`;
     showMrxMaxWarn(msg);
@@ -9484,10 +9799,15 @@ function renderMrxDupHtml(dups) {
 }
 
 function renderMrxState() {
+  const proUnlocked = typeof hasProAccess === 'function' ? hasProAccess() : true;
   const counter = document.getElementById('mrxCounterBadge');
   if (counter) {
-    counter.innerHTML = `المختار: <span style="white-space:nowrap;">${mrxSelected.length} من ${MRX_MAX_DRUGS}</span> أدوية`;
+    counter.innerHTML = proUnlocked
+      ? `المختار: <span style="white-space:nowrap;">${mrxSelected.length} من ${MRX_MAX_DRUGS}</span> أدوية`
+      : `المختار: <span style="white-space:nowrap;">${mrxSelected.length} من 2</span> (مجاني • 6 مع Pro)`;
   }
+  const lockBanner = document.getElementById('mrxProLockBanner');
+  if (lockBanner) lockBanner.classList.toggle('hidden', proUnlocked || mrxSelected.length < 2);
   const checkBtn = document.getElementById('mrxCheckBtn');
   if (checkBtn) checkBtn.disabled = mrxSelected.length < 2;
 
@@ -9573,6 +9893,14 @@ function mrxSevMeta(level) {
 function runMrxCheck(shouldScroll = true) {
   if (mrxSelected.length < 2) {
     showToast('اختر دواءين على الأقل لفحص الوصفة');
+    return;
+  }
+  const proUnlocked = typeof hasProAccess === 'function' ? hasProAccess() : true;
+  if (!proUnlocked && mrxSelected.length > 2) {
+    const banner = document.getElementById('mrxProLockBanner');
+    if (banner) banner.classList.remove('hidden');
+    showToast('فحص الوصفات من 3 إلى 6 أدوية يتطلب تفعيل PharmaVision Pro 🔒');
+    if (typeof openProLicenseModal === 'function') openProLicenseModal();
     return;
   }
   const rep = evaluateMrxPrescription(mrxSelected);
@@ -9687,6 +10015,14 @@ function loadMrxPreset(key) {
     clean4: ['br:norvasc_5', 'br:glucophage_500', 'br:thyroxine_50', 'br:panadol_tab500']
   };
   const uids = presets[key] || [];
+  const proUnlocked = typeof hasProAccess === 'function' ? hasProAccess() : true;
+  if (!proUnlocked && uids.length > 2) {
+    const banner = document.getElementById('mrxProLockBanner');
+    if (banner) banner.classList.remove('hidden');
+    showToast('فحص الوصفات من 3 إلى 6 أدوية يتطلب تفعيل PharmaVision Pro 🔒');
+    if (typeof openProLicenseModal === 'function') openProLicenseModal();
+    return;
+  }
   mrxSelected = uids.map(id => mrxIndex.find(x => x.uid === id)).filter(Boolean);
   showMrxMaxWarn('');
   closeMrxDropdown();
@@ -9909,6 +10245,10 @@ function compressPharmacyLogoImage(imgEl, maxSide = 240) {
 }
 
 function handlePharmacyLogoUpload(input) {
+  if (typeof requireProAccess === 'function' && !requireProAccess('هوية الصيدلية')) {
+    if (input) input.value = '';
+    return;
+  }
   const file = input && input.files && input.files[0];
   if (!file) return;
   if (!file.type || !file.type.startsWith('image/')) {
@@ -9939,6 +10279,7 @@ function handlePharmacyLogoUpload(input) {
 }
 
 function removePharmacyLogo() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('هوية الصيدلية')) return;
   pharmacyBrandDraftLogo = '';
   const f = document.getElementById('pbLogoFile');
   if (f) f.value = '';
@@ -9947,6 +10288,7 @@ function removePharmacyLogo() {
 }
 
 function savePharmacyBrandFromUI() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('هوية الصيدلية')) return;
   const draft = getPharmacyBrandDraftFromUI();
   if (!savePharmacyBrand(draft)) return;
   syncPharmacyBrandUI();
@@ -9955,6 +10297,7 @@ function savePharmacyBrandFromUI() {
 }
 
 function resetPharmacyBrandDefaults() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('هوية الصيدلية')) return;
   pharmacyBrand = Object.assign({}, DEFAULT_PHARMACY_BRAND);
   pharmacyBrandDraftLogo = '';
   try { localStorage.removeItem(PHARMACY_BRAND_KEY); } catch {}
@@ -10187,6 +10530,7 @@ function renderRxCardPreview() {
 }
 
 function openRxCardFromDose() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('بطاقة الإرشاد الدوائي (Pro)')) return;
   if (!lastCalc) {
     showToast('⚠️ يرجى اختيار دواء وحساب جرعة صالحة أولاً');
     return;
@@ -10833,6 +11177,7 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
 }
 
 async function downloadRxCardPNG() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('تصدير بطاقة الإرشاد الدوائي (PNG)')) return;
   try {
     const data = getAdviceCardData();
     const canvas = await renderRxCardCanvas(data);
@@ -10848,6 +11193,7 @@ async function downloadRxCardPNG() {
 }
 
 async function shareRxCardWhatsApp() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('مشاركة بطاقة الإرشاد الدوائي')) return;
   const data = getAdviceCardData();
   const text = buildRxCardPlainText(data);
   try {
@@ -10873,6 +11219,7 @@ async function shareRxCardWhatsApp() {
 }
 
 function printRxCard() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('طباعة بطاقة الإرشاد الدوائي (PDF)')) return;
   const sheet = document.getElementById('rxPrintSheet');
   if (!sheet) return;
   const data = getAdviceCardData();
@@ -10885,6 +11232,7 @@ function printRxCard() {
 }
 
 function copyRxCardText() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('نسخ نص الإرشاد الدوائي')) return;
   copyProText(buildRxCardPlainText(getAdviceCardData()), 'تم نسخ نص الإرشاد الدوائي بنجاح 📋');
 }
 
@@ -10898,6 +11246,445 @@ function initPharmacyBrandAndCard() {
   });
 }
 
+// ==================== OFFLINE LICENSE ENGINE & 7-DAY TRIAL (v3.9.0) ====================
+const PV_LICENSE_KEY = 'pharmavision_license_v1';
+const PV_TRIAL_DAYS = 7;
+const PV_DAY_MS = 86400000;
+const PV_WA_ORDER_NUMBER = '967730798396';
+const PV_INVALID_CODE_MSG = 'كود التفعيل غير صحيح، يرجى التأكد من الأحرف أو التواصل لطلب كود جديد';
+
+const PRO_LICENSE_HASHES = {
+  "04a81061af9d7a2197914b504edb04fc3b0d2da388da374ad093a917831adc22": { plan: "lifetime", label: "اشتراك دائم (مؤسس)", days: null },
+  "2d4199319aa00bcf52b3401aaf225c0f6d8e20139e375e817e8e17a98a66316a": { plan: "lifetime", label: "اشتراك دائم (مؤسس)", days: null },
+  "80994e9bdf352c19604139ca913b2d4ec66baaea8bccb22e186c1ff150dbcf93": { plan: "lifetime", label: "اشتراك دائم (مؤسس)", days: null },
+  "67e7e1956be2a93696514a61a01b7a33060bf6125b16d2f8bbf6ee3ac218baa3": { plan: "annual", label: "اشتراك سنوي (365 يوماً)", days: 365 },
+  "e6f14d3a47f8f08be88da06138b9a7d91bf254c50fc65f5c40ee5257e2a4db75": { plan: "annual", label: "اشتراك سنوي (365 يوماً)", days: 365 },
+  "d459c1beb6aa276272b80f55fc6d090007ee4bd16e5ca5157257f1d7e7ae8f0a": { plan: "annual", label: "اشتراك سنوي (365 يوماً)", days: 365 },
+  "aa30ba7b5aad3aee895209c02862e59a26ceb198e59c1d3aaf1a4cb0c8b06d11": { plan: "annual", label: "اشتراك سنوي (365 يوماً)", days: 365 },
+  "6e0dc7769ebed8c9aca742cdb617694b4af930ce5aec0ba147d247c992e82eaa": { plan: "annual", label: "اشتراك سنوي (365 يوماً)", days: 365 },
+  "ac2ca39883a5d3cdeb10f82231cfc41899fea7be5b35cac86bfbd6ff465f1956": { plan: "semiannual", label: "اشتراك نصف سنوي (180 يوماً)", days: 180 },
+  "b70bcb161a09fdec13f6ae737d9ff13ddbc45a7d241211eaae9a9e9a5765b87b": { plan: "semiannual", label: "اشتراك نصف سنوي (180 يوماً)", days: 180 },
+  "d289318b58323e0bd84d9e4627de3dad7845ce7a530026532ac586e5d3e6838b": { plan: "semiannual", label: "اشتراك نصف سنوي (180 يوماً)", days: 180 },
+  "4cdb63333caff36f6a36b58731f8496421576ad36bbb8694b102113f94d07f9a": { plan: "semiannual", label: "اشتراك نصف سنوي (180 يوماً)", days: 180 },
+  "15b653fa448967903892df1aa685c153dfc1ce65a42c5c78f4a6c54b01a43462": { plan: "semiannual", label: "اشتراك نصف سنوي (180 يوماً)", days: 180 },
+  "7a8f79cc326f14d3d87a51e346801cf18ec4baa1c368b6ed4891a3af5389a033": { plan: "monthly", label: "اشتراك شهري (30 يوماً)", days: 30 },
+  "e1593d4cd60f9e88d85816a78a75c83be8d8cdb1945a1cf70ac10df5c65db181": { plan: "monthly", label: "اشتراك شهري (30 يوماً)", days: 30 },
+  "a4ecd4f6a252a555e7f559cb34253742f6b422f8f7c100eb2495e8be5359db15": { plan: "monthly", label: "اشتراك شهري (30 يوماً)", days: 30 },
+  "e0e112964a678453149cffafc27ab1414132f0c7b1404fa5e2b22bb2d864b2e9": { plan: "monthly", label: "اشتراك شهري (30 يوماً)", days: 30 },
+  "bfb6ef78f60d320b00ad2f45a6557237a685b35751254bbde3a226e79bdcba7c": { plan: "monthly", label: "اشتراك شهري (30 يوماً)", days: 30 }
+};
+
+function normalizeLicenseCode(input) {
+  return String(input || '').trim().toUpperCase().replace(/[\s-]+/g, '');
+}
+
+function pvUtf8Bytes(str) {
+  if (typeof TextEncoder !== 'undefined') {
+    return Array.from(new TextEncoder().encode(String(str)));
+  }
+  const s = unescape(encodeURIComponent(String(str)));
+  const out = [];
+  for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i) & 0xff);
+  return out;
+}
+
+// Pure JavaScript FIPS 180-4 SHA-256 fallback (100% offline, works without crypto.subtle)
+function sha256PureJsHex(inputStr) {
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  const bytes = pvUtf8Bytes(inputStr);
+  const bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while ((bytes.length % 64) !== 56) bytes.push(0);
+  const hi = Math.floor(bitLen / 0x100000000);
+  const lo = bitLen >>> 0;
+  bytes.push((hi >>> 24) & 0xff, (hi >>> 16) & 0xff, (hi >>> 8) & 0xff, hi & 0xff);
+  bytes.push((lo >>> 24) & 0xff, (lo >>> 16) & 0xff, (lo >>> 8) & 0xff, lo & 0xff);
+
+  let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+  let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+  const w = new Array(64);
+
+  for (let i = 0; i < bytes.length; i += 64) {
+    for (let t = 0; t < 16; t++) {
+      const j = i + t * 4;
+      w[t] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+    }
+    for (let t = 16; t < 64; t++) {
+      const s0 = (rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3)) >>> 0;
+      const s1 = (rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10)) >>> 0;
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+    }
+    let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+    for (let t = 0; t < 64; t++) {
+      const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+      const ch = ((e & f) ^ ((~e) & g)) >>> 0;
+      const temp1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
+      const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+      const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      const temp2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + temp1) >>> 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+    }
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+    h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+  }
+
+  return [h0, h1, h2, h3, h4, h5, h6, h7]
+    .map(v => v.toString(16).padStart(8, '0'))
+    .join('');
+}
+
+async function sha256Hex(str) {
+  try {
+    if (typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined') {
+      const buf = new TextEncoder().encode(String(str));
+      const digest = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(digest))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+  } catch {}
+  return sha256PureJsHex(str);
+}
+
+function saveLicenseRecord(rec) {
+  try {
+    localStorage.setItem(PV_LICENSE_KEY, JSON.stringify(rec));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function loadOrInitLicenseRecord() {
+  const now = Date.now();
+  try {
+    const raw = localStorage.getItem(PV_LICENSE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && typeof p === 'object') {
+        const ts = Number(p.trialStartMs);
+        const rec = {
+          trialStartMs: Number.isFinite(ts) && ts > 0 && ts <= now + PV_DAY_MS ? ts : now,
+          activated: Boolean(p.activated),
+          plan: p.plan || null,
+          label: String(p.label || ''),
+          activatedAtMs: Number.isFinite(Number(p.activatedAtMs)) ? Number(p.activatedAtMs) : null,
+          expiresAtMs: p.expiresAtMs === null || p.expiresAtMs === undefined ? null : (Number.isFinite(Number(p.expiresAtMs)) ? Number(p.expiresAtMs) : null),
+          keyHash: p.keyHash ? String(p.keyHash) : null
+        };
+        return rec;
+      }
+    }
+  } catch {}
+  const initRec = {
+    trialStartMs: now,
+    activated: false,
+    plan: null,
+    label: '',
+    activatedAtMs: null,
+    expiresAtMs: null,
+    keyHash: null
+  };
+  saveLicenseRecord(initRec);
+  return initRec;
+}
+
+function formatLicDate(ms) {
+  if (!Number.isFinite(ms)) return '';
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function formatArabicDays(n) {
+  const d = Math.max(0, Math.round(n));
+  if (d === 1) return 'يوم واحد';
+  if (d === 2) return 'يومان';
+  if (d >= 3 && d <= 10) return `${d} أيام`;
+  return `${d} يوماً`;
+}
+
+function getLicenseStatus() {
+  const now = Date.now();
+  const rec = loadOrInitLicenseRecord();
+  // Verify stored hash exists in approved map for integrity
+  const validHash = Boolean(rec.keyHash && Object.prototype.hasOwnProperty.call(PRO_LICENSE_HASHES, rec.keyHash));
+  if (rec.activated && validHash) {
+    const planMeta = PRO_LICENSE_HASHES[rec.keyHash];
+    if (planMeta.days === null) {
+      return {
+        state: 'pro_active',
+        hasProAccess: true,
+        plan: planMeta.plan,
+        label: planMeta.label,
+        daysLeft: null,
+        expiresDate: '',
+        badgeText: 'Pro مفعّل ✓',
+        stripCls: 'is-pro',
+        record: rec
+      };
+    }
+    const exp = rec.expiresAtMs;
+    if (exp && now < exp) {
+      const remDays = Math.max(1, Math.ceil((exp - now) / PV_DAY_MS));
+      return {
+        state: 'pro_active',
+        hasProAccess: true,
+        plan: planMeta.plan,
+        label: planMeta.label,
+        daysLeft: remDays,
+        expiresDate: formatLicDate(exp),
+        badgeText: 'Pro مفعّل ✓',
+        stripCls: 'is-pro',
+        record: rec
+      };
+    }
+    return {
+      state: 'pro_expired',
+      hasProAccess: false,
+      plan: planMeta.plan,
+      label: planMeta.label,
+      daysLeft: 0,
+      expiresDate: exp ? formatLicDate(exp) : '',
+      badgeText: 'فعّل Pro',
+      stripCls: 'is-expired',
+      record: rec
+    };
+  }
+
+  const elapsed = Math.max(0, now - rec.trialStartMs);
+  const remainingMs = (PV_TRIAL_DAYS * PV_DAY_MS) - elapsed;
+  if (remainingMs > 0) {
+    const daysLeft = Math.min(PV_TRIAL_DAYS, Math.max(1, Math.ceil(remainingMs / PV_DAY_MS)));
+    return {
+      state: 'trial',
+      hasProAccess: true,
+      plan: 'trial',
+      label: `فترة تجريبية مجانية (${PV_TRIAL_DAYS} أيام)`,
+      daysLeft,
+      expiresDate: formatLicDate(rec.trialStartMs + PV_TRIAL_DAYS * PV_DAY_MS),
+      badgeText: `تجربة Pro: متبقي ${formatArabicDays(daysLeft)}`,
+      stripCls: 'is-trial',
+      record: rec
+    };
+  }
+
+  return {
+    state: 'expired',
+    hasProAccess: false,
+    plan: null,
+    label: 'انتهت الفترة التجريبية المجانية',
+    daysLeft: 0,
+    expiresDate: formatLicDate(rec.trialStartMs + PV_TRIAL_DAYS * PV_DAY_MS),
+    badgeText: 'فعّل Pro',
+    stripCls: 'is-expired',
+    record: rec
+  };
+}
+
+function hasProAccess() {
+  return getLicenseStatus().hasProAccess;
+}
+
+function requireProAccess(featureName = 'ميزات Pro') {
+  if (hasProAccess()) return true;
+  showToast(`انتهت الفترة التجريبية — فعّل PharmaVision Pro لفتح ${featureName} 🔒`);
+  openProLicenseModal();
+  return false;
+}
+
+function setProLicMsg(kind, text) {
+  const box = document.getElementById('proLicMsg');
+  if (!box) return;
+  if (!text) {
+    box.className = 'hidden rounded-xl px-3 py-2 text-xs font-bold leading-relaxed';
+    box.textContent = '';
+    return;
+  }
+  const cls = kind === 'ok'
+    ? 'rounded-xl px-3 py-2 text-xs font-bold leading-relaxed bg-emerald-500/15 border border-emerald-400/45 text-emerald-400'
+    : 'rounded-xl px-3 py-2 text-xs font-bold leading-relaxed bg-rose-500/15 border border-rose-400/45 text-rose-400';
+  box.className = cls;
+  box.textContent = text;
+}
+
+function renderProLicStatusCard(st = getLicenseStatus()) {
+  const card = document.getElementById('proLicStatusCard');
+  if (!card) return;
+  if (st.state === 'pro_active') {
+    const expLine = st.daysLeft === null
+      ? 'الباقة مفعّلة مدى الحياة بدون تاريخ انتهاء 🎉'
+      : `متبقي ${formatArabicDays(st.daysLeft)} • ينتهي في <bdi dir="ltr">${st.expiresDate}</bdi>`;
+    card.className = 'rounded-2xl p-3.5 border border-emerald-400/45 bg-emerald-500/15 space-y-1';
+    card.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs sm:text-sm font-black text-emerald-400">✅ PharmaVision Pro مفعّل</span>
+        <span class="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-400/40">${escHtml(st.label)}</span>
+      </div>
+      <div class="text-xs opacity-90">${expLine}</div>`;
+  } else if (st.state === 'trial') {
+    card.className = 'rounded-2xl p-3.5 border border-amber-400/45 bg-amber-500/15 space-y-1';
+    card.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs sm:text-sm font-black text-amber-400">⏳ ${escHtml(st.badgeText)}</span>
+        <span class="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-400/40">فترة تجريبية</span>
+      </div>
+      <div class="text-xs opacity-90">جميع ميزات <bdi dir="ltr">Pro</bdi> مفتوحة حالياً للتجربة حتى <bdi dir="ltr">${st.expiresDate}</bdi>.</div>`;
+  } else {
+    const title = st.state === 'pro_expired' ? 'انتهت صلاحية اشتراك Pro' : 'انتهت الفترة التجريبية المجانية (7 أيام)';
+    const sub = st.state === 'pro_expired'
+      ? `انتهت باقتك السابقة (${escHtml(st.label)}) في <bdi dir="ltr">${st.expiresDate}</bdi>. أدخل كود تجديد لفتح الميزات فوراً.`
+      : 'الميزات الأساسية مفتوحة مجاناً للأبد. أدخل كود التفعيل أو اطلبه عبر واتساب لإعادة فتح ميزات Pro.';
+    card.className = 'rounded-2xl p-3.5 border border-rose-400/45 bg-rose-500/15 space-y-1';
+    card.innerHTML = `
+      <div class="text-xs sm:text-sm font-black text-rose-400">🔒 ${title}</div>
+      <div class="text-xs opacity-90 leading-relaxed">${sub}</div>`;
+  }
+}
+
+function applyProLicenseUI() {
+  const st = getLicenseStatus();
+  const unlocked = st.hasProAccess;
+
+  // 1) Header status strip
+  const hBtn = document.getElementById('headerProStatusBtn');
+  const hTxt = document.getElementById('headerProStatusText');
+  const hAct = document.getElementById('headerProStatusAction');
+  if (hBtn) {
+    hBtn.classList.remove('is-trial', 'is-pro', 'is-expired');
+    hBtn.classList.add(st.stripCls);
+  }
+  if (hTxt) hTxt.textContent = st.badgeText;
+  if (hAct) hAct.textContent = st.state === 'pro_active' ? 'تفاصيل الباقة ◂' : 'تفعيل الآن ◂';
+
+  // 2) Settings Pro summary & Pharmacy Identity lock
+  const spTitle = document.getElementById('settingsProTitle');
+  const spSub = document.getElementById('settingsProSub');
+  if (spTitle) spTitle.textContent = st.state === 'pro_active' ? `✅ ${st.badgeText}` : (st.state === 'trial' ? `⏳ ${st.badgeText}` : '🔒 فعّل PharmaVision Pro');
+  if (spSub) spSub.textContent = st.state === 'pro_active'
+    ? (st.daysLeft === null ? st.label : `${st.label} — متبقي ${formatArabicDays(st.daysLeft)}`)
+    : (st.state === 'trial' ? `مفتوح حتى ${st.expiresDate}` : 'انتهت الفترة التجريبية — الميزات الأساسية مجانية للأبد');
+
+  const pbLock = document.getElementById('pbProLockCard');
+  const pbWrap = document.getElementById('pbFieldsWrap');
+  if (pbLock) pbLock.classList.toggle('hidden', unlocked);
+  if (pbWrap) {
+    pbWrap.classList.toggle('pb-fields-locked', !unlocked);
+    pbWrap.querySelectorAll('input, button, select, textarea').forEach(el => {
+      el.disabled = !unlocked;
+    });
+  }
+
+  // 3) Dose tab launch button label
+  const doseBtn = document.getElementById('openRxCardFromDoseBtn');
+  if (doseBtn) {
+    doseBtn.innerHTML = unlocked
+      ? '<span>🏥</span><span>إصدار بطاقة إرشاد للمريض (<bdi dir="ltr">Pro</bdi>)</span>'
+      : '<span>🔒</span><span>إصدار بطاقة إرشاد للمريض (<bdi dir="ltr">Pro</bdi>)</span>';
+  }
+
+  // 4) Pro tab tool locks + #proGateCard
+  document.querySelectorAll('#proToolStrip .pro-tool-lock').forEach(el => {
+    el.classList.toggle('hidden', unlocked);
+  });
+  const gateBadge = document.getElementById('proGateBadgeText');
+  if (gateBadge) {
+    gateBadge.textContent = st.state === 'pro_expired' ? 'انتهت صلاحية اشتراك Pro' : 'انتهت الفترة التجريبية المجانية (7 أيام)';
+  }
+  if (typeof selectProTool === 'function') {
+    selectProTool(lastSelectedProTool || 'iv');
+  }
+
+  // 5) Multi-drug radar counter & 3rd+ drug banner
+  if (typeof renderMrxState === 'function') renderMrxState();
+
+  // 6) Modal status card (if present)
+  renderProLicStatusCard(st);
+}
+
+function openProLicenseModal() {
+  setProLicMsg('', '');
+  renderProLicStatusCard(getLicenseStatus());
+  const m = document.getElementById('proLicenseModal');
+  if (m) m.classList.remove('hidden');
+}
+
+function closeProLicenseModal() {
+  const m = document.getElementById('proLicenseModal');
+  if (m) m.classList.add('hidden');
+}
+
+async function activateProLicenseCode(rawCode) {
+  const normalized = normalizeLicenseCode(rawCode);
+  if (!normalized) {
+    return { ok: false, message: PV_INVALID_CODE_MSG };
+  }
+  const hash = await sha256Hex(normalized);
+  const entry = PRO_LICENSE_HASHES[hash];
+  if (!entry) {
+    return { ok: false, message: PV_INVALID_CODE_MSG };
+  }
+  const existing = loadOrInitLicenseRecord();
+  const now = Date.now();
+  const updated = {
+    trialStartMs: existing.trialStartMs,
+    activated: true,
+    plan: entry.plan,
+    label: entry.label,
+    activatedAtMs: now,
+    expiresAtMs: entry.days === null ? null : (now + entry.days * PV_DAY_MS),
+    keyHash: hash
+  };
+  saveLicenseRecord(updated);
+  applyProLicenseUI();
+  return {
+    ok: true,
+    entry,
+    hash,
+    message: `🎉 مبروك! تم تفعيل PharmaVision Pro بنجاح — ${entry.label}. جميع الأدوات الاحترافية مفتوحة الآن.`
+  };
+}
+
+async function submitProLicenseFromUI() {
+  const input = document.getElementById('proLicCodeInput');
+  const btn = document.getElementById('proLicActivateBtn');
+  const raw = input ? input.value : '';
+  if (btn) btn.disabled = true;
+  try {
+    const res = await activateProLicenseCode(raw);
+    if (res.ok) {
+      if (input) input.value = '';
+      setProLicMsg('ok', res.message);
+      showToast(`تم تفعيل ${res.entry.label} بنجاح 🎉`);
+    } else {
+      setProLicMsg('err', res.message);
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function orderProViaWhatsApp() {
+  const brand = typeof loadPharmacyBrand === 'function' ? loadPharmacyBrand() : pharmacyBrand;
+  const pName = brand && brand.pharmacyName ? brand.pharmacyName.trim() : '';
+  const msg = pName
+    ? `السلام عليكم، أرغب بالاشتراك وتفعيل نسخة PharmaVision Pro لصيدليتي: ${pName}.`
+    : 'السلام عليكم، أرغب بالاشتراك وتفعيل نسخة PharmaVision Pro لصيدليتي.';
+  const url = `https://wa.me/${PV_WA_ORDER_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+  showToast('فُتحت رسالة طلب التفعيل في واتساب 💬');
+}
+
 // ==================== CLEAN SINGLE INIT (بدون هزّة) ====================
 (function initApp() {
   applyThemeClasses(pvSettings.theme !== 'light');
@@ -10905,6 +11692,7 @@ function initPharmacyBrandAndCard() {
   ensurePvStudentBanner();
   document.body.classList.toggle('student-mode', !!pvSettings.studentMode);
 
+  loadOrInitLicenseRecord();
   renderProfiles();
   renderMedCategories();
   filterMedsList('para120', true);
@@ -10927,6 +11715,7 @@ function initPharmacyBrandAndCard() {
   renderErrorCards();
   renderOrganizer();
   syncPvSettingsUI();
+  applyProLicenseUI();
 
   })();
 </script>
