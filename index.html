@@ -1178,6 +1178,123 @@
     html:not(.dark) .pro-renal-tier-g5 { background: #fff1f2 !important; border-color: #e11d48 !important; color: #881337 !important; }
     html:not(.dark) .pro-renal-tier-g5 .pro-renal-tier-badge { background: #ffe4e6 !important; color: #be123c !important; }
 
+    /* Compact 3-column thumb-friendly Pro navigation grid */
+    .pro-tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+    .pro-tool-grid .pro-tool-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.22rem;
+      min-height: 62px;
+      padding: 0.5rem 0.35rem;
+      font-size: 0.7rem;
+      line-height: 1.25;
+      border-radius: 0.9rem;
+    }
+    .pro-tool-ico { font-size: 1.22rem; line-height: 1; }
+    .pro-tool-lbl { font-weight: 800; }
+    .pro-tool-num { font-size: 0.6rem; opacity: 0.72; font-weight: 800; }
+    .pro-subtab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.35rem;
+      padding: 0.25rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(100, 116, 139, 0.3);
+    }
+    .pro-subtab-btn {
+      min-height: 42px;
+      padding: 0.4rem 0.3rem;
+      border-radius: 0.7rem;
+      font-size: 0.71rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #cbd5e1;
+      transition: all 0.15s ease;
+    }
+    .pro-subtab-btn.active {
+      background: #14b8a6;
+      color: #042f2e;
+    }
+    .pro-dil-guide {
+      border-radius: 0.95rem;
+      padding: 0.85rem 0.95rem;
+      background: rgba(14, 165, 233, 0.13);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      color: #e0f2fe;
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+    .pro-unit-tile {
+      border-radius: 0.9rem;
+      padding: 0.7rem 0.8rem;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1.5px solid rgba(148, 163, 184, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+    .pro-unit-tile.source {
+      background: rgba(20, 184, 166, 0.15);
+      border-color: rgba(45, 212, 191, 0.55);
+    }
+    .pro-unit-val {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #5eead4;
+      overflow-wrap: anywhere;
+    }
+    .pro-unit-name {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+    .pro-mini-card {
+      border-radius: 1rem;
+      padding: 0.9rem;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+    }
+    html:not(.dark) .pro-subtab-grid {
+      background: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .pro-subtab-btn { color: #334155 !important; }
+    html:not(.dark) .pro-subtab-btn.active { background: #0d9488 !important; color: #ffffff !important; }
+    html:not(.dark) .pro-dil-guide {
+      background: #f0f9ff !important;
+      border-color: #38bdf8 !important;
+      color: #0c4a6e !important;
+    }
+    html:not(.dark) .pro-unit-tile {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html:not(.dark) .pro-unit-tile.source {
+      background: #f0fdfa !important;
+      border-color: #14b8a6 !important;
+    }
+    html:not(.dark) .pro-unit-val { color: #0f766e !important; }
+    html:not(.dark) .pro-unit-name { color: #475569 !important; }
+    html:not(.dark) .pro-mini-card {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    #proPctResultCard, #proDilResultCard, #proUnitResultCard { scroll-margin-top: 120px; }
+
     .pv-setting-card {
       background: rgba(148, 163, 184, 0.1);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -1862,20 +1979,25 @@
               حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.
             </p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.3</span>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.5</span>
         </div>
 
-        <!-- Extensible Tool Selector (ready for Concentration tools next) -->
-        <div id="proToolStrip" class="flex flex-wrap items-center gap-2 pb-0.5" role="tablist" aria-label="الأدوات السريرية المتقدمة">
+        <!-- Compact 3-column thumb-friendly pharmacy navigation -->
+        <div id="proToolStrip" class="pro-tool-grid" role="tablist" aria-label="الأدوات السريرية المتقدمة">
           <button type="button" id="proToolBtn-iv" role="tab" aria-selected="true" onclick="selectProTool('iv')" class="pro-tool-pill active">
-            <span>💧 معدل التسريب الوريدي</span>
+            <span class="pro-tool-ico" aria-hidden="true">💧</span>
+            <span class="pro-tool-lbl">التسريب الوريدي</span>
+            <span class="pro-tool-num" dir="ltr">1 • IV Drip</span>
           </button>
           <button type="button" id="proToolBtn-renal" role="tab" aria-selected="false" onclick="selectProTool('renal')" class="pro-tool-pill">
-            <span>🫘 وظائف الكلى (CrCl)</span>
+            <span class="pro-tool-ico" aria-hidden="true">🫘</span>
+            <span class="pro-tool-lbl">وظائف الكلى</span>
+            <span class="pro-tool-num" dir="ltr">2 • CrCl</span>
           </button>
-          <button type="button" id="proToolBtn-conc" role="tab" aria-selected="false" onclick="selectProTool('conc')" class="pro-tool-pill soon">
-            <span>⚗️ تحويل التركيزات</span>
-            <span class="pro-soon-tag">قريباً</span>
+          <button type="button" id="proToolBtn-conc" role="tab" aria-selected="false" onclick="selectProTool('conc')" class="pro-tool-pill">
+            <span class="pro-tool-ico" aria-hidden="true">⚗️</span>
+            <span class="pro-tool-lbl">التحويلات والتركيز</span>
+            <span class="pro-tool-num" dir="ltr">3 • % / C1V1</span>
           </button>
         </div>
       </div>
@@ -2122,10 +2244,280 @@
           </div>
         </div>
       </div>
-      <div id="proTool-conc" class="hidden glass rounded-2xl p-5 text-center space-y-2 border border-slate-500/25">
-        <div class="text-2xl">⚗️</div>
-        <h3 class="text-base font-black text-teal-400">حاسبة تحويل التركيزات والنسب</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">قريباً ضمن التحديثات القادمة لقسم الأدوات السريرية المتقدمة (Pro).</p>
+      <!-- Pro Tool #3: Conversions, Concentrations & Dilutions Calculator -->
+      <div id="proTool-conc" class="hidden space-y-4">
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-400/20">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-sky-400">⚗️ التحويلات والتركيزات والتخفيفات السريعة</h3>
+              <p class="text-xs text-slate-400 mt-0.5">ثلاث حاسبات سريعة للاستخدام اليومي داخل الصيدلية مع خطوات الحل الكاملة</p>
+            </div>
+            <span class="pro-badge">Pro #3</span>
+          </div>
+
+          <!-- 3 Fast Internal Sub-tabs -->
+          <div id="proConcSubTabs" class="pro-subtab-grid" role="tablist" aria-label="أقسام حاسبة التحويلات والتركيزات">
+            <button type="button" id="proConcTab-pct" role="tab" aria-selected="true" onclick="selectProConcSub('pct')" class="pro-subtab-btn active">
+              <bdi dir="ltr">% ↔ mg/mL</bdi>
+            </button>
+            <button type="button" id="proConcTab-dil" role="tab" aria-selected="false" onclick="selectProConcSub('dil')" class="pro-subtab-btn">
+              التخفيفات <bdi dir="ltr">C1V1</bdi>
+            </button>
+            <button type="button" id="proConcTab-unit" role="tab" aria-selected="false" onclick="selectProConcSub('unit')" class="pro-subtab-btn">
+              تحويل الوحدات
+            </button>
+          </div>
+        </div>
+
+        <!-- ========== Sub-tab 1: % <-> mg/mL ========== -->
+        <div id="proConcPane-pct" class="space-y-4">
+          <div class="glass rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-500/25">
+            <!-- Direction Toggle -->
+            <div class="space-y-2">
+              <span class="block text-xs sm:text-sm font-extrabold">1) اتجاه التحويل</span>
+              <div class="grid grid-cols-2 gap-2" role="group" aria-label="اتجاه التحويل">
+                <button type="button" id="proPctDirToMg" aria-pressed="true" onclick="setProPctDir('pct_to_mg')" class="pro-seg-btn active">من <bdi dir="ltr">%</bdi> إلى <bdi dir="ltr">mg/mL</bdi></button>
+                <button type="button" id="proPctDirToPct" aria-pressed="false" onclick="setProPctDir('mg_to_pct')" class="pro-seg-btn">من <bdi dir="ltr">mg/mL</bdi> إلى <bdi dir="ltr">%</bdi></button>
+              </div>
+            </div>
+
+            <!-- Concentration Value Input -->
+            <div class="space-y-2">
+              <label id="proPctValLabel" for="proPctVal" class="block text-xs sm:text-sm font-extrabold">
+                2) أدخل النسبة المئوية <span class="text-teal-400" dir="ltr">(% w/v)</span>
+              </label>
+              <input id="proPctVal" type="number" inputmode="decimal" min="0" step="any" value="0.9" placeholder="مثال: 0.9 أو 5" oninput="calcProPct(true)" class="pro-input" dir="ltr" />
+              <div id="proPctPresets" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+
+            <!-- Optional Volume Input -->
+            <div class="space-y-1.5">
+              <label for="proPctVol" class="block text-xs sm:text-sm font-extrabold">
+                3) حجم العبوة أو الأمبولة <span class="text-teal-400" dir="ltr">(mL)</span> <span class="text-[11px] font-bold text-slate-400">— اختياري</span>
+              </label>
+              <input id="proPctVol" type="number" inputmode="decimal" min="0" step="any" placeholder="اختياري — مثال: 10 أو 500 لحساب الإجمالي" oninput="calcProPct(true)" class="pro-input" dir="ltr" />
+            </div>
+
+            <div id="proPctErrorWrap" class="hidden space-y-2">
+              <div id="proPctError" role="alert" class="pro-error-box"></div>
+              <button type="button" onclick="resetProPct()" class="pro-act-reset w-full">🔄 مسح / حساب جديد</button>
+            </div>
+          </div>
+
+          <!-- Primary Result Card -->
+          <div id="proPctResultCard" class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/30">
+            <div class="pro-hero-metric">
+              <div id="proPctResLabel" class="text-xs font-extrabold text-teal-400">التركيز المكافئ بوحدة <bdi dir="ltr">mg/mL</bdi></div>
+              <div class="flex flex-wrap justify-between gap-2 mt-1" style="align-items:baseline;">
+                <div class="flex flex-wrap gap-2" dir="ltr" style="align-items:baseline;unicode-bidi:isolate;">
+                  <span id="proPctResVal" class="font-black text-teal-400" style="font-size:2.35rem;line-height:1.1;">9</span>
+                  <span id="proPctResUnit" class="text-sm sm:text-base font-extrabold">mg/mL</span>
+                </div>
+                <span id="proPctResMeta" class="text-xs font-bold text-slate-400" dir="ltr">0.9% w/v</span>
+              </div>
+            </div>
+
+            <!-- Optional Total Drug Content Row -->
+            <div id="proPctTotalWrap" class="hidden grid grid-cols-2" style="grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));gap:0.65rem;">
+              <div class="pro-sub-metric space-y-1">
+                <div class="text-[11px] font-bold text-slate-400">إجمالي المادة الفعالة (<bdi dir="ltr">mg</bdi>)</div>
+                <div class="flex flex-wrap gap-1.5" dir="ltr" style="align-items:baseline;unicode-bidi:isolate;">
+                  <span id="proPctTotalMg" class="text-lg sm:text-xl font-black text-sky-400">—</span>
+                  <span class="text-xs font-bold opacity-85">mg</span>
+                </div>
+              </div>
+              <div class="pro-sub-metric space-y-1">
+                <div class="text-[11px] font-bold text-slate-400">إجمالي المادة الفعالة (<bdi dir="ltr">g</bdi>)</div>
+                <div class="flex flex-wrap gap-1.5" dir="ltr" style="align-items:baseline;unicode-bidi:isolate;">
+                  <span id="proPctTotalG" class="text-lg sm:text-xl font-black text-teal-400">—</span>
+                  <span class="text-xs font-bold opacity-85">g</span>
+                </div>
+              </div>
+            </div>
+
+            <details id="proPctStepsBox" class="pro-steps-details">
+              <summary>
+                <span>📐 خطوات المعادلة المحسوبة (اضغط للعرض)</span>
+                <span aria-hidden="true">▾</span>
+              </summary>
+              <div id="proPctStepsBody" class="pro-steps-body space-y-2"></div>
+            </details>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" onclick="copyProPctResult()" class="pro-act-copy flex-1" style="min-width:140px;">📋 نسخ النتيجة</button>
+              <button type="button" onclick="resetProPct()" class="pro-act-reset flex-1" style="min-width:140px;">🔄 مسح / حساب جديد</button>
+            </div>
+
+            <div class="pro-safety-note">
+              ⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول
+            </div>
+          </div>
+
+          <!-- Extra Mini-Tool: mg in mL -> mg/mL & % -->
+          <div class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/25">
+            <div>
+              <h4 class="text-sm sm:text-base font-black text-teal-400">🧮 حاسبة سريعة: كمية (<bdi dir="ltr">mg</bdi>) في حجم (<bdi dir="ltr">mL</bdi>)</h4>
+              <p class="text-xs text-slate-400 mt-0.5">مثال: <bdi dir="ltr">250 mg</bdi> في <bdi dir="ltr">5 mL</bdi> ← يحسب فوراً <bdi dir="ltr">mg/mL</bdi> والنسبة المئوية <bdi dir="ltr">%</bdi></p>
+            </div>
+            <div class="grid grid-cols-2" style="grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));gap:0.65rem;">
+              <div class="space-y-1">
+                <label for="proMvMg" class="block text-xs font-extrabold">الكمية (<bdi dir="ltr">mg</bdi>)</label>
+                <input id="proMvMg" type="number" inputmode="decimal" min="0" step="any" value="250" placeholder="250" oninput="calcProMv(true)" class="pro-input" dir="ltr" />
+              </div>
+              <div class="space-y-1">
+                <label for="proMvMl" class="block text-xs font-extrabold">الحجم (<bdi dir="ltr">mL</bdi>)</label>
+                <input id="proMvMl" type="number" inputmode="decimal" min="0" step="any" value="5" placeholder="5" oninput="calcProMv(true)" class="pro-input" dir="ltr" />
+              </div>
+            </div>
+            <div id="proMvError" role="alert" class="hidden pro-error-box"></div>
+            <div id="proMvResult" class="pro-mini-card space-y-2">
+              <div class="grid grid-cols-2" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));gap:0.6rem;">
+                <div>
+                  <div class="text-[11px] font-bold text-slate-400">التركيز</div>
+                  <div class="text-lg font-black text-sky-400" dir="ltr" style="unicode-bidi:isolate;text-align:right;"><span id="proMvMgml">50</span> <span class="text-xs font-bold">mg/mL</span></div>
+                </div>
+                <div>
+                  <div class="text-[11px] font-bold text-slate-400">النسبة المئوية</div>
+                  <div class="text-lg font-black text-teal-400" dir="ltr" style="unicode-bidi:isolate;text-align:right;"><span id="proMvPct">5</span> <span class="text-xs font-bold">% (w/v)</span></div>
+                </div>
+              </div>
+              <div id="proMvEq" class="pro-eq-line">250 mg ÷ 5 mL = 50 mg/mL → ÷ 10 = 5%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== Sub-tab 2: Dilutions (C1V1 = C2V2) ========== -->
+        <div id="proConcPane-dil" class="hidden space-y-4">
+          <div class="glass rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-500/25">
+            <!-- Unified Unit Toggle for C1 & C2 -->
+            <div class="space-y-2">
+              <span class="block text-xs sm:text-sm font-extrabold">وحدة التركيز الموحّدة (تُطبّق على <bdi dir="ltr">C1</bdi> و<bdi dir="ltr">C2</bdi> معاً)</span>
+              <div class="grid grid-cols-2 gap-2" role="group" aria-label="وحدة التركيز للتخفيف">
+                <button type="button" id="proDilUnitPct" aria-pressed="true" onclick="setProDilUnit('pct')" class="pro-seg-btn active" dir="ltr">% (w/v)</button>
+                <button type="button" id="proDilUnitMgml" aria-pressed="false" onclick="setProDilUnit('mgml')" class="pro-seg-btn" dir="ltr">mg/mL</button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="proDilC1" class="block text-xs sm:text-sm font-extrabold">
+                1) التركيز المتوفر / الأصلي <bdi dir="ltr" class="text-teal-400">(C1 — <span id="proDilC1Unit">%</span>)</bdi>
+              </label>
+              <input id="proDilC1" type="number" inputmode="decimal" min="0" step="any" value="50" placeholder="مثال: 50" oninput="calcProDil(true)" class="pro-input" dir="ltr" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="proDilC2" class="block text-xs sm:text-sm font-extrabold">
+                2) التركيز المطلوب تحضيره <bdi dir="ltr" class="text-teal-400">(C2 — <span id="proDilC2Unit">%</span>)</bdi>
+              </label>
+              <input id="proDilC2" type="number" inputmode="decimal" min="0" step="any" value="10" placeholder="مثال: 10" oninput="calcProDil(true)" class="pro-input" dir="ltr" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="proDilV2" class="block text-xs sm:text-sm font-extrabold">
+                3) الحجم النهائي المطلوب <bdi dir="ltr" class="text-teal-400">(V2 — mL)</bdi>
+              </label>
+              <input id="proDilV2" type="number" inputmode="decimal" min="0" step="any" value="100" placeholder="مثال: 100" oninput="calcProDil(true)" class="pro-input" dir="ltr" />
+            </div>
+
+            <div id="proDilErrorWrap" class="hidden space-y-2">
+              <div id="proDilError" role="alert" class="pro-error-box"></div>
+              <button type="button" onclick="resetProDil()" class="pro-act-reset w-full">🔄 مسح / حساب جديد</button>
+            </div>
+          </div>
+
+          <!-- Dilution Result Card -->
+          <div id="proDilResultCard" class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/30">
+            <div class="grid grid-cols-2" style="grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));gap:0.65rem;">
+              <div class="pro-hero-metric">
+                <div class="text-xs font-extrabold text-teal-400">حجم المحلول المركز <bdi dir="ltr">(V1)</bdi></div>
+                <div class="flex flex-wrap gap-1.5 mt-1" dir="ltr" style="align-items:baseline;unicode-bidi:isolate;">
+                  <span id="proDilV1" class="font-black text-teal-400" style="font-size:2rem;line-height:1.1;">20</span>
+                  <span class="text-sm font-extrabold">mL</span>
+                </div>
+              </div>
+              <div class="pro-sub-metric flex flex-col justify-center space-y-1">
+                <div class="text-xs font-extrabold text-slate-400">حجم المذيب المُضاف</div>
+                <div class="flex flex-wrap gap-1.5 mt-1" dir="ltr" style="align-items:baseline;unicode-bidi:isolate;">
+                  <span id="proDilDiluent" class="font-black text-sky-400" style="font-size:2rem;line-height:1.1;">80</span>
+                  <span class="text-sm font-extrabold">mL</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Practical Preparation Instruction -->
+            <div id="proDilGuide" class="pro-dil-guide">
+              🧪 اسحب <strong>20</strong> مل من المحلول المركز وأكمل بالمذيب بمقدار <strong>80</strong> مل ليصبح الحجم الكلي <strong>100</strong> مل
+            </div>
+
+            <details id="proDilStepsBox" class="pro-steps-details">
+              <summary>
+                <span>📐 خطوات المعادلة المحسوبة (اضغط للعرض)</span>
+                <span aria-hidden="true">▾</span>
+              </summary>
+              <div id="proDilStepsBody" class="pro-steps-body space-y-2"></div>
+            </details>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" onclick="copyProDilResult()" class="pro-act-copy flex-1" style="min-width:140px;">📋 نسخ النتيجة</button>
+              <button type="button" onclick="resetProDil()" class="pro-act-reset flex-1" style="min-width:140px;">🔄 مسح / حساب جديد</button>
+            </div>
+
+            <div class="pro-safety-note">
+              ⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== Sub-tab 3: Quick Unit Converter (Mass & Volume) ========== -->
+        <div id="proConcPane-unit" class="hidden space-y-4">
+          <!-- Mass Converter -->
+          <div class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/25">
+            <div>
+              <h4 class="text-sm sm:text-base font-black text-teal-400">⚖️ تحويل وحدات الكتلة الفوري (<bdi dir="ltr">kg / g / mg / mcg</bdi>)</h4>
+              <p class="text-xs text-slate-400 mt-0.5">يُحدَّث فورياً أثناء الكتابة بدقة كاملة دون أصفار زائدة</p>
+            </div>
+            <input id="proUnitMassVal" type="number" inputmode="decimal" min="0" step="any" value="1" placeholder="أدخل القيمة — مثال: 500" oninput="calcProUnits()" class="pro-input" dir="ltr" />
+            <div class="grid grid-cols-4 gap-1.5" role="group" aria-label="وحدة الكتلة" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+              <button type="button" data-mass-unit="kg" aria-pressed="false" onclick="setProMassUnit('kg')" class="pro-seg-btn" dir="ltr">kg</button>
+              <button type="button" data-mass-unit="g" aria-pressed="true" onclick="setProMassUnit('g')" class="pro-seg-btn active" dir="ltr">g</button>
+              <button type="button" data-mass-unit="mg" aria-pressed="false" onclick="setProMassUnit('mg')" class="pro-seg-btn" dir="ltr">mg</button>
+              <button type="button" data-mass-unit="mcg" aria-pressed="false" onclick="setProMassUnit('mcg')" class="pro-seg-btn" dir="ltr">mcg</button>
+            </div>
+            <div id="proUnitMassErr" role="alert" class="hidden pro-error-box"></div>
+            <div id="proUnitMassGrid" class="grid grid-cols-2" style="grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));gap:0.55rem;"></div>
+          </div>
+
+          <!-- Volume Converter -->
+          <div id="proUnitResultCard" class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/25">
+            <div>
+              <h4 class="text-sm sm:text-base font-black text-sky-400">🧴 تحويل وحدات الحجم الفوري (<bdi dir="ltr">L / mL</bdi>)</h4>
+            </div>
+            <input id="proUnitVolVal" type="number" inputmode="decimal" min="0" step="any" value="1" placeholder="أدخل الحجم — مثال: 0.5 أو 250" oninput="calcProUnits()" class="pro-input" dir="ltr" />
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="وحدة الحجم">
+              <button type="button" data-vol-unit="L" aria-pressed="true" onclick="setProVolUnit('L')" class="pro-seg-btn active">لتر <bdi dir="ltr">(L)</bdi></button>
+              <button type="button" data-vol-unit="mL" aria-pressed="false" onclick="setProVolUnit('mL')" class="pro-seg-btn">مل <bdi dir="ltr">(mL)</bdi></button>
+            </div>
+            <div id="proUnitVolErr" role="alert" class="hidden pro-error-box"></div>
+            <div id="proUnitVolGrid" class="grid grid-cols-2" style="grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));gap:0.55rem;"></div>
+
+            <details id="proUnitStepsBox" class="pro-steps-details">
+              <summary>
+                <span>📐 خطوات المعادلة ومعاملات التحويل (اضغط للعرض)</span>
+                <span aria-hidden="true">▾</span>
+              </summary>
+              <div id="proUnitStepsBody" class="pro-steps-body space-y-2"></div>
+            </details>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" onclick="copyProUnitsResult()" class="pro-act-copy flex-1" style="min-width:140px;">📋 نسخ النتيجة</button>
+              <button type="button" onclick="resetProUnits()" class="pro-act-reset flex-1" style="min-width:140px;">🔄 مسح / حساب جديد</button>
+            </div>
+
+            <div class="pro-safety-note">
+              ⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -6322,8 +6714,9 @@ function jumpToOrganizerWithBrand(chronicRefId) {
   showToast('تم فتح منظّم العائلة وتجهيز الدواء للإضافة 🗓️');
 }
 
-// ==================== TAB: ADVANCED CLINICAL TOOLS (PharmaVision Pro — v3.3.0) ====================
+// ==================== TAB: ADVANCED CLINICAL TOOLS (PharmaVision Pro — v3.5.0) ====================
 const PRO_TOOLS = ['iv', 'renal', 'conc'];
+const PRO_CONC_SUBS = ['pct', 'dil', 'unit'];
 let proIvUnit = 'hours';
 let proIvFactorMode = '20';
 let proIvClearedState = false;
@@ -6332,6 +6725,16 @@ let proRenalSex = 'male';
 let proRenalUnit = 'mgdl';
 let proRenalClearedState = false;
 let lastProRenalResult = null;
+let proConcSub = 'pct';
+let proPctDir = 'pct_to_mg';
+let proPctClearedState = false;
+let lastProPctResult = null;
+let proDilUnit = 'pct';
+let proDilClearedState = false;
+let lastProDilResult = null;
+let proMassUnit = 'g';
+let proVolUnit = 'L';
+let lastProUnitResult = null;
 
 function fmtProNum(val, maxDec = 2) {
   if (!Number.isFinite(val)) return '—';
@@ -6340,9 +6743,6 @@ function fmtProNum(val, maxDec = 2) {
 
 function selectProTool(toolId) {
   if (!PRO_TOOLS.includes(toolId)) return;
-  if (toolId === 'conc') {
-    showToast('هذه الأداة قادمة قريباً ضمن تحديثات PharmaVision Pro ⚡');
-  }
   PRO_TOOLS.forEach(t => {
     const panel = document.getElementById('proTool-' + t);
     const btn = document.getElementById('proToolBtn-' + t);
@@ -6356,6 +6756,8 @@ function selectProTool(toolId) {
     calcProRenal(false);
   } else if (toolId === 'iv' && !proIvClearedState && typeof calcProIvDrip === 'function') {
     calcProIvDrip(false);
+  } else if (toolId === 'conc' && typeof selectProConcSub === 'function') {
+    selectProConcSub(proConcSub, false);
   }
 }
 
@@ -6881,6 +7283,582 @@ function copyProRenalResult() {
   }
 }
 
+// --- Pro Tool #3: Conversions, Concentrations & Dilutions ---
+function shiftDecimalStr(raw, shift) {
+  let s = String(raw ?? '').trim().replace(/,/g, '');
+  if (!s) return '0';
+  const neg = s.startsWith('-');
+  if (neg || s.startsWith('+')) s = s.slice(1);
+  if (!/^\d*\.?\d*([eE][+-]?\d+)?$/.test(s) || s === '.') return '—';
+  if (/[eE]/.test(s)) {
+    const n = Number(s);
+    if (!Number.isFinite(n)) return '—';
+    s = n.toFixed(15).replace(/\.?0+$/, '');
+  }
+  const parts = s.split('.');
+  const intPart = (parts[0] || '0').replace(/^0+/, '') || '0';
+  const fracPart = parts[1] || '';
+  let digits = intPart + fracPart;
+  const decIdx = intPart.length + shift;
+  if (decIdx <= 0) {
+    digits = '0'.repeat(-decIdx) + digits;
+    const out = ('0.' + digits).replace(/\.?0+$/, '');
+    return (neg && out !== '0' ? '-' : '') + (out || '0');
+  }
+  if (decIdx >= digits.length) {
+    digits = digits + '0'.repeat(decIdx - digits.length);
+    const trimmed = digits.replace(/^0+/, '') || '0';
+    return (neg && trimmed !== '0' ? '-' : '') + trimmed;
+  }
+  const left = digits.slice(0, decIdx).replace(/^0+/, '') || '0';
+  const right = digits.slice(decIdx).replace(/0+$/, '');
+  const out = right ? `${left}.${right}` : left;
+  return (neg && out !== '0' ? '-' : '') + out;
+}
+
+function fmtConcNum(val, maxDec = 6) {
+  if (!Number.isFinite(val)) return '—';
+  if (val === 0) return '0';
+  const rounded = Number(val.toFixed(maxDec));
+  if (rounded === 0) return val.toFixed(10).replace(/\.?0+$/, '') || '0';
+  return rounded.toFixed(maxDec).replace(/\.?0+$/, '');
+}
+
+function copyProText(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast(okMsg))
+      .catch(() => fallbackCopyText(text, okMsg));
+  } else {
+    fallbackCopyText(text, okMsg);
+  }
+}
+
+function selectProConcSub(subId, isUserClick = true) {
+  if (!PRO_CONC_SUBS.includes(subId)) return;
+  proConcSub = subId;
+  PRO_CONC_SUBS.forEach(s => {
+    const pane = document.getElementById('proConcPane-' + s);
+    const btn = document.getElementById('proConcTab-' + s);
+    if (pane) pane.classList.toggle('hidden', s !== subId);
+    if (btn) {
+      btn.classList.toggle('active', s === subId);
+      btn.setAttribute('aria-selected', String(s === subId));
+    }
+  });
+  if (subId === 'pct' && !proPctClearedState) {
+    calcProPct(false);
+    calcProMv(false);
+  } else if (subId === 'dil' && !proDilClearedState) {
+    calcProDil(false);
+  } else if (subId === 'unit') {
+    calcProUnits(isUserClick && false);
+  }
+}
+
+// --- Sub-tab 1: % <-> mg/mL ---
+function renderProPctPresets() {
+  const box = document.getElementById('proPctPresets');
+  if (!box) return;
+  const isPct = proPctDir === 'pct_to_mg';
+  const vals = isPct ? ['0.9', '2', '5', '10', '50'] : ['10', '20', '50', '100', '250'];
+  const unit = isPct ? '%' : ' mg/mL';
+  box.innerHTML = `<span class="text-[11px] font-bold text-slate-400">قيم شائعة:</span>` +
+    vals.map(v => `<button type="button" onclick="setProPctPreset('${v}')" class="pro-quick-vol" dir="ltr">${v}${unit}</button>`).join('');
+}
+
+function setProPctPreset(val) {
+  const el = document.getElementById('proPctVal');
+  if (!el) return;
+  el.value = String(val);
+  proPctClearedState = false;
+  calcProPct(true);
+}
+
+function setProPctDir(dir) {
+  proPctDir = dir === 'mg_to_pct' ? 'mg_to_pct' : 'pct_to_mg';
+  const toMgBtn = document.getElementById('proPctDirToMg');
+  const toPctBtn = document.getElementById('proPctDirToPct');
+  const lbl = document.getElementById('proPctValLabel');
+  const inp = document.getElementById('proPctVal');
+  if (toMgBtn) {
+    toMgBtn.classList.toggle('active', proPctDir === 'pct_to_mg');
+    toMgBtn.setAttribute('aria-pressed', String(proPctDir === 'pct_to_mg'));
+  }
+  if (toPctBtn) {
+    toPctBtn.classList.toggle('active', proPctDir === 'mg_to_pct');
+    toPctBtn.setAttribute('aria-pressed', String(proPctDir === 'mg_to_pct'));
+  }
+  if (lbl) {
+    lbl.innerHTML = proPctDir === 'pct_to_mg'
+      ? '2) أدخل النسبة المئوية <span class="text-teal-400" dir="ltr">(% w/v)</span>'
+      : '2) أدخل التركيز بوحدة <span class="text-teal-400" dir="ltr">(mg/mL)</span>';
+  }
+  if (inp) {
+    inp.placeholder = proPctDir === 'pct_to_mg' ? 'مثال: 0.9 أو 5' : 'مثال: 9 أو 50';
+  }
+  renderProPctPresets();
+  if ((inp?.value || '').trim() !== '') calcProPct(true);
+}
+
+function showProPctError(msg) {
+  const wrap = document.getElementById('proPctErrorWrap');
+  const el = document.getElementById('proPctError');
+  const card = document.getElementById('proPctResultCard');
+  lastProPctResult = null;
+  if (card) card.classList.add('hidden');
+  if (el) el.textContent = `⚠️ ${msg}`;
+  if (wrap) wrap.classList.remove('hidden');
+}
+
+function calcProPct(userTriggered = false) {
+  const valEl = document.getElementById('proPctVal');
+  const volEl = document.getElementById('proPctVol');
+  const errWrap = document.getElementById('proPctErrorWrap');
+  const errEl = document.getElementById('proPctError');
+  const card = document.getElementById('proPctResultCard');
+  if (!valEl || !card) return;
+
+  const valRaw = valEl.value.trim();
+  const volRaw = (volEl?.value || '').trim();
+  if (userTriggered) proPctClearedState = false;
+
+  if (!valRaw) {
+    if (userTriggered) showProPctError('يرجى إدخال قيمة التركيز كرقم موجب أكبر من صفر.');
+    else { lastProPctResult = null; card.classList.add('hidden'); if (errWrap) errWrap.classList.add('hidden'); }
+    return;
+  }
+  const inputVal = Number(valRaw);
+  if (!Number.isFinite(inputVal) || inputVal <= 0) {
+    showProPctError('قيمة التركيز يجب أن تكون رقماً موجباً أكبر من صفر (لا يُسمح بالصفر أو الأرقام السالبة).');
+    return;
+  }
+
+  let hasVol = false;
+  let volMl = 0;
+  if (volRaw !== '') {
+    volMl = Number(volRaw);
+    if (!Number.isFinite(volMl) || volMl <= 0) {
+      showProPctError('حجم العبوة/الأمبولة الاختياري (mL) يجب أن يكون رقماً موجباً أكبر من صفر، أو اتركه فارغاً.');
+      return;
+    }
+    hasVol = true;
+  }
+
+  if (errWrap) errWrap.classList.add('hidden');
+  if (errEl) errEl.textContent = '';
+
+  const isPctToMg = proPctDir === 'pct_to_mg';
+  const inputClean = shiftDecimalStr(valRaw, 0);
+  const mgPerMl = isPctToMg ? (inputVal * 10) : inputVal;
+  const pctVal = isPctToMg ? inputVal : (inputVal / 10);
+  const outStr = isPctToMg ? shiftDecimalStr(valRaw, 1) : shiftDecimalStr(valRaw, -1);
+
+  const resLabel = document.getElementById('proPctResLabel');
+  const resVal = document.getElementById('proPctResVal');
+  const resUnit = document.getElementById('proPctResUnit');
+  const resMeta = document.getElementById('proPctResMeta');
+  const totWrap = document.getElementById('proPctTotalWrap');
+  const totMgEl = document.getElementById('proPctTotalMg');
+  const totGEl = document.getElementById('proPctTotalG');
+  const stepsEl = document.getElementById('proPctStepsBody');
+
+  if (resLabel) resLabel.innerHTML = isPctToMg ? 'التركيز المكافئ بوحدة <bdi dir="ltr">mg/mL</bdi>' : 'النسبة المئوية المكافئة <bdi dir="ltr">(% w/v)</bdi>';
+  if (resVal) resVal.textContent = outStr;
+  if (resUnit) resUnit.textContent = isPctToMg ? 'mg/mL' : '% (w/v)';
+  if (resMeta) resMeta.textContent = isPctToMg ? `${inputClean}% w/v` : `${inputClean} mg/mL`;
+
+  let totalMgStr = null;
+  let totalGStr = null;
+  let volStr = null;
+  if (hasVol) {
+    const totalMg = mgPerMl * volMl;
+    const totalG = totalMg / 1000;
+    volStr = fmtConcNum(volMl, 4);
+    totalMgStr = fmtConcNum(totalMg, 6);
+    totalGStr = fmtConcNum(totalG, 8);
+    if (totMgEl) totMgEl.textContent = totalMgStr;
+    if (totGEl) totGEl.textContent = totalGStr;
+    if (totWrap) totWrap.classList.remove('hidden');
+  } else if (totWrap) {
+    totWrap.classList.add('hidden');
+  }
+
+  if (stepsEl) {
+    const step1 = isPctToMg
+      ? `<div><strong>1) تحويل النسبة المئوية إلى <bdi dir="ltr">mg/mL</bdi> (القاعدة: <bdi dir="ltr">1% = 10 mg/mL</bdi>):</strong></div>
+         <div class="pro-eq-line">${escHtml(inputClean)}% × 10 = ${escHtml(outStr)} mg/mL</div>`
+      : `<div><strong>1) تحويل <bdi dir="ltr">mg/mL</bdi> إلى نسبة مئوية (القاعدة: <bdi dir="ltr">10 mg/mL = 1%</bdi>):</strong></div>
+         <div class="pro-eq-line">${escHtml(inputClean)} mg/mL ÷ 10 = ${escHtml(outStr)}% (w/v)</div>`;
+    const step2 = hasVol
+      ? `<div><strong>2) إجمالي المادة الفعالة داخل <bdi dir="ltr">${escHtml(volStr)} mL</bdi>:</strong></div>
+         <div class="pro-eq-line">${escHtml(isPctToMg ? outStr : inputClean)} mg/mL × ${escHtml(volStr)} mL = ${escHtml(totalMgStr)} mg (= ${escHtml(totalGStr)} g)</div>`
+      : '';
+    stepsEl.innerHTML = step1 + step2;
+  }
+
+  card.classList.remove('hidden');
+  lastProPctResult = {
+    isPctToMg, inputClean, outStr,
+    pctStr: isPctToMg ? inputClean : outStr,
+    mgmlStr: isPctToMg ? outStr : inputClean,
+    hasVol, volStr, totalMgStr, totalGStr
+  };
+}
+
+function resetProPct() {
+  const valEl = document.getElementById('proPctVal');
+  const volEl = document.getElementById('proPctVol');
+  const errWrap = document.getElementById('proPctErrorWrap');
+  const errEl = document.getElementById('proPctError');
+  const card = document.getElementById('proPctResultCard');
+  const stepsBox = document.getElementById('proPctStepsBox');
+  if (valEl) valEl.value = '';
+  if (volEl) volEl.value = '';
+  if (errWrap) errWrap.classList.add('hidden');
+  if (errEl) errEl.textContent = '';
+  if (card) card.classList.add('hidden');
+  if (stepsBox) stepsBox.removeAttribute('open');
+  proPctClearedState = true;
+  lastProPctResult = null;
+  if (valEl) valEl.focus();
+  showToast('تم مسح القيم — أدخل بيانات التحويل الجديد 🔄');
+}
+
+function copyProPctResult() {
+  if (!lastProPctResult) {
+    calcProPct(true);
+    if (!lastProPctResult) return;
+  }
+  const r = lastProPctResult;
+  const lines = [
+    '⚗️ *نتيجة تحويل النسبة % و mg/mL — PharmaVision Pro*',
+    `• النسبة المئوية: ${r.pctStr}% (w/v)`,
+    `• التركيز المكافئ: ${r.mgmlStr} mg/mL`
+  ];
+  if (r.hasVol) {
+    lines.push(`• إجمالي المادة في ${r.volStr} mL: ${r.totalMgStr} mg (${r.totalGStr} g)`);
+  }
+  lines.push('━━━━━━━━━━━━━━━━━━');
+  lines.push('⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول.');
+  copyProText(lines.join('\n'), 'تم نسخ نتيجة تحويل التركيز بنجاح 📋');
+}
+
+function calcProMv(userTriggered = false) {
+  const mgEl = document.getElementById('proMvMg');
+  const mlEl = document.getElementById('proMvMl');
+  const errEl = document.getElementById('proMvError');
+  const resBox = document.getElementById('proMvResult');
+  if (!mgEl || !mlEl || !resBox) return;
+
+  const mgRaw = mgEl.value.trim();
+  const mlRaw = mlEl.value.trim();
+  if (!mgRaw && !mlRaw) {
+    resBox.classList.add('hidden');
+    if (errEl) { errEl.classList.toggle('hidden', !userTriggered); errEl.textContent = '⚠️ أدخل الكمية (mg) والحجم (mL) لحساب التركيز.'; }
+    return;
+  }
+  const mg = Number(mgRaw);
+  const ml = Number(mlRaw);
+  if (!mgRaw || !Number.isFinite(mg) || mg <= 0 || !mlRaw || !Number.isFinite(ml) || ml <= 0) {
+    resBox.classList.add('hidden');
+    if (errEl) { errEl.classList.remove('hidden'); errEl.textContent = '⚠️ يجب إدخال الكمية (mg) والحجم (mL) كأرقام موجبة أكبر من صفر.'; }
+    return;
+  }
+  if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+  const mgml = mg / ml;
+  const pct = mgml / 10;
+  const mgStr = fmtConcNum(mg, 4);
+  const mlStr = fmtConcNum(ml, 4);
+  const mgmlStr = fmtConcNum(mgml, 6);
+  const pctStr = fmtConcNum(pct, 6);
+  const mgmlEl = document.getElementById('proMvMgml');
+  const pctEl = document.getElementById('proMvPct');
+  const eqEl = document.getElementById('proMvEq');
+  if (mgmlEl) mgmlEl.textContent = mgmlStr;
+  if (pctEl) pctEl.textContent = pctStr;
+  if (eqEl) eqEl.textContent = `${mgStr} mg ÷ ${mlStr} mL = ${mgmlStr} mg/mL → ÷ 10 = ${pctStr}%`;
+  resBox.classList.remove('hidden');
+}
+
+// --- Sub-tab 2: Dilutions (C1V1 = C2V2) ---
+function setProDilUnit(unit) {
+  proDilUnit = unit === 'mgml' ? 'mgml' : 'pct';
+  const uLabel = proDilUnit === 'mgml' ? 'mg/mL' : '%';
+  const pctBtn = document.getElementById('proDilUnitPct');
+  const mgBtn = document.getElementById('proDilUnitMgml');
+  if (pctBtn) { pctBtn.classList.toggle('active', proDilUnit === 'pct'); pctBtn.setAttribute('aria-pressed', String(proDilUnit === 'pct')); }
+  if (mgBtn) { mgBtn.classList.toggle('active', proDilUnit === 'mgml'); mgBtn.setAttribute('aria-pressed', String(proDilUnit === 'mgml')); }
+  const u1 = document.getElementById('proDilC1Unit');
+  const u2 = document.getElementById('proDilC2Unit');
+  if (u1) u1.textContent = uLabel;
+  if (u2) u2.textContent = uLabel;
+  const hasAny = ['proDilC1', 'proDilC2', 'proDilV2'].some(id => (document.getElementById(id)?.value || '').trim() !== '');
+  if (hasAny) calcProDil(true);
+}
+
+function showProDilError(msg) {
+  const wrap = document.getElementById('proDilErrorWrap');
+  const el = document.getElementById('proDilError');
+  const card = document.getElementById('proDilResultCard');
+  lastProDilResult = null;
+  if (card) card.classList.add('hidden');
+  if (el) el.textContent = `⚠️ ${msg}`;
+  if (wrap) wrap.classList.remove('hidden');
+}
+
+function calcProDil(userTriggered = false) {
+  const c1El = document.getElementById('proDilC1');
+  const c2El = document.getElementById('proDilC2');
+  const v2El = document.getElementById('proDilV2');
+  const errWrap = document.getElementById('proDilErrorWrap');
+  const errEl = document.getElementById('proDilError');
+  const card = document.getElementById('proDilResultCard');
+  if (!c1El || !c2El || !v2El || !card) return;
+
+  const c1Raw = c1El.value.trim();
+  const c2Raw = c2El.value.trim();
+  const v2Raw = v2El.value.trim();
+  if (userTriggered) proDilClearedState = false;
+
+  if (!c1Raw && !c2Raw && !v2Raw) {
+    if (userTriggered) showProDilError('يرجى إدخال التركيز المتوفر (C1) والمطلوب (C2) والحجم النهائي (V2).');
+    else { lastProDilResult = null; card.classList.add('hidden'); if (errWrap) errWrap.classList.add('hidden'); }
+    return;
+  }
+  const c1 = Number(c1Raw);
+  const c2 = Number(c2Raw);
+  const v2 = Number(v2Raw);
+  if (!c1Raw || !Number.isFinite(c1) || c1 <= 0) {
+    showProDilError('يرجى إدخال التركيز المتوفر (C1) كرقم موجب أكبر من صفر.');
+    return;
+  }
+  if (!c2Raw || !Number.isFinite(c2) || c2 <= 0) {
+    showProDilError('يرجى إدخال التركيز المطلوب (C2) كرقم موجب أكبر من صفر.');
+    return;
+  }
+  if (!v2Raw || !Number.isFinite(v2) || v2 <= 0) {
+    showProDilError('يرجى إدخال الحجم النهائي المطلوب (V2 بوحدة mL) كرقم موجب أكبر من صفر.');
+    return;
+  }
+  if (c2 >= c1) {
+    showProDilError('لا يمكن التحضير بالتخفيف؛ يجب أن يكون التركيز المتوفر (C1) أكبر من التركيز المطلوب (C2)');
+    return;
+  }
+
+  if (errWrap) errWrap.classList.add('hidden');
+  if (errEl) errEl.textContent = '';
+
+  const v1 = (c2 * v2) / c1;
+  const diluent = v2 - v1;
+  const uLabel = proDilUnit === 'mgml' ? 'mg/mL' : '%';
+  const c1Str = fmtConcNum(c1, 4);
+  const c2Str = fmtConcNum(c2, 4);
+  const v2Str = fmtConcNum(v2, 4);
+  const v1Str = fmtConcNum(v1, 2);
+  const dilStr = fmtConcNum(diluent, 2);
+
+  const v1El = document.getElementById('proDilV1');
+  const dilEl = document.getElementById('proDilDiluent');
+  const guideEl = document.getElementById('proDilGuide');
+  const stepsEl = document.getElementById('proDilStepsBody');
+
+  if (v1El) v1El.textContent = v1Str;
+  if (dilEl) dilEl.textContent = dilStr;
+  if (guideEl) {
+    guideEl.innerHTML = `🧪 اسحب <strong><bdi dir="ltr">${escHtml(v1Str)}</bdi></strong> مل من المحلول المركز وأكمل بالمذيب بمقدار <strong><bdi dir="ltr">${escHtml(dilStr)}</bdi></strong> مل ليصبح الحجم الكلي <strong><bdi dir="ltr">${escHtml(v2Str)}</bdi></strong> مل`;
+  }
+  if (stepsEl) {
+    stepsEl.innerHTML = `
+      <div><strong>1) معادلة التخفيف (<bdi dir="ltr">C1 × V1 = C2 × V2</bdi>):</strong></div>
+      <div class="pro-eq-line">V1 = (C2 × V2) ÷ C1 = (${escHtml(c2Str)} ${uLabel} × ${escHtml(v2Str)} mL) ÷ ${escHtml(c1Str)} ${uLabel} = ${escHtml(v1Str)} mL</div>
+      <div><strong>2) حجم المذيب المطلوب إضافته:</strong></div>
+      <div class="pro-eq-line">Diluent = V2 − V1 = ${escHtml(v2Str)} mL − ${escHtml(v1Str)} mL = ${escHtml(dilStr)} mL</div>
+    `;
+  }
+
+  card.classList.remove('hidden');
+  lastProDilResult = { c1Str, c2Str, v2Str, v1Str, dilStr, uLabel };
+}
+
+function resetProDil() {
+  ['proDilC1', 'proDilC2', 'proDilV2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const errWrap = document.getElementById('proDilErrorWrap');
+  const errEl = document.getElementById('proDilError');
+  const card = document.getElementById('proDilResultCard');
+  const stepsBox = document.getElementById('proDilStepsBox');
+  if (errWrap) errWrap.classList.add('hidden');
+  if (errEl) errEl.textContent = '';
+  if (card) card.classList.add('hidden');
+  if (stepsBox) stepsBox.removeAttribute('open');
+  proDilClearedState = true;
+  lastProDilResult = null;
+  document.getElementById('proDilC1')?.focus();
+  showToast('تم مسح القيم — أدخل بيانات التخفيف الجديد 🔄');
+}
+
+function copyProDilResult() {
+  if (!lastProDilResult) {
+    calcProDil(true);
+    if (!lastProDilResult) return;
+  }
+  const r = lastProDilResult;
+  const text = [
+    '🧪 *نتيجة حاسبة التخفيفات (C1V1 = C2V2) — PharmaVision Pro*',
+    `• التركيز المتوفر (C1): ${r.c1Str} ${r.uLabel}`,
+    `• التركيز المطلوب (C2): ${r.c2Str} ${r.uLabel}`,
+    `• الحجم النهائي (V2): ${r.v2Str} mL`,
+    '━━━━━━━━━━━━━━━━━━',
+    `✅ *المحلول المركز (V1):* ${r.v1Str} mL`,
+    `💧 *المذيب المُضاف:* ${r.dilStr} mL`,
+    `📋 اسحب ${r.v1Str} مل من المحلول المركز وأكمل بالمذيب بمقدار ${r.dilStr} مل ليصبح الحجم الكلي ${r.v2Str} مل.`,
+    '━━━━━━━━━━━━━━━━━━',
+    '⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول.'
+  ].join('\n');
+  copyProText(text, 'تم نسخ نتيجة التخفيف بنجاح 📋');
+}
+
+// --- Sub-tab 3: Quick Unit Converter (Exact Decimal Shift) ---
+const MASS_SHIFT_TO_G = { kg: 3, g: 0, mg: -3, mcg: -6 };
+const VOL_SHIFT_TO_ML = { L: 3, mL: 0 };
+
+function setProMassUnit(unit) {
+  if (!(unit in MASS_SHIFT_TO_G)) return;
+  proMassUnit = unit;
+  document.querySelectorAll('[data-mass-unit]').forEach(btn => {
+    const active = btn.getAttribute('data-mass-unit') === unit;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  calcProUnits();
+}
+
+function setProVolUnit(unit) {
+  if (!(unit in VOL_SHIFT_TO_ML)) return;
+  proVolUnit = unit;
+  document.querySelectorAll('[data-vol-unit]').forEach(btn => {
+    const active = btn.getAttribute('data-vol-unit') === unit;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  calcProUnits();
+}
+
+function calcProUnits() {
+  const mEl = document.getElementById('proUnitMassVal');
+  const vEl = document.getElementById('proUnitVolVal');
+  const mErr = document.getElementById('proUnitMassErr');
+  const vErr = document.getElementById('proUnitVolErr');
+  const mGrid = document.getElementById('proUnitMassGrid');
+  const vGrid = document.getElementById('proUnitVolGrid');
+  const stepsEl = document.getElementById('proUnitStepsBody');
+  if (!mEl || !vEl || !mGrid || !vGrid) return;
+
+  const mRaw = mEl.value.trim();
+  const vRaw = vEl.value.trim();
+  let massOut = null;
+  let volOut = null;
+
+  if (mRaw === '') {
+    if (mErr) { mErr.classList.add('hidden'); mErr.textContent = ''; }
+    mGrid.innerHTML = '';
+  } else if (!Number.isFinite(Number(mRaw)) || Number(mRaw) < 0) {
+    if (mErr) { mErr.classList.remove('hidden'); mErr.textContent = '⚠️ أدخل قيمة كتلة موجبة (0 أو أكبر).'; }
+    mGrid.innerHTML = '';
+  } else {
+    if (mErr) { mErr.classList.add('hidden'); mErr.textContent = ''; }
+    const baseShift = MASS_SHIFT_TO_G[proMassUnit];
+    const items = [
+      { key: 'kg', label: 'كيلوجرام (kg)' },
+      { key: 'g', label: 'جرام (g)' },
+      { key: 'mg', label: 'مليجرام (mg)' },
+      { key: 'mcg', label: 'ميكروجرام (mcg)' }
+    ];
+    massOut = {};
+    mGrid.innerHTML = items.map(it => {
+      const valStr = shiftDecimalStr(mRaw, baseShift - MASS_SHIFT_TO_G[it.key]);
+      massOut[it.key] = valStr;
+      return `<div class="pro-unit-tile${it.key === proMassUnit ? ' source' : ''}">
+        <span class="pro-unit-name">${it.label}</span>
+        <span class="pro-unit-val">${escHtml(valStr)}</span>
+      </div>`;
+    }).join('');
+  }
+
+  if (vRaw === '') {
+    if (vErr) { vErr.classList.add('hidden'); vErr.textContent = ''; }
+    vGrid.innerHTML = '';
+  } else if (!Number.isFinite(Number(vRaw)) || Number(vRaw) < 0) {
+    if (vErr) { vErr.classList.remove('hidden'); vErr.textContent = '⚠️ أدخل قيمة حجم موجبة (0 أو أكبر).'; }
+    vGrid.innerHTML = '';
+  } else {
+    if (vErr) { vErr.classList.add('hidden'); vErr.textContent = ''; }
+    const baseShift = VOL_SHIFT_TO_ML[proVolUnit];
+    const items = [
+      { key: 'L', label: 'لتر (L)' },
+      { key: 'mL', label: 'مليلتر (mL)' }
+    ];
+    volOut = {};
+    vGrid.innerHTML = items.map(it => {
+      const valStr = shiftDecimalStr(vRaw, baseShift - VOL_SHIFT_TO_ML[it.key]);
+      volOut[it.key] = valStr;
+      return `<div class="pro-unit-tile${it.key === proVolUnit ? ' source' : ''}">
+        <span class="pro-unit-name">${it.label}</span>
+        <span class="pro-unit-val">${escHtml(valStr)}</span>
+      </div>`;
+    }).join('');
+  }
+
+  if (stepsEl) {
+    const parts = [];
+    if (massOut) {
+      parts.push(`<div><strong>1) تحويل الكتلة (${escHtml(shiftDecimalStr(mRaw, 0))} ${proMassUnit}):</strong></div>
+        <div class="pro-eq-line">${escHtml(massOut.kg)} kg = ${escHtml(massOut.g)} g = ${escHtml(massOut.mg)} mg = ${escHtml(massOut.mcg)} mcg</div>`);
+    }
+    if (volOut) {
+      parts.push(`<div><strong>${massOut ? '2' : '1'}) تحويل الحجم (${escHtml(shiftDecimalStr(vRaw, 0))} ${proVolUnit}):</strong></div>
+        <div class="pro-eq-line">${escHtml(volOut.L)} L = ${escHtml(volOut.mL)} mL</div>`);
+    }
+    parts.push(`<div class="text-[11px] opacity-80">معاملات قياسية: <bdi dir="ltr">1 kg = 1000 g = 1000000 mg = 1000000000 mcg</bdi> | <bdi dir="ltr">1 L = 1000 mL</bdi></div>`);
+    stepsEl.innerHTML = parts.join('');
+  }
+
+  lastProUnitResult = (massOut || volOut) ? { mRaw: shiftDecimalStr(mRaw, 0), proMassUnit, massOut, vRaw: shiftDecimalStr(vRaw, 0), proVolUnit, volOut } : null;
+}
+
+function resetProUnits() {
+  const mEl = document.getElementById('proUnitMassVal');
+  const vEl = document.getElementById('proUnitVolVal');
+  const stepsBox = document.getElementById('proUnitStepsBox');
+  if (mEl) mEl.value = '';
+  if (vEl) vEl.value = '';
+  if (stepsBox) stepsBox.removeAttribute('open');
+  calcProUnits();
+  mEl?.focus();
+  showToast('تم مسح القيم — أدخل الأرقام للتحويل الفوري 🔄');
+}
+
+function copyProUnitsResult() {
+  if (!lastProUnitResult) {
+    showToast('أدخل قيمة واحدة على الأقل للكتلة أو الحجم قبل النسخ ⚠️');
+    return;
+  }
+  const r = lastProUnitResult;
+  const lines = ['⚖️ *نتيجة تحويل الوحدات السريع — PharmaVision Pro*'];
+  if (r.massOut) {
+    lines.push(`• الكتلة (${r.mRaw} ${r.proMassUnit}): ${r.massOut.kg} kg = ${r.massOut.g} g = ${r.massOut.mg} mg = ${r.massOut.mcg} mcg`);
+  }
+  if (r.volOut) {
+    lines.push(`• الحجم (${r.vRaw} ${r.proVolUnit}): ${r.volOut.L} L = ${r.volOut.mL} mL`);
+  }
+  lines.push('━━━━━━━━━━━━━━━━━━');
+  lines.push('⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول.');
+  copyProText(lines.join('\n'), 'تم نسخ نتائج تحويل الوحدات بنجاح 📋');
+}
+
 // ==================== CLEAN SINGLE INIT (بدون هزّة) ====================
 (function initApp() {
   applyThemeClasses(pvSettings.theme !== 'light');
@@ -6900,6 +7878,11 @@ function copyProRenalResult() {
   calcLab();
   calcProIvDrip();
   calcProRenal();
+  renderProPctPresets();
+  calcProPct();
+  calcProMv();
+  calcProDil();
+  calcProUnits();
   renderErrorCards();
   renderOrganizer();
   syncPvSettingsUI();
