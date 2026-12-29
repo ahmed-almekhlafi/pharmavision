@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pharmavision-v3.9.0';
+const CACHE_NAME = 'pharmavision-v3.9.1';
 
 const CORE_ASSETS = [
   './',
@@ -16,16 +16,44 @@ const CORE_ASSETS = [
   './taiz-logo.png'
 ];
 
+const CRITICAL_ASSETS = new Set([
+  './',
+  './index.html',
+  './tailwind.css',
+  './drugs.js',
+  './interactions.js',
+  './pharmacy-lab-data.js',
+  './chronic-meds-data.js',
+  './brands.js',
+  './manifest.json'
+]);
+
 const ALLOWED_CDN_HOSTS = new Set([
   'fonts.googleapis.com',
   'fonts.gstatic.com'
 ]);
 
+const NETWORK_TIMEOUT_MS = 1500;
+
+function fetchWithTimeout(request, init, timeoutMs = NETWORK_TIMEOUT_MS) {
+  if (typeof AbortController === 'undefined') {
+    return fetch(request, init);
+  }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  return fetch(request, Object.assign({}, init, { signal: ctrl.signal }))
+    .finally(() => clearTimeout(timer));
+}
+
+// Atomic install: precache ALL core assets into the fresh versioned cache
+// before switching, and delete the partial cache if any critical asset fails.
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       const results = await Promise.allSettled(
-        CORE_ASSETS.map((url) => cache.add(new Request(url, { cache: 'reload' })))
+        CORE_ASSETS.map((url) =>
+          cache.add(new Request(url, { cache: 'reload' }))
+        )
       );
       const failed = results
         .map((r, i) => (r.status === 'rejected' ? CORE_ASSETS[i] : null))
@@ -33,23 +61,25 @@ self.addEventListener('install', (e) => {
       if (failed.length) {
         console.warn('[SW] Failed to precache:', failed);
       }
-      // Fail install only if critical app shell assets could not be cached
-      const critical = ['./index.html', './drugs.js', './interactions.js', './pharmacy-lab-data.js', './chronic-meds-data.js', './brands.js', './tailwind.css'];
-      if (failed.some((u) => critical.includes(u))) {
-        throw new Error('Critical assets failed to cache: ' + failed.join(', '));
+      if (failed.some((u) => CRITICAL_ASSETS.has(u))) {
+        await caches.delete(CACHE_NAME);
+        throw new Error('Atomic precache failed for critical assets: ' + failed.join(', '));
       }
+      await self.skipWaiting();
     })
   );
-  self.skipWaiting();
 });
 
+// Activate: remove ALL older cache versions cleanly so HTML/CSS/JS never mix.
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        )
       )
-    ).then(() => self.clients.claim())
+      .then(() => self.clients.claim())
       .then(() => self.clients.matchAll({ type: 'window' }))
       .then((clients) => {
         clients.forEach((client) => {
@@ -69,52 +99,82 @@ self.addEventListener('fetch', (e) => {
 
   if (!isSameOrigin && !isAllowedCDN) return;
 
-  const isImageOrFont =
-    e.request.destination === 'image' ||
-    e.request.destination === 'font' ||
-    /\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname);
+  // Match core app shell assets cleanly (ignoring query params on local shell files if needed)
+  const normPath = url.pathname.endsWith('/') ? './' : '.' + url.pathname.replace(/^\/pharmavision(?=\/)/, '');
+  const isCoreShell = isSameOrigin && (
+    e.request.mode === 'navigate' ||
+    CRITICAL_ASSETS.has(normPath) ||
+    CORE_ASSETS.includes(normPath)
+  );
 
-  // Cache-First for images and fonts
-  if (isImageOrFont) {
+  // Cache-First for atomic core app shell (HTML, CSS, JS, JSON, local icons):
+  // renders instantly offline or on weak mobile networks with zero version mixing.
+  if (isCoreShell) {
     e.respondWith(
-      caches.match(e.request).then((cached) => {
-        if (cached) return cached;
-        return fetch(e.request)
-          .then((res) => {
-            if (res && (res.status === 200 || res.type === 'opaque')) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
-            }
-            return res;
-          })
-          .catch(() => new Response('', { status: 503, statusText: 'Offline' }));
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const isNav = e.request.mode === 'navigate';
+        const exact = await cache.match(e.request, { ignoreSearch: isNav });
+        if (exact) return exact;
+        if (isNav) {
+          const shell = await cache.match('./index.html') || await cache.match('./');
+          if (shell) return shell;
+        }
+        // Fallback only if not yet cached: strict 1.5s timeout then cache fallback
+        try {
+          const res = await fetchWithTimeout(e.request, { credentials: 'same-origin' }, NETWORK_TIMEOUT_MS);
+          if (res && res.status === 200) {
+            cache.put(e.request, res.clone());
+          }
+          return res;
+        } catch {
+          const fallback = (await caches.match(e.request))
+            || (isNav ? (await caches.match('./index.html')) : null);
+          return fallback || new Response('', { status: 503, statusText: 'Offline' });
+        }
       })
     );
     return;
   }
 
-  // Network-First for core app files (bypassing stale HTTP cache via conditional ETag revalidation)
-  e.respondWith(
-    caches.open(CACHE_NAME).then((cache) => {
-      const netFetch = isSameOrigin
-        ? fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' })
-        : fetch(e.request);
-      return netFetch
-        .then((res) => {
+  // Cache-First for images & Google Fonts CDN
+  const isImageOrFont =
+    e.request.destination === 'image' ||
+    e.request.destination === 'font' ||
+    /\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname);
+
+  if (isImageOrFont || isAllowedCDN) {
+    e.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(e.request);
+        if (cached) return cached;
+        try {
+          const res = await fetchWithTimeout(e.request, undefined, NETWORK_TIMEOUT_MS);
           if (res && (res.status === 200 || res.type === 'opaque')) {
             cache.put(e.request, res.clone());
           }
           return res;
-        })
-        .catch(() =>
-          cache.match(e.request).then((cached) => {
-            if (cached) return cached;
-            if (e.request.mode === 'navigate') {
-              return cache.match('./index.html');
+        } catch {
+          return new Response('', { status: 503, statusText: 'Offline' });
+        }
+      })
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for any other same-origin GET asset
+  e.respondWith(
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(e.request).then((cached) => {
+        const networkPromise = fetchWithTimeout(e.request, { credentials: 'same-origin' }, NETWORK_TIMEOUT_MS)
+          .then((res) => {
+            if (res && res.status === 200) {
+              cache.put(e.request, res.clone());
             }
-            return new Response('', { status: 503, statusText: 'Offline' });
+            return res;
           })
-        );
-    })
+          .catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
+        return cached || networkPromise;
+      })
+    )
   );
 });
