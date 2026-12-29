@@ -2003,7 +2003,7 @@
               ابحث بالاسم التجاري المحلي أو المادة الفعالة (عربي أو إنجليزي) لاكتشاف البدائل المتكافئة بـ <strong>نفس المادة الفعالة والتركيز والشكل الصيدلاني تماماً</strong>.
             </p>
           </div>
-          <span id="brandsCountBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">96 صنفاً</span>
+          <span id="brandsCountBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">121 صنفاً</span>
         </div>
 
         <!-- Smart Resilient Search -->
@@ -8206,7 +8206,21 @@ const MRX_EQUIV_EN = {
   'ازيرا': 'Ezira', 'كارديواسبرين': 'Cardioaspirin',
   'التروكسين': 'Eltroxin', 'ليتروكس': 'Letrox', 'ليفوثيروكس': 'Levothyrox', 'يوثيروكس': 'Euthyrox',
   'جليماريل': 'Glimaryl', 'ديابرايد': 'Diapride', 'جليمبيد': 'Glempid', 'دولسيل': 'Dolcyl', 'جليماكس': 'Glimax', 'اماريل': 'Amaryl',
-  'بازاجلار': 'Basaglar', 'اباساجلار': 'Abasaglar'
+  'بازاجلار': 'Basaglar', 'اباساجلار': 'Abasaglar',
+  'ايكوترين': 'Ecotrin', 'اسبوسيد': 'Aspocid', 'جوسبرين': 'Jusprin',
+  'كومادين': 'Coumadin', 'اورفارين': 'Orfarin', 'ماريفان': 'Marevan',
+  'سيمفاست': 'Simvast', 'ليبيكس': 'Lipex', 'زوكور': 'Zocor',
+  'جاسيك': 'Gasec', 'رايسك': 'Risek', 'اموكلان': 'Amoclan',
+  'ترياكسون': 'Triaxone', 'اكسون': 'Xone', 'سيفاكسون': 'Cefaxone',
+  'زينوكسيمور': 'Zinoximor', 'زوريماكس': 'Xorimax', 'سيروكسيم': 'Ceroxim',
+  'ايبوفلام': 'Ibuflam', 'ماركوفين': 'Marcofen',
+  'لوزار': 'Losar', 'سورتيفا': 'Sortiva', 'كوزار': 'Cozaar',
+  'اتينو': 'Ateno', 'بلوكيوم': 'Blokium', 'تينولول': 'Tenolol', 'تينورمين': 'Tenormin',
+  'كابوتريل': 'Capotril', 'فاركوبريل': 'Farcopril', 'كابوتين': 'Capoten',
+  'سبيكتون': 'Spectone', 'فيروسبيرون': 'Verospiron', 'الداكتون': 'Aldactone',
+  'يوجلوكون': 'Euglucon', 'داونيل': 'Daonil',
+  'فلوكان': 'Flucan', 'فونجيكان': 'Fungican', 'فلوكورال': 'Flucoral', 'ديفلوكان': 'Diflucan',
+  'الزنتال': 'Alzental', 'بنديكس': 'Bendex', 'زينتيل': 'Zentel'
 };
 
 const MRX_DUP_LABELS = {
@@ -8229,6 +8243,9 @@ const MRX_DUP_LABELS = {
   ciprofloxacin: 'سيبروفلوكساسين (Ciprofloxacin)',
   levofloxacin: 'ليفوفلوكساسين (Levofloxacin)',
   clarithromycin: 'كلاريثروميسين (Clarithromycin)',
+  ceftriaxone: 'سيفترياكسون (Ceftriaxone)',
+  cefuroxime: 'سيفوروكسيم (Cefuroxime)',
+  albendazole: 'ألبيندازول (Albendazole)',
   metronidazole: 'ميترونيدازول (Metronidazole)',
   esomeprazole: 'إيزوميبرازول (Esomeprazole)',
   omeprazole: 'أوميبرازول (Omeprazole)',
@@ -8240,6 +8257,7 @@ const MRX_DUP_LABELS = {
   betamethasone_topical: 'بيتاميثازون موضعي (Betamethasone)',
   metformin: 'ميتفورمين (Metformin)',
   bisoprolol: 'بيسوبرولول (Bisoprolol)',
+  atenolol: 'أتينولول (Atenolol)',
   amlodipine: 'أملوديبين (Amlodipine)',
   valsartan: 'فالسارتان (Valsartan)',
   losartan: 'لوزارتان (Losartan)',
@@ -8250,10 +8268,12 @@ const MRX_DUP_LABELS = {
   clopidogrel: 'كلوبيدوجريل (Clopidogrel)',
   levothyroxine: 'ليفوثيروكسين (Levothyroxine)',
   glimepiride: 'جليميبرايد (Glimepiride)',
+  glibenclamide: 'جليبنكلاميد (Glibenclamide)',
   insulin_glargine: 'إنسولين جلارجين (Insulin Glargine)',
   insulin: 'إنسولين (Insulin)',
   warfarin: 'وارفارين (Warfarin)',
   apixaban: 'مضاد تخثر فموي (DOAC)',
+  captopril: 'كابتوبريل (Captopril)',
   acei: 'مثبطات الإنزيم المحول للأنجيوتنسين (ACEi)',
   spironolactone: 'سبيرونولاكتون (Spironolactone)',
   potassium: 'مكملات البوتاسيوم (Potassium)',
@@ -8284,6 +8304,10 @@ const MRX_GENERIC_EXACT_MAP = {
   'ciprofloxacin': { dupKeys: ['ciprofloxacin'], baseKeys: ['ciprofloxacin'], radarIds: ['cipro'] },
   'levofloxacin': { dupKeys: ['levofloxacin'], baseKeys: ['levofloxacin'], radarIds: ['cipro'] },
   'clarithromycin': { dupKeys: ['clarithromycin'], baseKeys: ['clarithromycin'], radarIds: ['clarithro'] },
+  'ceftriaxone': { dupKeys: ['ceftriaxone'], baseKeys: ['ceftriaxone'], radarIds: [] },
+  'cefuroxime': { dupKeys: ['cefuroxime'], baseKeys: ['cefuroxime'], radarIds: [] },
+  'fluconazole': { dupKeys: ['fluconazole'], baseKeys: ['fluconazole'], radarIds: ['fluconazole'] },
+  'albendazole': { dupKeys: ['albendazole'], baseKeys: ['albendazole'], radarIds: [] },
   'metronidazole': { dupKeys: ['metronidazole'], baseKeys: ['metronidazole'], radarIds: ['metronidazole'] },
   'esomeprazole': { dupKeys: ['esomeprazole'], baseKeys: ['ppi_omep'], radarIds: ['omeprazole'] },
   'omeprazole': { dupKeys: ['omeprazole'], baseKeys: ['ppi_omep'], radarIds: ['omeprazole'] },
@@ -8295,16 +8319,23 @@ const MRX_GENERIC_EXACT_MAP = {
   'betamethasone valerate': { dupKeys: ['betamethasone_topical'], baseKeys: ['betamethasone_topical'], radarIds: [] },
   'metformin hcl': { dupKeys: ['metformin'], baseKeys: ['metformin'], radarIds: ['metformin'] },
   'bisoprolol fumarate': { dupKeys: ['bisoprolol'], baseKeys: ['bisoprolol'], radarIds: ['bisoprolol'] },
+  'atenolol': { dupKeys: ['atenolol'], baseKeys: ['atenolol'], radarIds: [] },
   'amlodipine': { dupKeys: ['amlodipine'], baseKeys: ['amlodipine'], radarIds: ['amlodipine'] },
   'valsartan': { dupKeys: ['valsartan'], baseKeys: ['valsartan'], radarIds: ['losartan'] },
+  'losartan potassium': { dupKeys: ['losartan'], baseKeys: ['losartan'], radarIds: ['losartan'] },
+  'captopril': { dupKeys: ['captopril'], baseKeys: ['acei'], radarIds: ['acei'] },
+  'spironolactone': { dupKeys: ['spironolactone'], baseKeys: ['spironolactone'], radarIds: ['spironolactone'] },
   'amlodipine + valsartan': { dupKeys: ['amlodipine', 'valsartan'], baseKeys: ['amlodipine', 'valsartan'], radarIds: ['amlodipine', 'losartan'] },
   'atorvastatin': { dupKeys: ['atorvastatin'], baseKeys: ['atorvastatin'], radarIds: ['atorvastatin'] },
+  'simvastatin': { dupKeys: ['simvastatin'], baseKeys: ['simvastatin'], radarIds: ['simvastatin'] },
   'rosuvastatin': { dupKeys: ['rosuvastatin'], baseKeys: ['rosuvastatin'], radarIds: [] },
+  'warfarin sodium': { dupKeys: ['warfarin'], baseKeys: ['warfarin'], radarIds: ['warfarin'] },
   'furosemide': { dupKeys: ['furosemide'], baseKeys: ['furosemide'], radarIds: ['furosemide'] },
   'clopidogrel': { dupKeys: ['clopidogrel'], baseKeys: ['clopidogrel'], radarIds: ['clopidogrel'] },
   'acetylsalicylic acid (aspirin)': { dupKeys: ['aspirin'], baseKeys: ['aspirin'], radarIds: ['aspirin'] },
   'levothyroxine sodium': { dupKeys: ['levothyroxine'], baseKeys: ['levothyroxine'], radarIds: ['levothyroxine'] },
   'glimepiride': { dupKeys: ['glimepiride'], baseKeys: ['glimepiride'], radarIds: ['glimepiride'] },
+  'glibenclamide': { dupKeys: ['glibenclamide'], baseKeys: ['glibenclamide'], radarIds: ['glimepiride'] },
   'insulin glargine': { dupKeys: ['insulin_glargine'], baseKeys: ['insulin'], radarIds: ['insulin'] }
 };
 

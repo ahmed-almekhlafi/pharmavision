@@ -1,12 +1,12 @@
 // ========================================================
-// PharmaVision 3.4 — موسوعة البدائل المحلية (96 صنفاً موثّقاً)
+// PharmaVision 3.7 — موسوعة البدائل المحلية (121 صنفاً موثّقاً)
 // تغطي أشهر الأسماء التجارية في الصيدليات اليمنية والعربية
 // مبدأ الأمان: البديل المتكافئ يطابق (المادة الفعالة + التركيز + الشكل الصيدلاني) تماماً
 // مراجع إرشادية: BNF / BNFc / FDA / SmPC / EMC / الأدلة الدوائية المحلية
 // ========================================================
 
 const BRANDS_CATEGORIES = [
-  { id: 'all',           label: 'الكل (96)' },
+  { id: 'all',           label: 'الكل (121)' },
   { id: 'pain_abx',      label: '🌡️ مسكنات ومضادات' },
   { id: 'resp_gi',       label: '🫁 تنفس وحساسية ومعدة' },
   { id: 'topical_drops', label: '🧴 موضعي وقطرات' },
@@ -24,11 +24,12 @@ const BRAND_FORM_META = {
   ointment:   { label: 'مرهم',       icon: '🧴', tone: 'emerald' },
   gel:        { label: 'جل',         icon: '💧', tone: 'teal' },
   drops:      { label: 'قطرات',      icon: '💧', tone: 'blue' },
-  pen:        { label: 'حقن/قلم',    icon: '💉', tone: 'rose' }
+  pen:        { label: 'حقن/قلم',    icon: '💉', tone: 'rose' },
+  injection:  { label: 'حقن',        icon: '💉', tone: 'rose' }
 };
 
 const BRANDS_DB = [
-  // ==================== 1. مسكنات وخافضات حرارة ومضادات حيوية (32 صنفاً) ====================
+  // ==================== 1. مسكنات وخافضات حرارة ومضادات حيوية (39 صنفاً) ====================
   {
     id: 'adol_syr120',
     cat: 'pain_abx',
@@ -154,10 +155,12 @@ const BRANDS_DB = [
     groupKey: 'ibuprofen|400mg|tablet',
     equivalents: [
       'بروفين 400 ملجم أقراص',
+      'إيبوفلام 400 ملجم أقراص',
+      'ماركوفين 400 ملجم أقراص',
       'أدفيل 400 ملجم أقراص',
       'بروفينال 400 ملجم أقراص'
     ],
-    aliases: 'سابوفين بروفين ايبوبروفين إيبوبروفين اقراص 400 حبوب brufen ibuprofen advil profinal sapofen',
+    aliases: 'سابوفين بروفين ايبوبروفين إيبوبروفين ايبوفلام إيبوفلام ماركوفين بروفن اقراص 400 حبوب brufen ibuprofen ibuflam marcofen profen advil profinal sapofen',
     drugId: null,
     chronicRefId: null,
     note: 'أقراص للبالغين (لا تُخلط مع تركيز 200 أو 600 ملجم أو شراب الأطفال). يُؤخذ بعد الأكل وممنوع في الثلث الثالث من الحمل.',
@@ -290,11 +293,12 @@ const BRANDS_DB = [
     groupKey: 'amox_clav|625mg|tablet',
     equivalents: [
       'أوجمنتين 625 ملجم أقراص',
+      'أموكلان 625 ملجم أقراص',
       'كورام 625 ملجم أقراص',
       'ميجاموكس 625 ملجم أقراص',
       'هاي بيوتك 625 ملجم أقراص'
     ],
-    aliases: 'كلافوكس اوجمنتين أوقمنتين كورام ميجاموكس 625 اقراص klavox augmentin curam megamox amoxiclav',
+    aliases: 'كلافوكس اوجمنتين أوقمنتين اموكلان أموكلان كورام ميجاموكس 625 اقراص klavox augmentin amoclan curam megamox amoxiclav',
     drugId: null,
     chronicRefId: null,
     note: 'مخصص للبالغين (غالباً كل 8 أو 12 ساعة مع بداية الأكل). لا يُستبدل قرص 1 جم بقرصين من تركيز 625 أو 375 لتجنّب مضاعفة الكلافولانات.',
@@ -313,11 +317,12 @@ const BRANDS_DB = [
     groupKey: 'amox_clav|1000mg|tablet',
     equivalents: [
       'أوجمنتين 1 جم (875/125) أقراص',
+      'أموكلان 1 جم أقراص',
       'كلافوكس 1 جم أقراص',
       'ميجاموكس 1 جم أقراص',
       'هاي بيوتك 1 جم أقراص'
     ],
-    aliases: 'كورام اوجمنتين أوقمنتين كلافوكس 1 جم 1000 875/125 curam augmentin klavox megamox hibiotic',
+    aliases: 'كورام اوجمنتين أوقمنتين اموكلان أموكلان كلافوكس 1 جم 1000 875/125 curam augmentin amoclan klavox megamox hibiotic',
     drugId: null,
     chronicRefId: null,
     note: 'يُؤخذ قرص واحد كل 12 ساعة مع بداية الوجبة لتقليل ألم المعدة؛ يُمنع لمن لديهم حساسية البنسلين.',
@@ -758,8 +763,168 @@ const BRANDS_DB = [
     note: 'أقصى جرعة يومية للبالغين (مرة واحدة بعد الأكل — ضعف تركيز 7.5 ملجم). ممنوع في الثلث الثالث من الحمل وقرحة المعدة النشطة ومع المسيلات أو قصور الكلى.',
     ref: 'BNF / SmPC'
   },
+  {
+    id: 'brufen_tab600',
+    cat: 'pain_abx',
+    brandAr: 'بروفين أقراص 600',
+    brandEn: 'Brufen 600 mg',
+    genericAr: 'إيبوبروفين',
+    genericEn: 'Ibuprofen',
+    strength: '600 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'ibuprofen|600mg|tablet',
+    equivalents: [
+      'إيبوفلام 600 ملجم أقراص',
+      'ماركوفين 600 ملجم أقراص',
+      'سابوفين 600 ملجم أقراص',
+      'إيبوبروفين 600 ملجم أقراص'
+    ],
+    aliases: 'بروفين ايبوبروفين إيبوبروفين ايبوفلام ماركوفين بروفن سابوفين 600 brufen ibuprofen ibuflam marcofen profen sapofen 600',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ بعد الأكل (تركيز أعلى من أقراص 400 ملجم). ممنوع في الثلث الثالث من الحمل/بعد الأسبوع 20 وقرحة المعدة ومع المسيلات أو قصور الكلى.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'rocephin_500',
+    cat: 'pain_abx',
+    brandAr: 'روسيفين حقن 500 ملجم',
+    brandEn: 'Rocephin 500 mg (IM/IV)',
+    genericAr: 'سيفترياكسون',
+    genericEn: 'Ceftriaxone',
+    strength: '500 ملجم',
+    form: 'حقن',
+    formId: 'injection',
+    groupKey: 'ceftriaxone|500mg|injection',
+    equivalents: [
+      'ترياكسون 500 ملجم حقن',
+      'إكسون 500 ملجم حقن',
+      'سيفاكسون 500 ملجم حقن',
+      'سيفترياكسون 500 ملجم حقن'
+    ],
+    aliases: 'روسيفين سيفترياكسون ترياكسون اكسون إكسون سيفاكسون حقن ابره 500 rocephin ceftriaxone triaxone xone cefaxone im iv 500',
+    drugId: null,
+    chronicRefId: null,
+    note: 'حقن عضلية أو وريدية (IM/IV). ⚠️ لا يُخلط أو يُعطى في نفس الخط مع محاليل تحتوي كالسيوم (مثل Ringer). المذيب العضلي مع ليدوكائين ممنوع وريدياً.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'rocephin_1000',
+    cat: 'pain_abx',
+    brandAr: 'روسيفين حقن 1 جم',
+    brandEn: 'Rocephin 1 g (IM/IV)',
+    genericAr: 'سيفترياكسون',
+    genericEn: 'Ceftriaxone',
+    strength: '1 جم (1000 ملجم)',
+    form: 'حقن',
+    formId: 'injection',
+    groupKey: 'ceftriaxone|1000mg|injection',
+    equivalents: [
+      'ترياكسون 1 جم حقن',
+      'إكسون 1 جم حقن',
+      'سيفاكسون 1 جم حقن',
+      'سيفترياكسون 1 جم حقن'
+    ],
+    aliases: 'روسيفين سيفترياكسون ترياكسون اكسون إكسون سيفاكسون حقن ابره 1 جم 1000 rocephin ceftriaxone triaxone xone cefaxone im iv 1g 1000',
+    drugId: null,
+    chronicRefId: null,
+    note: 'حقن عضلية أو وريدية (IM/IV). ⚠️ لا يُخلط مع محاليل الكالسيوم الوريدية ولا يُعطى مذيب الليدوكائين وريدياً. تحقّق من حساسية السيفالوسبورينات/البنسلينات.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'zinnat_250',
+    cat: 'pain_abx',
+    brandAr: 'زينات أقراص 250',
+    brandEn: 'Zinnat 250 mg',
+    genericAr: 'سيفوروكسيم',
+    genericEn: 'Cefuroxime',
+    strength: '250 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'cefuroxime|250mg|tablet',
+    equivalents: [
+      'زينوكسيمور 250 ملجم أقراص',
+      'زوريماكس 250 ملجم أقراص',
+      'سيروكسيم 250 ملجم أقراص',
+      'سيفوروكسيم 250 ملجم أقراص'
+    ],
+    aliases: 'زينات سيفوروكسيم زينوكسيمور زوريماكس سيروكسيم 250 zinnat cefuroxime zinoximor xorimax ceroxim 250',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ بعد الأكل لتحسين الامتصاص، مع إكمال الكورس كاملاً. تحقّق من حساسية السيفالوسبورينات أو الحساسية الشديدة للبنسلين.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'zinnat_500',
+    cat: 'pain_abx',
+    brandAr: 'زينات أقراص 500',
+    brandEn: 'Zinnat 500 mg',
+    genericAr: 'سيفوروكسيم',
+    genericEn: 'Cefuroxime',
+    strength: '500 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'cefuroxime|500mg|tablet',
+    equivalents: [
+      'زينوكسيمور 500 ملجم أقراص',
+      'زوريماكس 500 ملجم أقراص',
+      'سيروكسيم 500 ملجم أقراص',
+      'سيفوروكسيم 500 ملجم أقراص'
+    ],
+    aliases: 'زينات سيفوروكسيم زينوكسيمور زوريماكس سيروكسيم 500 zinnat cefuroxime zinoximor xorimax ceroxim 500',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ بعد الأكل (ضعف تركيز 250 ملجم). تجنّب خلطه بمضادات الحموضة دون المباعدة لأنها قد تُضعف امتصاصه.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'diflucan_150',
+    cat: 'pain_abx',
+    brandAr: 'ديفلوكان كبسولة 150',
+    brandEn: 'Diflucan 150 mg',
+    genericAr: 'فلوكونازول',
+    genericEn: 'Fluconazole',
+    strength: '150 ملجم',
+    form: 'كبسولات',
+    formId: 'capsule',
+    groupKey: 'fluconazole|150mg|capsule',
+    equivalents: [
+      'فلوكان 150 ملجم كبسولات',
+      'فونجيكان 150 ملجم كبسولات',
+      'فلوكورال 150 ملجم كبسولات',
+      'فلوكونازول 150 ملجم كبسولات'
+    ],
+    aliases: 'ديفلوكان فلوكونازول فلوكان فونجيكان فلوكورال فطريات 150 diflucan fluconazole flucan fungican flucoral 150',
+    drugId: null,
+    chronicRefId: null,
+    note: 'مضاد فطريات قوي التداخل عبر إنزيمات الكبد: يرفع سيولة وارفارين وخطر آلام العضلات مع الستاتينات وهبوط السكر مع السلفونيل يوريا. يُتجنب فموياً أثناء الحمل.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'zentel_400',
+    cat: 'pain_abx',
+    brandAr: 'زينتيل أقراص 400',
+    brandEn: 'Zentel 400 mg',
+    genericAr: 'ألبيندازول',
+    genericEn: 'Albendazole',
+    strength: '400 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'albendazole|400mg|tablet',
+    equivalents: [
+      'ألزنتال 400 ملجم أقراص',
+      'بنديكس 400 ملجم أقراص',
+      'ألبيندازول 400 ملجم أقراص'
+    ],
+    aliases: 'زينتيل زنتيل البيندازول ألبيندازول الزنتال ألزنتال بنديكس ديدان 400 zentel albendazole alzental bendex 400',
+    drugId: null,
+    chronicRefId: null,
+    note: 'مضاد ديدان (قرص واحد غالباً مع أو بدون طعام للديدان الدبوسية؛ مع وجبة دسمة للعدوى الجهازية). ⚠️ ممنوع أثناء الحمل ويجب استبعاده قبل الصرف.',
+    ref: 'BNF / SmPC'
+  },
 
-  // ==================== 2. الجهاز التنفسي والحساسية والمعدة (28 صنفاً) ====================
+  // ==================== 2. الجهاز التنفسي والحساسية والمعدة (29 صنفاً) ====================
   {
     id: 'ventolin_syr2',
     cat: 'resp_gi',
@@ -1164,11 +1329,13 @@ const BRANDS_DB = [
     groupKey: 'omeprazole|20mg|capsule',
     equivalents: [
       'لوسيك 20 ملجم كبسولات',
+      'جاسيك 20 ملجم كبسولات',
+      'رايسك 20 ملجم كبسولات',
       'جاسترولوك 20 ملجم كبسولات',
       'أوبيزول 20 ملجم كبسولات',
       'أوميبرازول 20 ملجم كبسولات'
     ],
-    aliases: 'اوميز أوميز اوميبرازول أوميبرازول لوسيك جاسترولوك اوبيزول omez omeprazole losec gastroloc',
+    aliases: 'اوميز أوميز اوميبرازول أوميبرازول لوسيك جاسيك رايسك جاسترولوك اوبيزول omez omeprazole losec gasec risek gastroloc',
     drugId: null,
     chronicRefId: 'omeprazole',
     note: 'قبل الفطور بـ 30 دقيقة. ⚠️ يتفاعل مع كلوبيدوجريل (بلافيكس) فيقلّل فاعليته — بانتوبرازول هو البديل الآمن مع بلافيكس.',
@@ -1399,8 +1566,31 @@ const BRANDS_DB = [
     note: 'افصله ساعتين على الأقل عن المضادات الحيوية ودواء الغدة والحديد. يُنصح بالتحقق من النسبة الدقيقة على العبوة لأن بعض الإصدارات 200/200/20 ملجم/5 مل.',
     ref: 'EMC / DailyMed'
   },
+  {
+    id: 'losec_cap40',
+    cat: 'resp_gi',
+    brandAr: 'لوسيك كبسولات 40',
+    brandEn: 'Losec 40 mg',
+    genericAr: 'أوميبرازول',
+    genericEn: 'Omeprazole',
+    strength: '40 ملجم',
+    form: 'كبسولات',
+    formId: 'capsule',
+    groupKey: 'omeprazole|40mg|capsule',
+    equivalents: [
+      'أوميز 40 ملجم كبسولات',
+      'جاسيك 40 ملجم كبسولات',
+      'رايسك 40 ملجم كبسولات',
+      'أوميبرازول 40 ملجم كبسولات'
+    ],
+    aliases: 'لوسيك اوميبرازول أوميبرازول اوميز أوميز جاسيك رايسك 40 losec omeprazole omez gasec risek 40',
+    drugId: null,
+    chronicRefId: 'omeprazole',
+    note: 'قبل الفطور بـ 30 دقيقة (ضعف تركيز 20 ملجم). ⚠️ يقلّل فعالية كلوبيدوجريل (بلافيكس) — بانتوبرازول هو البديل الآمن مع بلافيكس.',
+    ref: 'BNF / FDA'
+  },
 
-  // ==================== 3. مضادات موضعية، قطرات وأدوية مزمنة (36 صنفاً) ====================
+  // ==================== 3. مضادات موضعية، قطرات وأدوية مزمنة (53 صنفاً) ====================
   // --- موضعي وقطرات (10 أصناف) ---
   {
     id: 'fucidin_cream',
@@ -2037,9 +2227,10 @@ const BRANDS_DB = [
     equivalents: [
       'أزيرا 100 ملجم مغلّف معوياً',
       'كارديوأسبرين 100 ملجم مغلّف معوياً',
+      'إيكوترين 100 ملجم مغلّف معوياً',
       'أسبرين 100 ملجم مغلّف معوياً'
     ],
-    aliases: 'اسبرين أسبرين بروتكت اسبرين قلب جوسبرين اسبوسيد aspirin protect cardioaspirin azera 100',
+    aliases: 'اسبرين أسبرين بروتكت اسبرين قلب ايكوترين إيكوترين جوسبرين اسبوسيد أسبوسيد aspirin protect cardioaspirin azera ecotrin jusprin aspocid 100',
     drugId: null,
     chronicRefId: 'aspirin81',
     note: 'تركيز 100 ملجم مغلّف معوياً بعد الأكل. ملاحظة: جوسبرين تركيزه 81 ملجم وأسبوسيد 75 ملجم — راجع الطبيب قبل تبديل التركيز.',
@@ -2229,5 +2420,378 @@ const BRANDS_DB = [
     chronicRefId: null,
     note: 'إنسولين قاعدي طويل المفعول (100 وحدة/مل). ⚠️ «توجيو» تركيزه 300 وحدة/مل ولا يُستبدل تلقائياً دون تعديل طبي دقيق. يُحفظ القلم غير المفتوح بالثلاجة (2–8°م).',
     ref: 'FDA / ADA'
+  },
+  {
+    id: 'aspocid_75',
+    cat: 'chronic',
+    brandAr: 'أسبوسيد أقراص 75',
+    brandEn: 'Aspocid 75 mg',
+    genericAr: 'حمض الأسيتيل ساليسيليك (أسبرين)',
+    genericEn: 'Acetylsalicylic Acid (Aspirin)',
+    strength: '75 ملجم (مغلّف معوياً/مضغ)',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'aspirin_ec|75mg|tablet',
+    equivalents: [
+      'إيكوترين 75 ملجم مغلّف معوياً',
+      'أسبرين 75 ملجم أقراص'
+    ],
+    aliases: 'اسبوسيد أسبوسيد اسبرين أسبرين إيكوترين 75 aspocid aspirin ecotrin 75',
+    drugId: null,
+    chronicRefId: 'aspirin81',
+    note: 'تركيز 75 ملجم بعد الأكل (مختلف عن جوسبرين 81 ملجم وأسبرين بروتكت 100 ملجم — راجع الطبيب قبل تبديل التركيز). يُتجنب مع الإيبوبروفين والمسيلات دون إشراف.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'jusprin_81',
+    cat: 'chronic',
+    brandAr: 'جوسبرين أقراص 81',
+    brandEn: 'Jusprin 81 mg',
+    genericAr: 'حمض الأسيتيل ساليسيليك (أسبرين)',
+    genericEn: 'Acetylsalicylic Acid (Aspirin)',
+    strength: '81 ملجم (مغلّف معوياً)',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'aspirin_ec|81mg|tablet',
+    equivalents: [
+      'إيكوترين 81 ملجم مغلّف معوياً',
+      'أسبرين 81 ملجم مغلّف معوياً'
+    ],
+    aliases: 'جوسبرين اسبرين أسبرين إيكوترين 81 jusprin aspirin ecotrin 81',
+    drugId: null,
+    chronicRefId: 'aspirin81',
+    note: 'تركيز 81 ملجم بعد الأكل للوقاية القلبية (يختلف عن 75 و100 ملجم — لا تبدّل التركيز دون مراجعة الطبيب).',
+    ref: 'FDA / AHA'
+  },
+  {
+    id: 'marevan_1',
+    cat: 'chronic',
+    brandAr: 'ماريفان أقراص 1 ملجم',
+    brandEn: 'Marevan 1 mg',
+    genericAr: 'وارفارين صوديوم',
+    genericEn: 'Warfarin Sodium',
+    strength: '1 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'warfarin|1mg|tablet',
+    equivalents: [
+      'كومادين 1 ملجم أقراص',
+      'أورفارين 1 ملجم أقراص',
+      'وارفارين 1 ملجم أقراص'
+    ],
+    aliases: 'ماريفان وارفارين كومادين اورفارين أورفارين مسيل 1 marevan warfarin coumadin orfarin 1',
+    drugId: null,
+    chronicRefId: 'warfarin',
+    note: 'دواء ضيّق المدى العلاجي؛ يُؤخذ يومياً بنفس التوقيت مع مراقبة INR. ⚠️ كثير التداخل (المسكنات، كلاريثروميسين، سيبروفلوكساسين، فلاجيل، ديفلوكان). ممنوع بالحمل.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'marevan_3',
+    cat: 'chronic',
+    brandAr: 'ماريفان أقراص 3 ملجم',
+    brandEn: 'Marevan 3 mg',
+    genericAr: 'وارفارين صوديوم',
+    genericEn: 'Warfarin Sodium',
+    strength: '3 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'warfarin|3mg|tablet',
+    equivalents: [
+      'كومادين 3 ملجم أقراص',
+      'أورفارين 3 ملجم أقراص',
+      'وارفارين 3 ملجم أقراص'
+    ],
+    aliases: 'ماريفان وارفارين كومادين اورفارين أورفارين مسيل 3 marevan warfarin coumadin orfarin 3',
+    drugId: null,
+    chronicRefId: 'warfarin',
+    note: 'لا يُبدَّل التركيز أو العلامة التجارية دون إعادة فحص INR بإشراف الطبيب. تجنّب المسكنات NSAIDs وتغيّر كمية الورقيات الخضراء المفاجئ.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'marevan_5',
+    cat: 'chronic',
+    brandAr: 'ماريفان أقراص 5 ملجم',
+    brandEn: 'Marevan 5 mg',
+    genericAr: 'وارفارين صوديوم',
+    genericEn: 'Warfarin Sodium',
+    strength: '5 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'warfarin|5mg|tablet',
+    equivalents: [
+      'كومادين 5 ملجم أقراص',
+      'أورفارين 5 ملجم أقراص',
+      'وارفارين 5 ملجم أقراص'
+    ],
+    aliases: 'ماريفان وارفارين كومادين اورفارين أورفارين مسيل 5 marevan warfarin coumadin orfarin 5',
+    drugId: null,
+    chronicRefId: 'warfarin',
+    note: 'يُؤخذ في وقت ثابت يومياً (يفضّل مساءً) مع متابعة INR المنتظمة. أبلغ الطبيب فوراً عند أي نزيف غير معتاد أو عند بدء مضاد حيوي جديد.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'zocor_10',
+    cat: 'chronic',
+    brandAr: 'زوكور أقراص 10',
+    brandEn: 'Zocor 10 mg',
+    genericAr: 'سيمفاستاتين',
+    genericEn: 'Simvastatin',
+    strength: '10 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'simvastatin|10mg|tablet',
+    equivalents: [
+      'سيمفاست 10 ملجم أقراص',
+      'ليبيكس 10 ملجم أقراص',
+      'سيمفاستاتين 10 ملجم أقراص'
+    ],
+    aliases: 'زوكور سيمفاستاتين سيمفاست ليبيكس كوليسترول 10 zocor simvastatin simvast lipex 10',
+    drugId: null,
+    chronicRefId: 'simvastatin',
+    note: 'يُؤخذ مساءً لتصنيع الكوليسترول الليلي. ⚠️ يتداخل بشدة مع كلاريثروميسين وفلوكونازول والجريب فروت؛ ممنوع أثناء الحمل.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'zocor_20',
+    cat: 'chronic',
+    brandAr: 'زوكور أقراص 20',
+    brandEn: 'Zocor 20 mg',
+    genericAr: 'سيمفاستاتين',
+    genericEn: 'Simvastatin',
+    strength: '20 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'simvastatin|20mg|tablet',
+    equivalents: [
+      'سيمفاست 20 ملجم أقراص',
+      'ليبيكس 20 ملجم أقراص',
+      'سيمفاستاتين 20 ملجم أقراص'
+    ],
+    aliases: 'زوكور سيمفاستاتين سيمفاست ليبيكس كوليسترول 20 zocor simvastatin simvast lipex 20',
+    drugId: null,
+    chronicRefId: 'simvastatin',
+    note: 'يُؤخذ مساءً. الحد الأقصى 20 ملجم يومياً عند الجمع مع أملوديبين (نورفاسك). راجع الطبيب عند أي ألم عضلي شديد أو بول داكن.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'zocor_40',
+    cat: 'chronic',
+    brandAr: 'زوكور أقراص 40',
+    brandEn: 'Zocor 40 mg',
+    genericAr: 'سيمفاستاتين',
+    genericEn: 'Simvastatin',
+    strength: '40 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'simvastatin|40mg|tablet',
+    equivalents: [
+      'سيمفاست 40 ملجم أقراص',
+      'ليبيكس 40 ملجم أقراص',
+      'سيمفاستاتين 40 ملجم أقراص'
+    ],
+    aliases: 'زوكور سيمفاستاتين سيمفاست ليبيكس كوليسترول 40 zocor simvastatin simvast lipex 40',
+    drugId: null,
+    chronicRefId: 'simvastatin',
+    note: 'يُؤخذ مساءً. ⚠️ لا تتجاوز 20 ملجم مع أملوديبين، وتُمنع جرعة 40 مع كلاريثروميسين أو أميودارون أو عصير الجريب فروت (خطر انحلال العضلات).',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'cozaar_50',
+    cat: 'chronic',
+    brandAr: 'كوزار أقراص 50',
+    brandEn: 'Cozaar 50 mg',
+    genericAr: 'لوزارتان بوتاسيوم',
+    genericEn: 'Losartan Potassium',
+    strength: '50 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'losartan|50mg|tablet',
+    equivalents: [
+      'لوزار 50 ملجم أقراص',
+      'سورتيفا 50 ملجم أقراص',
+      'لوزارتان 50 ملجم أقراص'
+    ],
+    aliases: 'كوزار لوزارتان لوزار سورتيفا ضغط 50 cozaar losartan losar sortiva 50',
+    drugId: null,
+    chronicRefId: 'losartan',
+    note: 'مرة واحدة يومياً مع أو بدون طعام. ⚠️ ممنوع في الحمل؛ تجنّب المسكنات NSAIDs والجمع مع ACEi (كابوتين/ليزينوبريل) ومكملات البوتاسيوم.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'cozaar_100',
+    cat: 'chronic',
+    brandAr: 'كوزار أقراص 100',
+    brandEn: 'Cozaar 100 mg',
+    genericAr: 'لوزارتان بوتاسيوم',
+    genericEn: 'Losartan Potassium',
+    strength: '100 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'losartan|100mg|tablet',
+    equivalents: [
+      'لوزار 100 ملجم أقراص',
+      'سورتيفا 100 ملجم أقراص',
+      'لوزارتان 100 ملجم أقراص'
+    ],
+    aliases: 'كوزار لوزارتان لوزار سورتيفا ضغط 100 cozaar losartan losar sortiva 100',
+    drugId: null,
+    chronicRefId: 'losartan',
+    note: 'ضعف تركيز 50 ملجم. ⚠️ ممنوع في الحمل؛ يُنصح بمراقبة وظائف الكلى والبوتاسيوم، وتجنّب سبيرونولاكتون/NSAIDs دون إشراف طبي.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'tenormin_50',
+    cat: 'chronic',
+    brandAr: 'تينورمين أقراص 50',
+    brandEn: 'Tenormin 50 mg',
+    genericAr: 'أتينولول',
+    genericEn: 'Atenolol',
+    strength: '50 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'atenolol|50mg|tablet',
+    equivalents: [
+      'أتينو 50 ملجم أقراص',
+      'بلوكيوم 50 ملجم أقراص',
+      'تينولول 50 ملجم أقراص',
+      'أتينولول 50 ملجم أقراص'
+    ],
+    aliases: 'تينورمين تنورمين اتينولول أتينولول اتينو بلوكيوم تينولول ضغط قلب 50 tenormin atenolol ateno blokium tenolol 50',
+    drugId: null,
+    chronicRefId: null,
+    note: 'حاصر بيتا يُطرح كلوياً (يُعدَّل عند ضعف الكلى). ⚠️ لا يُوقف فجأة لتجنّب تسارع النبض أو الذبحة؛ قد يخفي علامات هبوط السكر لدى مرضى السكري.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'tenormin_100',
+    cat: 'chronic',
+    brandAr: 'تينورمين أقراص 100',
+    brandEn: 'Tenormin 100 mg',
+    genericAr: 'أتينولول',
+    genericEn: 'Atenolol',
+    strength: '100 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'atenolol|100mg|tablet',
+    equivalents: [
+      'أتينو 100 ملجم أقراص',
+      'بلوكيوم 100 ملجم أقراص',
+      'تينولول 100 ملجم أقراص',
+      'أتينولول 100 ملجم أقراص'
+    ],
+    aliases: 'تينورمين تنورمين اتينولول أتينولول اتينو بلوكيوم تينولول ضغط قلب 100 tenormin atenolol ateno blokium tenolol 100',
+    drugId: null,
+    chronicRefId: null,
+    note: 'ضعف تركيز 50 ملجم. ⚠️ لا يُوقف فجأة، ويُلزم الحذر في الربو الشديد وبطء النبض وقصور الكلى.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'capoten_25',
+    cat: 'chronic',
+    brandAr: 'كابوتين أقراص 25',
+    brandEn: 'Capoten 25 mg',
+    genericAr: 'كابتوبريل',
+    genericEn: 'Captopril',
+    strength: '25 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'captopril|25mg|tablet',
+    equivalents: [
+      'كابوتريل 25 ملجم أقراص',
+      'فاركوبريل 25 ملجم أقراص',
+      'كابتوبريل 25 ملجم أقراص'
+    ],
+    aliases: 'كابوتين كابتوبريل كابوتريل فاركوبريل ضغط 25 capoten captopril capotril farcopril 25',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُفضّل قبل الأكل بساعة (لانتظام الامتصاص). ⚠️ ممنوع بالحمل؛ تجنّب الجمع مع لوزارتان/فالسارتان أو المسكنات NSAIDs أو البوتاسيوم/سبيرونولاكتون دون مراقبة.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'capoten_50',
+    cat: 'chronic',
+    brandAr: 'كابوتين أقراص 50',
+    brandEn: 'Capoten 50 mg',
+    genericAr: 'كابتوبريل',
+    genericEn: 'Captopril',
+    strength: '50 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'captopril|50mg|tablet',
+    equivalents: [
+      'كابوتريل 50 ملجم أقراص',
+      'فاركوبريل 50 ملجم أقراص',
+      'كابتوبريل 50 ملجم أقراص'
+    ],
+    aliases: 'كابوتين كابتوبريل كابوتريل فاركوبريل ضغط 50 capoten captopril capotril farcopril 50',
+    drugId: null,
+    chronicRefId: null,
+    note: 'ضعف تركيز 25 ملجم. ⚠️ قد يسبّب سعالاً جافاً؛ راجع الطبيب فوراً عند تورم الوجه أو الشفتين. ممنوع في الحمل ومع مسكنات NSAIDs.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'aldactone_25',
+    cat: 'chronic',
+    brandAr: 'ألداكتون أقراص 25',
+    brandEn: 'Aldactone 25 mg',
+    genericAr: 'سبيرونولاكتون',
+    genericEn: 'Spironolactone',
+    strength: '25 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'spironolactone|25mg|tablet',
+    equivalents: [
+      'سبيكتون 25 ملجم أقراص',
+      'فيروسبيرون 25 ملجم أقراص',
+      'سبيرونولاكتون 25 ملجم أقراص'
+    ],
+    aliases: 'الداكتون ألداكتون سبيرونولاكتون سبيكتون فيروسبيرون مدر 25 aldactone spironolactone spectone verospiron 25',
+    drugId: null,
+    chronicRefId: null,
+    note: 'مدر بول حافظ للبوتاسيوم (يُؤخذ مع الطعام، ويفضّل صباحاً لتجنّب التبوّل الليلي). ⚠️ خطر فرط البوتاسيوم مع ACEi/ARBs (كابوتين/كوزار) ومكملات البوتاسيوم.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'aldactone_100',
+    cat: 'chronic',
+    brandAr: 'ألداكتون أقراص 100',
+    brandEn: 'Aldactone 100 mg',
+    genericAr: 'سبيرونولاكتون',
+    genericEn: 'Spironolactone',
+    strength: '100 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'spironolactone|100mg|tablet',
+    equivalents: [
+      'سبيكتون 100 ملجم أقراص',
+      'فيروسبيرون 100 ملجم أقراص',
+      'سبيرونولاكتون 100 ملجم أقراص'
+    ],
+    aliases: 'الداكتون ألداكتون سبيرونولاكتون سبيكتون فيروسبيرون مدر 100 aldactone spironolactone spectone verospiron 100',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ مع الطعام (4× تركيز 25 ملجم). ⚠️ يلزم فحص البوتاسيوم ووظائف الكلى بانتظام، وتجنّب بدائل الملح الغنية بالبوتاسيوم والمسكنات NSAIDs.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'daonil_5',
+    cat: 'chronic',
+    brandAr: 'داونيل أقراص 5',
+    brandEn: 'Daonil 5 mg',
+    genericAr: 'جليبنكلاميد',
+    genericEn: 'Glibenclamide',
+    strength: '5 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'glibenclamide|5mg|tablet',
+    equivalents: [
+      'يوجلوكون 5 ملجم أقراص',
+      'جليبنكلاميد 5 ملجم أقراص'
+    ],
+    aliases: 'داونيل جليبنكلاميد يوجلوكون سكري 5 daonil glibenclamide euglucon 5',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ مع وجبة الفطور أو قبلها مباشرة. ⚠️ خطر هبوط سكر مطوّل خاصةً لدى كبار السن ومرضى الكلى ومع سيبروفلوكساسين أو كلاريثروميسين أو فلوكونازول.',
+    ref: 'BNF / SmPC'
   }
 ];
