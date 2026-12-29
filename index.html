@@ -1367,6 +1367,7 @@
     }
     .mrx-ac-src.eq { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.36); }
     .mrx-ac-src.gen { background: rgba(20, 184, 166, 0.16); color: #5eead4; border-color: rgba(45, 212, 191, 0.34); }
+    .mrx-ac-src.dose { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(251, 191, 36, 0.38); }
     .mrx-chip {
       display: inline-flex;
       align-items: center;
@@ -1483,6 +1484,7 @@
     html:not(.dark) .mrx-ac-src { background: #e0f2fe !important; color: #0369a1 !important; border-color: #7dd3fc !important; }
     html:not(.dark) .mrx-ac-src.eq { background: #f3e8ff !important; color: #7e22ce !important; border-color: #d8b4fe !important; }
     html:not(.dark) .mrx-ac-src.gen { background: #ccfbf1 !important; color: #0f766e !important; border-color: #5eead4 !important; }
+    html:not(.dark) .mrx-ac-src.dose { background: #fef3c7 !important; color: #92400e !important; border-color: #f59e0b !important; }
     html:not(.dark) .mrx-chip { background: #f0fdfa !important; border-color: #14b8a6 !important; color: #0f172a !important; }
     html:not(.dark) .mrx-chip-sub { color: #0f766e !important; }
     html:not(.dark) .mrx-chip-rm { background: #ffe4e6 !important; color: #be123c !important; }
@@ -1688,7 +1690,7 @@
               <label for="medSelect" class="text-xs font-bold text-slate-400">اختر الدواء أو ابحث عنه <span id="medCountBadge" class="text-teal-400"></span></label>
               <button type="button" onclick="toggleCustomMedBox()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30">+ إضافة دواء</button>
             </div>
-            <input id="medSearchInput" aria-label="البحث عن دواء" type="search" oninput="filterMedsList()" placeholder="🔍 ابحث بالاسم العلمي أو التجاري (أدول، بروفين، Dermatix، أوجمنتين)..." class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <input id="medSearchInput" aria-label="البحث عن دواء" type="search" oninput="filterMedsList()" placeholder="ابحث باسم الدواء العلمي أو التجاري (باراسيتامول، بروفين...)" class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             <div id="medCatTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-2"></div>
             <select id="medSelect" onchange="calculateDose()" class="w-full rounded-xl px-3 py-2.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></select>
             <div id="customMedActions" class="hidden mt-1.5 flex justify-end">
@@ -1934,8 +1936,11 @@
           <!-- Smart Autocomplete -->
           <div class="mrx-ac-wrap">
             <label for="mrxSearchInput" class="block text-xs font-bold mb-1.5 text-slate-300">ابحث وأضف دواءً للوصفة:</label>
-            <input id="mrxSearchInput" type="search" autocomplete="off" oninput="onMrxSearchInput()" onfocus="onMrxSearchInput()" onkeydown="onMrxSearchKeydown(event)" placeholder="مثال: Voltaren، Rofenac، فولتارين، بيدوفيكس، كلاسيد، وارفارين، ديوفان..." class="w-full rounded-xl px-3.5 py-3 text-xs sm:text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <input id="mrxSearchInput" type="search" autocomplete="off" oninput="onMrxSearchInput()" onfocus="onMrxSearchInput()" onkeydown="onMrxSearchKeydown(event)" placeholder="اكتب اسم دواء واحد ثم اختره من القائمة لإضافته" class="w-full rounded-xl px-3.5 py-3 text-xs sm:text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             <div id="mrxDropdown" class="mrx-ac-list hidden" role="listbox" aria-label="نتائج البحث عن الأدوية"></div>
+          </div>
+          <div id="mrxMultiInputHint" class="hidden rounded-xl px-3 py-2 text-xs font-bold border border-sky-400/40 bg-sky-500/15 text-sky-400" role="status" aria-live="polite">
+            💡 أضف كل دواء على حدة: اكتب اسماً واحداً واختره ثم أضف التالي
           </div>
 
           <!-- Quick Demo Presets -->
@@ -2272,7 +2277,7 @@
               حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.
             </p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.5</span>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.7.1</span>
         </div>
 
         <!-- Compact 3-column thumb-friendly pharmacy navigation -->
@@ -4380,10 +4385,42 @@ function normSearch(s) {
     .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
 }
 
+let _radarCrossSourceAliases = null;
+function getRadarCrossSourceAliases() {
+  if (_radarCrossSourceAliases) return _radarCrossSourceAliases;
+  const map = {};
+  const addKw = (radarId, text) => {
+    if (!radarId || !text) return;
+    map[radarId] = (map[radarId] || '') + ' ' + String(text);
+  };
+  if (typeof BR_DB !== 'undefined' && Array.isArray(BR_DB)) {
+    BR_DB.forEach(b => {
+      if (typeof resolveBrandToMrxMeta !== 'function') return;
+      const meta = resolveBrandToMrxMeta(b);
+      (meta.radarIds || []).forEach(rId => {
+        addKw(rId, `${b.brandAr || ''} ${b.brandEn || ''} ${b.genericAr || ''} ${b.genericEn || ''} ${b.aliases || ''} ${(b.equivalents || []).join(' ')}`);
+      });
+    });
+  }
+  if (typeof MEDS !== 'undefined' && MEDS) {
+    Object.entries(MEDS).forEach(([k, m]) => {
+      if (typeof resolveDoseMedToMrxMeta !== 'function') return;
+      const meta = resolveDoseMedToMrxMeta(k, m);
+      (meta.radarIds || []).forEach(rId => {
+        addKw(rId, `${m.name || ''} ${m.active || ''} ${m.brands || ''}`);
+      });
+    });
+  }
+  _radarCrossSourceAliases = map;
+  return map;
+}
+
 function drugMatchesQuery(d, qNorm) {
   if (!qNorm) return true;
-  const hay = normSearch(`${d.name} ${d.genericEn || ''} ${d.brands || ''} ${d.id}`);
-  return hay.includes(qNorm);
+  const cross = (typeof mrxIndex !== 'undefined' && mrxIndex.length) ? (getRadarCrossSourceAliases()[d.id] || '') : '';
+  const hay = normBrandText(`${d.name} ${d.genericEn || ''} ${d.brands || ''} ${d.id} ${cross}`);
+  const qClean = normBrandText(qNorm);
+  return hay.includes(qClean);
 }
 
 function setRadarCat(catId) {
@@ -7168,8 +7205,12 @@ function calcProIvDrip(userTriggered = false) {
   const totalMinutes = proIvUnit === 'hours' ? duration * 60 : duration;
   const totalHours = totalMinutes / 60;
   const exactDripRate = (volume * dropFactor) / totalMinutes;
-  const roundedDripRate = Math.round(exactDripRate);
   const flowRateMlHr = volume / totalHours;
+  if (!Number.isFinite(exactDripRate) || !Number.isFinite(flowRateMlHr) || exactDripRate <= 0 || flowRateMlHr <= 0) {
+    showProIvError('القيم المدخلة خارج النطاق الحسابي المسموح — يُرجى مراجعة الحجم والمدة ومعامل التقطير.');
+    return;
+  }
+  const roundedDripRate = Math.round(exactDripRate);
   const secondsPerDrop = exactDripRate > 0 ? (60 / exactDripRate) : 0;
 
   const exactStr = fmtProNum(exactDripRate, 2);
@@ -7445,6 +7486,10 @@ function calcProRenal(userTriggered = false) {
   const scrMgDl = isUmol ? (scrInput / 88.4) : scrInput;
   const rawCrCl = ((140 - age) * weight) / (72 * scrMgDl);
   const finalCrCl = proRenalSex === 'female' ? (rawCrCl * 0.85) : rawCrCl;
+  if (!Number.isFinite(rawCrCl) || !Number.isFinite(finalCrCl) || finalCrCl <= 0) {
+    showProRenalError('القيم المدخلة خارج النطاق الحسابي المسموح — يُرجى التحقق من الوزن وقيمة كرياتينين المصل.');
+    return;
+  }
   const crclDisplayStr = finalCrCl.toFixed(1);
   const crclRounded = Number(crclDisplayStr);
   const tier = getProRenalTier(crclRounded);
@@ -7948,8 +7993,8 @@ function calcProDil(userTriggered = false) {
   const c1Str = fmtConcNum(c1, 4);
   const c2Str = fmtConcNum(c2, 4);
   const v2Str = fmtConcNum(v2, 4);
-  const v1Str = fmtConcNum(v1, 2);
-  const dilStr = fmtConcNum(diluent, 2);
+  const v1Str = fmtConcNum(v1, v1 < 0.01 ? 4 : 2);
+  const dilStr = fmtConcNum(diluent, diluent < 0.01 ? 4 : 2);
 
   const v1El = document.getElementById('proDilV1');
   const dilEl = document.getElementById('proDilDiluent');
@@ -8119,7 +8164,7 @@ function calcProUnits() {
     stepsEl.innerHTML = parts.join('');
   }
 
-  lastProUnitResult = (massOut || volOut) ? { mRaw: shiftDecimalStr(mRaw, 0), proMassUnit, massOut, vRaw: shiftDecimalStr(vRaw, 0), proVolUnit, volOut } : null;
+  lastProUnitResult = (massOut || volOut) ? { mRaw: massOut ? shiftDecimalStr(mRaw, 0) : '', proMassUnit, massOut, vRaw: volOut ? shiftDecimalStr(vRaw, 0) : '', proVolUnit, volOut } : null;
 }
 
 function resetProUnits() {
@@ -8283,6 +8328,10 @@ const MRX_DUP_LABELS = {
   sildenafil: 'سيلدينافيل (Sildenafil)',
   doxycycline: 'دوكسيسيكلين (Doxycycline)',
   fluconazole: 'فلوكونازول (Fluconazole)',
+  iron: 'الحديد (Iron)',
+  prednisolone: 'بريدنيزولون (Prednisolone)',
+  ondansetron: 'أوندانسيترون (Ondansetron)',
+  miconazole: 'ميكونازول (Miconazole)',
   calcium_iron: 'مكملات الكالسيوم/الحديد',
   contrast: 'صبغة الأشعة المقطعية (Contrast)',
   alcohol: 'كحول (Alcohol)'
@@ -8379,11 +8428,195 @@ const MRX_RADAR_KEY_MAP = {
   alcohol: { dupKeys: ['alcohol'], baseKeys: ['alcohol'] }
 };
 
+const MRX_SALT_SUFFIX_RE = /\b(sodium|potassium|hydrochloride|dihydrochloride|hcl|fumarate|maleate|besylate|mesylate|succinate|tartrate|valerate|trihydrate|monohydrate|diethylamine|ethylsuccinate|anhydrous|hemifumarate|acetate|citrate|sulfate|phosphate|hydrate|base|ester)\b/g;
+const MRX_ELECTROLYTE_PROTECT = new Set([
+  'sodium chloride', 'calcium carbonate', 'sodium bicarbonate',
+  'magnesium hydroxide', 'aluminum hydroxide', 'potassium', 'potassium chloride'
+]);
+const MRX_ACTIVE_SYNONYMS = {
+  'acetylsalicylic acid': 'aspirin',
+  'asa': 'aspirin',
+  'acetaminophen': 'paracetamol',
+  'albuterol': 'salbutamol',
+  'l thyroxine': 'levothyroxine',
+  'l-thyroxine': 'levothyroxine',
+  'levothyroxin': 'levothyroxine',
+  'amoxycillin': 'amoxicillin',
+  'clavulanate': 'clavulanic acid',
+  'glyburide': 'glibenclamide',
+  'amoxicillin clavulanic': 'amoxicillin'
+};
+
+function normalizeActiveName(raw) {
+  let s = String(raw || '').toLowerCase()
+    .replace(/\(.*?\)/g, ' ')
+    .replace(/\b\d+(\.\d+)?\s*(mg|mcg|g|ml|%|iu|units?|u)\b/gi, ' ')
+    .replace(/[–—\-_/,:;]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!s) return '';
+  if (MRX_ACTIVE_SYNONYMS[s]) return MRX_ACTIVE_SYNONYMS[s];
+  if (MRX_ELECTROLYTE_PROTECT.has(s)) return s;
+  let stripped = s.replace(MRX_SALT_SUFFIX_RE, ' ').replace(/\s+/g, ' ').trim();
+  // Strip trailing "calcium" only when it acts as a salt (e.g., "atorvastatin calcium")
+  if (/\s+calcium$/.test(stripped) && !stripped.startsWith('calcium')) {
+    stripped = stripped.replace(/\s+calcium$/, '').trim();
+  }
+  if (!stripped) stripped = s;
+  if (MRX_ACTIVE_SYNONYMS[stripped]) return MRX_ACTIVE_SYNONYMS[stripped];
+  return stripped;
+}
+
+function splitNormalizedActives(rawEn) {
+  return String(rawEn || '')
+    .split(/\+|&/)
+    .map(part => normalizeActiveName(part))
+    .filter(Boolean);
+}
+
+function mrxKeyFromNormalized(normName) {
+  const map = {
+    'acetylsalicylic acid': 'aspirin',
+    'aspirin': 'aspirin',
+    'paracetamol': 'paracetamol',
+    'ibuprofen': 'ibuprofen',
+    'diclofenac': 'diclofenac',
+    'amoxicillin': 'amoxicillin',
+    'clavulanic acid': 'clavulanic',
+    'azithromycin': 'azithromycin',
+    'ciprofloxacin': 'ciprofloxacin',
+    'levofloxacin': 'levofloxacin',
+    'clarithromycin': 'clarithromycin',
+    'metronidazole': 'metronidazole',
+    'fluconazole': 'fluconazole',
+    'omeprazole': 'omeprazole',
+    'esomeprazole': 'esomeprazole',
+    'pantoprazole': 'pantoprazole',
+    'warfarin': 'warfarin',
+    'simvastatin': 'simvastatin',
+    'atorvastatin': 'atorvastatin',
+    'rosuvastatin': 'rosuvastatin',
+    'amlodipine': 'amlodipine',
+    'valsartan': 'valsartan',
+    'losartan': 'losartan',
+    'captopril': 'captopril',
+    'bisoprolol': 'bisoprolol',
+    'atenolol': 'atenolol',
+    'spironolactone': 'spironolactone',
+    'furosemide': 'furosemide',
+    'clopidogrel': 'clopidogrel',
+    'metformin': 'metformin',
+    'glimepiride': 'glimepiride',
+    'glibenclamide': 'glibenclamide',
+    'levothyroxine': 'levothyroxine',
+    'insulin glargine': 'insulin_glargine',
+    'insulin': 'insulin',
+    'ceftriaxone': 'ceftriaxone',
+    'cefuroxime': 'cefuroxime',
+    'albendazole': 'albendazole',
+    'betahistine': 'betahistine_dihydrochloride',
+    'hyoscine butylbromide': 'hyoscine_butylbromide',
+    'salbutamol': 'salbutamol_albuterol',
+    'cetirizine': 'cetirizine',
+    'loratadine': 'loratadine',
+    'desloratadine': 'desloratadine',
+    'fexofenadine': 'fexofenadine',
+    'montelukast': 'montelukast',
+    'ambroxol': 'ambroxol',
+    'domperidone': 'domperidone',
+    'mupirocin': 'mupirocin',
+    'fusidic acid': 'fusidic_acid',
+    'betamethasone': 'betamethasone_topical',
+    'xylometazoline': 'xylometazoline_hcl',
+    'tobramycin': 'tobramycin'
+  };
+  return map[normName] || normName.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+}
+
+const MRX_NORM_TO_RADAR = {
+  paracetamol: 'paracetamol', ibuprofen: 'ibuprofen', diclofenac: 'diclofenac',
+  aspirin: 'aspirin', warfarin: 'warfarin', clopidogrel: 'clopidogrel',
+  amoxicillin: 'amoxicillin', ciprofloxacin: 'cipro', levofloxacin: 'cipro',
+  azithromycin: 'azithro', clarithromycin: 'clarithro', metronidazole: 'metronidazole',
+  doxycycline: 'doxycycline', fluconazole: 'fluconazole',
+  omeprazole: 'omeprazole', esomeprazole: 'omeprazole', pantoprazole: 'pantoprazole',
+  levothyroxine: 'levothyroxine', losartan: 'losartan', valsartan: 'losartan',
+  captopril: 'acei', lisinopril: 'acei', enalapril: 'acei', ramipril: 'acei',
+  amlodipine: 'amlodipine', furosemide: 'furosemide', spironolactone: 'spironolactone',
+  bisoprolol: 'bisoprolol', propranolol: 'propranolol',
+  atorvastatin: 'atorvastatin', simvastatin: 'simvastatin',
+  metformin: 'metformin', glimepiride: 'glimepiride', glibenclamide: 'glimepiride',
+  insulin: 'insulin', 'insulin glargine': 'insulin', amiodarone: 'amiodarone',
+  sildenafil: 'sildenafil', potassium: 'potassium', iron: 'calcium', calcium: 'calcium'
+};
+
 function resolveBrandToMrxMeta(b) {
   const gLow = String(b.genericEn || '').toLowerCase().trim();
   if (MRX_GENERIC_EXACT_MAP[gLow]) return MRX_GENERIC_EXACT_MAP[gLow];
+  const isTopical = mrxIsTopicalForm(b.formId);
+  const norms = splitNormalizedActives(b.genericEn || '');
+  if (norms.length) {
+    const baseKeys = [...new Set(norms.map(n => mrxKeyFromNormalized(n)).filter(Boolean))];
+    const radarIds = isTopical ? [] : [...new Set(norms.map(n => MRX_NORM_TO_RADAR[n]).filter(Boolean))];
+    return { dupKeys: baseKeys, baseKeys, radarIds };
+  }
   const fallbackKey = gLow.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || b.id;
   return { dupKeys: [fallbackKey], baseKeys: [fallbackKey], radarIds: [] };
+}
+
+function resolveDoseMedToMrxMeta(key, m) {
+  const k = String(key || '').toLowerCase();
+  const isTopical = m && m.type === 'topical';
+  if (k.startsWith('para')) return { dupKeys: ['paracetamol'], baseKeys: ['paracetamol'], radarIds: ['paracetamol'], activeAr: 'باراسيتامول', activeEn: 'Paracetamol' };
+  if (k.startsWith('ibu')) return { dupKeys: ['ibuprofen'], baseKeys: ['ibuprofen'], radarIds: ['ibuprofen'], activeAr: 'إيبوبروفين', activeEn: 'Ibuprofen' };
+  if (k.startsWith('amox')) return { dupKeys: ['amoxicillin'], baseKeys: ['amoxicillin'], radarIds: ['amoxicillin'], activeAr: 'أموكسيسيلين', activeEn: 'Amoxicillin' };
+  if (k.startsWith('aug')) return { dupKeys: ['amoxicillin', 'clavulanic'], baseKeys: ['amoxicillin'], radarIds: ['amoxicillin'], activeAr: 'أموكسيسيلين + حمض الكلافولانيك', activeEn: 'Amoxicillin + Clavulanic Acid' };
+  if (k.startsWith('azith')) return { dupKeys: ['azithromycin'], baseKeys: ['azithromycin'], radarIds: ['azithro'], activeAr: 'أزيثرومايسين', activeEn: 'Azithromycin' };
+  if (k.startsWith('clarith')) return { dupKeys: ['clarithromycin'], baseKeys: ['clarithromycin'], radarIds: ['clarithro'], activeAr: 'كلاريثروميسين', activeEn: 'Clarithromycin' };
+  if (k.startsWith('metro')) return { dupKeys: ['metronidazole'], baseKeys: ['metronidazole'], radarIds: ['metronidazole'], activeAr: 'ميترونيدازول', activeEn: 'Metronidazole' };
+  if (k.startsWith('cefurox')) return { dupKeys: ['cefuroxime'], baseKeys: ['cefuroxime'], radarIds: [], activeAr: 'سيفوروكسيم', activeEn: 'Cefuroxime' };
+  if (k.startsWith('cefix')) return { dupKeys: ['cefixime'], baseKeys: ['cefixime'], radarIds: [], activeAr: 'سيفيكسيم', activeEn: 'Cefixime' };
+  if (k.startsWith('cefdin')) return { dupKeys: ['cefdinir'], baseKeys: ['cefdinir'], radarIds: [], activeAr: 'سيفدينير', activeEn: 'Cefdinir' };
+  if (k.startsWith('cefalex')) return { dupKeys: ['cefalexin'], baseKeys: ['cefalexin'], radarIds: [], activeAr: 'سيفاليكسين', activeEn: 'Cefalexin' };
+  if (k.startsWith('cefadrox')) return { dupKeys: ['cefadroxil'], baseKeys: ['cefadroxil'], radarIds: [], activeAr: 'سيفادروكسيل', activeEn: 'Cefadroxil' };
+  if (k.startsWith('erythro')) return { dupKeys: ['erythromycin'], baseKeys: ['erythromycin'], radarIds: [], activeAr: 'إريثرومايسين', activeEn: 'Erythromycin' };
+  if (k.startsWith('cotrim')) return { dupKeys: ['cotrimoxazole'], baseKeys: ['cotrimoxazole'], radarIds: [], activeAr: 'كوتريموكسازول', activeEn: 'Trimethoprim + Sulfamethoxazole' };
+  if (k.startsWith('cet')) return { dupKeys: ['cetirizine'], baseKeys: ['cetirizine'], radarIds: [], activeAr: 'سيتيريزين', activeEn: 'Cetirizine' };
+  if (k.startsWith('lora')) return { dupKeys: ['loratadine'], baseKeys: ['loratadine'], radarIds: [], activeAr: 'لوراتادين', activeEn: 'Loratadine' };
+  if (k.startsWith('deslo')) return { dupKeys: ['desloratadine'], baseKeys: ['desloratadine'], radarIds: [], activeAr: 'ديسلوراتادين', activeEn: 'Desloratadine' };
+  if (k.startsWith('levo')) return { dupKeys: ['levocetirizine'], baseKeys: ['levocetirizine'], radarIds: [], activeAr: 'ليفوسيتيريزين', activeEn: 'Levocetirizine' };
+  if (k.startsWith('cpm')) return { dupKeys: ['chlorpheniramine'], baseKeys: ['chlorpheniramine'], radarIds: [], activeAr: 'كلورفينيرامين', activeEn: 'Chlorpheniramine' };
+  if (k.startsWith('salb')) return { dupKeys: ['salbutamol_albuterol'], baseKeys: ['salbutamol_albuterol'], radarIds: [], activeAr: 'سالبوتامول', activeEn: 'Salbutamol' };
+  if (k.startsWith('pred')) return { dupKeys: ['prednisolone'], baseKeys: ['prednisolone'], radarIds: [], activeAr: 'بريدنيزولون', activeEn: 'Prednisolone' };
+  if (k.startsWith('ambrox')) return { dupKeys: ['ambroxol'], baseKeys: ['ambroxol'], radarIds: [], activeAr: 'أمبروكسول', activeEn: 'Ambroxol' };
+  if (k.startsWith('ivy')) return { dupKeys: ['ivy_leaf'], baseKeys: ['ivy_leaf'], radarIds: [], activeAr: 'خلاصة ورق اللبلاب', activeEn: 'Hedera Helix (Ivy Leaf)' };
+  if (k.startsWith('ondan')) return { dupKeys: ['ondansetron'], baseKeys: ['ondansetron'], radarIds: [], activeAr: 'أوندانسيترون', activeEn: 'Ondansetron' };
+  if (k.startsWith('domp')) return { dupKeys: ['domperidone'], baseKeys: ['domperidone'], radarIds: [], activeAr: 'دومبيريدون', activeEn: 'Domperidone' };
+  if (k.startsWith('simeth')) return { dupKeys: ['simethicone'], baseKeys: ['simethicone'], radarIds: [], activeAr: 'سيميثيكون', activeEn: 'Simethicone' };
+  if (k.startsWith('lactulose')) return { dupKeys: ['lactulose'], baseKeys: ['lactulose'], radarIds: [], activeAr: 'لاكتيولوز', activeEn: 'Lactulose' };
+  if (k.startsWith('nitazox')) return { dupKeys: ['nitazoxanide'], baseKeys: ['nitazoxanide'], radarIds: [], activeAr: 'نيتازوكسانيد', activeEn: 'Nitazoxanide' };
+  if (k.startsWith('albend')) return { dupKeys: ['albendazole'], baseKeys: ['albendazole'], radarIds: [], activeAr: 'ألبيندازول', activeEn: 'Albendazole' };
+  if (k.startsWith('zinc')) return { dupKeys: ['zinc'], baseKeys: ['zinc'], radarIds: [], activeAr: 'زنك', activeEn: 'Zinc' };
+  if (k.startsWith('iron')) return { dupKeys: ['iron'], baseKeys: ['iron'], radarIds: ['calcium'], activeAr: 'حديد (بوليمالتوز)', activeEn: 'Iron' };
+  if (k === 'voltarengel') return { dupKeys: ['diclofenac_topical'], baseKeys: ['diclofenac_topical'], radarIds: [], activeAr: 'ديكلوفيناك موضعي', activeEn: 'Diclofenac Diethylamine' };
+  if (k === 'fucidin') return { dupKeys: ['fusidic_acid'], baseKeys: ['fusidic_acid'], radarIds: [], activeAr: 'حمض فيوسيديك', activeEn: 'Fusidic Acid' };
+  if (k === 'fucicort') return { dupKeys: ['fusidic_acid', 'betamethasone_topical'], baseKeys: ['fusidic_acid', 'betamethasone_topical'], radarIds: [], activeAr: 'حمض فيوسيديك + بيتاميثازون', activeEn: 'Fusidic Acid + Betamethasone' };
+  if (k === 'bactroban') return { dupKeys: ['mupirocin'], baseKeys: ['mupirocin'], radarIds: [], activeAr: 'موبيروسين', activeEn: 'Mupirocin' };
+  if (k === 'otrivinped') return { dupKeys: ['xylometazoline_hcl'], baseKeys: ['xylometazoline_hcl'], radarIds: [], activeAr: 'زيلوميتازولين', activeEn: 'Xylometazoline' };
+  if (k === 'tobrex') return { dupKeys: ['tobramycin'], baseKeys: ['tobramycin'], radarIds: [], activeAr: 'توبراميسين', activeEn: 'Tobramycin' };
+  if (k === 'refreshtears') return { dupKeys: ['carboxymethylcellulose_cmc'], baseKeys: ['carboxymethylcellulose_cmc'], radarIds: [], activeAr: 'كاربوكسي ميثيل سليلوز', activeEn: 'Carboxymethylcellulose (CMC)' };
+  if (k === 'daktacort') return { dupKeys: ['miconazole', 'hydrocortisone'], baseKeys: ['miconazole', 'hydrocortisone'], radarIds: [], activeAr: 'ميكونازول + هيدروكورتيزون', activeEn: 'Miconazole + Hydrocortisone' };
+  if (k === 'daktarinoral') return { dupKeys: ['miconazole'], baseKeys: ['miconazole'], radarIds: [], activeAr: 'ميكونازول للفم', activeEn: 'Miconazole' };
+  if (k === 'hydrocort1') return { dupKeys: ['hydrocortisone'], baseKeys: ['hydrocortisone'], radarIds: [], activeAr: 'هيدروكورتيزون موضعي', activeEn: 'Hydrocortisone' };
+  const rawActive = String((m && (m.active || '')) || '').replace(/\s*\(.*?\)/g, '').trim();
+  const norms = splitNormalizedActives(rawActive);
+  if (norms.length) {
+    const dupKeys = [...new Set(norms.map(n => mrxKeyFromNormalized(n)).filter(Boolean))];
+    const radarIds = isTopical ? [] : [...new Set(norms.map(n => MRX_NORM_TO_RADAR[n]).filter(Boolean))];
+    return { dupKeys, baseKeys: dupKeys, radarIds, activeAr: rawActive, activeEn: rawActive };
+  }
+  const cleanK = k.replace(/[^a-z0-9]+/g, '_');
+  return { dupKeys: [cleanK], baseKeys: [cleanK], radarIds: [], activeAr: (m && m.name) || key, activeEn: '' };
 }
 
 function mrxIsTopicalForm(formId) {
@@ -8404,7 +8637,7 @@ function buildMrxIndex() {
   const seenPrimaryBrands = new Set();
   const seenEqKeys = new Set();
 
-  // 1) Primary brands from brands.js (96 entries)
+  // 1) Primary brands from brands.js (121 entries)
   BR_DB.forEach(b => {
     const meta = resolveBrandToMrxMeta(b);
     const isTopical = mrxIsTopicalForm(b.formId);
@@ -8412,6 +8645,7 @@ function buildMrxIndex() {
     const labelEn = String(b.brandEn || '').trim();
     const activeAr = String(b.genericAr || '').trim();
     const activeEn = String(b.genericEn || '').trim();
+    const normEn = splitNormalizedActives(activeEn).join(' ');
     const aliases = Array.isArray(b.aliases) ? b.aliases.join(' ') : String(b.aliases || '');
     const eqNames = Array.isArray(b.equivalents) ? b.equivalents.join(' ') : '';
     items.push({
@@ -8429,7 +8663,7 @@ function buildMrxIndex() {
       baseKeys: meta.baseKeys,
       radarIds: meta.radarIds,
       searchPrimary: normBrandText(`${labelAr} ${labelEn}`),
-      searchSecondary: normBrandText(`${activeAr} ${activeEn} ${aliases}`),
+      searchSecondary: normBrandText(`${activeAr} ${activeEn} ${normEn} ${aliases}`),
       searchTertiary: normBrandText(eqNames)
     });
     const normB = normBrandText(labelAr.split('/')[0]);
@@ -8449,9 +8683,7 @@ function buildMrxIndex() {
       if (!baseAr || baseAr.length < 3) return;
       const baseNorm = normBrandText(baseAr);
       if (!baseNorm || baseNorm.includes('+')) return;
-      // Skip pure generic repeaters (like "ديكلوفيناك صوديوم", "أملوديبين")
       if (genNorm === baseNorm || (genParts.length && baseNorm === genParts[0] && !MRX_EQUIV_EN[baseNorm])) return;
-      // Skip equivalents that already appear as primary brand with same generic & route
       if (seenPrimaryBrands.has(`${baseNorm}|${b.genericEn.toLowerCase()}|${isTopical ? 'top' : 'sys'}`)) return;
 
       const eqKey = `${baseNorm}|${meta.dupKeys.join(',')}|${isTopical ? 'top' : 'sys'}`;
@@ -8460,6 +8692,7 @@ function buildMrxIndex() {
 
       const enAlias = MRX_EQUIV_EN[baseNorm] || '';
       const display = enAlias ? `${baseAr} (${enAlias})` : baseAr;
+      const normEn = splitNormalizedActives(b.genericEn || '').join(' ');
       items.push({
         uid: `eq:${baseNorm}|${meta.dupKeys[0]}|${isTopical ? 'top' : 'sys'}`,
         src: 'eq',
@@ -8475,15 +8708,43 @@ function buildMrxIndex() {
         baseKeys: meta.baseKeys,
         radarIds: meta.radarIds,
         searchPrimary: normBrandText(`${baseAr} ${enAlias}`),
-        searchSecondary: normBrandText(`${b.genericAr || ''} ${b.genericEn || ''}`),
+        searchSecondary: normBrandText(`${b.genericAr || ''} ${b.genericEn || ''} ${normEn}`),
         searchTertiary: ''
       });
     });
   });
 
-  // 3) Active ingredients from interactions.js (37 entries, covers Warfarin, Simvastatin, ACEi, etc.)
+  // 3) Dose calculator drugs from drugs.js (all 71 entries + custom pharmacist meds)
+  const doseSrc = (typeof MEDS !== 'undefined' && MEDS) ? MEDS : ((typeof DEFAULT_MEDS !== 'undefined' && DEFAULT_MEDS) ? DEFAULT_MEDS : {});
+  Object.entries(doseSrc).forEach(([k, m]) => {
+    if (!m || !m.name) return;
+    const meta = resolveDoseMedToMrxMeta(k, m);
+    const isTopical = m.type === 'topical';
+    const normEn = splitNormalizedActives(meta.activeEn || '').join(' ');
+    items.push({
+      uid: `dose:${k}`,
+      src: 'dose',
+      srcLabel: 'حاسبة الجرعات',
+      display: m.name,
+      displayEn: meta.activeEn || '',
+      form: isTopical ? 'موضعي/قطرة' : (m.isDrops ? 'نقط فموية' : 'شراب/معلق'),
+      strength: '',
+      isTopical,
+      activeAr: meta.activeAr || m.name,
+      activeEn: meta.activeEn || '',
+      dupKeys: meta.dupKeys,
+      baseKeys: meta.baseKeys,
+      radarIds: meta.radarIds,
+      searchPrimary: normBrandText(`${m.name}`),
+      searchSecondary: normBrandText(`${meta.activeAr || ''} ${meta.activeEn || ''} ${normEn} ${m.brands || ''}`),
+      searchTertiary: ''
+    });
+  });
+
+  // 4) Active ingredients from interactions.js (37 entries, covers Warfarin, Simvastatin, ACEi, etc.)
   DRUGS_DB.forEach(d => {
     const keyInfo = MRX_RADAR_KEY_MAP[d.id] || { dupKeys: [d.id], baseKeys: [d.id] };
+    const normEn = splitNormalizedActives(d.genericEn || '').join(' ');
     items.push({
       uid: `gen:${d.id}`,
       src: 'gen',
@@ -8499,7 +8760,7 @@ function buildMrxIndex() {
       baseKeys: keyInfo.baseKeys,
       radarIds: [d.id],
       searchPrimary: normBrandText(`${d.name} ${d.genericEn || ''}`),
-      searchSecondary: normBrandText(`${d.brands || ''} ${d.id}`),
+      searchSecondary: normBrandText(`${normEn} ${d.brands || ''} ${d.id}`),
       searchTertiary: ''
     });
   });
@@ -8564,6 +8825,7 @@ function searchMrxIndex(rawQ) {
     // Prefer exact brand / equivalent over generic alias match, and systemic over topical on ties
     if (item.src === 'brand') score += 6;
     else if (item.src === 'eq') score += 4;
+    else if (item.src === 'gen') score += 3;
     else score += 2;
     if (item.isTopical) score -= 5;
     scored.push({ item, score });
@@ -8577,10 +8839,26 @@ function closeMrxDropdown() {
   if (dd) dd.classList.add('hidden');
 }
 
+function setMrxMultiInputHint(visible) {
+  const hint = document.getElementById('mrxMultiInputHint');
+  if (hint) hint.classList.toggle('hidden', !visible);
+}
+
+function hasMrxMultiSeparator(rawVal) {
+  return /[+,،]/.test(String(rawVal || ''));
+}
+
 function onMrxSearchInput() {
   const input = document.getElementById('mrxSearchInput');
   const dd = document.getElementById('mrxDropdown');
   if (!input || !dd) return;
+  if (hasMrxMultiSeparator(input.value)) {
+    setMrxMultiInputHint(true);
+    mrxCurrentAcHits = [];
+    closeMrxDropdown();
+    return;
+  }
+  setMrxMultiInputHint(false);
   const hits = searchMrxIndex(input.value);
   mrxCurrentAcHits = hits;
   if (!hits.length) {
@@ -8591,7 +8869,7 @@ function onMrxSearchInput() {
   const pickedSet = new Set(mrxSelected.map(x => x.uid));
   dd.innerHTML = hits.map((it, idx) => {
     const picked = pickedSet.has(it.uid);
-    const srcCls = it.src === 'eq' ? 'eq' : (it.src === 'gen' ? 'gen' : '');
+    const srcCls = it.src === 'eq' ? 'eq' : (it.src === 'gen' ? 'gen' : (it.src === 'dose' ? 'dose' : ''));
     const subParts = [];
     if (it.activeEn) subParts.push(it.activeEn);
     if (it.form) subParts.push(it.form);
@@ -8612,6 +8890,11 @@ function onMrxSearchKeydown(e) {
     closeMrxDropdown();
   } else if (e.key === 'Enter') {
     e.preventDefault();
+    const input = document.getElementById('mrxSearchInput');
+    if (input && hasMrxMultiSeparator(input.value)) {
+      setMrxMultiInputHint(true);
+      return;
+    }
     if (mrxCurrentAcHits.length) addMrxDrugByIndex(0);
   }
 }
@@ -8650,6 +8933,7 @@ function addMrxDrug(uid) {
   }
   mrxSelected.push(item);
   showMrxMaxWarn('');
+  setMrxMultiInputHint(false);
   const input = document.getElementById('mrxSearchInput');
   if (input) input.value = '';
   closeMrxDropdown();
@@ -8670,6 +8954,7 @@ function clearMrx() {
   mrxSelected = [];
   mrxLastReport = null;
   showMrxMaxWarn('');
+  setMrxMultiInputHint(false);
   const input = document.getElementById('mrxSearchInput');
   if (input) input.value = '';
   closeMrxDropdown();
@@ -8986,6 +9271,7 @@ function copyMrxReport() {
 }
 
 function initMrx() {
+  _radarCrossSourceAliases = null;
   mrxIndex = buildMrxIndex();
   renderMrxState();
   document.addEventListener('click', (e) => {
