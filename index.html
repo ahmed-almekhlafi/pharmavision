@@ -118,6 +118,9 @@
       border-color: #cbd5e1 !important;
       color: #1e293b !important;
     }
+    html:not(.dark) #profilesList > div > button:first-child {
+      color: #0f172a !important;
+    }
     html:not(.dark) .text-slate-300,
     html:not(.dark) .text-slate-200,
     html:not(.dark) .text-slate-400 { color: #475569 !important; }
@@ -2758,7 +2761,7 @@
               حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.
             </p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.9.1</span>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.10.0</span>
         </div>
 
         <!-- Responsive 2x2 mobile / 4-col desktop thumb-friendly pharmacy navigation -->
@@ -3775,6 +3778,37 @@
         </div>
       </div>
 
+      <!-- Offline Backup & Restore (ALLOWLIST only — never touches Pro license) -->
+      <div id="offlineBackupSection" class="pv-setting-card space-y-2.5 border border-sky-500/35">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-extrabold text-sky-400">💾 النسخ الاحتياطي والاستعادة (أوفلاين)</div>
+          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/35 whitespace-nowrap shrink-0">آمن 100%</span>
+        </div>
+
+        <div id="backupLastStatus" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-slate-500/10 border border-slate-400/20 opacity-90">
+          لم يتم أخذ نسخة احتياطية بعد
+        </div>
+
+        <p class="text-[10.5px] opacity-75 leading-relaxed">
+          يُحفظ ملف بيانات صيدليتك ومرضاك وأدويتك المخصصة على جهازك فقط. اشتراك <bdi dir="ltr">Pro</bdi> وكود التفعيل مرتبطان بالجهاز ولا يُنسخان لحماية التراخيص.
+        </p>
+
+        <div class="space-y-2 pt-0.5">
+          <button id="backupDownloadBtn" type="button" onclick="downloadBackupJson()" class="w-full min-h-[42px] py-2 px-3 rounded-xl text-xs font-black bg-gradient-to-l from-teal-500 to-sky-600 text-white hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-1.5">
+            <span>📥</span><span>حفظ نسخة احتياطية (<bdi dir="ltr">.json</bdi>)</span>
+          </button>
+          <button id="backupShareBtn" type="button" onclick="shareBackupJson()" class="w-full min-h-[42px] py-2 px-3 rounded-xl text-xs font-black bg-emerald-500/15 text-emerald-400 border border-emerald-400/40 hover:bg-emerald-500/25 active:scale-[0.99] transition flex items-center justify-center gap-1.5">
+            <span>📤</span><span>مشاركة النسخة (واتساب / <bdi dir="ltr">Drive</bdi>)</span>
+          </button>
+          <button id="backupRestoreBtn" type="button" onclick="triggerBackupRestorePicker()" class="w-full min-h-[42px] py-2 px-3 rounded-xl text-xs font-black bg-sky-500/15 text-sky-400 border border-sky-400/40 hover:bg-sky-500/25 active:scale-[0.99] transition flex items-center justify-center gap-1.5">
+            <span>📂</span><span>استعادة من ملف نسخة (<bdi dir="ltr">.json</bdi>)</span>
+          </button>
+          <input id="backupRestoreInput" type="file" accept=".json,application/json" onchange="handleBackupFileSelected(this)" class="hidden" />
+        </div>
+
+        <div id="backupStatusMsg" class="hidden rounded-xl px-3 py-2 text-[11px] font-bold leading-relaxed" role="status" aria-live="polite"></div>
+      </div>
+
       <!-- Share & Data -->
       <div class="space-y-2 pt-1">
         <div class="flex gap-2">
@@ -3801,11 +3835,36 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.9.1</span>
+        <span class="font-bold">PharmaVision v3.10.0</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
         </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup Restore Confirmation Modal -->
+  <div id="backupConfirmModal" role="dialog" aria-modal="true" aria-labelledby="backupConfirmTitle" onclick="if(event.target===this) closeBackupConfirmModal()" style="z-index: 70;" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl w-full max-w-md p-5 space-y-4 border border-sky-500/40 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-400/20">
+        <h3 id="backupConfirmTitle" class="text-base font-black text-sky-400">🔄 تأكيد استعادة النسخة الاحتياطية</h3>
+        <button type="button" onclick="closeBackupConfirmModal()" aria-label="إلغاء الاستعادة" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+      </div>
+
+      <div id="backupConfirmSummary" class="space-y-2 text-xs leading-relaxed"></div>
+
+      <div class="rounded-xl px-3 py-2 text-[11px] font-bold bg-emerald-500/10 border border-emerald-400/35 text-emerald-400 leading-relaxed">
+        🔒 ستبقى حالة اشتراك <bdi dir="ltr">Pro</bdi> والفترة التجريبية على هذا الجهاز كما هي دون أي تغيير.
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button id="backupConfirmYesBtn" type="button" onclick="confirmBackupRestore()" class="flex-1 min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-black bg-gradient-to-l from-teal-500 to-sky-600 text-white hover:opacity-95 transition">
+          ✓ تأكيد الاستعادة
+        </button>
+        <button type="button" onclick="closeBackupConfirmModal()" class="min-h-[44px] py-2.5 px-4 rounded-xl text-xs font-bold bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/25 transition">
+          إلغاء
+        </button>
       </div>
     </div>
   </div>
@@ -4130,7 +4189,7 @@ function closeDevModal() { document.getElementById('devModal').classList.add('hi
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    ['settingsModal', 'devModal', 'feedbackModal', 'quickFeedbackModal', 'installGuideModal', 'proLicenseModal'].forEach(id => {
+    ['settingsModal', 'devModal', 'feedbackModal', 'quickFeedbackModal', 'installGuideModal', 'proLicenseModal', 'backupConfirmModal'].forEach(id => {
       document.getElementById(id)?.classList.add('hidden');
     });
   }
@@ -11729,6 +11788,498 @@ function orderProViaWhatsApp() {
   showToast('فُتحت رسالة طلب التفعيل في واتساب 💬');
 }
 
+// ==================== OFFLINE BACKUP & RESTORE (ALLOWLIST / DENYLIST — v3.10.0) ====================
+const PV_BACKUP_SCHEMA_VERSION = 1;
+const PV_BACKUP_APP_ID = 'PharmaVision';
+const PV_BACKUP_MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+const PV_BACKUP_META_KEY = 'pharmavision_last_backup_v1';
+
+// 1) Strict ALLOWLIST: only user & pharmacy data permitted in backup/restore
+const PV_BACKUP_ALLOWLIST = Object.freeze([
+  'pharmavision_pharmacy_brand_v1', // هوية الصيدلية (الاسم، الصيدلي، العنوان، الهاتف، الشعار Base64)
+  'pharmavision_custom_meds_v1',    // الأدوية المضافة يدوياً (+ إضافة دواء)
+  'pv_profiles',                    // ملفات المرضى/العائلة المحفوظة (+ حفظ كملف)
+  'pharmavision_organizer_v1',      // جداول أدوية العائلة وكبار السن (تبويب العائلة)
+  'pharmavision_settings_v1'        // تفضيلات الواجهة غير الحساسة (المظهر، الخط، وضع الطالب، التقريب)
+]);
+
+// 2) Strict DENYLIST (critical security): Pro license, hashes, expiry, trial start NEVER exported or imported
+const PV_BACKUP_DENYLIST = Object.freeze([
+  'pharmavision_license_v1',
+  'pharmavision_last_backup_v1'
+]);
+
+const PV_BACKUP_DENY_RE = /(license|licences?|trial|pro_?key|activation|keyhash|expires?at|subscri|receipt|token)/i;
+
+let pendingBackupRestore = null;
+
+function isBackupKeyAllowed(key) {
+  if (typeof key !== 'string') return false;
+  if (key === '__proto__' || key === 'constructor' || key === 'prototype') return false;
+  if (PV_BACKUP_DENYLIST.includes(key)) return false;
+  if (PV_BACKUP_DENY_RE.test(key)) return false;
+  return PV_BACKUP_ALLOWLIST.includes(key);
+}
+
+function isPlainObject(v) {
+  return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+}
+
+function sanitizeBackupValueForKey(key, value) {
+  if (!isBackupKeyAllowed(key)) return undefined;
+
+  if (key === 'pharmavision_pharmacy_brand_v1') {
+    if (!isPlainObject(value)) return undefined;
+    const logo = String(value.logoDataUrl || '');
+    return {
+      pharmacyName: String(value.pharmacyName || '').trim().slice(0, 80),
+      pharmacistName: String(value.pharmacistName || '').trim().slice(0, 80),
+      address: String(value.address || '').trim().slice(0, 120),
+      phone: String(value.phone || '').trim().slice(0, 32),
+      logoDataUrl: (typeof isSafeImageDataUrl === 'function' && isSafeImageDataUrl(logo)) ? logo : ''
+    };
+  }
+
+  if (key === 'pharmavision_custom_meds_v1') {
+    if (!isPlainObject(value)) return undefined;
+    const clean = {};
+    Object.keys(value).forEach((mk) => {
+      if (mk === '__proto__' || mk === 'constructor' || mk === 'prototype') return;
+      const item = value[mk];
+      if (!isPlainObject(item) || !item.name) return;
+      clean[mk] = JSON.parse(JSON.stringify(item));
+    });
+    return clean;
+  }
+
+  if (key === 'pv_profiles') {
+    if (!Array.isArray(value)) return undefined;
+    return value
+      .filter((p) => isPlainObject(p))
+      .slice(0, 8)
+      .map((p) => ({
+        name: String(p.name || 'فرد من العائلة').trim().slice(0, 60),
+        weight: Number.isFinite(Number(p.weight)) ? Number(p.weight) : 15,
+        age: Number.isFinite(Number(p.age)) ? Number(p.age) : 4,
+        ageUnit: p.ageUnit === 'months' ? 'months' : 'years'
+      }));
+  }
+
+  if (key === 'pharmavision_organizer_v1') {
+    if (!isPlainObject(value) || !Array.isArray(value.profiles)) return undefined;
+    const profiles = value.profiles
+      .filter((p) => isPlainObject(p))
+      .slice(0, 20)
+      .map((p) => ({
+        id: String(p.id || ('p_' + Math.random().toString(36).slice(2, 8))),
+        name: String(p.name || 'ملف عائلة').trim().slice(0, 60),
+        meds: Array.isArray(p.meds) ? JSON.parse(JSON.stringify(p.meds)) : [],
+        taken: isPlainObject(p.taken) ? JSON.parse(JSON.stringify(p.taken)) : {},
+        trackingDate: typeof p.trackingDate === 'string' ? p.trackingDate : ''
+      }));
+    const activeId = profiles.some((p) => p.id === value.activeProfileId)
+      ? value.activeProfileId
+      : (profiles[0] ? profiles[0].id : '');
+    return { activeProfileId: activeId, profiles };
+  }
+
+  if (key === 'pharmavision_settings_v1') {
+    if (!isPlainObject(value)) return undefined;
+    const validFonts = ['normal', 'medium', 'large'];
+    return {
+      theme: value.theme === 'light' ? 'light' : 'dark',
+      fontSize: validFonts.includes(value.fontSize) ? value.fontSize : 'normal',
+      studentMode: Boolean(value.studentMode),
+      rounding: value.rounding === 'practical' ? 'practical' : 'exact'
+    };
+  }
+
+  return undefined;
+}
+
+function getBackupDateStamp() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function getBackupFilename() {
+  return `PharmaVision-Backup-${getBackupDateStamp()}.json`;
+}
+
+function formatBackupTimestamp(isoStr) {
+  if (!isoStr) return '';
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return '';
+  const datePart = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const timePart = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  return `${datePart} ${timePart}`;
+}
+
+function saveLastBackupMeta(isoStr) {
+  try {
+    localStorage.setItem(PV_BACKUP_META_KEY, JSON.stringify({ exportedAt: isoStr }));
+  } catch {}
+  renderBackupLastStatus();
+}
+
+function renderBackupLastStatus() {
+  const el = document.getElementById('backupLastStatus');
+  if (!el) return;
+  try {
+    const raw = localStorage.getItem(PV_BACKUP_META_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    const formatted = parsed && parsed.exportedAt ? formatBackupTimestamp(parsed.exportedAt) : '';
+    if (formatted) {
+      el.innerHTML = `آخر نسخة احتياطية: <bdi dir="ltr" style="unicode-bidi:isolate;">${escHtml(formatted)}</bdi>`;
+      return;
+    }
+  } catch {}
+  el.textContent = 'لم يتم أخذ نسخة احتياطية بعد';
+}
+
+function setBackupStatusMsg(kind, text) {
+  const box = document.getElementById('backupStatusMsg');
+  if (!box) return;
+  if (!text) {
+    box.className = 'hidden rounded-xl px-3 py-2 text-[11px] font-bold leading-relaxed';
+    box.textContent = '';
+    return;
+  }
+  const cls = kind === 'ok'
+    ? 'rounded-xl px-3 py-2 text-[11px] font-bold leading-relaxed bg-emerald-500/15 border border-emerald-400/45 text-emerald-400'
+    : (kind === 'info'
+      ? 'rounded-xl px-3 py-2 text-[11px] font-bold leading-relaxed bg-sky-500/15 border border-sky-400/45 text-sky-400'
+      : 'rounded-xl px-3 py-2 text-[11px] font-bold leading-relaxed bg-rose-500/15 border border-rose-400/45 text-rose-400');
+  box.className = cls;
+  box.textContent = text;
+}
+
+// Layer 1 (Export): reads strictly ALLOWLIST keys and never includes license/trial data
+function buildBackupPayload() {
+  const data = {};
+  PV_BACKUP_ALLOWLIST.forEach((key) => {
+    if (!isBackupKeyAllowed(key)) return;
+    let raw = null;
+    try { raw = localStorage.getItem(key); } catch { return; }
+    if (raw === null) return;
+    try {
+      const parsed = JSON.parse(raw);
+      const sanitized = sanitizeBackupValueForKey(key, parsed);
+      if (sanitized !== undefined) {
+        data[key] = sanitized;
+      }
+    } catch {}
+  });
+  const exportedAt = new Date().toISOString();
+  const checksum = sha256PureJsHex(JSON.stringify(data));
+  return {
+    app: PV_BACKUP_APP_ID,
+    schemaVersion: PV_BACKUP_SCHEMA_VERSION,
+    exportedAt,
+    checksum,
+    data
+  };
+}
+
+function triggerJsonFileDownload(jsonText, filename) {
+  const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function downloadBackupJson(silentFallback = false) {
+  try {
+    const payload = buildBackupPayload();
+    const jsonText = JSON.stringify(payload, null, 2);
+    const filename = getBackupFilename();
+    triggerJsonFileDownload(jsonText, filename);
+    saveLastBackupMeta(payload.exportedAt);
+    const msg = silentFallback
+      ? `متصفحك لا يدعم مشاركة الملفات مباشرة — تم تنزيل الملف (${filename}) للجهاز 📥`
+      : `تم حفظ النسخة الاحتياطية بنجاح (${filename}) ✓`;
+    setBackupStatusMsg(silentFallback ? 'info' : 'ok', msg);
+    showToast(silentFallback ? 'تم تنزيل النسخة الاحتياطية للجهاز 📥' : 'تم حفظ النسخة الاحتياطية بنجاح ✓');
+  } catch (err) {
+    console.warn('[PV Backup Export]', err);
+    const msg = 'تعذّر إنشاء ملف النسخة الاحتياطية — حاول مرة أخرى ⚠️';
+    setBackupStatusMsg('err', msg);
+    showToast(msg);
+  }
+}
+
+async function shareBackupJson() {
+  try {
+    const payload = buildBackupPayload();
+    const jsonText = JSON.stringify(payload, null, 2);
+    const filename = getBackupFilename();
+    if (typeof File === 'function' && navigator && typeof navigator.canShare === 'function') {
+      const file = new File([jsonText], filename, { type: 'application/json' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: filename,
+          text: 'نسخة احتياطية آمنة لبيانات PharmaVision (بدون بيانات ترخيص Pro).'
+        });
+        saveLastBackupMeta(payload.exportedAt);
+        setBackupStatusMsg('ok', 'تمت مشاركة ملف النسخة الاحتياطية بنجاح ✓');
+        showToast('تمت مشاركة النسخة الاحتياطية بنجاح ✓');
+        return;
+      }
+    }
+    downloadBackupJson(true);
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    downloadBackupJson(true);
+  }
+}
+
+// Layer 2 (Import): strict size + schema + SHA-256 checksum + ALLOWLIST-only filter
+function validateAndInspectBackup(rawText, fileSizeBytes) {
+  const byteLen = Number.isFinite(fileSizeBytes)
+    ? fileSizeBytes
+    : (typeof pvUtf8Bytes === 'function' ? pvUtf8Bytes(rawText).length : String(rawText || '').length);
+
+  if (byteLen > PV_BACKUP_MAX_BYTES) {
+    return { ok: false, error: 'حجم الملف يتجاوز الحد المسموح به (5 ميجابايت). يرجى اختيار ملف نسخة احتياطية صالح.' };
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(String(rawText || ''));
+  } catch {
+    return { ok: false, error: 'الملف غير صالح أو تالف (تنسيق JSON غير صحيح). لم يتم تعديل أي بيانات.' };
+  }
+
+  if (!isPlainObject(parsed)) {
+    return { ok: false, error: 'بنية ملف النسخة الاحتياطية غير صالحة. لم يتم تعديل أي بيانات.' };
+  }
+  if (parsed.app !== PV_BACKUP_APP_ID) {
+    return { ok: false, error: 'هذا الملف لا يخص تطبيق PharmaVision. لم يتم تعديل أي بيانات.' };
+  }
+  if (parsed.schemaVersion !== PV_BACKUP_SCHEMA_VERSION) {
+    return { ok: false, error: 'إصدار هيكل النسخة الاحتياطية غير مدعوم حالياً. لم يتم تعديل أي بيانات.' };
+  }
+  if (!isPlainObject(parsed.data)) {
+    return { ok: false, error: 'قسم البيانات داخل ملف النسخة مفقود أو تالف. لم يتم تعديل أي بيانات.' };
+  }
+  if (typeof parsed.checksum !== 'string' || !parsed.checksum.trim()) {
+    return { ok: false, error: 'بصمة التحقق (checksum) مفقودة في الملف. لم يتم تعديل أي بيانات.' };
+  }
+
+  const computedChecksum = sha256PureJsHex(JSON.stringify(parsed.data));
+  if (parsed.checksum.trim().toLowerCase() !== computedChecksum) {
+    return { ok: false, error: 'فشل التحقق من سلامة الملف (checksum غير مطابق) — قد يكون الملف تالفاً أو معدّلاً. لم يتم تعديل أي بيانات.' };
+  }
+
+  // Strictly filter keys through ALLOWLIST and reject DENYLIST / sensitive patterns
+  const rawKeys = Object.keys(parsed.data);
+  const ignoredKeys = [];
+  const filteredData = {};
+
+  rawKeys.forEach((k) => {
+    if (!isBackupKeyAllowed(k)) {
+      ignoredKeys.push(k);
+      return;
+    }
+    const sanitized = sanitizeBackupValueForKey(k, parsed.data[k]);
+    if (sanitized !== undefined) {
+      filteredData[k] = sanitized;
+    } else {
+      ignoredKeys.push(k);
+    }
+  });
+
+  if (!Object.keys(filteredData).length) {
+    return { ok: false, error: 'لا يحتوي الملف على أي بيانات صالحة مسموح باستعادتها.' };
+  }
+
+  const brand = filteredData.pharmavision_pharmacy_brand_v1;
+  const hasBrand = Boolean(brand && (brand.pharmacyName || brand.pharmacistName || brand.address || brand.phone || brand.logoDataUrl));
+  const customMedsCount = isPlainObject(filteredData.pharmavision_custom_meds_v1)
+    ? Object.keys(filteredData.pharmavision_custom_meds_v1).length
+    : 0;
+  const doseProfilesCount = Array.isArray(filteredData.pv_profiles)
+    ? filteredData.pv_profiles.length
+    : 0;
+  const orgObj = filteredData.pharmavision_organizer_v1;
+  const orgProfilesCount = orgObj && Array.isArray(orgObj.profiles) ? orgObj.profiles.length : 0;
+  const orgMedsCount = orgObj && Array.isArray(orgObj.profiles)
+    ? orgObj.profiles.reduce((sum, p) => sum + (Array.isArray(p.meds) ? p.meds.length : 0), 0)
+    : 0;
+  const settingsObj = filteredData.pharmavision_settings_v1;
+
+  return {
+    ok: true,
+    payload: {
+      app: parsed.app,
+      schemaVersion: parsed.schemaVersion,
+      exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : '',
+      checksum: computedChecksum,
+      data: filteredData
+    },
+    summary: {
+      exportedLabel: formatBackupTimestamp(parsed.exportedAt) || 'غير محدد',
+      hasBrand,
+      pharmacyName: brand ? brand.pharmacyName : '',
+      customMedsCount,
+      doseProfilesCount,
+      orgProfilesCount,
+      orgMedsCount,
+      hasSettings: Boolean(settingsObj),
+      themeLabel: settingsObj ? (settingsObj.theme === 'light' ? 'نهاري' : 'ليلي') : '',
+      ignoredKeysCount: ignoredKeys.length,
+      ignoredKeys
+    }
+  };
+}
+
+function triggerBackupRestorePicker() {
+  setBackupStatusMsg('', '');
+  const inp = document.getElementById('backupRestoreInput');
+  if (!inp) return;
+  inp.value = '';
+  inp.click();
+}
+
+function openBackupConfirmModal(inspection) {
+  pendingBackupRestore = inspection;
+  const box = document.getElementById('backupConfirmSummary');
+  const s = inspection.summary;
+  if (box) {
+    const brandText = s.hasBrand
+      ? `نعم${s.pharmacyName ? ` (${escHtml(s.pharmacyName)})` : ''}`
+      : 'غير مضمّنة';
+    const warnHtml = s.ignoredKeysCount
+      ? `<div class="rounded-xl px-3 py-2 text-[11px] font-bold bg-amber-500/15 border border-amber-400/40 text-amber-400">
+           🛡️ تم رصد وتجاهل ${s.ignoredKeysCount} مفتاح/مفاتيح غير مسموحة (مثل مفاتيح الترخيص أو بيانات غير معتمدة).
+         </div>`
+      : '';
+    box.innerHTML = `
+      <div class="rounded-xl p-3 bg-slate-500/10 border border-slate-400/25 space-y-1.5">
+        <div class="flex justify-between gap-2"><span class="opacity-75">تاريخ النسخة:</span><bdi dir="ltr" class="font-extrabold">${escHtml(s.exportedLabel)}</bdi></div>
+        <div class="flex justify-between gap-2"><span class="opacity-75">هوية الصيدلية:</span><span class="font-extrabold text-teal-400">${brandText}</span></div>
+        <div class="flex justify-between gap-2"><span class="opacity-75">الأدوية المضافة يدوياً:</span><span class="font-extrabold">${s.customMedsCount} دواء</span></div>
+        <div class="flex justify-between gap-2"><span class="opacity-75">ملفات المرضى (الجرعات):</span><span class="font-extrabold">${s.doseProfilesCount} ملف</span></div>
+        <div class="flex justify-between gap-2"><span class="opacity-75">ملفات العائلة (المنظّم):</span><span class="font-extrabold">${s.orgProfilesCount} ملف (${s.orgMedsCount} دواء)</span></div>
+        ${s.hasSettings ? `<div class="flex justify-between gap-2"><span class="opacity-75">تفضيلات الواجهة:</span><span class="font-extrabold">المظهر ${escHtml(s.themeLabel)}</span></div>` : ''}
+      </div>
+      ${warnHtml}
+      <p class="text-[11px] opacity-80">سيتم استبدال البيانات المسموحة أعلاه فقط بما هو موجود داخل ملف النسخة.</p>`;
+  }
+  document.getElementById('backupConfirmModal')?.classList.remove('hidden');
+}
+
+function closeBackupConfirmModal() {
+  pendingBackupRestore = null;
+  document.getElementById('backupConfirmModal')?.classList.add('hidden');
+}
+
+function handleBackupFileSelected(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  if (file.size > PV_BACKUP_MAX_BYTES) {
+    const errMsg = 'حجم الملف يتجاوز الحد المسموح به (5 ميجابايت). لم يتم تعديل أي بيانات.';
+    setBackupStatusMsg('err', errMsg);
+    showToast(errMsg);
+    input.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const res = validateAndInspectBackup(String(reader.result || ''), file.size);
+    input.value = '';
+    if (!res.ok) {
+      setBackupStatusMsg('err', res.error);
+      showToast(res.error);
+      return;
+    }
+    setBackupStatusMsg('', '');
+    openBackupConfirmModal(res);
+  };
+  reader.onerror = () => {
+    const errMsg = 'تعذّرت قراءة ملف النسخة الاحتياطية. لم يتم تعديل أي بيانات.';
+    setBackupStatusMsg('err', errMsg);
+    showToast(errMsg);
+    input.value = '';
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function applyBackupDataObject(filteredData) {
+  let wroteCount = 0;
+  try {
+    PV_BACKUP_ALLOWLIST.forEach((key) => {
+      if (!isBackupKeyAllowed(key)) return;
+      if (!Object.prototype.hasOwnProperty.call(filteredData, key)) return;
+      const cleanVal = sanitizeBackupValueForKey(key, filteredData[key]);
+      if (cleanVal === undefined) return;
+      localStorage.setItem(key, JSON.stringify(cleanVal));
+      wroteCount++;
+    });
+  } catch (err) {
+    return { ok: false, error: 'تعذّر حفظ البيانات المستعادة — قد تكون مساحة المتصفح ممتلئة (تحقّق من حجم شعار الصيدلية).' };
+  }
+
+  // Live UI refresh (NEVER touches PV_LICENSE_KEY!)
+  safeInit('restore:settings', () => {
+    pvSettings = loadPvSettings();
+    applyTheme(pvSettings.theme === 'light' ? 'light' : 'dark');
+    setPvFontSize(pvSettings.fontSize);
+    document.body.classList.toggle('student-mode', !!pvSettings.studentMode);
+    syncPvSettingsUI();
+  });
+  safeInit('restore:meds', () => {
+    Object.keys(MEDS).forEach((k) => delete MEDS[k]);
+    Object.assign(MEDS, BASE_MEDS, loadCustomMeds());
+    renderMedCategories();
+    filterMedsList('para120', true);
+    calculateDose();
+  });
+  safeInit('restore:profiles', () => renderProfiles());
+  safeInit('restore:organizer', () => {
+    orgState = loadOrgState();
+    renderOrganizer();
+  });
+  safeInit('restore:brand', () => {
+    pharmacyBrand = loadPharmacyBrand();
+    syncPharmacyBrandUI();
+    renderRxCardPreview();
+  });
+  safeInit('restore:mrx', () => {
+    if (typeof buildMrxIndex === 'function') {
+      _radarCrossSourceAliases = null;
+      mrxIndex = buildMrxIndex();
+      renderMrxState();
+    }
+  });
+  safeInit('restore:proUI', () => applyProLicenseUI());
+
+  return { ok: true, wroteCount };
+}
+
+function confirmBackupRestore() {
+  if (!pendingBackupRestore || !pendingBackupRestore.payload) {
+    closeBackupConfirmModal();
+    return;
+  }
+  const res = applyBackupDataObject(pendingBackupRestore.payload.data);
+  closeBackupConfirmModal();
+  if (!res.ok) {
+    setBackupStatusMsg('err', res.error);
+    showToast(res.error);
+    return;
+  }
+  const msg = 'تمت استعادة بياناتك بنجاح ✓';
+  setBackupStatusMsg('ok', msg);
+  showToast(msg);
+}
+
 // ==================== INSTANT NON-BLOCKING BOOT & 300ms GUARD (v3.9.1) ====================
 function safeInit(label, fn) {
   try {
@@ -11790,6 +12341,7 @@ function bootPharmaVision() {
   safeInit('proDil', () => calcProDil());
   safeInit('proUnits', () => calcProUnits());
   safeInit('brandAndCard', () => initPharmacyBrandAndCard());
+  safeInit('backupStatus', () => renderBackupLastStatus());
   safeInit('errorCards', () => renderErrorCards());
   safeInit('organizer', () => renderOrganizer());
   safeInit('settingsUI', () => syncPvSettingsUI());
