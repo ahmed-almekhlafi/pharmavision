@@ -1,12 +1,12 @@
 // ========================================================
-// PharmaVision 3.0 — موسوعة البدائل المحلية (50 صنفاً موثّقاً)
+// PharmaVision 3.2 — موسوعة البدائل المحلية (67 صنفاً موثّقاً)
 // تغطي أشهر الأسماء التجارية في الصيدليات اليمنية والعربية
 // مبدأ الأمان: البديل المتكافئ يطابق (المادة الفعالة + التركيز + الشكل الصيدلاني) تماماً
 // مراجع إرشادية: BNF / BNFc / FDA / SmPC / EMC / الأدلة الدوائية المحلية
 // ========================================================
 
 const BRANDS_CATEGORIES = [
-  { id: 'all',           label: 'الكل (50)' },
+  { id: 'all',           label: 'الكل (67)' },
   { id: 'pain_abx',      label: '🌡️ مسكنات ومضادات' },
   { id: 'resp_gi',       label: '🫁 تنفس وحساسية ومعدة' },
   { id: 'topical_drops', label: '🧴 موضعي وقطرات' },
@@ -28,7 +28,7 @@ const BRAND_FORM_META = {
 };
 
 const BRANDS_DB = [
-  // ==================== 1. مسكنات وخافضات حرارة ومضادات حيوية (15 صنفاً) ====================
+  // ==================== 1. مسكنات وخافضات حرارة ومضادات حيوية (22 صنفاً) ====================
   {
     id: 'adol_syr120',
     cat: 'pain_abx',
@@ -177,12 +177,13 @@ const BRANDS_DB = [
     equivalents: [
       'ديكلوفين 50 ملجم أقراص',
       'أولفن 50 ملجم أقراص',
-      'ديكلوجيسك 50 ملجم أقراص'
+      'ديكلوجيسك 50 ملجم أقراص',
+      'روفيناك 50 ملجم أقراص'
     ],
-    aliases: 'فولتارين ديكلوفيناك اولفن ديكلوفين فلتارين voltaren olfen diclofenac diclofen diclogesic 50',
+    aliases: 'فولتارين ديكلوفيناك اولفن ديكلوفين فلتارين روفيناك voltaren olfen diclofenac diclofen diclogesic rofenac 50',
     drugId: null,
     chronicRefId: null,
-    note: 'ديكلوفيناك صوديوم مغلّف معوياً (يختلف عن البوتاسيوم سريع المفعول كاتافلام، وعن التحاميل 100 ملجم، والجل الموضعي 1%).',
+    note: 'ديكلوفيناك صوديوم مغلّف معوياً (يختلف عن البوتاسيوم سريع المفعول كاتافلام، وعن التحاميل 100 ملجم، والأقراص ممتدة المفعول SR 100، والجل الموضعي 1%).',
     ref: 'BNF / SmPC'
   },
   {
@@ -205,6 +206,52 @@ const BRANDS_DB = [
     drugId: null,
     chronicRefId: null,
     note: 'للبالغين فقط — لا تُستخدم للأطفال (الحد الأقصى اليومي 150 ملجم). يُحذر استخدامها مع قرحة المعدة أو أمراض الكلى أو المسيلات.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'voltaren_sr100',
+    cat: 'pain_abx',
+    brandAr: 'فولتارين إس آر 100 (ممتد المفعول)',
+    brandEn: 'Voltaren 100 mg SR',
+    genericAr: 'ديكلوفيناك صوديوم',
+    genericEn: 'Diclofenac Sodium',
+    strength: '100 ملجم ممتد المفعول (SR)',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'diclofenac_sodium|100mg_sr|tablet',
+    equivalents: [
+      'روفيناك إس آر 100 ملجم أقراص',
+      'ديكلوجيسك إس آر 100 ملجم أقراص',
+      'أولفن-100 إس آر أقراص',
+      'ديكلوفيناك صوديوم 100 ملجم ممتد المفعول'
+    ],
+    aliases: 'فولتارين فلتارين اس ار 100 ممتد المفعول ديكلوفيناك صوديوم روفيناك ديكلوجيسك اولفن voltaren sr 100 rofenac diclogesic olfen diclofenac sodium retard',
+    drugId: null,
+    chronicRefId: null,
+    note: 'قرص ممتد المفعول (يُبلع كاملاً بعد الأكل ولا يُكسر أو يُمضغ). لا يُستبدل تلقائياً بأقراص 50 ملجم أو التحاميل أو ديكلوفيناك بوتاسيوم (كتافلام). ممنوع بالثلث الثالث من الحمل وقرحة المعدة والقصور الكلوي.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'cataflam_tab50',
+    cat: 'pain_abx',
+    brandAr: 'كتافلام أقراص 50',
+    brandEn: 'Cataflam 50 mg',
+    genericAr: 'ديكلوفيناك بوتاسيوم',
+    genericEn: 'Diclofenac Potassium',
+    strength: '50 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'diclofenac_potassium|50mg|tablet',
+    equivalents: [
+      'رابيدوس 50 ملجم أقراص',
+      'جوفلام 50 ملجم أقراص',
+      'ديكلوفاست 50 ملجم أقراص',
+      'ديكلوفيناك بوتاسيوم 50 ملجم أقراص'
+    ],
+    aliases: 'كتافلام كاتافلام ديكلوفيناك بوتاسيوم رابيدوس جوفلام ديكلوفاست الم اسنان صداع cataflam diclofenac potassium rapidus joflam diclofast 50',
+    drugId: null,
+    chronicRefId: null,
+    note: 'ملح البوتاسيوم سريع المفعول (مناسب للألم الحاد مثل الأسنان والصداع النصفي) — يختلف عن ديكلوفيناك صوديوم (فولتارين). يُؤخذ بعد الأكل ويُمنع في الثلث الثالث من الحمل وقرحة المعدة وأمراض الكلى.',
     ref: 'BNF / SmPC'
   },
   {
@@ -322,6 +369,52 @@ const BRANDS_DB = [
     ref: 'BNFc / FDA'
   },
   {
+    id: 'zithromax_cap250',
+    cat: 'pain_abx',
+    brandAr: 'زيثروماكس كبسولات/أقراص 250',
+    brandEn: 'Zithromax 250 mg',
+    genericAr: 'أزيثرومايسين',
+    genericEn: 'Azithromycin',
+    strength: '250 ملجم',
+    form: 'كبسولات',
+    formId: 'capsule',
+    groupKey: 'azithromycin|250mg|capsule',
+    equivalents: [
+      'أزوماكس 250 ملجم كبسولات/أقراص',
+      'زوماكس 250 ملجم كبسولات/أقراص',
+      'زيتروسين 250 ملجم كبسولات/أقراص',
+      'أزيثرومايسين 250 ملجم'
+    ],
+    aliases: 'زيثروماكس ازيثرومايسين أزوماكس ازوماكس زوماكس زيتروسين 250 كبسول اقراص zithromax azithromycin azomax zomax zitrocin 250',
+    drugId: null,
+    chronicRefId: null,
+    note: 'قد يتوفر ككبسولات أو أقراص مغلّفة بنفس التركيز (250 ملجم) — تحقّق من العبوة. لا يُخلط مع تركيز 500 ملجم أو معلق الأطفال 200 ملجم/5 مل، وحذر مع اضطراب نظم القلب (إطالة QT).',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'zithromax_tab500',
+    cat: 'pain_abx',
+    brandAr: 'زيثروماكس أقراص 500',
+    brandEn: 'Zithromax 500 mg',
+    genericAr: 'أزيثرومايسين',
+    genericEn: 'Azithromycin',
+    strength: '500 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'azithromycin|500mg|tablet',
+    equivalents: [
+      'أزوماكس 500 ملجم أقراص',
+      'زوماكس 500 ملجم أقراص',
+      'زيتروسين 500 ملجم أقراص',
+      'أزيثرومايسين 500 ملجم أقراص'
+    ],
+    aliases: 'زيثروماكس ازيثرومايسين أزوماكس ازوماكس زوماكس زيتروسين 500 اقراص zithromax azithromycin azomax zomax zitrocin 500',
+    drugId: null,
+    chronicRefId: null,
+    note: 'للبالغين (غالباً قرص واحد يومياً لمدة 3 أيام حسب الوصفة). لا يُخلط مع تركيز 250 ملجم أو معلق الأطفال 200 ملجم/5 مل، وحذر لمرضى اضطراب نظم القلب (إطالة QT).',
+    ref: 'BNF / FDA'
+  },
+  {
     id: 'suprax_susp100',
     cat: 'pain_abx',
     brandAr: 'سوبراكس معلق',
@@ -345,6 +438,52 @@ const BRANDS_DB = [
     ref: 'BNFc / SmPC'
   },
   {
+    id: 'ciprobay_tab500',
+    cat: 'pain_abx',
+    brandAr: 'سيبروباي أقراص 500',
+    brandEn: 'Ciprobay 500 mg',
+    genericAr: 'سيبروفلوكساسين',
+    genericEn: 'Ciprofloxacin',
+    strength: '500 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'ciprofloxacin|500mg|tablet',
+    equivalents: [
+      'سيبرودار 500 ملجم أقراص',
+      'سيبروماكس 500 ملجم أقراص',
+      'سيبروكس 500 ملجم أقراص',
+      'سيبروفلوكساسين 500 ملجم أقراص'
+    ],
+    aliases: 'سيبروباي سبروباي سيبروفلوكساسين سيبرو سيبرودار سيبروماكس سيبروكس 500 ciprobay ciprofloxacin ciprodar cipromax ciprox cipro 500',
+    drugId: null,
+    chronicRefId: 'cipro',
+    note: 'افصله ساعتين قبل أو 4–6 ساعات بعد الحليب/الكالسيوم/الحديد/الزنك ومضادات الحموضة. يُتجنّب في الحمل وغالباً في الأطفال؛ راجع الطبيب فوراً عند ألم أو تورّم الأوتار.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'ciprobay_tab750',
+    cat: 'pain_abx',
+    brandAr: 'سيبروباي أقراص 750',
+    brandEn: 'Ciprobay 750 mg',
+    genericAr: 'سيبروفلوكساسين',
+    genericEn: 'Ciprofloxacin',
+    strength: '750 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'ciprofloxacin|750mg|tablet',
+    equivalents: [
+      'سيبرودار 750 ملجم أقراص',
+      'سيبروماكس 750 ملجم أقراص',
+      'سيبروكس 750 ملجم أقراص',
+      'سيبروفلوكساسين 750 ملجم أقراص'
+    ],
+    aliases: 'سيبروباي سبروباي سيبروفلوكساسين سيبرو سيبرودار سيبروماكس سيبروكس 750 ciprobay ciprofloxacin ciprodar cipromax ciprox cipro 750',
+    drugId: null,
+    chronicRefId: 'cipro',
+    note: 'تركيز مرتفع (لا يُستبدل بقرص 500 ملجم). افصله عن الحديد والكالسيوم والزنك والحليب ومضادات الحموضة؛ يُتجنّب في الحمل ومع مخاطر تمزّق الأوتار وإطالة QT.',
+    ref: 'BNF / FDA'
+  },
+  {
     id: 'flagyl_susp125',
     cat: 'pain_abx',
     brandAr: 'فلاجيل معلق',
@@ -366,8 +505,31 @@ const BRANDS_DB = [
     note: 'تحقّق من التركيز بدقة (125 يختلف عن 200 ملجم/5 مل). يُعطى بعد الطعام وتُمنع المشروبات الكحولية معه.',
     ref: 'BNFc / SmPC'
   },
+  {
+    id: 'flagyl_tab500',
+    cat: 'pain_abx',
+    brandAr: 'فلاجيل أقراص 500',
+    brandEn: 'Flagyl 500 mg',
+    genericAr: 'ميترونيدازول',
+    genericEn: 'Metronidazole',
+    strength: '500 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'metronidazole|500mg|tablet',
+    equivalents: [
+      'أمريزول 500 ملجم أقراص',
+      'ميتروزول 500 ملجم أقراص',
+      'ريازول 500 ملجم أقراص',
+      'ميترونيدازول 500 ملجم أقراص'
+    ],
+    aliases: 'فلاجيل فلاجل ميترونيدازول أمريزول امريزول ميتروزول ريازول 500 flagyl metronidazole amrizole metrozole riazole 500',
+    drugId: null,
+    chronicRefId: null,
+    note: 'للبالغين (يختلف عن أقراص 250 ملجم ومعلق الأطفال 125 ملجم/5 مل). يُؤخذ بعد الطعام لتقليل طعم المعدن والغثيان، ويُمنع الكحول تماماً أثناء الكورس ولمدة 48 ساعة بعده.',
+    ref: 'BNF / SmPC'
+  },
 
-  // ==================== 2. الجهاز التنفسي والحساسية والمعدة (15 صنفاً) ====================
+  // ==================== 2. الجهاز التنفسي والحساسية والمعدة (20 صنفاً) ====================
   {
     id: 'ventolin_syr2',
     cat: 'resp_gi',
@@ -381,9 +543,11 @@ const BRANDS_DB = [
     groupKey: 'salbutamol|2mg/5ml|syrup',
     equivalents: [
       'بيوتالين شراب 2 ملجم/5 مل',
+      'سالبوفينت شراب 2 ملجم/5 مل',
+      'أسثالين شراب 2 ملجم/5 مل',
       'سالبيوتامول شراب 2 ملجم/5 مل'
     ],
-    aliases: 'فنتولين فينتولين سالبيوتامول سالبوتامول بيوتالين ventolin salbutamol albuterol butalin',
+    aliases: 'فنتولين فينتولين سالبيوتامول سالبوتامول بيوتالين سالبوفينت اسثالين أسثالين ventolin salbutamol albuterol butalin salbovent asthalin',
     drugId: 'salb2',
     chronicRefId: null,
     note: 'يُفضّل البخاخ (الاستنشاق) على الشراب لأنه أسرع مفعولاً وأقل تسارعاً لنبض القلب ورعشة اليدين.',
@@ -403,9 +567,12 @@ const BRANDS_DB = [
     equivalents: [
       'إيرولين بخاخ 100 مكجم',
       'بيوتامول بخاخ 100 مكجم',
+      'بيوتالين بخاخ 100 مكجم',
+      'سالبوفينت بخاخ 100 مكجم',
+      'أسثالين بخاخ 100 مكجم',
       'سالبوتامول بخاخ 100 مكجم'
     ],
-    aliases: 'فنتولين فينتولين بخاخ ربو ايرولين بيوتامول ventolin evohaler inhaler aerolin salbutamol',
+    aliases: 'فنتولين فينتولين بخاخ ربو ايرولين بيوتامول بيوتالين سالبوفينت اسثالين أسثالين ventolin evohaler inhaler aerolin butalin salbovent asthalin salbutamol',
     drugId: null,
     chronicRefId: null,
     note: 'بخاخ إسعافي لتوسيع الشعب الهوائية (لا يُغني عن بخاخ الكورتيزون الوقائي لمن يستخدمه أكثر من مرتين أسبوعياً).',
@@ -433,6 +600,29 @@ const BRANDS_DB = [
     chronicRefId: null,
     note: 'مضاد حساسية جيل ثانٍ (مرة يومياً). قد يسبب نعاساً خفيفاً لدى بعض الأشخاص؛ تختلف الجرعة عن قطرات زيرتك (10 ملجم/1 مل).',
     ref: 'BNFc / SmPC'
+  },
+  {
+    id: 'zyrtec_tab10',
+    cat: 'resp_gi',
+    brandAr: 'زيرتك أقراص 10',
+    brandEn: 'Zyrtec 10 mg',
+    genericAr: 'سيتيريزين',
+    genericEn: 'Cetirizine',
+    strength: '10 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'cetirizine|10mg|tablet',
+    equivalents: [
+      'أرتيز 10 ملجم أقراص',
+      'أومسيت 10 ملجم أقراص',
+      'سيترين 10 ملجم أقراص',
+      'سيتيريزين 10 ملجم أقراص'
+    ],
+    aliases: 'زيرتك زيرتيك سيتيريزين ستريزين أرتيز ارتيز أومسيت اومسيت سيترين 10 اقراص zyrtec cetirizine artiz omcet cetrine 10',
+    drugId: null,
+    chronicRefId: null,
+    note: 'مرة واحدة يومياً للبالغين والأطفال من 12 سنة فأكثر (قد يسبب نعاساً خفيفاً لدى البعض). يختلف عن شراب 5 ملجم/5 مل ونقط الفم 10 ملجم/مل.',
+    ref: 'BNF / SmPC'
   },
   {
     id: 'telfast_tab180',
@@ -503,6 +693,29 @@ const BRANDS_DB = [
     ref: 'BNFc / EMA'
   },
   {
+    id: 'aerius_tab5',
+    cat: 'resp_gi',
+    brandAr: 'إيريوس أقراص 5',
+    brandEn: 'Aerius 5 mg',
+    genericAr: 'ديسلوراتادين',
+    genericEn: 'Desloratadine',
+    strength: '5 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'desloratadine|5mg|tablet',
+    equivalents: [
+      'ديسلورا 5 ملجم أقراص',
+      'نيوكلاريتين 5 ملجم أقراص',
+      'ديلاركس 5 ملجم أقراص',
+      'ديسلوراتادين 5 ملجم أقراص'
+    ],
+    aliases: 'ايريوس إيريوس ديسلوراتادين ديسلورا نيوكلاريتين ديلاركس 5 اقراص aerius desloratadine deslora neoclarityn delarex 5',
+    drugId: null,
+    chronicRefId: null,
+    note: 'مضاد حساسية غير منعس مرة يومياً للبالغين والأطفال من 12 سنة فأكثر. لا يُخلط مع شراب الأطفال 2.5 ملجم/5 مل أو لوراتادين 10 ملجم.',
+    ref: 'BNF / EMA'
+  },
+  {
     id: 'solpadeine_tab',
     cat: 'resp_gi',
     brandAr: 'سولبادين أقراص (أحمر)',
@@ -566,6 +779,29 @@ const BRANDS_DB = [
     ref: 'SmPC'
   },
   {
+    id: 'nexium_tab20',
+    cat: 'resp_gi',
+    brandAr: 'نيكسيوم أقراص 20',
+    brandEn: 'Nexium 20 mg',
+    genericAr: 'إيزوميبرازول',
+    genericEn: 'Esomeprazole',
+    strength: '20 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'esomeprazole|20mg|tablet',
+    equivalents: [
+      'إيزوفاج 20 ملجم أقراص',
+      'نكسيبراز 20 ملجم أقراص',
+      'إيزوبرازول 20 ملجم أقراص',
+      'إيزوميبرازول 20 ملجم أقراص'
+    ],
+    aliases: 'نكسيوم نيكسيوم ايزوميبرازول إيزوميبرازول ايزوفاج إيزوفاج نكسيبراز ايزوبرازول إيزوبرازول 20 معدة حموضة nexium esomeprazole esofag nexipraz esoprazole 20',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ قبل الفطور بـ 30–60 دقيقة وتُبلع الحبة كاملة دون كسر أو مضغ (يختلف عن تركيز 40 ملجم). تجنّب جمعه مع كلوبيدوجريل (بلافيكس) — يُفضّل بانتوبرازول.',
+    ref: 'BNF / FDA'
+  },
+  {
     id: 'nexium_tab40',
     cat: 'resp_gi',
     brandAr: 'نيكسيوم أقراص 40',
@@ -580,9 +816,12 @@ const BRANDS_DB = [
       'إيزوميبرازول 40 ملجم أقراص',
       'نكسوكير 40 ملجم أقراص',
       'إيزوميب 40 ملجم أقراص',
-      'إيميبرازول 40 ملجم أقراص'
+      'إيميبرازول 40 ملجم أقراص',
+      'إيزوفاج 40 ملجم أقراص',
+      'نكسيبراز 40 ملجم أقراص',
+      'إيزوبرازول 40 ملجم أقراص'
     ],
-    aliases: 'نكسيوم نيكسيوم ايزوميبرازول إيزوميبرازول نكسوكير معدة حموضة nexium esomeprazole',
+    aliases: 'نكسيوم نيكسيوم ايزوميبرازول إيزوميبرازول نكسوكير ايزوفاج إيزوفاج نكسيبراز ايزوبرازول إيزوبرازول معدة حموضة nexium esomeprazole esofag nexipraz esoprazole 40',
     drugId: null,
     chronicRefId: null,
     note: 'يُؤخذ قبل الفطور بـ 30–60 دقيقة وتُبلع الحبة كاملة دون كسر أو مضغ (يختلف عن تركيز 20 ملجم وأكياس الأطفال).',
@@ -677,6 +916,52 @@ const BRANDS_DB = [
     ref: 'EMA / BNFc'
   },
   {
+    id: 'motilium_tab10',
+    cat: 'resp_gi',
+    brandAr: 'موتيليوم أقراص 10',
+    brandEn: 'Motilium 10 mg',
+    genericAr: 'دومبيريدون',
+    genericEn: 'Domperidone',
+    strength: '10 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'domperidone|10mg|tablet',
+    equivalents: [
+      'دومبي 10 ملجم أقراص',
+      'جاستروموتيل 10 ملجم أقراص',
+      'موتيلات 10 ملجم أقراص',
+      'دومبيريدون 10 ملجم أقراص'
+    ],
+    aliases: 'موتيليوم موتليوم دومبيريدون دومبي جاستروموتيل موتيلات غثيان قيء 10 اقراص motilium domperidone dompy gastromotil motilat 10',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ قبل الأكل بـ 15–30 دقيقة لأقصر مدة ممكنة (لا يتجاوز 30 ملجم/يوم). ⚠️ غير مناسب دون 12 سنة أو أقل من 35 كجم، وممنوع مع اضطراب نظم القلب (إطالة QT) أو مثبطات CYP3A4 القوية.',
+    ref: 'EMA / BNF'
+  },
+  {
+    id: 'buscopan_tab10',
+    cat: 'resp_gi',
+    brandAr: 'بسكوبان أقراص 10',
+    brandEn: 'Buscopan 10 mg',
+    genericAr: 'هيوسين بيوتيل بروميد',
+    genericEn: 'Hyoscine Butylbromide',
+    strength: '10 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'hyoscine_butylbromide|10mg|tablet',
+    equivalents: [
+      'سكوبينال 10 ملجم أقراص',
+      'سبازموبان 10 ملجم أقراص',
+      'هايوسبازمول 10 ملجم أقراص',
+      'هيوسين بيوتيل بروميد 10 ملجم أقراص'
+    ],
+    aliases: 'بسكوبان باسكوبان هيوسين سكوبينال سبازموبان هايوسبازمول هيوسبازمول مغص تقلصات buscopan hyoscine butylbromide scopinal spasmopan hyospasmol 10',
+    drugId: null,
+    chronicRefId: null,
+    note: 'مضاد لتقلصات ومغص البطن. يُستخدم بحذر/تجنّب في الجلوكوما ضيقة الزاوية وتضخم البروستات واحتباس البول وتسارع النبض. انتبه: بسكوبان بلس يحتوي على باراسيتامول إضافي ولا يُعد بديلاً مكافئاً.',
+    ref: 'BNF / SmPC'
+  },
+  {
     id: 'maalox_plus_susp',
     cat: 'resp_gi',
     brandAr: 'مالوكس بلس معلق',
@@ -698,7 +983,7 @@ const BRANDS_DB = [
     ref: 'EMC / DailyMed'
   },
 
-  // ==================== 3. مضادات موضعية، قطرات وأدوية مزمنة (20 صنفاً) ====================
+  // ==================== 3. مضادات موضعية، قطرات وأدوية مزمنة (25 صنفاً) ====================
   // --- موضعي وقطرات (10 أصناف) ---
   {
     id: 'fucidin_cream',
@@ -919,7 +1204,7 @@ const BRANDS_DB = [
     ref: 'SmPC / Altibbi'
   },
 
-  // --- أدوية مزمنة شائعة (10 أصناف) ---
+  // --- أدوية مزمنة شائعة (15 صنفاً) ---
   {
     id: 'glucophage_500',
     cat: 'chronic',
@@ -935,12 +1220,61 @@ const BRANDS_DB = [
       'سيدوفاج 500 ملجم أقراص',
       'ديافورمين 500 ملجم أقراص',
       'جلوكوكير 500 ملجم أقراص',
+      'فورميت 500 ملجم أقراص',
+      'ديالون 500 ملجم أقراص',
       'ميتفورمين 500 ملجم أقراص'
     ],
-    aliases: 'جلوكوفاج كلوكوفاج ميتفورمين سيدوفاج ديافورمين سكر glucophage metformin cidophage diaformin 500',
+    aliases: 'جلوكوفاج كلوكوفاج ميتفورمين سيدوفاج ديافورمين فورميت ديالون سكر glucophage metformin cidophage diaformin formit dialon 500',
     drugId: null,
     chronicRefId: 'metformin',
     note: 'أقراص عادية (IR) بعد الأكل. لا يُخلط مع أقراص XR ممتدة المفعول أو تراكيز 850 و1000 ملجم دون توجيه الطبيب.',
+    ref: 'BNF / ADA'
+  },
+  {
+    id: 'glucophage_850',
+    cat: 'chronic',
+    brandAr: 'جلوكوفاج أقراص 850',
+    brandEn: 'Glucophage 850 mg',
+    genericAr: 'ميتفورمين',
+    genericEn: 'Metformin HCl',
+    strength: '850 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'metformin|850mg|tablet_ir',
+    equivalents: [
+      'فورميت 850 ملجم أقراص',
+      'ديالون 850 ملجم أقراص',
+      'سيدوفاج 850 ملجم أقراص',
+      'ديافورمين 850 ملجم أقراص',
+      'ميتفورمين 850 ملجم أقراص'
+    ],
+    aliases: 'جلوكوفاج كلوكوفاج ميتفورمين فورميت ديالون سيدوفاج ديافورمين سكر 850 glucophage metformin formit dialon cidophage diaformin 850',
+    drugId: null,
+    chronicRefId: 'metformin',
+    note: 'أقراص عادية (IR) بعد الأكل لتقليل اضطراب المعدة. لا يُخلط مع تراكيز 500 و1000 ملجم أو أقراص XR ممتدة المفعول.',
+    ref: 'BNF / ADA'
+  },
+  {
+    id: 'glucophage_1000',
+    cat: 'chronic',
+    brandAr: 'جلوكوفاج أقراص 1000',
+    brandEn: 'Glucophage 1000 mg',
+    genericAr: 'ميتفورمين',
+    genericEn: 'Metformin HCl',
+    strength: '1000 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'metformin|1000mg|tablet_ir',
+    equivalents: [
+      'فورميت 1000 ملجم أقراص',
+      'ديالون 1000 ملجم أقراص',
+      'سيدوفاج 1000 ملجم أقراص',
+      'ميتفورمين 1000 ملجم أقراص'
+    ],
+    aliases: 'جلوكوفاج كلوكوفاج ميتفورمين فورميت ديالون سيدوفاج سكر 1000 glucophage metformin formit dialon cidophage 1000',
+    drugId: null,
+    chronicRefId: 'metformin',
+    note: 'أقراص عادية (IR) بعد الأكل؛ لا تُستبدل تلقائياً بأقراص XR ممتدة المفعول أو بتراكيز 500/850 ملجم. تُراقَب وظائف الكلى (eGFR) دورياً.',
     ref: 'BNF / ADA'
   },
   {
@@ -956,13 +1290,39 @@ const BRANDS_DB = [
     groupKey: 'bisoprolol|5mg|tablet',
     equivalents: [
       'بيسوكور 5 ملجم أقراص',
+      'بيسو 5 ملجم أقراص',
+      'كوربيس 5 ملجم أقراص',
       'بيزوكارد 5 ملجم أقراص',
       'بيسوبرولول 5 ملجم أقراص'
     ],
-    aliases: 'كونكور كونكر بيسوبرولول بيسوكور بيزوكارد قلب ضغط concor bisoprolol bisocor bisocard 5',
+    aliases: 'كونكور كونكر بيسوبرولول بيسوكور بيسو كوربيس بيزوكارد قلب ضغط concor bisoprolol bisocor biso corbis bisocard 5',
     drugId: null,
     chronicRefId: 'bisoprolol',
     note: 'يُؤخذ مرة صباحاً. لا توقفه فجأة أبداً (قد يرفع الضغط والنبض). انتبه: «كونكور كور» تركيزه 2.5 ملجم فقط.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'concor_10',
+    cat: 'chronic',
+    brandAr: 'كونكور أقراص 10',
+    brandEn: 'Concor 10 mg',
+    genericAr: 'بيسوبرولول فيومارات',
+    genericEn: 'Bisoprolol Fumarate',
+    strength: '10 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'bisoprolol|10mg|tablet',
+    equivalents: [
+      'بيسو 10 ملجم أقراص',
+      'كوربيس 10 ملجم أقراص',
+      'بيسوكور 10 ملجم أقراص',
+      'بيزوكارد 10 ملجم أقراص',
+      'بيسوبرولول 10 ملجم أقراص'
+    ],
+    aliases: 'كونكور كونكر بيسوبرولول بيسو كوربيس بيسوكور بيزوكارد قلب ضغط 10 concor bisoprolol biso corbis bisocor bisocard 10',
+    drugId: null,
+    chronicRefId: 'bisoprolol',
+    note: 'تركيز 10 ملجم (ضعف تركيز 5 ملجم، ويختلف عن كونكور كور 2.5 ملجم). يُؤخذ مرة صباحاً ولا يُوقَف فجأة أبداً.',
     ref: 'BNF / SmPC'
   },
   {
@@ -989,6 +1349,30 @@ const BRANDS_DB = [
     ref: 'BNF / SmPC'
   },
   {
+    id: 'lipitor_10',
+    cat: 'chronic',
+    brandAr: 'ليبيتور أقراص 10',
+    brandEn: 'Lipitor 10 mg',
+    genericAr: 'أتورفاستاتين',
+    genericEn: 'Atorvastatin',
+    strength: '10 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'atorvastatin|10mg|tablet',
+    equivalents: [
+      'لورفاست 10 ملجم أقراص',
+      'ليبودار 10 ملجم أقراص',
+      'أتورفا 10 ملجم أقراص',
+      'أتور 10 ملجم أقراص',
+      'أتورفاستاتين 10 ملجم أقراص'
+    ],
+    aliases: 'ليبيتور ليبتور اتورفاستاتين أتورفاستاتين لورفاست ليبودار اتورفا أتورفا اتور كوليسترول 10 lipitor atorvastatin lorvast lipodar atorva ator 10',
+    drugId: null,
+    chronicRefId: 'atorvastatin',
+    note: 'يُؤخذ مرة يومياً (صباحاً أو مساءً). تجنّب كلاريثروميسين وعصير الجريب فروت، ولا يُخلط مع تراكيز 20 أو 40 أو 80 ملجم.',
+    ref: 'BNF / FDA'
+  },
+  {
     id: 'lipitor_20',
     cat: 'chronic',
     brandAr: 'ليبيتور أقراص 20',
@@ -1003,12 +1387,38 @@ const BRANDS_DB = [
       'أتور 20 ملجم أقراص',
       'أتورفا 20 ملجم أقراص',
       'تورفاست 20 ملجم أقراص',
+      'لورفاست 20 ملجم أقراص',
+      'ليبودار 20 ملجم أقراص',
       'أتورفاستاتين 20 ملجم أقراص'
     ],
-    aliases: 'ليبيتور ليبتور اتورفاستاتين أتورفاستاتين اتور اتورفا تورفاست كوليسترول lipitor atorvastatin ator atorva torvast 20',
+    aliases: 'ليبيتور ليبتور اتورفاستاتين أتورفاستاتين اتور اتورفا تورفاست لورفاست ليبودار كوليسترول lipitor atorvastatin ator atorva torvast lorvast lipodar 20',
     drugId: null,
     chronicRefId: 'atorvastatin',
     note: 'يُؤخذ مرة يومياً (صباحاً أو مساءً). تجنّب كلاريثروميسين وعصير الجريب فروت، ولا يُخلط مع تركيز 10 أو 40 أو 80 ملجم.',
+    ref: 'BNF / FDA'
+  },
+  {
+    id: 'lipitor_40',
+    cat: 'chronic',
+    brandAr: 'ليبيتور أقراص 40',
+    brandEn: 'Lipitor 40 mg',
+    genericAr: 'أتورفاستاتين',
+    genericEn: 'Atorvastatin',
+    strength: '40 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'atorvastatin|40mg|tablet',
+    equivalents: [
+      'لورفاست 40 ملجم أقراص',
+      'ليبودار 40 ملجم أقراص',
+      'أتورفا 40 ملجم أقراص',
+      'أتور 40 ملجم أقراص',
+      'أتورفاستاتين 40 ملجم أقراص'
+    ],
+    aliases: 'ليبيتور ليبتور اتورفاستاتين أتورفاستاتين لورفاست ليبودار اتورفا أتورفا اتور كوليسترول 40 lipitor atorvastatin lorvast lipodar atorva ator 40',
+    drugId: null,
+    chronicRefId: 'atorvastatin',
+    note: 'تركيز 40 ملجم (يختلف عن 10 و20 و80 ملجم). يُؤخذ مرة يومياً، مع تجنّب كلاريثروميسين وعصير الجريب فروت ومراجعة الطبيب عند ألم عضلي غير مبرر.',
     ref: 'BNF / FDA'
   },
   {
@@ -1045,11 +1455,13 @@ const BRANDS_DB = [
     groupKey: 'clopidogrel|75mg|tablet',
     equivalents: [
       'كلوبكس 75 ملجم أقراص',
+      'بيدوفيكس 75 ملجم أقراص',
+      'بلاجريل 75 ملجم أقراص',
       'مايوجريل 75 ملجم أقراص',
       'بلافيكور 75 ملجم أقراص',
       'كلوبيدوجريل 75 ملجم أقراص'
     ],
-    aliases: 'بلافيكس بلافكس كلوبيدوجريل كلوبكس مايوجريل بلافيكور سيولة دعامة plavix clopidogrel clopex myogrel 75',
+    aliases: 'بلافيكس بلافكس كلوبيدوجريل كلوبكس بيدوفيكس بلاجريل مايوجريل بلافيكور سيولة دعامة plavix clopidogrel clopex pedovex plagrel myogrel 75',
     drugId: null,
     chronicRefId: 'clopidogrel',
     note: 'مسيل للصفائح (مرة يومياً). ⚠️ يُتجنّب جمعه مع أوميبرازول/إيزوميبرازول (بانتوبرازول هو الخيار الآمن لحماية المعدة معه).',
