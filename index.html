@@ -510,12 +510,13 @@
     }
     html:not(.dark) .org-sep-same-pill { background: #b45309 !important; color: #ffffff !important; }
 
-    #orgPrintSheet { display: none; }
+    #orgPrintSheet, #rxPrintSheet { display: none; }
     @media print {
       @page { size: A4; margin: 12mm; }
       body { background: #ffffff !important; color: #0f172a !important; padding: 0 !important; }
-      body > *:not(#orgPrintSheet) { display: none !important; }
-      #orgPrintSheet {
+      body:not(.printing-rx-card) > *:not(#orgPrintSheet) { display: none !important; }
+      body.printing-rx-card > *:not(#rxPrintSheet) { display: none !important; }
+      body:not(.printing-rx-card) #orgPrintSheet {
         display: block !important;
         background: #ffffff !important;
         color: #0f172a !important;
@@ -523,6 +524,18 @@
         unicode-bidi: isolate;
         font-family: 'Cairo', system-ui, -apple-system, sans-serif;
         font-size: 15px;
+      }
+      body.printing-rx-card #rxPrintSheet {
+        display: block !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        direction: rtl;
+        unicode-bidi: isolate;
+        font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+        max-width: 190mm;
+        margin: 0 auto;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       .ps-header { border-bottom: 3px solid #0d9488; padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
       .ps-date-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
@@ -1178,11 +1191,16 @@
     html:not(.dark) .pro-renal-tier-g5 { background: #fff1f2 !important; border-color: #e11d48 !important; color: #881337 !important; }
     html:not(.dark) .pro-renal-tier-g5 .pro-renal-tier-badge { background: #ffe4e6 !important; color: #be123c !important; }
 
-    /* Compact 3-column thumb-friendly Pro navigation grid */
+    /* Responsive 2x2 mobile / 4-col desktop thumb-friendly Pro navigation grid */
     .pro-tool-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.45rem;
+    }
+    @media (min-width: 640px) {
+      .pro-tool-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
     .pro-tool-grid .pro-tool-pill {
       display: flex;
@@ -1504,6 +1522,231 @@
     html:not(.dark) .mrx-preset-btn { background: #e0f2fe !important; color: #0369a1 !important; border-color: #7dd3fc !important; }
     html:not(.dark) .mrx-clean-row { background: #ecfdf5 !important; border-color: #6ee7b7 !important; color: #065f46 !important; }
 
+    /* ===== Pharmacy Identity (Pro) & Patient Counseling Card (v3.8.0) ===== */
+    .pb-input {
+      width: 100%;
+      min-height: 40px;
+      border-radius: 0.7rem;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(100, 116, 139, 0.45);
+      color: #f8fafc;
+      outline: none;
+    }
+    .pb-input:focus { border-color: #2dd4bf; }
+    .pb-mini-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+      direction: rtl;
+    }
+    .pb-mini-hdr {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff;
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .pb-logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 0.65rem;
+      background: #ffffff;
+      color: #0d9488;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    .pb-logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .pb-mini-ftr {
+      padding: 0.35rem 0.75rem;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.64rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem 0.6rem;
+    }
+
+    .rxc-pill-btn {
+      min-height: 38px;
+      padding: 0.4rem 0.65rem;
+      border-radius: 0.72rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1.5px solid rgba(100, 116, 139, 0.4);
+      color: #cbd5e1;
+      transition: all 0.14s ease;
+    }
+    .rxc-pill-btn.active {
+      background: rgba(20, 184, 166, 0.22);
+      border-color: #2dd4bf;
+      color: #5eead4;
+    }
+    /* Patient Counseling Card Preview — ALWAYS crisp medical white paper */
+    .rxc-paper {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 2px solid #cbd5e1 !important;
+      border-radius: 1.15rem;
+      overflow: hidden;
+      direction: rtl;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.22);
+    }
+    .rxc-paper * { box-sizing: border-box; }
+    .rxc-hdr {
+      background: linear-gradient(135deg, #0d9488, #0284c7) !important;
+      color: #ffffff !important;
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .rxc-logo-lg {
+      width: 50px;
+      height: 50px;
+      border-radius: 0.85rem;
+      background: #ffffff !important;
+      color: #0d9488 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+    }
+    .rxc-logo-lg img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .rxc-body { padding: 0.95rem 1rem; background: #ffffff !important; color: #0f172a !important; }
+    .rxc-patient-row {
+      background: #f8fafc !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 0.75rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #1e293b !important;
+      margin-bottom: 0.7rem;
+    }
+    .rxc-drug-box {
+      background: #f0fdfa !important;
+      border: 1.5px solid #99f6e4 !important;
+      border-right: 5px solid #0d9488 !important;
+      border-radius: 0.85rem;
+      padding: 0.75rem 0.85rem;
+      margin-bottom: 0.7rem;
+    }
+    .rxc-drug-lbl { font-size: 0.68rem; font-weight: 800; color: #0f766e !important; }
+    .rxc-drug-name { font-size: 1rem; font-weight: 900; color: #0f172a !important; line-height: 1.4; margin-top: 0.1rem; }
+    .rxc-dose-line { font-size: 1.05rem; font-weight: 900; color: #0369a1 !important; margin-top: 0.35rem; line-height: 1.4; }
+    .rxc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .rxc-meta-box {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 0.75rem;
+      padding: 0.5rem 0.65rem;
+    }
+    .rxc-meta-lbl { font-size: 0.66rem; font-weight: 800; color: #64748b !important; }
+    .rxc-meta-val { font-size: 0.82rem; font-weight: 900; color: #0f172a !important; margin-top: 0.1rem; line-height: 1.35; }
+    .rxc-times-box {
+      background: #eff6ff !important;
+      border: 1px solid #bfdbfe !important;
+      border-radius: 0.75rem;
+      padding: 0.55rem 0.7rem;
+      margin-bottom: 0.7rem;
+    }
+    .rxc-time-chip {
+      display: inline-block;
+      background: #ffffff !important;
+      color: #0369a1 !important;
+      border: 1px solid #7dd3fc !important;
+      border-radius: 9999px;
+      padding: 0.18rem 0.58rem;
+      font-size: 0.74rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .rxc-note-box {
+      background: #fffbeb !important;
+      border: 1.5px solid #fcd34d !important;
+      border-right: 4px solid #d97706 !important;
+      border-radius: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #78350f !important;
+      line-height: 1.55;
+      margin-bottom: 0.25rem;
+    }
+    .rxc-ftr {
+      background: #f1f5f9 !important;
+      border-top: 1.5px solid #cbd5e1 !important;
+      padding: 0.65rem 1rem;
+      text-align: center;
+      color: #334155 !important;
+    }
+    .rxc-ftr-brand { font-size: 0.76rem; font-weight: 800; color: #0f172a !important; line-height: 1.5; }
+    .rxc-ftr-safe { font-size: 0.67rem; font-weight: 700; color: #475569 !important; margin-top: 0.25rem; line-height: 1.45; }
+    .rxc-action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .rxc-btn-png { background: linear-gradient(135deg, #0d9488, #0284c7); color: #ffffff; }
+    .rxc-btn-wa  { background: linear-gradient(135deg, #16a34a, #059669); color: #ffffff; }
+    .rxc-btn-prt { background: rgba(99, 102, 241, 0.2); color: #c7d2fe; border: 1.5px solid rgba(129, 140, 248, 0.45); }
+    .rxc-btn-cpy { background: rgba(148, 163, 184, 0.16); color: #e2e8f0; border: 1.5px solid rgba(148, 163, 184, 0.38); }
+    .rxc-dose-launch-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: rgba(13, 148, 136, 0.18);
+      color: #5eead4;
+      border: 1.5px solid rgba(45, 212, 191, 0.5);
+      transition: all 0.15s ease;
+    }
+    .rxc-dose-launch-btn:hover { background: rgba(13, 148, 136, 0.28); }
+    .rxc-hint-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      border-radius: 0.85rem;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    html:not(.dark) .pb-input { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+    html:not(.dark) .rxc-pill-btn { background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #334155 !important; }
+    html:not(.dark) .rxc-pill-btn.active { background: #ccfbf1 !important; border-color: #0d9488 !important; color: #0f766e !important; }
+    html:not(.dark) .rxc-btn-prt { background: #eef2ff !important; color: #3730a3 !important; border-color: #818cf8 !important; }
+    html:not(.dark) .rxc-btn-cpy { background: #f1f5f9 !important; color: #0f172a !important; border-color: #94a3b8 !important; }
+    html:not(.dark) .rxc-dose-launch-btn { background: #f0fdfa !important; color: #0f766e !important; border-color: #0d9488 !important; }
+    html:not(.dark) .rxc-hint-banner { background: #fffbeb !important; border-color: #f59e0b !important; color: #92400e !important; }
+
     .pv-setting-card {
       background: rgba(148, 163, 184, 0.1);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -1824,6 +2067,11 @@
           <!-- Export PNG Card Button -->
           <button onclick="exportDoseCardPNG()" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-gradient-to-l from-teal-500 to-sky-600 text-white font-extrabold text-sm shadow-lg shadow-teal-500/25 hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2">
             <span>📸</span> تحميل بطاقة الجرعة كصورة (بتوقيعك)
+          </button>
+          <button id="openRxCardFromDoseBtn" type="button" onclick="openRxCardFromDose()" class="rxc-dose-launch-btn">
+            <span>🏥</span>
+            <span>إصدار بطاقة إرشاد للمريض</span>
+            <span class="pro-badge">Pro</span>
           </button>
         </div>
       </div>
@@ -2277,10 +2525,10 @@
               حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.
             </p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.7.1</span>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.8.0</span>
         </div>
 
-        <!-- Compact 3-column thumb-friendly pharmacy navigation -->
+        <!-- Responsive 2x2 mobile / 4-col desktop thumb-friendly pharmacy navigation -->
         <div id="proToolStrip" class="pro-tool-grid" role="tablist" aria-label="الأدوات السريرية المتقدمة">
           <button type="button" id="proToolBtn-iv" role="tab" aria-selected="true" onclick="selectProTool('iv')" class="pro-tool-pill active">
             <span class="pro-tool-ico" aria-hidden="true">💧</span>
@@ -2296,6 +2544,11 @@
             <span class="pro-tool-ico" aria-hidden="true">⚗️</span>
             <span class="pro-tool-lbl">التحويلات والتركيز</span>
             <span class="pro-tool-num" dir="ltr">3 • % / C1V1</span>
+          </button>
+          <button type="button" id="proToolBtn-card" role="tab" aria-selected="false" onclick="selectProTool('card')" class="pro-tool-pill">
+            <span class="pro-tool-ico" aria-hidden="true">🏥</span>
+            <span class="pro-tool-lbl">بطاقة إرشاد</span>
+            <span class="pro-tool-num" dir="ltr">4 • Rx Card</span>
           </button>
         </div>
       </div>
@@ -2817,6 +3070,115 @@
           </div>
         </div>
       </div>
+      <!-- Pro Tool #4: Patient Counseling Card Generator (Branded, 100% Offline) -->
+      <div id="proTool-card" class="hidden space-y-4">
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-400/20">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-teal-400">🏥 مولّد بطاقة الإرشاد الدوائي باسم الصيدلية</h3>
+              <p class="text-xs text-slate-400 mt-0.5">أنشئ بطاقة إرشاد طبية احترافية لأي دواء (شراب، أقراص، كبسولات، قطرات، بخاخات) وصدّرها أو شاركها فوراً دون إنترنت.</p>
+            </div>
+            <span class="pro-badge">Pro #4</span>
+          </div>
+
+          <!-- Missing Branding Hint -->
+          <div id="rxCardBrandHint" class="rxc-hint-banner flex flex-wrap items-center justify-between gap-2">
+            <span>🏥 لم تُضبط هوية صيدليتك بعد — خصّص البطاقة باسم وشعار صيدليتك!</span>
+            <button type="button" onclick="openPharmacyBrandingSettings()" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs hover:opacity-95 transition">أضف اسم صيدليتك هنا</button>
+          </div>
+
+          <!-- Form Fields -->
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="rxCardPatient" class="block text-xs font-bold mb-1 text-slate-300">اسم المريض (اختياري)</label>
+                <input id="rxCardPatient" type="text" oninput="renderRxCardPreview()" placeholder="مثال: الطفل محمد" class="pb-input" />
+              </div>
+              <div class="mrx-ac-wrap">
+                <label for="rxCardDrug" class="block text-xs font-bold mb-1 text-slate-300">اسم الدواء والتركيز</label>
+                <input id="rxCardDrug" type="text" autocomplete="off" oninput="onRxCardDrugInput()" onfocus="onRxCardDrugInput()" placeholder="مثال: أوجمنتين 457 ملجم/5 مل أو ابحث..." class="pb-input" />
+                <div id="rxCardDrugDropdown" class="mrx-ac-list hidden" role="listbox" aria-label="اقتراحات الأدوية"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="rxCardDose" class="block text-xs font-bold mb-1 text-slate-300">الجرعة وطريقة الاستخدام</label>
+                <input id="rxCardDose" type="text" oninput="renderRxCardPreview()" placeholder="مثال: 9.4 مل بالفم — أو قرص واحد" class="pb-input" />
+              </div>
+              <div>
+                <label for="rxCardFreq" class="block text-xs font-bold mb-1 text-slate-300">التكرار</label>
+                <input id="rxCardFreq" type="text" oninput="renderRxCardPreview()" placeholder="مثال: كل 6 ساعات أو مرتين يومياً" class="pb-input" />
+              </div>
+            </div>
+
+            <div>
+              <label for="rxCardTimes" class="block text-xs font-bold mb-1 text-slate-300">مواعيد الجرعات المقترحة (اختياري — افصل بـ <bdi dir="ltr">|</bdi>)</label>
+              <input id="rxCardTimes" type="text" oninput="renderRxCardPreview()" placeholder="مثال: 8:00 ص | 2:00 م | 8:00 م | 2:00 ص" class="pb-input" />
+            </div>
+
+            <!-- Food relation quick pills -->
+            <div>
+              <div class="text-xs font-bold mb-1.5 text-slate-300">العلاقة بالطعام</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-rxc-food="قبل الأكل" onclick="setRxCardFood('قبل الأكل')" class="rxc-pill-btn">قبل الأكل</button>
+                <button type="button" data-rxc-food="بعد الأكل" onclick="setRxCardFood('بعد الأكل')" class="rxc-pill-btn">بعد الأكل</button>
+                <button type="button" data-rxc-food="مع الأكل" onclick="setRxCardFood('مع الأكل')" class="rxc-pill-btn">مع الأكل</button>
+                <button type="button" data-rxc-food="في أي وقت" onclick="setRxCardFood('في أي وقت')" class="rxc-pill-btn active">في أي وقت</button>
+              </div>
+            </div>
+
+            <!-- Duration quick pills -->
+            <div>
+              <div class="text-xs font-bold mb-1.5 text-slate-300">مدة العلاج</div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-rxc-dur="3 أيام" onclick="setRxCardDur('3 أيام')" class="rxc-pill-btn">3 أيام</button>
+                <button type="button" data-rxc-dur="5 أيام" onclick="setRxCardDur('5 أيام')" class="rxc-pill-btn">5 أيام</button>
+                <button type="button" data-rxc-dur="7 أيام" onclick="setRxCardDur('7 أيام')" class="rxc-pill-btn active">7 أيام</button>
+                <button type="button" data-rxc-dur="10 أيام" onclick="setRxCardDur('10 أيام')" class="rxc-pill-btn">10 أيام</button>
+                <button type="button" data-rxc-dur="عند اللزوم" onclick="setRxCardDur('عند اللزوم')" class="rxc-pill-btn">عند اللزوم</button>
+                <button type="button" data-rxc-dur="custom" onclick="setRxCardDur('custom')" class="rxc-pill-btn">مخصص</button>
+              </div>
+              <input id="rxCardDurCustom" type="text" oninput="renderRxCardPreview()" placeholder="اكتب مدة العلاج المخصصة (مثال: 14 يوماً أو شهرياً)" class="pb-input hidden mt-2" />
+            </div>
+
+            <div>
+              <label for="rxCardNote" class="block text-xs font-bold mb-1 text-slate-300">ملاحظة أو تحذير خاص (اختياري)</label>
+              <textarea id="rxCardNote" rows="2" oninput="renderRxCardPreview()" placeholder="مثال: يُرجّ الزجاج جيداً قبل الاستخدام ويُحفظ بالثلاجة (2–8°م)." class="pb-input" style="min-height:58px;"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="resetRxCardForm()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-600/50 bg-slate-800/70 text-slate-300 hover:bg-slate-700 transition">🔄 تفريغ الحقول</button>
+            <button type="button" onclick="openPharmacyBrandingSettings()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border border-teal-400/40 bg-teal-500/15 text-teal-400 hover:bg-teal-500/25 transition">⚙️ تعديل هوية الصيدلية</button>
+          </div>
+        </div>
+
+        <!-- Live Medical Card Preview (ALWAYS crisp white medical style) -->
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/25">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-teal-400">👁️ معاينة البطاقة النهائية</h4>
+            <span class="text-[11px] text-slate-400">جاهزة للتصدير أو الطباعة</span>
+          </div>
+          <div id="rxCardPreview" class="rxc-paper"></div>
+
+          <!-- 4 Action Buttons -->
+          <div class="rxc-action-grid pt-1">
+            <button type="button" onclick="downloadRxCardPNG()" class="rxc-btn-png min-h-[46px] rounded-xl px-3 py-2.5 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
+              <span>📸</span><span>حفظ كصورة (<bdi dir="ltr">PNG</bdi>)</span>
+            </button>
+            <button type="button" onclick="shareRxCardWhatsApp()" class="rxc-btn-wa min-h-[46px] rounded-xl px-3 py-2.5 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
+              <span>📲</span><span>مشاركة عبر واتساب</span>
+            </button>
+            <button type="button" onclick="printRxCard()" class="rxc-btn-prt min-h-[46px] rounded-xl px-3 py-2.5 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
+              <span>🖨️</span><span>طباعة البطاقة</span>
+            </button>
+            <button type="button" onclick="copyRxCardText()" class="rxc-btn-cpy min-h-[46px] rounded-xl px-3 py-2.5 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
+              <span>📋</span><span>نسخ نص الإرشاد</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== TAB 5: COMMON MEDICATION ERRORS ==================== -->
@@ -3077,6 +3439,60 @@
         <p class="text-[10px] opacity-75 mt-2 leading-relaxed">🛡️ شرط أمان صيدلاني: لا يُقرّب أي مقدار أقل من <b>2 مل</b>، ويظهر الرقم الدقيق دائماً بجانب المقرّب.</p>
       </div>
 
+      <!-- Pharmacy Identity (Pro) -->
+      <div id="pharmacyBrandSection" class="pv-setting-card space-y-2.5 border border-teal-500/35">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-extrabold text-teal-400">🏥 هوية الصيدلية</div>
+          <span class="pro-badge">Pro</span>
+        </div>
+        <p class="text-[10.5px] opacity-80 leading-relaxed">تظهر هذه البيانات على بطاقات الإرشاد الدوائي التي تصدّرها أو تطبعها للمرضى (محفوظة محلياً 100%).</p>
+
+        <div class="space-y-2">
+          <div>
+            <label for="pbName" class="block text-[11px] font-bold mb-1">اسم الصيدلية</label>
+            <input id="pbName" type="text" maxlength="60" oninput="updatePharmacyBrandDraft()" placeholder="صيدلية الشفاء الحديثة" class="pb-input" />
+          </div>
+          <div>
+            <label for="pbPharmacist" class="block text-[11px] font-bold mb-1">اسم الصيدلي المشرف (اختياري)</label>
+            <input id="pbPharmacist" type="text" maxlength="50" oninput="updatePharmacyBrandDraft()" placeholder="د. أحمد المخلافي" class="pb-input" />
+          </div>
+          <div>
+            <label for="pbAddress" class="block text-[11px] font-bold mb-1">العنوان / الفرع</label>
+            <input id="pbAddress" type="text" maxlength="70" oninput="updatePharmacyBrandDraft()" placeholder="تعز - شارع جمال" class="pb-input" />
+          </div>
+          <div>
+            <label for="pbPhone" class="block text-[11px] font-bold mb-1">رقم الهاتف / الواتساب</label>
+            <input id="pbPhone" type="tel" maxlength="24" dir="ltr" oninput="updatePharmacyBrandDraft()" placeholder="77XXXXXXX" class="pb-input" />
+          </div>
+
+          <!-- Logo Upload (Compressed <= 240px via Canvas) -->
+          <div class="space-y-1.5 pt-0.5">
+            <div class="text-[11px] font-bold">شعار الصيدلية (Logo — اختياري)</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="pbLogoFile" class="cursor-pointer px-3 py-2 rounded-xl text-[11px] font-extrabold bg-teal-500/15 text-teal-400 border border-teal-400/40 hover:bg-teal-500/25 transition">
+                📤 رفع شعار الصيدلية
+              </label>
+              <input id="pbLogoFile" type="file" accept="image/*" onchange="handlePharmacyLogoUpload(this)" class="hidden" />
+              <button id="pbRemoveLogoBtn" type="button" onclick="removePharmacyLogo()" class="hidden px-3 py-2 rounded-xl text-[11px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-400/35 hover:bg-rose-500/25 transition">
+                🗑️ حذف الشعار
+              </button>
+            </div>
+            <p class="text-[10px] opacity-70">يُصغّر ويُضغط تلقائياً (<bdi dir="ltr">≤ 240px</bdi>) لحفظ خفيف في الجهاز.</p>
+          </div>
+        </div>
+
+        <!-- Live Mini Header Preview -->
+        <div class="space-y-1 pt-1">
+          <div class="text-[10.5px] font-bold opacity-80">معاينة مصغّرة لترويسة البطاقة:</div>
+          <div id="pbMiniPreview" class="pb-mini-card"></div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="savePharmacyBrandFromUI()" class="flex-1 py-2 px-3 rounded-xl text-xs font-black bg-teal-500 text-slate-950 hover:opacity-95 transition">💾 حفظ الهوية</button>
+          <button type="button" onclick="resetPharmacyBrandDefaults()" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/25 transition">↺ استعادة الافتراضي</button>
+        </div>
+      </div>
+
       <!-- Share & Data -->
       <div class="space-y-2 pt-1">
         <div class="flex gap-2">
@@ -3243,8 +3659,9 @@
     </div>
   </div>
 
-  <!-- Dedicated Print Sheet (visible only in @media print) -->
+  <!-- Dedicated Print Sheets (visible only in @media print) -->
   <div id="orgPrintSheet" aria-hidden="true"></div>
+  <div id="rxPrintSheet" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-extrabold text-xs shadow-xl"></div>
@@ -5258,6 +5675,7 @@ async function sendFeedback() {
 
 function openSettingsModal() {
   syncPvSettingsUI();
+  if (typeof syncPharmacyBrandUI === 'function') syncPharmacyBrandUI();
   const modal = document.getElementById('settingsModal');
   if (modal) modal.classList.remove('hidden');
 }
@@ -7045,7 +7463,7 @@ function jumpToOrganizerWithBrand(chronicRefId) {
 }
 
 // ==================== TAB: ADVANCED CLINICAL TOOLS (PharmaVision Pro — v3.5.0) ====================
-const PRO_TOOLS = ['iv', 'renal', 'conc'];
+const PRO_TOOLS = ['iv', 'renal', 'conc', 'card'];
 const PRO_CONC_SUBS = ['pct', 'dil', 'unit'];
 let proIvUnit = 'hours';
 let proIvFactorMode = '20';
@@ -7088,6 +7506,8 @@ function selectProTool(toolId) {
     calcProIvDrip(false);
   } else if (toolId === 'conc' && typeof selectProConcSub === 'function') {
     selectProConcSub(proConcSub, false);
+  } else if (toolId === 'card' && typeof renderRxCardPreview === 'function') {
+    renderRxCardPreview();
   }
 }
 
@@ -9280,6 +9700,834 @@ function initMrx() {
   });
 }
 
+// ==================== PHARMACY IDENTITY (Pro) & COUNSELING CARD (v3.8.0) ====================
+const PHARMACY_BRAND_KEY = 'pharmavision_pharmacy_brand_v1';
+const DEFAULT_PHARMACY_BRAND = {
+  pharmacyName: '',
+  pharmacistName: '',
+  address: '',
+  phone: '',
+  logoDataUrl: ''
+};
+const DEFAULT_RX_SAFETY_NOTE = 'إرشاد صيدلاني — يرجى الالتزام بتعليمات الطبيب والصيدلي وإكمال مدة العلاج';
+const RX_FOOD_OPTIONS = ['قبل الأكل', 'بعد الأكل', 'مع الأكل', 'في أي وقت'];
+const RX_DUR_OPTIONS = ['3 أيام', '5 أيام', '7 أيام', '10 أيام', 'عند اللزوم', 'custom'];
+
+let pharmacyBrand = Object.assign({}, DEFAULT_PHARMACY_BRAND);
+let pharmacyBrandDraftLogo = '';
+let rxCardFood = 'في أي وقت';
+let rxCardDur = '7 أيام';
+let rxCardAcHits = [];
+
+function getDefaultPharmacyLogoSvg(size = 28) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <rect x="3" y="3" width="30" height="30" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <path d="M18 9v18M9 18h18" stroke="#0d9488" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="18" cy="18" r="2.2" fill="#0284c7"/>
+  </svg>`;
+}
+
+function loadPharmacyBrand() {
+  try {
+    const raw = localStorage.getItem(PHARMACY_BRAND_KEY);
+    if (!raw) return Object.assign({}, DEFAULT_PHARMACY_BRAND);
+    const parsed = JSON.parse(raw);
+    return {
+      pharmacyName: String(parsed.pharmacyName || '').trim(),
+      pharmacistName: String(parsed.pharmacistName || '').trim(),
+      address: String(parsed.address || '').trim(),
+      phone: String(parsed.phone || '').trim(),
+      logoDataUrl: String(parsed.logoDataUrl || '')
+    };
+  } catch {
+    return Object.assign({}, DEFAULT_PHARMACY_BRAND);
+  }
+}
+
+function savePharmacyBrand(brandObj) {
+  pharmacyBrand = {
+    pharmacyName: String(brandObj.pharmacyName || '').trim(),
+    pharmacistName: String(brandObj.pharmacistName || '').trim(),
+    address: String(brandObj.address || '').trim(),
+    phone: String(brandObj.phone || '').trim(),
+    logoDataUrl: String(brandObj.logoDataUrl || '')
+  };
+  try {
+    localStorage.setItem(PHARMACY_BRAND_KEY, JSON.stringify(pharmacyBrand));
+    return true;
+  } catch {
+    showToast('تعذّر حفظ الشعار — حجم الصورة كبير على ذاكرة المتصفح ⚠️');
+    return false;
+  }
+}
+
+function isPharmacyBrandConfigured(b = pharmacyBrand) {
+  return Boolean(b && String(b.pharmacyName || '').trim());
+}
+
+function getPharmacyBrandDraftFromUI() {
+  return {
+    pharmacyName: (document.getElementById('pbName')?.value || '').trim(),
+    pharmacistName: (document.getElementById('pbPharmacist')?.value || '').trim(),
+    address: (document.getElementById('pbAddress')?.value || '').trim(),
+    phone: (document.getElementById('pbPhone')?.value || '').trim(),
+    logoDataUrl: pharmacyBrandDraftLogo
+  };
+}
+
+function renderPharmacyMiniPreview(b = getPharmacyBrandDraftFromUI()) {
+  const box = document.getElementById('pbMiniPreview');
+  if (!box) return;
+  const pName = b.pharmacyName || 'صيدلية الشفاء الحديثة';
+  const subParts = [];
+  if (b.pharmacistName) subParts.push(`إشراف: ${b.pharmacistName}`);
+  else subParts.push('بطاقة إرشاد دوائي للمريض');
+  const logoHtml = b.logoDataUrl
+    ? `<img src="${b.logoDataUrl}" alt="شعار الصيدلية" />`
+    : getDefaultPharmacyLogoSvg(28);
+  const footParts = [];
+  if (b.address) footParts.push(`📍 ${escHtml(b.address)}`);
+  if (b.phone) footParts.push(`📞 <bdi dir="ltr">${escHtml(b.phone)}</bdi>`);
+  box.innerHTML = `
+    <div class="pb-mini-hdr">
+      <div class="pb-logo-box">${logoHtml}</div>
+      <div style="min-width:0;line-height:1.3;">
+        <div style="font-size:0.84rem;font-weight:900;">${escHtml(pName)}</div>
+        <div style="font-size:0.66rem;font-weight:700;opacity:0.92;">${escHtml(subParts.join(' • '))}</div>
+      </div>
+    </div>
+    <div class="pb-mini-ftr">
+      <span>${footParts.length ? footParts.join(' &nbsp;|&nbsp; ') : 'أضف العنوان ورقم الواتساب ليظهرا هنا'}</span>
+      <span style="opacity:0.75;">PharmaVision Pro</span>
+    </div>`;
+}
+
+function syncPharmacyBrandUI() {
+  const nEl = document.getElementById('pbName');
+  const pEl = document.getElementById('pbPharmacist');
+  const aEl = document.getElementById('pbAddress');
+  const tEl = document.getElementById('pbPhone');
+  const rmBtn = document.getElementById('pbRemoveLogoBtn');
+  if (nEl) nEl.value = pharmacyBrand.pharmacyName;
+  if (pEl) pEl.value = pharmacyBrand.pharmacistName;
+  if (aEl) aEl.value = pharmacyBrand.address;
+  if (tEl) tEl.value = pharmacyBrand.phone;
+  pharmacyBrandDraftLogo = pharmacyBrand.logoDataUrl || '';
+  if (rmBtn) rmBtn.classList.toggle('hidden', !pharmacyBrandDraftLogo);
+  renderPharmacyMiniPreview(pharmacyBrand);
+}
+
+function updatePharmacyBrandDraft() {
+  const rmBtn = document.getElementById('pbRemoveLogoBtn');
+  if (rmBtn) rmBtn.classList.toggle('hidden', !pharmacyBrandDraftLogo);
+  renderPharmacyMiniPreview(getPharmacyBrandDraftFromUI());
+}
+
+function compressPharmacyLogoImage(imgEl, maxSide = 240) {
+  const w0 = imgEl.naturalWidth || imgEl.width || 1;
+  const h0 = imgEl.naturalHeight || imgEl.height || 1;
+  const scale = Math.min(1, maxSide / Math.max(w0, h0));
+  const w = Math.max(1, Math.round(w0 * scale));
+  const h = Math.max(1, Math.round(h0 * scale));
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, w, h);
+  ctx.drawImage(imgEl, 0, 0, w, h);
+  let dataUrl = c.toDataURL('image/png');
+  if (dataUrl.length > 140000) {
+    // Fallback to JPEG with white backing if PNG is heavy
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    dataUrl = c.toDataURL('image/jpeg', 0.82);
+  }
+  return dataUrl;
+}
+
+function handlePharmacyLogoUpload(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  if (!file.type || !file.type.startsWith('image/')) {
+    showToast('يرجى اختيار ملف صورة صالح (PNG / JPG / WebP) ⚠️');
+    input.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        pharmacyBrandDraftLogo = compressPharmacyLogoImage(img, 240);
+        updatePharmacyBrandDraft();
+        showToast('تم تصغير وضغط الشعار تلقائياً — اضغط «حفظ الهوية» للتثبيت ✅');
+      } catch {
+        showToast('تعذّر معالجة صورة الشعار، جرّب صورة أخرى ⚠️');
+      }
+      input.value = '';
+    };
+    img.onerror = () => {
+      showToast('ملف الصورة غير صالح أو تالف ⚠️');
+      input.value = '';
+    };
+    img.src = String(reader.result || '');
+  };
+  reader.readAsDataURL(file);
+}
+
+function removePharmacyLogo() {
+  pharmacyBrandDraftLogo = '';
+  const f = document.getElementById('pbLogoFile');
+  if (f) f.value = '';
+  updatePharmacyBrandDraft();
+  showToast('تمت إزالة الشعار — اضغط «حفظ الهوية» لتأكيد التغيير');
+}
+
+function savePharmacyBrandFromUI() {
+  const draft = getPharmacyBrandDraftFromUI();
+  if (!savePharmacyBrand(draft)) return;
+  syncPharmacyBrandUI();
+  renderRxCardPreview();
+  showToast('تم حفظ هوية الصيدلية بنجاح ✅');
+}
+
+function resetPharmacyBrandDefaults() {
+  pharmacyBrand = Object.assign({}, DEFAULT_PHARMACY_BRAND);
+  pharmacyBrandDraftLogo = '';
+  try { localStorage.removeItem(PHARMACY_BRAND_KEY); } catch {}
+  syncPharmacyBrandUI();
+  renderRxCardPreview();
+  showToast('تمت استعادة الإعدادات الافتراضية لهوية الصيدلية ↺');
+}
+
+function openPharmacyBrandingSettings() {
+  openSettingsModal();
+  setTimeout(() => {
+    const sec = document.getElementById('pharmacyBrandSection');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('pbName')?.focus();
+  }, 80);
+}
+
+// --- Patient Counseling Card Generator (Pro #4) ---
+function setRxCardFood(val) {
+  rxCardFood = RX_FOOD_OPTIONS.includes(val) ? val : 'في أي وقت';
+  document.querySelectorAll('[data-rxc-food]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-rxc-food') === rxCardFood);
+  });
+  renderRxCardPreview();
+}
+
+function setRxCardDur(val) {
+  rxCardDur = RX_DUR_OPTIONS.includes(val) ? val : '7 أيام';
+  document.querySelectorAll('[data-rxc-dur]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-rxc-dur') === rxCardDur);
+  });
+  const cust = document.getElementById('rxCardDurCustom');
+  if (cust) {
+    cust.classList.toggle('hidden', rxCardDur !== 'custom');
+    if (rxCardDur === 'custom') cust.focus();
+  }
+  renderRxCardPreview();
+}
+
+function closeRxCardDropdown() {
+  const dd = document.getElementById('rxCardDrugDropdown');
+  if (dd) dd.classList.add('hidden');
+}
+
+function onRxCardDrugInput() {
+  renderRxCardPreview();
+  const input = document.getElementById('rxCardDrug');
+  const dd = document.getElementById('rxCardDrugDropdown');
+  if (!input || !dd || typeof searchMrxIndex !== 'function') return;
+  const q = input.value.trim();
+  if (!q || q.length < 2) {
+    closeRxCardDropdown();
+    return;
+  }
+  const hits = searchMrxIndex(q).slice(0, 7);
+  rxCardAcHits = hits;
+  if (!hits.length) {
+    closeRxCardDropdown();
+    return;
+  }
+  dd.innerHTML = hits.map((it, idx) => {
+    const srcCls = it.src === 'eq' ? 'eq' : (it.src === 'gen' ? 'gen' : (it.src === 'dose' ? 'dose' : ''));
+    const sub = it.activeEn || it.activeAr || '';
+    return `<button type="button" role="option" onclick="selectRxCardDrugByIndex(${idx})" class="mrx-ac-item">
+      <div class="min-w-0">
+        <div class="text-xs font-extrabold leading-snug">${escHtml(it.display)}</div>
+        <div class="text-[10.5px] text-slate-400 mt-0.5"><bdi dir="ltr">${escHtml(sub)}</bdi>${it.form ? ' • ' + escHtml(it.form) : ''}</div>
+      </div>
+      <span class="mrx-ac-src ${srcCls}">${escHtml(it.srcLabel)}</span>
+    </button>`;
+  }).join('');
+  dd.classList.remove('hidden');
+}
+
+function selectRxCardDrugByIndex(idx) {
+  const it = rxCardAcHits[idx];
+  if (!it) return;
+  const drugEl = document.getElementById('rxCardDrug');
+  const doseEl = document.getElementById('rxCardDose');
+  const noteEl = document.getElementById('rxCardNote');
+  if (drugEl) {
+    const strength = it.strength ? ` ${it.strength}` : '';
+    const hasStrength = it.strength && it.display.includes(it.strength.split(' ')[0]);
+    drugEl.value = hasStrength ? it.display : `${it.display}${strength}`.trim();
+  }
+  if (it.src === 'brand' && typeof BR_DB !== 'undefined') {
+    const brId = it.uid.replace(/^br:/, '');
+    const brObj = BR_DB.find(b => b.id === brId);
+    if (brObj && noteEl && !noteEl.value.trim() && brObj.note) {
+      noteEl.value = brObj.note;
+    }
+    if (brObj && doseEl && !doseEl.value.trim() && brObj.form) {
+      doseEl.placeholder = brObj.form === 'أقراص' || brObj.form === 'كبسولات'
+        ? `مثال: قرص/كبسولة واحدة (${brObj.form})`
+        : `مثال: الجرعة حسب وصف الطبيب (${brObj.form})`;
+    }
+  } else if (it.src === 'dose' && typeof MEDS !== 'undefined') {
+    const mk = it.uid.replace(/^dose:/, '');
+    const mObj = MEDS[mk];
+    if (mObj && noteEl && !noteEl.value.trim()) {
+      noteEl.value = mObj.reconstitutionStability || mObj.usage || '';
+    }
+  }
+  closeRxCardDropdown();
+  renderRxCardPreview();
+}
+
+function getRxLocalDateStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function getRxCardData() {
+  const patient = (document.getElementById('rxCardPatient')?.value || '').trim();
+  const drugName = (document.getElementById('rxCardDrug')?.value || '').trim();
+  const doseText = (document.getElementById('rxCardDose')?.value || '').trim();
+  const freqText = (document.getElementById('rxCardFreq')?.value || '').trim();
+  const timesRaw = (document.getElementById('rxCardTimes')?.value || '').trim();
+  const times = timesRaw
+    ? timesRaw.split(/[|،,]+/).map(s => s.trim()).filter(Boolean).slice(0, 8)
+    : [];
+  const durCustom = (document.getElementById('rxCardDurCustom')?.value || '').trim();
+  const duration = rxCardDur === 'custom' ? (durCustom || 'حسب إرشاد الطبيب') : rxCardDur;
+  const note = (document.getElementById('rxCardNote')?.value || '').trim();
+  const brand = pharmacyBrand;
+  return {
+    patient, drugName, doseText, freqText, times,
+    food: rxCardFood, duration, note,
+    date: getRxLocalDateStr(),
+    brand,
+    hasBrand: isPharmacyBrandConfigured(brand)
+  };
+}
+
+function buildRxCardHtml(data) {
+  const pName = data.hasBrand ? data.brand.pharmacyName : 'صيدليتك (أضف الاسم من الإعدادات)';
+  const pSub = (data.brand && data.brand.pharmacistName)
+    ? `إشراف: ${data.brand.pharmacistName} • بطاقة إرشاد دوائي`
+    : 'بطاقة إرشاد دوائي للمريض';
+  const logoHtml = (data.brand && data.brand.logoDataUrl)
+    ? `<img src="${data.brand.logoDataUrl}" alt="شعار الصيدلية" />`
+    : getDefaultPharmacyLogoSvg(34);
+  const footLines = [];
+  if (data.hasBrand) footLines.push(escHtml(data.brand.pharmacyName));
+  if (data.brand && data.brand.address) footLines.push(`📍 ${escHtml(data.brand.address)}`);
+  if (data.brand && data.brand.phone) footLines.push(`📞 <bdi dir="ltr">${escHtml(data.brand.phone)}</bdi>`);
+
+  return `
+    <div class="rxc-hdr">
+      <div style="display:flex;align-items:center;gap:0.65rem;min-width:0;">
+        <div class="rxc-logo-lg">${logoHtml}</div>
+        <div style="min-width:0;line-height:1.35;">
+          <div style="font-size:1rem;font-weight:900;">${escHtml(pName)}</div>
+          <div style="font-size:0.7rem;font-weight:700;opacity:0.93;">${escHtml(pSub)}</div>
+        </div>
+      </div>
+      <div style="text-align:left;flex-shrink:0;font-size:0.68rem;font-weight:800;opacity:0.92;">
+        <div>التاريخ</div>
+        <div dir="ltr" style="unicode-bidi:isolate;">${escHtml(data.date)}</div>
+      </div>
+    </div>
+    <div class="rxc-body">
+      ${data.patient ? `<div class="rxc-patient-row">👤 اسم المريض: <strong>${escHtml(data.patient)}</strong></div>` : ''}
+      <div class="rxc-drug-box">
+        <div class="rxc-drug-lbl">💊 الدواء والتركيز</div>
+        <div class="rxc-drug-name">${escHtml(data.drugName || 'أدخل اسم الدواء والتركيز')}</div>
+        <div class="rxc-dose-line">الجرعة: ${escHtml(data.doseText || 'حسب إرشاد الصيدلي / الطبيب')}</div>
+      </div>
+      <div class="rxc-meta-grid">
+        <div class="rxc-meta-box">
+          <div class="rxc-meta-lbl">⏱️ التكرار</div>
+          <div class="rxc-meta-val">${escHtml(data.freqText || '—')}</div>
+        </div>
+        <div class="rxc-meta-box">
+          <div class="rxc-meta-lbl">🍽️ العلاقة بالطعام</div>
+          <div class="rxc-meta-val">${escHtml(data.food || 'في أي وقت')}</div>
+        </div>
+        <div class="rxc-meta-box" style="grid-column:1 / -1;">
+          <div class="rxc-meta-lbl">📅 مدة العلاج</div>
+          <div class="rxc-meta-val">${escHtml(data.duration || '—')}</div>
+        </div>
+      </div>
+      ${data.times.length ? `
+        <div class="rxc-times-box">
+          <div style="font-size:0.68rem;font-weight:800;color:#1d4ed8;margin-bottom:0.35rem;">🕒 مواعيد الجرعات المقترحة</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+            ${data.times.map(t => `<span class="rxc-time-chip">${escHtml(t)}</span>`).join('')}
+          </div>
+        </div>` : ''}
+      ${data.note ? `<div class="rxc-note-box">⚠️ <strong>ملاحظة هامة:</strong> ${escHtml(data.note)}</div>` : ''}
+    </div>
+    <div class="rxc-ftr">
+      ${footLines.length ? `<div class="rxc-ftr-brand">${footLines.join(' &nbsp;|&nbsp; ')}</div>` : ''}
+      <div class="rxc-ftr-safe">${escHtml(DEFAULT_RX_SAFETY_NOTE)}</div>
+    </div>`;
+}
+
+function renderRxCardPreview() {
+  const data = getRxCardData();
+  const prev = document.getElementById('rxCardPreview');
+  const hint = document.getElementById('rxCardBrandHint');
+  if (hint) hint.classList.toggle('hidden', data.hasBrand);
+  if (prev) prev.innerHTML = buildRxCardHtml(data);
+}
+
+function openRxCardFromDose() {
+  if (!lastCalc) {
+    showToast('⚠️ يرجى اختيار دواء وحساب جرعة صالحة أولاً');
+    return;
+  }
+  const medKey = document.getElementById('medSelect')?.value || '';
+  const med = (typeof MEDS !== 'undefined' && medKey) ? MEDS[medKey] : null;
+  const pEl = document.getElementById('rxCardPatient');
+  const dEl = document.getElementById('rxCardDrug');
+  const doseEl = document.getElementById('rxCardDose');
+  const fEl = document.getElementById('rxCardFreq');
+  const tEl = document.getElementById('rxCardTimes');
+  const nEl = document.getElementById('rxCardNote');
+
+  if (pEl) pEl.value = (lastCalc.patient && lastCalc.patient !== 'المريض') ? lastCalc.patient : '';
+  if (dEl) dEl.value = lastCalc.medName || '';
+  if (doseEl) {
+    const mlDisplay = lastCalc.practicalNote ? `${lastCalc.mlText} (${lastCalc.practicalNote})` : lastCalc.mlText;
+    doseEl.value = `${mlDisplay} بالفم${lastCalc.mgText ? ` — ${lastCalc.mgText}` : ''}`;
+  }
+  if (fEl) fEl.value = lastCalc.freqText || '';
+  if (tEl) tEl.value = Array.isArray(lastCalc.times) ? lastCalc.times.join(' | ') : '';
+
+  // Smart food & duration prefill
+  const kLow = medKey.toLowerCase();
+  if (kLow.startsWith('ibu') || kLow.startsWith('aug') || kLow.startsWith('iron') || kLow.startsWith('pred')) {
+    setRxCardFood('بعد الأكل');
+  } else {
+    setRxCardFood('في أي وقت');
+  }
+  if (med && med.cat === 'antibiotic' && typeof abxCourseState !== 'undefined' && abxCourseState.courseDays) {
+    const dStr = `${abxCourseState.courseDays} أيام`;
+    if (RX_DUR_OPTIONS.includes(dStr)) {
+      setRxCardDur(dStr);
+    } else {
+      setRxCardDur('custom');
+      const cust = document.getElementById('rxCardDurCustom');
+      if (cust) cust.value = dStr;
+    }
+  } else if (med && med.cat === 'fever') {
+    setRxCardDur('عند اللزوم');
+  } else {
+    setRxCardDur('7 أيام');
+  }
+
+  const notes = [];
+  if (med && med.reconstitutionStability) notes.push(`يُرجّ جيداً قبل الاستخدام. ${med.reconstitutionStability}`);
+  else if (med && !med.isDrops) notes.push('يُرجّ الزجاج جيداً قبل كل جرعة وتُستخدم المحقنة/المكيال المدرّج.');
+  if (lastCalc.alertLevel && lastCalc.alertLevel !== 'ok' && lastCalc.alertPlain) {
+    notes.push(lastCalc.alertPlain);
+  }
+  if (nEl) nEl.value = notes.join(' • ');
+
+  closeRxCardDropdown();
+  if (typeof switchTab === 'function') switchTab('pro');
+  if (typeof selectProTool === 'function') selectProTool('card');
+  renderRxCardPreview();
+  showToast('تم تجهيز بطاقة الإرشاد من حاسبة الجرعات 🏥');
+  setTimeout(() => {
+    document.getElementById('proTool-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+}
+
+function resetRxCardForm() {
+  ['rxCardPatient', 'rxCardDrug', 'rxCardDose', 'rxCardFreq', 'rxCardTimes', 'rxCardDurCustom', 'rxCardNote'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  setRxCardFood('في أي وقت');
+  setRxCardDur('7 أيام');
+  closeRxCardDropdown();
+  renderRxCardPreview();
+  showToast('تم تفريغ حقول البطاقة 🔄');
+}
+
+function buildRxCardPlainText(data = getRxCardData()) {
+  const lines = [];
+  const pName = data.hasBrand ? data.brand.pharmacyName : 'PharmaVision Pro';
+  lines.push(`*🏥 ${pName}*`);
+  if (data.brand && data.brand.pharmacistName) lines.push(`إشراف: ${data.brand.pharmacistName}`);
+  lines.push('*بطاقة إرشاد دوائي للمريض*');
+  lines.push('━━━━━━━━━━━━━━━━━━');
+  if (data.patient) lines.push(`👤 *المريض:* ${data.patient}`);
+  lines.push(`💊 *الدواء:* ${data.drugName || '—'}`);
+  lines.push(`✅ *الجرعة:* ${data.doseText || '—'}`);
+  if (data.freqText) lines.push(`⏱️ *التكرار:* ${data.freqText}`);
+  lines.push(`🍽️ *العلاقة بالطعام:* ${data.food}`);
+  if (data.duration) lines.push(`📅 *مدة العلاج:* ${data.duration}`);
+  if (data.times.length) lines.push(`🕒 *المواعيد المقترحة:* ${data.times.join(' | ')}`);
+  if (data.note) lines.push(`⚠️ *ملاحظة هامة:* ${data.note}`);
+  lines.push('━━━━━━━━━━━━━━━━━━');
+  const foot = [];
+  if (data.brand && data.brand.address) foot.push(`📍 ${data.brand.address}`);
+  if (data.brand && data.brand.phone) foot.push(`📞 ${data.brand.phone}`);
+  if (foot.length) lines.push(foot.join(' | '));
+  lines.push(`⚕️ ${DEFAULT_RX_SAFETY_NOTE}`);
+  return lines.join('\n');
+}
+
+function rxcRoundRect(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h - rad);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  ctx.lineTo(x + rad, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.closePath();
+}
+
+function measureWrappedLines(ctx, text, maxWidth) {
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let cur = words[0];
+  for (let i = 1; i < words.length; i++) {
+    const test = cur + ' ' + words[i];
+    if (ctx.measureText(test).width > maxWidth) {
+      lines.push(cur);
+      cur = words[i];
+    } else {
+      cur = test;
+    }
+  }
+  lines.push(cur);
+  return lines;
+}
+
+function loadImgFromDataUrl(src) {
+  return new Promise((resolve) => {
+    if (!src) return resolve(null);
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+async function renderRxCardCanvas(data = getRxCardData()) {
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch {}
+  }
+  const logoImg = await loadImgFromDataUrl(data.brand && data.brand.logoDataUrl);
+
+  const W = 1080;
+  const pad = 54;
+  const innerW = W - pad * 2;
+  const measureC = document.createElement('canvas');
+  const mctx = measureC.getContext('2d');
+  mctx.direction = 'rtl';
+
+  // Measure dynamic text heights
+  mctx.font = '900 40px Cairo, system-ui, sans-serif';
+  const drugLines = measureWrappedLines(mctx, data.drugName || 'الدواء والتركيز', innerW - 70).slice(0, 3);
+  mctx.font = '900 42px Cairo, system-ui, sans-serif';
+  const doseLines = measureWrappedLines(mctx, `الجرعة: ${data.doseText || 'حسب إرشاد الصيدلي / الطبيب'}`, innerW - 70).slice(0, 3);
+  mctx.font = '700 28px Cairo, system-ui, sans-serif';
+  const noteLines = data.note ? measureWrappedLines(mctx, `ملاحظة هامة: ${data.note}`, innerW - 84).slice(0, 5) : [];
+
+  const hdrH = 190;
+  const patientH = data.patient ? 82 : 0;
+  const drugBoxH = 82 + drugLines.length * 54 + doseLines.length * 54;
+  const metaH = 228;
+  const timesH = data.times.length ? 128 : 0;
+  const noteH = noteLines.length ? (56 + noteLines.length * 42) : 0;
+  const ftrH = 148;
+  const H = hdrH + 40 + (patientH ? patientH + 22 : 0) + drugBoxH + 24 + metaH + 22 + (timesH ? timesH + 22 : 0) + (noteH ? noteH + 26 : 0) + ftrH;
+
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext('2d');
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
+
+  // White paper background
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  // Header gradient
+  const grad = ctx.createLinearGradient(0, 0, W, hdrH);
+  grad.addColorStop(0, '#0d9488');
+  grad.addColorStop(1, '#0284c7');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, hdrH);
+
+  // Logo square (right side in RTL)
+  const logoSize = 112;
+  const logoX = W - pad - logoSize;
+  const logoY = (hdrH - logoSize) / 2;
+  ctx.fillStyle = '#ffffff';
+  rxcRoundRect(ctx, logoX, logoY, logoSize, logoSize, 22);
+  ctx.fill();
+  if (logoImg) {
+    ctx.save();
+    rxcRoundRect(ctx, logoX + 8, logoY + 8, logoSize - 16, logoSize - 16, 16);
+    ctx.clip();
+    const sc = Math.min((logoSize - 16) / logoImg.width, (logoSize - 16) / logoImg.height);
+    const dw = logoImg.width * sc;
+    const dh = logoImg.height * sc;
+    ctx.drawImage(logoImg, logoX + (logoSize - dw) / 2, logoY + (logoSize - dh) / 2, dw, dh);
+    ctx.restore();
+  } else {
+    // Crisp default medical cross vector
+    ctx.fillStyle = '#0d9488';
+    rxcRoundRect(ctx, logoX + 46, logoY + 22, 20, 68, 8);
+    ctx.fill();
+    rxcRoundRect(ctx, logoX + 22, logoY + 46, 68, 20, 8);
+    ctx.fill();
+    ctx.fillStyle = '#0284c7';
+    ctx.beginPath();
+    ctx.arc(logoX + 56, logoY + 56, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Pharmacy header text
+  const pName = data.hasBrand ? data.brand.pharmacyName : 'PharmaVision Pro';
+  const pSub = (data.brand && data.brand.pharmacistName)
+    ? `إشراف: ${data.brand.pharmacistName}  •  بطاقة إرشاد دوائي`
+    : 'بطاقة إرشاد دوائي للمريض';
+  const textRight = logoX - 28;
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 42px Cairo, system-ui, sans-serif';
+  ctx.fillText(pName, textRight, 86, textRight - pad - 180);
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.font = '700 25px Cairo, system-ui, sans-serif';
+  ctx.fillText(pSub, textRight, 134, textRight - pad - 180);
+
+  // Date badge (left side)
+  ctx.textAlign = 'left';
+  ctx.direction = 'ltr';
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.font = '800 24px Cairo, system-ui, sans-serif';
+  ctx.fillText(data.date, pad, 108);
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
+
+  let y = hdrH + 40;
+
+  // Optional patient row
+  if (data.patient) {
+    ctx.fillStyle = '#f8fafc';
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 2;
+    rxcRoundRect(ctx, pad, y, innerW, patientH, 18);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '800 30px Cairo, system-ui, sans-serif';
+    ctx.fillText(`👤 اسم المريض: ${data.patient}`, W - pad - 28, y + 52, innerW - 56);
+    y += patientH + 22;
+  }
+
+  // Drug & Dose highlight box
+  ctx.fillStyle = '#f0fdfa';
+  ctx.strokeStyle = '#99f6e4';
+  ctx.lineWidth = 2.5;
+  rxcRoundRect(ctx, pad, y, innerW, drugBoxH, 22);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#0d9488';
+  rxcRoundRect(ctx, W - pad - 12, y + 2, 12, drugBoxH - 4, 6);
+  ctx.fill();
+
+  ctx.fillStyle = '#0f766e';
+  ctx.font = '800 24px Cairo, system-ui, sans-serif';
+  ctx.fillText('💊 الدواء والتركيز', W - pad - 36, y + 42);
+  let dy = y + 92;
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '900 40px Cairo, system-ui, sans-serif';
+  drugLines.forEach(ln => { ctx.fillText(ln, W - pad - 36, dy, innerW - 70); dy += 54; });
+  ctx.fillStyle = '#0369a1';
+  ctx.font = '900 42px Cairo, system-ui, sans-serif';
+  doseLines.forEach(ln => { ctx.fillText(ln, W - pad - 36, dy + 8, innerW - 70); dy += 54; });
+  y += drugBoxH + 24;
+
+  // Meta grid (2 columns + full-width duration)
+  const colGap = 20;
+  const colW = (innerW - colGap) / 2;
+  const boxH = 104;
+  // Right tile: Frequency
+  ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+  rxcRoundRect(ctx, W - pad - colW, y, colW, boxH, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#64748b'; ctx.font = '800 22px Cairo, system-ui, sans-serif';
+  ctx.fillText('⏱️ التكرار', W - pad - 24, y + 36);
+  ctx.fillStyle = '#0f172a'; ctx.font = '900 31px Cairo, system-ui, sans-serif';
+  ctx.fillText(data.freqText || '—', W - pad - 24, y + 80, colW - 44);
+  // Left tile: Food
+  rxcRoundRect(ctx, pad, y, colW, boxH, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#64748b'; ctx.font = '800 22px Cairo, system-ui, sans-serif';
+  ctx.fillText('🍽️ العلاقة بالطعام', pad + colW - 24, y + 36);
+  ctx.fillStyle = '#0f172a'; ctx.font = '900 31px Cairo, system-ui, sans-serif';
+  ctx.fillText(data.food || 'في أي وقت', pad + colW - 24, y + 80, colW - 44);
+
+  // Duration full width
+  const durY = y + boxH + 18;
+  rxcRoundRect(ctx, pad, durY, innerW, boxH, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#64748b'; ctx.font = '800 22px Cairo, system-ui, sans-serif';
+  ctx.fillText('📅 مدة العلاج', W - pad - 24, durY + 36);
+  ctx.fillStyle = '#0f172a'; ctx.font = '900 31px Cairo, system-ui, sans-serif';
+  ctx.fillText(data.duration || '—', W - pad - 24, durY + 80, innerW - 48);
+  y += metaH + 22;
+
+  // Schedule times pills
+  if (data.times.length) {
+    ctx.fillStyle = '#eff6ff'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2;
+    rxcRoundRect(ctx, pad, y, innerW, timesH, 18); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1d4ed8'; ctx.font = '800 23px Cairo, system-ui, sans-serif';
+    ctx.fillText('🕒 مواعيد الجرعات المقترحة', W - pad - 26, y + 38);
+
+    const pills = data.times.slice(0, 6);
+    const pillGap = 14;
+    ctx.font = '900 25px Cairo, system-ui, sans-serif';
+    let px = W - pad - 26;
+    const py = y + 58;
+    pills.forEach(t => {
+      const tw = ctx.measureText(t).width;
+      const pw = Math.max(122, tw + 36);
+      if (px - pw < pad + 18) return;
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+      rxcRoundRect(ctx, px - pw, py, pw, 50, 25); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0369a1';
+      ctx.textAlign = 'center';
+      ctx.fillText(t, px - pw / 2, py + 34);
+      ctx.textAlign = 'right';
+      px -= (pw + pillGap);
+    });
+    y += timesH + 22;
+  }
+
+  // Note / warning box
+  if (noteLines.length) {
+    ctx.fillStyle = '#fffbeb'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5;
+    rxcRoundRect(ctx, pad, y, innerW, noteH, 18); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#d97706';
+    rxcRoundRect(ctx, W - pad - 10, y + 2, 10, noteH - 4, 5); ctx.fill();
+    ctx.fillStyle = '#78350f'; ctx.font = '700 28px Cairo, system-ui, sans-serif';
+    let ny = y + 48;
+    noteLines.forEach(ln => { ctx.fillText(ln, W - pad - 34, ny, innerW - 66); ny += 42; });
+    y += noteH + 26;
+  }
+
+  // Footer
+  const fy = H - ftrH;
+  ctx.fillStyle = '#f1f5f9';
+  ctx.fillRect(0, fy, W, ftrH);
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(0, fy); ctx.lineTo(W, fy); ctx.stroke();
+
+  ctx.textAlign = 'center';
+  const fParts = [];
+  if (data.hasBrand) fParts.push(data.brand.pharmacyName);
+  if (data.brand && data.brand.address) fParts.push(data.brand.address);
+  if (data.brand && data.brand.phone) fParts.push(data.brand.phone);
+  ctx.fillStyle = '#0f172a'; ctx.font = '800 26px Cairo, system-ui, sans-serif';
+  ctx.fillText(fParts.length ? fParts.join('  |  ') : 'PharmaVision Pro — أداة الصيدلي الذكية', W / 2, fy + 58, W - 80);
+  ctx.fillStyle = '#475569'; ctx.font = '700 22px Cairo, system-ui, sans-serif';
+  ctx.fillText(DEFAULT_RX_SAFETY_NOTE, W / 2, fy + 106, W - 80);
+  return c;
+}
+
+async function downloadRxCardPNG() {
+  try {
+    const data = getRxCardData();
+    const canvas = await renderRxCardCanvas(data);
+    const link = document.createElement('a');
+    link.download = `pharmavision-rx-card-${data.date}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('تم حفظ بطاقة الإرشاد الدوائي كصورة PNG 📸');
+  } catch {
+    showToast('تعذّر توليد صورة البطاقة — حاول مرة أخرى ⚠️');
+  }
+}
+
+async function shareRxCardWhatsApp() {
+  const data = getRxCardData();
+  const text = buildRxCardPlainText(data);
+  try {
+    const canvas = await renderRxCardCanvas(data);
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    if (blob && typeof File === 'function' && navigator.canShare) {
+      const file = new File([blob], `pharmavision-rx-card-${data.date}.png`, { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'بطاقة إرشاد دوائي',
+          text
+        });
+        return;
+      }
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+  }
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  showToast('فُتحت رسالة الإرشاد في واتساب 📲');
+}
+
+function printRxCard() {
+  const sheet = document.getElementById('rxPrintSheet');
+  if (!sheet) return;
+  sheet.innerHTML = `<div class="rxc-paper" style="box-shadow:none;border-radius:16px;">${buildRxCardHtml(getRxCardData())}</div>`;
+  document.body.classList.add('printing-rx-card');
+  const cleanup = () => document.body.classList.remove('printing-rx-card');
+  window.addEventListener('afterprint', cleanup, { once: true });
+  setTimeout(() => window.print(), 60);
+  setTimeout(cleanup, 3000);
+}
+
+function copyRxCardText() {
+  copyProText(buildRxCardPlainText(getRxCardData()), 'تم نسخ نص الإرشاد الدوائي بنجاح 📋');
+}
+
+function initPharmacyBrandAndCard() {
+  pharmacyBrand = loadPharmacyBrand();
+  syncPharmacyBrandUI();
+  renderRxCardPreview();
+  document.addEventListener('click', (e) => {
+    const wrap = document.querySelector('#proTool-card .mrx-ac-wrap');
+    if (wrap && !wrap.contains(e.target)) closeRxCardDropdown();
+  });
+}
+
 // ==================== CLEAN SINGLE INIT (بدون هزّة) ====================
 (function initApp() {
   applyThemeClasses(pvSettings.theme !== 'light');
@@ -9305,6 +10553,7 @@ function initMrx() {
   calcProMv();
   calcProDil();
   calcProUnits();
+  initPharmacyBrandAndCard();
   renderErrorCards();
   renderOrganizer();
   syncPvSettingsUI();
