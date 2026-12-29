@@ -36,7 +36,7 @@ const RADAR_DRUGS_DB = [
   { id: 'levothyroxine', name: 'ليفوثيروكسين (الغدة)', cat: 'gi', genericEn: 'Levothyroxine', brands: 'إلتروكسين يوثايروكس يوثيروكس ليتروكس ليفوثيروكس Eltroxin Euthyrox Letrox Levothyrox غدة درقية' },
 
   // ===== أدوية الضغط والمدرات والأملاح =====
-  { id: 'acei', name: 'ليزينوبريل (ACEI)', cat: 'bp', genericEn: 'Lisinopril Enalapril Ramipril ACEI', brands: 'زيستريل زستريل رينيتك تريتاس Zestril Renitec Tritace ضغط' },
+  { id: 'acei', name: 'ليزينوبريل / كابتوبريل (ACEI)', cat: 'bp', genericEn: 'Lisinopril Enalapril Ramipril Captopril ACEI', brands: 'زيستريل زستريل رينيتك تريتاس كابوتين كابوتريل فاركوبريل Zestril Renitec Tritace Capoten Capotril Farcopril ضغط' },
   { id: 'losartan', name: 'لوزارتان / فالسارتان (ARB)', cat: 'bp', genericEn: 'Losartan Valsartan ARB', brands: 'كوزار لوزار ديوفان تاريج فالزار فالسر إكسفورج Cozaar Lozar Diovan Tareg Valzaar Valsar Exforge ضغط' },
   { id: 'amlodipine', name: 'أملوديبين', cat: 'bp', genericEn: 'Amlodipine', brands: 'نورفاسك أملور أملوكارد أملوفاس Norvasc Amlor Amlocard Amlovas ضغط' },
   { id: 'furosemide', name: 'فوروسيميد (مدر بول)', cat: 'bp', genericEn: 'Furosemide', brands: 'لازكس سالكس فيوروكس ديوسيميد Lasix Salex Furox Diusemide مدر بول' },
