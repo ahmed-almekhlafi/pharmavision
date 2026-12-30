@@ -2492,7 +2492,7 @@
               ابحث بالاسم التجاري المحلي أو المادة الفعالة (عربي أو إنجليزي) لاكتشاف البدائل المتكافئة بـ <strong>نفس المادة الفعالة والتركيز والشكل الصيدلاني تماماً</strong>.
             </p>
           </div>
-          <span id="brandsCountBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">121 صنفاً</span>
+          <span id="brandsCountBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">135 صنفاً</span>
         </div>
 
         <!-- Smart Resilient Search -->
@@ -2802,7 +2802,7 @@
             </div>
             <h3 id="proGateTitle" class="text-base sm:text-lg font-black mt-1">فعّل PharmaVision Pro لفتح الأدوات السريرية المتقدمة</h3>
             <p class="text-xs opacity-85 leading-relaxed">
-              تبقى الميزات الأساسية مجانية للأبد (حاسبة الـ 71 جرعة، موسوعة الـ 121 بديلاً، وفحص التداخل بين دواءين). فعّل <bdi dir="ltr">Pro</bdi> لفتح حزمة الصيدلية الاحترافية بالكامل دون إنترنت.
+              تبقى الميزات الأساسية مجانية للأبد (حاسبة الـ 71 جرعة، موسوعة الـ <span id="proGateBrandsCount">135</span> بديلاً، وفحص التداخل بين دواءين). فعّل <bdi dir="ltr">Pro</bdi> لفتح حزمة الصيدلية الاحترافية بالكامل دون إنترنت.
             </p>
           </div>
           <button type="button" onclick="openProLicenseModal()" class="pv-lic-cta shrink-0">
@@ -3842,7 +3842,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.10.1</span>
+        <span class="font-bold">PharmaVision v3.11.0</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -3899,7 +3899,7 @@
           <div class="text-xs font-black">النسخة المجانية (للأبد)</div>
           <ul class="space-y-1 text-[11px] opacity-85 leading-relaxed">
             <li>✓ حاسبة الجرعات الوزنية (<bdi dir="ltr">71</bdi> دواءً)</li>
-            <li>✓ موسوعة البدائل المحلية (<bdi dir="ltr">121</bdi> صنفاً) ورابط الحاسبة</li>
+            <li>✓ موسوعة البدائل المحلية (<bdi id="proListBrandsCount" dir="ltr">135</bdi> صنفاً) ورابط الحاسبة</li>
             <li>✓ فحص التداخل الدوائي بين دواءين (<bdi dir="ltr">2</bdi> أدوية فقط)</li>
             <li>✓ منظّم أدوية العائلة ومختبر الصيدلة</li>
           </ul>
@@ -5298,6 +5298,7 @@ const RADAR_CATS = [
   { id: 'gi', label: '🫃 حموضة/PPI' },
   { id: 'bp', label: '❤️ ضغط وقلب' },
   { id: 'diabetes', label: '🩸 سكري' },
+  { id: 'cns', label: '🧠 أعصاب ونفسية' },
   { id: 'cardio', label: '🩺 تجلط/أخرى' }
 ];
 
@@ -7943,6 +7944,11 @@ function renderBrandsResults() {
 }
 
 function renderBrands() {
+  const nStr = String(BR_DB.length);
+  const gEl = document.getElementById('proGateBrandsCount');
+  const lEl = document.getElementById('proListBrandsCount');
+  if (gEl) gEl.textContent = nStr;
+  if (lEl) lEl.textContent = nStr;
   renderBrandsCats();
   renderBrandsResults();
 }
@@ -9212,7 +9218,21 @@ const MRX_EQUIV_EN = {
   'سبيكتون': 'Spectone', 'فيروسبيرون': 'Verospiron', 'الداكتون': 'Aldactone',
   'يوجلوكون': 'Euglucon', 'داونيل': 'Daonil',
   'فلوكان': 'Flucan', 'فونجيكان': 'Fungican', 'فلوكورال': 'Flucoral', 'ديفلوكان': 'Diflucan',
-  'الزنتال': 'Alzental', 'بنديكس': 'Bendex', 'زينتيل': 'Zentel'
+  'الزنتال': 'Alzental', 'بنديكس': 'Bendex', 'زينتيل': 'Zentel',
+  'ليموفون': 'Limovon', 'لاميكتال': 'Lamictal',
+  'فلوكسونيب': 'Fluoxonep', 'بروزاك': 'Prozac',
+  'ديسفينيب': 'Desvenep', 'بريستيك': 'Pristiq',
+  'كويبين': 'Quepin', 'سيروكويل': 'Seroquel',
+  'مولاين': 'Molain',
+  'فيراميد': 'Viramed', 'زوفيراكس': 'Zovirax',
+  'بونستان': 'Ponstan', 'بونستان فورت': 'Ponstan Forte', 'ويلستان': 'Welstan',
+  'ادول اكسترا': 'Adol Extra', 'بنادول اكسترا': 'Panadol Extra',
+  'موتيلين': 'Motilin',
+  'رفاسبا': 'Rfaspa', 'نو سبا': 'No-Spa', 'نوسبا': 'No-Spa',
+  'فاسيد بي': 'Facid-B', 'فاسيد-بي': 'Facid-B',
+  'اوبسامارت': 'Opsamart',
+  'ديرماتيكس الترا': 'Dermatix Ultra', 'ديرماتيكس سي': 'Dermatix Si', 'كيلو كوت': 'Kelo-Cote', 'ستراتاديرم': 'Strataderm',
+  'كونتراكتيوبكس': 'Contractubex', 'سيبان': 'Cepan'
 };
 
 const MRX_DUP_LABELS = {
@@ -9281,7 +9301,20 @@ const MRX_DUP_LABELS = {
   miconazole: 'ميكونازول (Miconazole)',
   calcium_iron: 'مكملات الكالسيوم/الحديد',
   contrast: 'صبغة الأشعة المقطعية (Contrast)',
-  alcohol: 'كحول (Alcohol)'
+  alcohol: 'كحول (Alcohol)',
+  lamotrigine: 'لاموتريجين (Lamotrigine)',
+  fluoxetine: 'فلوكسيتين (Fluoxetine)',
+  desvenlafaxine: 'ديسفينلافاكسين (Desvenlafaxine)',
+  quetiapine: 'كويتيابين (Quetiapine)',
+  pregabalin: 'بريجابالين (Pregabalin)',
+  methylcobalamin: 'ميثيل كوبالامين (Methylcobalamin / B12)',
+  domperidone: 'دومبيريدون (Domperidone)',
+  mefenamic_acid: 'حمض الميفيناميك (Mefenamic Acid)',
+  mefenamic: 'حمض الميفيناميك (Mefenamic Acid)',
+  acyclovir: 'أسيكلوفير (Acyclovir)',
+  drotaverine: 'دروتافيرين (Drotaverine)',
+  dexamethasone: 'ديكساميثازون موضعي/قطرة (Dexamethasone)',
+  neomycin: 'نيومايسين موضعي/قطرة (Neomycin)'
 };
 
 const MRX_GENERIC_EXACT_MAP = {
@@ -9332,7 +9365,20 @@ const MRX_GENERIC_EXACT_MAP = {
   'levothyroxine sodium': { dupKeys: ['levothyroxine'], baseKeys: ['levothyroxine'], radarIds: ['levothyroxine'] },
   'glimepiride': { dupKeys: ['glimepiride'], baseKeys: ['glimepiride'], radarIds: ['glimepiride'] },
   'glibenclamide': { dupKeys: ['glibenclamide'], baseKeys: ['glibenclamide'], radarIds: ['glimepiride'] },
-  'insulin glargine': { dupKeys: ['insulin_glargine'], baseKeys: ['insulin'], radarIds: ['insulin'] }
+  'insulin glargine': { dupKeys: ['insulin_glargine'], baseKeys: ['insulin'], radarIds: ['insulin'] },
+  'paracetamol + caffeine': { dupKeys: ['paracetamol', 'caffeine'], baseKeys: ['paracetamol'], radarIds: ['paracetamol'] },
+  'lamotrigine': { dupKeys: ['lamotrigine'], baseKeys: ['lamotrigine'], radarIds: [] },
+  'fluoxetine': { dupKeys: ['fluoxetine'], baseKeys: ['fluoxetine'], radarIds: ['fluoxetine'] },
+  'desvenlafaxine': { dupKeys: ['desvenlafaxine'], baseKeys: ['desvenlafaxine'], radarIds: ['desvenlafaxine'] },
+  'quetiapine': { dupKeys: ['quetiapine'], baseKeys: ['quetiapine'], radarIds: ['quetiapine'] },
+  'pregabalin + methylcobalamin': { dupKeys: ['pregabalin', 'methylcobalamin'], baseKeys: ['pregabalin', 'methylcobalamin'], radarIds: ['pregabalin'] },
+  'domperidone': { dupKeys: ['domperidone'], baseKeys: ['domperidone'], radarIds: ['domperidone'] },
+  'mefenamic acid': { dupKeys: ['mefenamic_acid'], baseKeys: ['mefenamic_acid'], radarIds: ['mefenamic'] },
+  'acyclovir': { dupKeys: ['acyclovir'], baseKeys: ['acyclovir'], radarIds: [] },
+  'drotaverine hcl': { dupKeys: ['drotaverine'], baseKeys: ['drotaverine'], radarIds: [] },
+  'dexamethasone + neomycin sulfate': { dupKeys: ['dexamethasone', 'neomycin'], baseKeys: ['dexamethasone', 'neomycin'], radarIds: [] },
+  'silicone scar gel + vitamin c ester': { dupKeys: ['silicone_scar_gel'], baseKeys: ['silicone_scar_gel'], radarIds: [] },
+  'extractum cepae + heparin sodium + allantoin': { dupKeys: ['cepae_heparin_allantoin'], baseKeys: ['cepae_heparin_allantoin'], radarIds: [] }
 };
 
 const MRX_RADAR_KEY_MAP = {
@@ -9372,7 +9418,13 @@ const MRX_RADAR_KEY_MAP = {
   glimepiride: { dupKeys: ['glimepiride'], baseKeys: ['glimepiride'] },
   insulin: { dupKeys: ['insulin'], baseKeys: ['insulin'] },
   contrast: { dupKeys: ['contrast'], baseKeys: ['contrast'] },
-  alcohol: { dupKeys: ['alcohol'], baseKeys: ['alcohol'] }
+  alcohol: { dupKeys: ['alcohol'], baseKeys: ['alcohol'] },
+  fluoxetine: { dupKeys: ['fluoxetine'], baseKeys: ['fluoxetine'] },
+  desvenlafaxine: { dupKeys: ['desvenlafaxine'], baseKeys: ['desvenlafaxine'] },
+  quetiapine: { dupKeys: ['quetiapine'], baseKeys: ['quetiapine'] },
+  pregabalin: { dupKeys: ['pregabalin'], baseKeys: ['pregabalin'] },
+  domperidone: { dupKeys: ['domperidone'], baseKeys: ['domperidone'] },
+  mefenamic: { dupKeys: ['mefenamic_acid'], baseKeys: ['mefenamic_acid'] }
 };
 
 const MRX_SALT_SUFFIX_RE = /\b(sodium|potassium|hydrochloride|dihydrochloride|hcl|fumarate|maleate|besylate|mesylate|succinate|tartrate|valerate|trihydrate|monohydrate|diethylamine|ethylsuccinate|anhydrous|hemifumarate|acetate|citrate|sulfate|phosphate|hydrate|base|ester)\b/g;
@@ -9475,7 +9527,17 @@ function mrxKeyFromNormalized(normName) {
     'fusidic acid': 'fusidic_acid',
     'betamethasone': 'betamethasone_topical',
     'xylometazoline': 'xylometazoline_hcl',
-    'tobramycin': 'tobramycin'
+    'tobramycin': 'tobramycin',
+    'lamotrigine': 'lamotrigine',
+    'fluoxetine': 'fluoxetine',
+    'desvenlafaxine': 'desvenlafaxine',
+    'quetiapine': 'quetiapine',
+    'pregabalin': 'pregabalin',
+    'methylcobalamin': 'methylcobalamin',
+    'acyclovir': 'acyclovir',
+    'mefenamic acid': 'mefenamic_acid',
+    'drotaverine': 'drotaverine',
+    'caffeine': 'caffeine'
   };
   return map[normName] || normName.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 }
@@ -9494,7 +9556,9 @@ const MRX_NORM_TO_RADAR = {
   atorvastatin: 'atorvastatin', simvastatin: 'simvastatin',
   metformin: 'metformin', glimepiride: 'glimepiride', glibenclamide: 'glimepiride',
   insulin: 'insulin', 'insulin glargine': 'insulin', amiodarone: 'amiodarone',
-  sildenafil: 'sildenafil', potassium: 'potassium', iron: 'calcium', calcium: 'calcium'
+  sildenafil: 'sildenafil', potassium: 'potassium', iron: 'calcium', calcium: 'calcium',
+  fluoxetine: 'fluoxetine', desvenlafaxine: 'desvenlafaxine', quetiapine: 'quetiapine',
+  pregabalin: 'pregabalin', domperidone: 'domperidone', 'mefenamic acid': 'mefenamic'
 };
 
 function resolveBrandToMrxMeta(b) {
@@ -9538,7 +9602,7 @@ function resolveDoseMedToMrxMeta(key, m) {
   if (k.startsWith('ambrox')) return { dupKeys: ['ambroxol'], baseKeys: ['ambroxol'], radarIds: [], activeAr: 'أمبروكسول', activeEn: 'Ambroxol' };
   if (k.startsWith('ivy')) return { dupKeys: ['ivy_leaf'], baseKeys: ['ivy_leaf'], radarIds: [], activeAr: 'خلاصة ورق اللبلاب', activeEn: 'Hedera Helix (Ivy Leaf)' };
   if (k.startsWith('ondan')) return { dupKeys: ['ondansetron'], baseKeys: ['ondansetron'], radarIds: [], activeAr: 'أوندانسيترون', activeEn: 'Ondansetron' };
-  if (k.startsWith('domp')) return { dupKeys: ['domperidone'], baseKeys: ['domperidone'], radarIds: [], activeAr: 'دومبيريدون', activeEn: 'Domperidone' };
+  if (k.startsWith('domp')) return { dupKeys: ['domperidone'], baseKeys: ['domperidone'], radarIds: ['domperidone'], activeAr: 'دومبيريدون', activeEn: 'Domperidone' };
   if (k.startsWith('simeth')) return { dupKeys: ['simethicone'], baseKeys: ['simethicone'], radarIds: [], activeAr: 'سيميثيكون', activeEn: 'Simethicone' };
   if (k.startsWith('lactulose')) return { dupKeys: ['lactulose'], baseKeys: ['lactulose'], radarIds: [], activeAr: 'لاكتيولوز', activeEn: 'Lactulose' };
   if (k.startsWith('nitazox')) return { dupKeys: ['nitazoxanide'], baseKeys: ['nitazoxanide'], radarIds: [], activeAr: 'نيتازوكسانيد', activeEn: 'Nitazoxanide' };
@@ -9584,7 +9648,7 @@ function buildMrxIndex() {
   const seenPrimaryBrands = new Set();
   const seenEqKeys = new Set();
 
-  // 1) Primary brands from brands.js (121 entries)
+  // 1) Primary brands from brands.js (135 entries)
   BR_DB.forEach(b => {
     const meta = resolveBrandToMrxMeta(b);
     const isTopical = mrxIsTopicalForm(b.formId);
