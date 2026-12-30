@@ -2308,15 +2308,15 @@
       <!-- Antibiotic Course & Bottles Calculator (liquid antibiotics only) -->
       <div id="antibioticCourseCard" class="hidden glass rounded-2xl p-3.5 sm:p-4 space-y-3 border border-amber-500/30"></div>
 
-      <!-- Clinical Safety Card: Pregnancy, Lactation & Max Daily Dose -->
+      <!-- Clinical Safety Card: Pregnancy & Lactation Reference -->
       <div id="clinicalSafetyCard" class="hidden glass rounded-2xl p-3.5 sm:p-4 space-y-3"></div>
 
-      <!-- 24-Hour Schedule Timeline -->
-      <div id="timelineCard" class="glass rounded-2xl p-3.5 sm:p-4">
-        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
+      <!-- 24-Hour Schedule Timeline & Patient-Specific Daily Maximum -->
+      <div id="timelineCard" class="glass rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-extrabold">🕒 جدول المواعيد المقترح خلال 24 ساعة</h3>
-          <span id="maxDailyNote" class="text-[11px] text-slate-400"></span>
         </div>
+        <div id="maxDailyNote" class="rounded-xl px-3 py-2 text-xs font-bold leading-relaxed bg-sky-500/10 border border-sky-400/30 text-sky-400"></div>
         <div id="timelineGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5"></div>
       </div>
     </section>
@@ -3370,18 +3370,25 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="rxCardDose" class="block text-xs font-bold mb-1 text-slate-300">الجرعة وطريقة الاستخدام</label>
-                <input id="rxCardDose" type="text" oninput="renderRxCardPreview()" placeholder="مثال: 9.4 مل بالفم — أو قرص واحد" class="pb-input" />
+                <input id="rxCardDose" type="text" oninput="renderRxCardPreview()" placeholder="مثال: 7.0 مل بالفم — أو قرص واحد (فارغ = حسب وصف الطبيب)" class="pb-input" />
               </div>
               <div>
                 <label for="rxCardFreq" class="block text-xs font-bold mb-1 text-slate-300">التكرار</label>
-                <input id="rxCardFreq" type="text" oninput="renderRxCardPreview()" placeholder="مثال: كل 6 ساعات أو مرتين يومياً" class="pb-input" />
+                <input id="rxCardFreq" type="text" oninput="onRxCardFreqInput()" placeholder="مثال: كل 6 ساعات / كل ثمان ساعات / مرتين يومياً" class="pb-input" />
               </div>
             </div>
 
-            <div>
-              <label for="rxCardTimes" class="block text-xs font-bold mb-1 text-slate-300">مواعيد الجرعات المقترحة (اختياري — افصل بـ <bdi dir="ltr">|</bdi>)</label>
-              <input id="rxCardTimes" type="text" oninput="renderRxCardPreview()" placeholder="مثال: 8:00 ص | 2:00 م | 8:00 م | 2:00 ص" class="pb-input" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="rxCardStartTime" class="block text-xs font-bold mb-1 text-slate-300">وقت أول جرعة</label>
+                <input id="rxCardStartTime" type="time" value="08:00" oninput="onRxCardStartTimeChange()" onchange="onRxCardStartTimeChange()" dir="ltr" class="pb-input" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="rxCardTimes" class="block text-xs font-bold mb-1 text-slate-300">مواعيد الجرعات المقترحة (تتولّد تلقائياً — افصل بـ <bdi dir="ltr">|</bdi>)</label>
+                <input id="rxCardTimes" type="text" oninput="renderRxCardPreview()" placeholder="مثال: 08:00 ص | 02:00 م | 08:00 م | 02:00 ص" class="pb-input" />
+              </div>
             </div>
+            <p class="text-[10.5px] opacity-75 -mt-1">تُحسَب جميع مواعيد الـ 24 ساعة تلقائياً عند تغيير «التكرار» أو «وقت أول جرعة»، ويمكنك تعديلها يدوياً متى شئت.</p>
 
             <!-- Food relation quick pills -->
             <div>
@@ -4433,7 +4440,7 @@ function syncWeight(val) {
 function renderClinicalCard(med, ageMonths) {
   const card = document.getElementById('clinicalSafetyCard');
   if (!card) return;
-  if (!med || (!med.pregnancy && !med.lactation && !med.maxDailyMg)) {
+  if (!med || (!med.pregnancy && !med.lactation)) {
     card.classList.add('hidden');
     card.classList.remove('pv-clin-card-avoid');
     card.innerHTML = '';
@@ -4458,7 +4465,7 @@ function renderClinicalCard(med, ageMonths) {
       <div class="flex flex-wrap items-center gap-1.5 min-w-0">
         <h3 class="text-sm font-extrabold ${isPregAvoid ? 'text-rose-400' : 'text-teal-400'} flex items-center gap-1.5">
           <span>${isPregAvoid ? '🚨' : '🩺'}</span>
-          <span>الأمان في الحمل والرضاعة${med.maxDailyMg ? ' والحد الأقصى' : ''}</span>
+          <span>الأمان في الحمل والرضاعة</span>
         </h3>
         ${isChildContext ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-400 whitespace-nowrap">مرجع للبالغات</span>' : ''}
       </div>
@@ -4472,13 +4479,6 @@ function renderClinicalCard(med, ageMonths) {
           <span>تحذير حمل بارز: ممنوع / يُتجنب في الحمل</span>
         </div>
         ${med.pregnancy.trimester ? `<div class="text-[11px] font-bold opacity-95">🗓️ الفترة الحرجة: ${escHtml(med.pregnancy.trimester)}</div>` : ''}
-      </div>
-    ` : ''}
-
-    ${med.maxDailyMg ? `
-      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2 bg-slate-900/60 border border-slate-800 text-xs">
-        <span class="font-bold text-slate-400">🛡️ الحد الأقصى للجرعة اليومية:</span>
-        <span class="font-extrabold text-sky-400">${escHtml(med.maxDailyMg)} ملجم / 24 ساعة (${escHtml(med.maxDailyDoses)} جرعات كحد أقصى)</span>
       </div>
     ` : ''}
 
@@ -4866,9 +4866,12 @@ function calculateDose() {
   document.getElementById('resMl').textContent = med.isDrops ? `${singleMl.toFixed(2)} مل` : `${singleMl.toFixed(1)} مل`;
   document.getElementById('resMg').textContent = `${Math.round(singleMg)} ملجم`;
   document.getElementById('resFreq').textContent = med.intervalH === 24 ? 'مرة يومياً' : `كل ${med.intervalH} ساعات`;
+  const patientDailyMaxMg = pedsCapped ? effectiveCap * med.maxDailyDoses : med.maxDailyMg;
+  const patientCalcDailyMg = Math.round(singleMg) * med.maxDailyDoses;
+  const doseCountWord = med.maxDailyDoses === 1 ? 'جرعة واحدة' : (med.maxDailyDoses === 2 ? 'جرعتان' : `${med.maxDailyDoses} جرعات`);
   document.getElementById('maxDailyNote').textContent = med.maxDailyMg
-    ? `الحد الأقصى: ${med.maxDailyDoses} جرعات (${pedsCapped ? effectiveCap * med.maxDailyDoses : med.maxDailyMg} ملجم) / 24 ساعة`
-    : `الحد الأقصى: ${med.maxDailyDoses} جرعات / 24 ساعة`;
+    ? `🛡️ الحد الأقصى اليومي لهذا المريض (حسب الوزن/العمر): ${doseCountWord} (${patientDailyMaxMg} ملجم${pedsCapped ? ' — سقف الأطفال' : ' — سقف المستحضر'}) / 24 ساعة • مجموع جرعات هذا المريض: ${patientCalcDailyMg} ملجم / 24 ساعة`
+    : `🛡️ الحد الأقصى اليومي لهذا المريض (حسب الوزن/العمر): ${doseCountWord} (${patientCalcDailyMg} ملجم) / 24 ساعة`;
 
   let practicalNote = '';
   if (roundingBanner) {
@@ -4938,6 +4941,7 @@ function calculateDose() {
     freqText: med.intervalH === 24 ? 'مرة واحدة كل 24 ساعة' : `كل ${med.intervalH} ساعات`,
     intervalH: med.intervalH,
     dosesCount: med.maxDailyDoses,
+    startTime: document.getElementById('startTime')?.value || '08:00',
     alertLevel,
     alertPlain,
     times: renderTimeline(med.intervalH, med.maxDailyDoses)
@@ -5006,27 +5010,96 @@ function updateVisualTool(ml, drops, med, roundInfo, usePractical) {
   }
 }
 
-function renderTimeline(intervalH, count) {
-  const startStr = document.getElementById('startTime').value || '08:00';
-  const [sh, sm] = startStr.split(':').map(Number);
-  const grid = document.getElementById('timelineGrid');
+function normalizeArabicDigits(str) {
+  return String(str || '').replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+}
+
+function parseTimeInputToHHMM(raw, fallback = '08:00') {
+  const s = normalizeArabicDigits(raw).trim();
+  if (!s) return fallback;
+  // Handle 12-hour Arabic/English formats like "8:00 ص", "02:30 م", "2:00 PM"
+  const m12 = s.match(/(\d{1,2})\s*:\s*(\d{1,2})\s*(ص|م|am|pm)?/i);
+  if (!m12) return fallback;
+  let hh = parseInt(m12[1], 10);
+  const mm = parseInt(m12[2], 10);
+  const mer = (m12[3] || '').toLowerCase();
+  if (!Number.isFinite(hh) || !Number.isFinite(mm) || mm < 0 || mm > 59 || hh < 0 || hh > 23) {
+    return fallback;
+  }
+  if (mer === 'م' || mer === 'pm') {
+    if (hh < 12) hh += 12;
+  } else if (mer === 'ص' || mer === 'am') {
+    if (hh === 12) hh = 0;
+  }
+  return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+}
+
+function generateDoseSchedule(startStr, intervalH, count) {
+  const safeHHMM = parseTimeInputToHHMM(startStr, '08:00');
+  const [sh, sm] = safeHHMM.split(':').map(Number);
+  const safeInterval = Number.isFinite(intervalH) && intervalH > 0 ? intervalH : 24;
+  const safeCount = Math.max(1, Math.min(8, Math.round(Number(count) || 1)));
   const times = [];
-  let html = '';
-  for (let i = 0; i < count; i++) {
-    const totalMin = (sh * 60 + sm + i * intervalH * 60) % (24 * 60);
+  for (let i = 0; i < safeCount; i++) {
+    const totalMin = Math.round(sh * 60 + sm + i * safeInterval * 60) % (24 * 60);
     const h24 = Math.floor(totalMin / 60);
     const m = totalMin % 60;
     const ampm = h24 >= 12 ? 'م' : 'ص';
     const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-    const formatted = `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`;
-    times.push(formatted);
-    html += `
+    times.push(`${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`);
+  }
+  return times;
+}
+
+function parseRxFreqSchedule(freqStr) {
+  const norm = normalizeArabicDigits(freqStr)
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!norm) return null;
+
+  // 1) Explicit common Arabic wordings & medical abbreviations
+  if (/(كل\s*(?:4|اربع|اربعه)\s*ساع|ست\s*مرات|سته\s*مرات|\bq\s*4\s*h\b)/.test(norm)) return { intervalH: 4, count: 6 };
+  if (/(كل\s*(?:6|ست|سته)\s*ساع|(?:4|اربع|اربعه)\s*مرات|\bq\s*6\s*h\b|\bqid\b)/.test(norm)) return { intervalH: 6, count: 4 };
+  if (/(كل\s*(?:8|ثمان|ثماني|ثمانيه)\s*ساع|(?:3|ثلاث|ثلاثه)\s*مرات|\bq\s*8\s*h\b|\btid\b)/.test(norm)) return { intervalH: 8, count: 3 };
+  if (/(كل\s*(?:12|اثني\s*عشر|اثنتي\s*عشره|نصف\s*يوم|نص\s*يوم)\s*ساع?|كل\s*(?:نصف|نص)\s*يوم|مرتين|مرتان|\bq\s*12\s*h\b|\bbid\b)/.test(norm)) return { intervalH: 12, count: 2 };
+  if (/(كل\s*(?:24|اربع\s*وعشرين|اربعه\s*وعشرين)\s*ساع|مره\s*واحده|مره\s*يوميا|مره\s*كل\s*يوم|مره\s*باليوم|كل\s*يوم(?:\s|$)|\bq\s*24\s*h\b|\bq\s*d\b|\bod\b)/.test(norm)) return { intervalH: 24, count: 1 };
+
+  // 2) Generic numeric "كل X ساعة/ساعات"
+  const mEvery = norm.match(/كل\s*(\d+(?:\.\d+)?)\s*(?:ساعه|ساعات|س|h|hr|hrs)/);
+  if (mEvery) {
+    const ih = parseFloat(mEvery[1]);
+    if (Number.isFinite(ih) && ih >= 1 && ih <= 24) {
+      return { intervalH: ih, count: Math.max(1, Math.min(8, Math.floor(24 / ih))) };
+    }
+  }
+
+  // 3) Generic numeric "X مرات / مرة"
+  const mTimes = norm.match(/(\d+)\s*(?:مرات|مره)/);
+  if (mTimes) {
+    const cnt = parseInt(mTimes[1], 10);
+    if (Number.isFinite(cnt) && cnt >= 1 && cnt <= 6) {
+      return { intervalH: 24 / cnt, count: cnt };
+    }
+  }
+
+  return null;
+}
+
+function renderTimeline(intervalH, count) {
+  const startStr = document.getElementById('startTime')?.value || '08:00';
+  const grid = document.getElementById('timelineGrid');
+  const times = generateDoseSchedule(startStr, intervalH, count);
+  if (!grid) return times;
+  grid.innerHTML = times.map((formatted, i) => `
       <div class="rounded-xl p-3 bg-slate-900/60 border border-slate-800 text-center">
         <div class="text-[11px] text-slate-400">الجرعة ${i + 1}</div>
         <div class="text-sm font-black text-teal-400 mt-0.5">${formatted}</div>
-      </div>`;
-  }
-  grid.innerHTML = html;
+      </div>`).join('');
   return times;
 }
 
@@ -10516,15 +10589,47 @@ function getRxLocalDateStr() {
   return `${y}-${m}-${day}`;
 }
 
+function syncRxCardTimesFromFreq() {
+  const freqEl = document.getElementById('rxCardFreq');
+  const timesEl = document.getElementById('rxCardTimes');
+  const startEl = document.getElementById('rxCardStartTime');
+  if (!freqEl || !timesEl) return;
+  const sched = parseRxFreqSchedule(freqEl.value);
+  if (!sched) return;
+  const startTime = parseTimeInputToHHMM(startEl?.value || '08:00', '08:00');
+  const generated = generateDoseSchedule(startTime, sched.intervalH, sched.count);
+  timesEl.value = generated.join(' | ');
+}
+
+function onRxCardFreqInput() {
+  syncRxCardTimesFromFreq();
+  renderRxCardPreview();
+}
+
+function onRxCardStartTimeChange() {
+  syncRxCardTimesFromFreq();
+  renderRxCardPreview();
+}
+
 function getAdviceCardData() {
   const patient = (document.getElementById('rxCardPatient')?.value || '').trim();
   const drugName = (document.getElementById('rxCardDrug')?.value || '').trim();
   const doseText = (document.getElementById('rxCardDose')?.value || '').trim();
   const freqText = (document.getElementById('rxCardFreq')?.value || '').trim();
+  const startTime = parseTimeInputToHHMM(document.getElementById('rxCardStartTime')?.value || '08:00', '08:00');
   const timesRaw = (document.getElementById('rxCardTimes')?.value || '').trim();
-  const times = timesRaw
+  let times = timesRaw
     ? timesRaw.split(/[|،,]+/).map(s => s.trim()).filter(Boolean).slice(0, 8)
     : [];
+
+  // Auto-expand schedule if times field has 0-1 entries while frequency implies multiple doses
+  if (times.length <= 1) {
+    const sched = parseRxFreqSchedule(freqText);
+    if (sched && (sched.count > 1 || times.length === 0)) {
+      const baseTime = times.length === 1 ? parseTimeInputToHHMM(times[0], startTime) : startTime;
+      times = generateDoseSchedule(baseTime, sched.intervalH, sched.count);
+    }
+  }
 
   // Read active pill buttons directly from DOM first, falling back to module state
   const activeFoodBtn = document.querySelector('[data-rxc-food].active');
@@ -10549,7 +10654,7 @@ function getAdviceCardData() {
   pharmacyBrand = brand;
 
   return {
-    patient, drugName, doseText, freqText, times,
+    patient, drugName, doseText, freqText, startTime, times,
     food, duration, note,
     date: getRxLocalDateStr(),
     brand,
@@ -10593,7 +10698,7 @@ function buildRxCardHtml(data = getAdviceCardData()) {
       <div class="rxc-drug-box">
         <div class="rxc-drug-lbl">${RX_SVG_ICONS.pill}<span>الدواء والتركيز</span></div>
         <div class="rxc-drug-name">${escHtml(data.drugName || 'أدخل اسم الدواء والتركيز')}</div>
-        <div class="rxc-dose-line">الجرعة: ${escHtml(data.doseText || 'حسب إرشاد الصيدلي / الطبيب')}</div>
+        <div class="rxc-dose-line">الجرعة: ${escHtml(data.doseText || 'حسب وصف الطبيب')}</div>
       </div>
       <div class="rxc-meta-grid">
         <div class="rxc-meta-box">
@@ -10634,6 +10739,9 @@ function renderRxCardPreview() {
 
 function openRxCardFromDose() {
   if (typeof requireProAccess === 'function' && !requireProAccess('بطاقة الإرشاد الدوائي (Pro)')) return;
+  if (!lastCalc && typeof calculateDose === 'function') {
+    calculateDose();
+  }
   if (!lastCalc) {
     showToast('⚠️ يرجى اختيار دواء وحساب جرعة صالحة أولاً');
     return;
@@ -10644,17 +10752,35 @@ function openRxCardFromDose() {
   const dEl = document.getElementById('rxCardDrug');
   const doseEl = document.getElementById('rxCardDose');
   const fEl = document.getElementById('rxCardFreq');
+  const sEl = document.getElementById('rxCardStartTime');
   const tEl = document.getElementById('rxCardTimes');
   const nEl = document.getElementById('rxCardNote');
 
   if (pEl) pEl.value = (lastCalc.patient && lastCalc.patient !== 'المريض') ? lastCalc.patient : '';
   if (dEl) dEl.value = lastCalc.medName || '';
   if (doseEl) {
-    const mlDisplay = lastCalc.practicalNote ? `${lastCalc.mlText} (${lastCalc.practicalNote})` : lastCalc.mlText;
-    doseEl.value = `${mlDisplay} بالفم${lastCalc.mgText ? ` — ${lastCalc.mgText}` : ''}`;
+    if (lastCalc.mlText) {
+      const mlDisplay = lastCalc.practicalNote ? `${lastCalc.mlText} (${lastCalc.practicalNote})` : lastCalc.mlText;
+      doseEl.value = `${mlDisplay} بالفم${lastCalc.mgText ? ` — ${lastCalc.mgText}` : ''}`;
+    } else {
+      doseEl.value = '';
+    }
   }
+  const startTime = parseTimeInputToHHMM(lastCalc.startTime || document.getElementById('startTime')?.value || '08:00', '08:00');
+  if (sEl) sEl.value = startTime;
   if (fEl) fEl.value = lastCalc.freqText || '';
-  if (tEl) tEl.value = Array.isArray(lastCalc.times) ? lastCalc.times.join(' | ') : '';
+
+  let fullTimes = Array.isArray(lastCalc.times) ? lastCalc.times.map(s => String(s || '').trim()).filter(Boolean) : [];
+  if (fullTimes.length <= 1) {
+    const sched = (Number(lastCalc.dosesCount) > 1 && Number(lastCalc.intervalH) > 0)
+      ? { intervalH: Number(lastCalc.intervalH), count: Number(lastCalc.dosesCount) }
+      : parseRxFreqSchedule(fEl?.value || '');
+    if (sched && (sched.count > 1 || fullTimes.length === 0)) {
+      const baseTime = fullTimes.length === 1 ? parseTimeInputToHHMM(fullTimes[0], startTime) : startTime;
+      fullTimes = generateDoseSchedule(baseTime, sched.intervalH, sched.count);
+    }
+  }
+  if (tEl) tEl.value = fullTimes.join(' | ');
 
   // Smart food & duration prefill
   const kLow = medKey.toLowerCase();
@@ -10701,6 +10827,8 @@ function resetRxCardForm() {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
+  const startEl = document.getElementById('rxCardStartTime');
+  if (startEl) startEl.value = '08:00';
   setRxCardFood('في أي وقت');
   setRxCardDur('7 أيام');
   closeRxCardDropdown();
@@ -10717,7 +10845,7 @@ function buildRxCardPlainText(data = getAdviceCardData()) {
   lines.push('━━━━━━━━━━━━━━━━━━');
   if (data.patient) lines.push(`👤 *المريض:* ${data.patient}`);
   lines.push(`💊 *الدواء:* ${data.drugName || '—'}`);
-  lines.push(`✅ *الجرعة:* ${data.doseText || '—'}`);
+  lines.push(`✅ *الجرعة:* ${data.doseText || 'حسب وصف الطبيب'}`);
   if (data.freqText) lines.push(`⏱️ *التكرار:* ${data.freqText}`);
   lines.push(`🍽️ *العلاقة بالطعام:* ${data.food}`);
   if (data.duration) lines.push(`📅 *مدة العلاج:* ${data.duration}`);
@@ -10961,7 +11089,7 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
   mctx.font = '900 38px Cairo, system-ui, sans-serif';
   const drugLines = measureWrappedLines(mctx, data.drugName || 'أدخل اسم الدواء والتركيز', innerW - 76);
   mctx.font = '900 38px Cairo, system-ui, sans-serif';
-  const doseLines = measureWrappedLines(mctx, `الجرعة: ${data.doseText || 'حسب إرشاد الصيدلي / الطبيب'}`, innerW - 76);
+  const doseLines = measureWrappedLines(mctx, `الجرعة: ${data.doseText || 'حسب وصف الطبيب'}`, innerW - 76);
 
   const colGap = 20;
   const colW = (innerW - colGap) / 2;
