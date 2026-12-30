@@ -1,16 +1,17 @@
 // ========================================================
-// PharmaVision 3.7 — موسوعة البدائل المحلية (121 صنفاً موثّقاً)
-// تغطي أشهر الأسماء التجارية في الصيدليات اليمنية والعربية
+// PharmaVision 3.11 — موسوعة البدائل المحلية (135 صنفاً موثّقاً)
+// تغطي أشهر الأسماء التجارية في الصيدليات اليمنية والعربية (بما فيها دفعة السوق المحلي - تعز وجل الندبات)
 // مبدأ الأمان: البديل المتكافئ يطابق (المادة الفعالة + التركيز + الشكل الصيدلاني) تماماً
 // مراجع إرشادية: BNF / BNFc / FDA / SmPC / EMC / الأدلة الدوائية المحلية
 // ========================================================
 
 const BRANDS_CATEGORIES = [
-  { id: 'all',           label: 'الكل (121)' },
+  { id: 'all',           label: 'الكل (135)' },
   { id: 'pain_abx',      label: '🌡️ مسكنات ومضادات' },
   { id: 'resp_gi',       label: '🫁 تنفس وحساسية ومعدة' },
   { id: 'topical_drops', label: '🧴 موضعي وقطرات' },
-  { id: 'chronic',       label: '❤️ أدوية مزمنة' }
+  { id: 'chronic',       label: '❤️ أدوية مزمنة' },
+  { id: 'cns_neuro',     label: '🧠 أعصاب ونفسية' }
 ];
 
 const BRAND_FORM_META = {
@@ -1511,16 +1512,17 @@ const BRANDS_DB = [
     formId: 'tablet',
     groupKey: 'domperidone|10mg|tablet',
     equivalents: [
+      'موتيلين 10 ملجم أقراص (Motilin 10 mg - Shiba Pharma)',
       'دومبي 10 ملجم أقراص',
       'جاستروموتيل 10 ملجم أقراص',
       'موتيلات 10 ملجم أقراص',
       'دومبيريدون 10 ملجم أقراص'
     ],
-    aliases: 'موتيليوم موتليوم دومبيريدون دومبي جاستروموتيل موتيلات غثيان قيء 10 اقراص motilium domperidone dompy gastromotil motilat 10',
+    aliases: 'موتيليوم موتليوم موتيلين شيبا دومبيريدون دومبي جاستروموتيل موتيلات غثيان قيء 10 اقراص motilium motilin shiba domperidone dompy gastromotil motilat 10',
     drugId: null,
     chronicRefId: null,
-    note: 'يُؤخذ قبل الأكل بـ 15–30 دقيقة لأقصر مدة ممكنة (لا يتجاوز 30 ملجم/يوم). ⚠️ غير مناسب دون 12 سنة أو أقل من 35 كجم، وممنوع مع اضطراب نظم القلب (إطالة QT) أو مثبطات CYP3A4 القوية.',
-    ref: 'EMA / BNF'
+    note: 'يُؤخذ قبل الأكل بـ 15–30 دقيقة؛ الحد الأقصى 30 ملجم/يوم لأقصر مدة (عادةً حتى 7 أيام). ⚠️ غير مناسب دون 12 سنة أو أقل من 35 كجم، ويُتجنّب مع الأدوية المطيلة لفترة QT أو مرضى القلب أو مثبطات CYP3A4 القوية.',
+    ref: 'BNF / MHRA'
   },
   {
     id: 'buscopan_tab10',
@@ -1627,14 +1629,15 @@ const BRANDS_DB = [
     formId: 'cream',
     groupKey: 'fusidic_beta|2_0.1|cream',
     equivalents: [
+      'فاسيد-بي كريم 15 جم (Facid-B Cream 15 g)',
       'فيوسيديرم-ب كريم 2%/0.1%',
       'فيوسي-ب كريم 2%/0.1%',
       'فيوسيزون كريم 2%/0.1%'
     ],
-    aliases: 'فيوسيكورت فيوسيديرم ب فيوسيزون خط اصفر fucicort fuciderm b fucizone fusidic betamethasone',
+    aliases: 'فيوسيكورت فاسيد فاسيد-بي فيوسيديرم ب فيوسيزون خط اصفر fucicort facid facid-b fuciderm b fucizone fusidic betamethasone',
     drugId: 'fucicort',
     chronicRefId: null,
-    note: 'يحتوي على كورتيزون متوسط/قوي — لا يُستخدم للوجه لفترات طويلة أو لمنطقة الحفاض عند الرضّع أو بغرض التفتيح.',
+    note: 'يُدهن طبقة رقيقة لفترة قصيرة فقط (غالباً لا تتجاوز أسبوعين)؛ يُتجنّب الاستعمال الطويل على الوجه أو الثنيات أو منطقة الحفاض أو بغرض التفتيح لاحتوائه على كورتيزون قوي (بيتاميثازون). ⚠️ فيوسيدين إتش (Fucidin H) ليس بديلاً متكافئاً لاختلاف قوة الكورتيزون (هيدروكورتيزون بدل بيتاميثازون).',
     ref: 'BNF / SmPC'
   },
   {
@@ -2793,5 +2796,297 @@ const BRANDS_DB = [
     chronicRefId: null,
     note: 'يُؤخذ مع وجبة الفطور أو قبلها مباشرة. ⚠️ خطر هبوط سكر مطوّل خاصةً لدى كبار السن ومرضى الكلى ومع سيبروفلوكساسين أو كلاريثروميسين أو فلوكونازول.',
     ref: 'BNF / SmPC'
+  },
+
+  // ==================== 5. دفعة السوق المحلي (تعز) — أعصاب ونفسية، مسكنات، وجل الندبات (14 صنفاً جديداً) ====================
+  {
+    id: 'lamictal_100',
+    cat: 'cns_neuro',
+    brandAr: 'لاميكتال 100 ملجم',
+    brandEn: 'Lamictal 100 mg (GSK)',
+    genericAr: 'لاموتريجين',
+    genericEn: 'Lamotrigine',
+    strength: '100 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'lamotrigine|100mg|tablet',
+    equivalents: [
+      'ليموفون 100 ملجم أقراص (Limovon 100 mg - Rivon)',
+      'لاموتريجين 100 ملجم أقراص'
+    ],
+    aliases: 'لاميكتال لاموتريجين ليموفون ريفون صرع اعصاب نفسية lamictal lamotrigine limovon rivon gsk 100',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُرفع التركيز تدريجياً ببطء حسب خطة الطبيب لتجنب الطفح الجلدي الخطير (متلازمة ستيفنز جونسون)؛ يُمنع التوقف المفاجئ عن الدواء. (غير مدرج في حاسبة جرعات الأطفال).',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'fluoxonep_40',
+    cat: 'cns_neuro',
+    brandAr: 'فلوكسونيب 40 ملجم أقراص',
+    brandEn: 'Fluoxonep 40 mg',
+    genericAr: 'فلوكسيتين',
+    genericEn: 'Fluoxetine',
+    strength: '40 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'fluoxetine|40mg|tablet',
+    equivalents: [
+      'فلوكسيتين 40 ملجم أقراص/كبسولات'
+    ],
+    aliases: 'فلوكسونيب فلوكسيتين بروزاك اكتئاب نفسية ssri 40 fluoxonep fluoxetine prozac 40',
+    drugId: null,
+    chronicRefId: null,
+    note: 'مكافئ عند تطابق التركيز 40 ملجم فقط؛ لا يُستبدل بتركيز 20 ملجم دون تعديل العدد. يُفضّل تناوله صباحاً لتقليل الأرق؛ يحتاج 2–4 أسابيع لظهور الأثر العلاجي الكامل؛ يُمنع الجمع مع مثبطات MAO أو مضادات اكتئاب أخرى دون إشراف.',
+    ref: 'BNF / Lexicomp'
+  },
+  {
+    id: 'desvenep_er50',
+    cat: 'cns_neuro',
+    brandAr: 'ديسفينيب 50 ممتد المفعول',
+    brandEn: 'Desvenep 50 mg ER',
+    genericAr: 'ديسفينلافاكسين ممتد المفعول',
+    genericEn: 'Desvenlafaxine',
+    strength: '50 ملجم (ER)',
+    form: 'أقراص ممتدة المفعول',
+    formId: 'tablet',
+    groupKey: 'desvenlafaxine|50mg|tablet_er',
+    equivalents: [
+      'بريستيك 50 ملجم أقراص ممتدة المفعول (Pristiq 50 mg ER)',
+      'ديسفينلافاكسين 50 ملجم ممتد المفعول'
+    ],
+    aliases: 'ديسفينيب ديسفينلافاكسين بريستيك ممتد المفعول اكتئاب نفسية snri 50 desvenep desvenlafaxine pristiq er 50',
+    drugId: null,
+    chronicRefId: null,
+    note: 'أقراص ممتدة المفعول (ER) تُبلع كاملة ولا تُكسر أو تُسحق أو تُمضغ؛ يُراقب ضغط الدم ويُتجنّب الإيقاف المفاجئ.',
+    ref: 'FDA / Lexicomp'
+  },
+  {
+    id: 'desvenep_er100',
+    cat: 'cns_neuro',
+    brandAr: 'ديسفينيب 100 ممتد المفعول',
+    brandEn: 'Desvenep 100 mg ER',
+    genericAr: 'ديسفينلافاكسين ممتد المفعول',
+    genericEn: 'Desvenlafaxine',
+    strength: '100 ملجم (ER)',
+    form: 'أقراص ممتدة المفعول',
+    formId: 'tablet',
+    groupKey: 'desvenlafaxine|100mg|tablet_er',
+    equivalents: [
+      'بريستيك 100 ملجم أقراص ممتدة المفعول (Pristiq 100 mg ER)',
+      'ديسفينلافاكسين 100 ملجم ممتد المفعول'
+    ],
+    aliases: 'ديسفينيب ديسفينلافاكسين بريستيك ممتد المفعول اكتئاب نفسية snri 100 desvenep desvenlafaxine pristiq er 100',
+    drugId: null,
+    chronicRefId: null,
+    note: 'تركيز 100 ملجم ممتد المفعول؛ يُبلع القرص كاملاً دون كسر أو سحق، ولا يُستبدل بتركيز 50 ملجم تلقائياً دون تعديل الجرعة. يُراقب ضغط الدم ويُتجنّب الإيقاف المفاجئ.',
+    ref: 'FDA / Lexicomp'
+  },
+  {
+    id: 'quepin_100',
+    cat: 'cns_neuro',
+    brandAr: 'كويبين 100 ملجم أقراص',
+    brandEn: 'Quepin 100 mg',
+    genericAr: 'كويتيابين',
+    genericEn: 'Quetiapine',
+    strength: '100 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'quetiapine|100mg|tablet_ir',
+    equivalents: [
+      'سيروكويل 100 ملجم أقراص عادية (Seroquel 100 mg IR)',
+      'كويتيابين 100 ملجم أقراص عادية'
+    ],
+    aliases: 'كويبين كويتيابين سيروكويل نفسية اعصاب نوم 100 quepin quetiapine seroquel ir 100',
+    drugId: null,
+    chronicRefId: null,
+    note: 'أقراص فورية المفعول (IR) لا تُستبدل بأقراص ممتدة المفعول (XR)؛ قد يسبب نعاساً وهبوطاً في الضغط عند الوقوف. ⚠️ راقب إطالة فترة QT عند الجمع مع دومبيريدون أو مضادات اكتئاب معينة.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'molain_75_1500',
+    cat: 'cns_neuro',
+    brandAr: 'مولاين 75/1500 كبسولات',
+    brandEn: 'Molain 75 mg / 1500 mcg',
+    genericAr: 'بريجابالين + ميثيل كوبالامين',
+    genericEn: 'Pregabalin + Methylcobalamin',
+    strength: '75 ملجم / 1500 مكجم',
+    form: 'كبسولات',
+    formId: 'capsule',
+    groupKey: 'pregabalin_methylcobalamin|75_1500|capsule',
+    equivalents: [
+      'بريجابالين 75 ملجم + ميثيل كوبالامين 1500 مكجم كبسولات'
+    ],
+    aliases: 'مولاين بريجابالين ميثيل كوبالامين فيتامين ب12 الم عصبي اعصاب ليريكا molain pregabalin methylcobalamin b12 75 1500',
+    drugId: null,
+    chronicRefId: null,
+    note: 'تركيبة مركّبة مخصصة لآلام الأعصاب (لا تُستبدل ببريجابالين منفرد بدون فيتامين B12)؛ قد تسبب دواراً ونعاساً، ويُحذّر من التوقف المفاجئ أو القيادة عند بداية الاستخدام.',
+    ref: 'Lexicomp / SmPC'
+  },
+  {
+    id: 'glucophage_xr_1000',
+    cat: 'chronic',
+    brandAr: 'جلوكوفاج إكس آر 1000 ملجم',
+    brandEn: 'Glucophage XR 1000 mg (Merck)',
+    genericAr: 'ميتفورمين ممتد المفعول',
+    genericEn: 'Metformin HCl',
+    strength: '1000 ملجم (XR)',
+    form: 'أقراص ممتدة المفعول',
+    formId: 'tablet',
+    groupKey: 'metformin|1000mg|tablet_xr',
+    equivalents: [
+      'ميتفورمين 1000 ملجم ممتد المفعول (Metformin XR/SR 1000 mg)'
+    ],
+    aliases: 'جلوكوفاج اكس ار كلوكوفاج ميتفورمين ممتد المفعول سكري 1000 glucophage xr sr merck metformin 1000',
+    drugId: null,
+    chronicRefId: 'metformin',
+    note: 'ممتد المفعول (XR) يُؤخذ عادةً مع وجبة العشاء ويُبلع كاملاً دون كسر أو سحق لتقليل اضطرابات المعدة؛ لا يُستبدل تلقائياً بالأقراص العادية (IR) دون مراجعة طريقة توزيع الجرعات.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'viramed_800',
+    cat: 'pain_abx',
+    brandAr: 'فيراميد 800 ملجم أقراص',
+    brandEn: 'Viramed 800 mg (Medico)',
+    genericAr: 'أسيكلوفير',
+    genericEn: 'Acyclovir',
+    strength: '800 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'acyclovir|800mg|tablet',
+    equivalents: [
+      'زوفيراكس 800 ملجم أقراص (Zovirax 800 mg)',
+      'أسيكلوفير 800 ملجم أقراص'
+    ],
+    aliases: 'فيراميد ميديكو اسيكلوفير زوفيراكس هربس فيروسات حزام ناري 800 viramed medico acyclovir aciclovir zovirax 800',
+    drugId: null,
+    chronicRefId: null,
+    note: 'مضاد فيروسات للبالغين (غير مدرج بحاسبة جرعات الأطفال)؛ يُنصح بشرب كمية وافرة من الماء طوال فترة العلاج لحماية الكلى، وتُعدّل الجرعة في حالات القصور الكلوي.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'ponstan_forte_500',
+    cat: 'pain_abx',
+    brandAr: 'بونستان فورت 500 ملجم',
+    brandEn: 'Ponstan Forte 500 mg',
+    genericAr: 'حمض الميفيناميك',
+    genericEn: 'Mefenamic Acid',
+    strength: '500 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'mefenamic_acid|500mg|tablet',
+    equivalents: [
+      'ويلستان 500 ملجم أقراص (Welstan 500 mg)',
+      'حمض الميفيناميك 500 ملجم أقراص'
+    ],
+    aliases: 'بونستان بونستان فورت ويلستان حمض الميفيناميك مسكن الم طمث 500 ponstan forte welstan mefenamic acid 500',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُؤخذ بعد الأكل لتقليل تهيج المعدة ولأقصر مدة ممكنة؛ يُتجنّب في قرحة المعدة والقصور الكلوي والثلث الأخير من الحمل. ⚠️ يزيد خطر النزيف الهضمي مع مضادات الاكتئاب SSRI/SNRI والمسيلات.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'panadol_extra_tab',
+    cat: 'pain_abx',
+    brandAr: 'بنادول إكسترا',
+    brandEn: 'Panadol Extra (500/65 mg)',
+    genericAr: 'باراسيتامول + كافيين',
+    genericEn: 'Paracetamol + Caffeine',
+    strength: '500 / 65 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'paracetamol_caffeine|500_65|tablet',
+    equivalents: [
+      'أدول إكسترا (Adol Extra)',
+      'باراسيتامول 500 ملجم + كافيين 65 ملجم أقراص'
+    ],
+    aliases: 'بنادول اكسترا بانادول احمر ادول اكسترا باراسيتامول كافيين صداع panadol extra adol extra paracetamol caffeine 500 65',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يحتوي كافيين (65 ملجم/قرص)؛ يُتجنّب الإفراط في المنبهات، ولا يُجمع مع أي دواء آخر يحتوي باراسيتامول (الحد الأقصى 8 أقراص/24 ساعة للبالغين الأصحاء). يختلف عن سولبادين الذي يحتوي كودين.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'rfaspa_40',
+    cat: 'resp_gi',
+    brandAr: 'رفاسبا 40 ملجم أقراص',
+    brandEn: 'Rfaspa 40 mg',
+    genericAr: 'دروتافيرين هيدروكلوريد',
+    genericEn: 'Drotaverine HCl',
+    strength: '40 ملجم',
+    form: 'أقراص',
+    formId: 'tablet',
+    groupKey: 'drotaverine|40mg|tablet',
+    equivalents: [
+      'نو-سبا 40 ملجم أقراص (No-Spa 40 mg)',
+      'دروتافيرين 40 ملجم أقراص'
+    ],
+    aliases: 'رفاسبا نو سبا نوسبا دروتافيرين مضاد تقلصات مغص 40 rfaspa no-spa nospa drotaverine 40',
+    drugId: null,
+    chronicRefId: null,
+    note: 'مضاد تقلصات للعضلات الملساء (مغص بطني أو كلوي أو طمث)؛ يُستخدم بحذر في حالات هبوط الضغط الشديد.',
+    ref: 'SmPC'
+  },
+  {
+    id: 'opsamart_drops',
+    cat: 'topical_drops',
+    brandAr: 'أوبسامارت قطرة عين وأذن 5 مل',
+    brandEn: 'Opsamart Eye/Ear Drops 5 mL',
+    genericAr: 'ديكساميثازون + كبريتات النيومايسين',
+    genericEn: 'Dexamethasone + Neomycin Sulfate',
+    strength: 'قطرة عين وأذن (5 مل)',
+    form: 'قطرة عين وأذن',
+    formId: 'drops',
+    groupKey: 'dexa_neomycin|eye_ear|drops',
+    equivalents: [
+      'قطرات ديكساميثازون مع نيومايسين (عين/أذن)'
+    ],
+    aliases: 'اوبسامارت أوبسامارت ديكساميثازون نيومايسين قطرة عين اذن opsamart dexamethasone neomycin eye ear drops',
+    drugId: null,
+    chronicRefId: null,
+    note: 'تُستخدم لفترة محدودة تحت إشراف طبي؛ تُمنع في قرحة القرنية الفيروسية/الفطرية أو ثقب طبلة الأذن (بسبب سميّة النيومايسين للأذن الداخلية). ⚠️ قطرة ماكسيترول (Maxitrol) تحتوي مادة ثالثة هي بوليميكسين ب وليست مطابقة ثنائية.',
+    ref: 'BNF / SmPC'
+  },
+  {
+    id: 'dermatix_ultra_gel',
+    cat: 'topical_drops',
+    brandAr: 'ديرماتيكس ألترا جل',
+    brandEn: 'Dermatix Ultra Gel',
+    genericAr: 'جل السيليكون الطبي + إستر فيتامين سي',
+    genericEn: 'Silicone Scar Gel + Vitamin C Ester',
+    strength: 'جل موضعي للندبات',
+    form: 'جل موضعي',
+    formId: 'gel',
+    groupKey: 'silicone_vitc|scar|gel',
+    equivalents: [
+      'كيلو كوت جل (Kelo-Cote Gel)',
+      'ستراتاديرم جل (Strataderm Gel)',
+      'ديرماتيكس سي جل (Dermatix Si — سيليكون بدون فيتامين C)'
+    ],
+    aliases: 'ديرماتيكس الترا سيليكون ندبات اثار جروح كيلو كوت ستراتاديرم ديرماتيكس سي dermatix ultra kelo-cote strataderm silicone scar gel',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُوضع طبقة رقيقة جداً مرتين يومياً على جرح ملتئم ومغلق تماماً (لا يُوضع على جرح مفتوح) ويُترك ليجف 1–2 دقيقة دون فرك قوي. ⚠️ يختلف في التركيبة وآلية العمل عن كونتراكتيوبكس (بديل علاجي فقط وليس نفس المادة الفعالة).',
+    ref: 'SmPC / Clinical Scar Guidelines'
+  },
+  {
+    id: 'contractubex_gel',
+    cat: 'topical_drops',
+    brandAr: 'كونتراكتيوبكس جل',
+    brandEn: 'Contractubex Gel',
+    genericAr: 'خلاصة البصل + هيبارين صوديوم + ألانتوين',
+    genericEn: 'Extractum Cepae + Heparin Sodium + Allantoin',
+    strength: '10% / 50 وحدة/جم / 1%',
+    form: 'جل موضعي',
+    formId: 'gel',
+    groupKey: 'cepae_heparin_allantoin|10_50_1|gel',
+    equivalents: [
+      'سيبان كريم/جل (Cepan)'
+    ],
+    aliases: 'كونتراكتيوبكس كونتراكتوبكس سيبان ندبات اثار جروح بصل هيبارين الانتوين contractubex cepan extractum cepae heparin allantoin scar gel',
+    drugId: null,
+    chronicRefId: null,
+    note: 'يُدلّك بلطف عدة مرات يومياً على الندبة المغلقة فقط (وليس الجروح المفتوحة)؛ قد يسبب حكة بسيطة طبيعية في البداية، ويُفضّل الانتظام عليه لعدة أسابيع إلى أشهر. 💡 عند عدم تحمل الحكة يمكن مناقشة جل السيليكون الطبي (ديرماتيكس ألترا أو كيلو كوت) كبديل علاجي مختلف التركيبة.',
+    ref: 'SmPC'
   }
 ];
