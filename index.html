@@ -513,13 +513,14 @@
     }
     html:not(.dark) .org-sep-same-pill { background: #b45309 !important; color: #ffffff !important; }
 
-    #orgPrintSheet, #rxPrintSheet { display: none; }
+    #orgPrintSheet, #rxPrintSheet, #pmapPrintSheet { display: none; }
     @media print {
       @page { size: A4; margin: 12mm; }
       body { background: #ffffff !important; color: #0f172a !important; padding: 0 !important; }
-      body:not(.printing-rx-card) > *:not(#orgPrintSheet) { display: none !important; }
+      body:not(.printing-rx-card):not(.printing-pmap) > *:not(#orgPrintSheet) { display: none !important; }
       body.printing-rx-card > *:not(#rxPrintSheet) { display: none !important; }
-      body:not(.printing-rx-card) #orgPrintSheet {
+      body.printing-pmap > *:not(#pmapPrintSheet) { display: none !important; }
+      body:not(.printing-rx-card):not(.printing-pmap) #orgPrintSheet {
         display: block !important;
         background: #ffffff !important;
         color: #0f172a !important;
@@ -529,6 +530,18 @@
         font-size: 15px;
       }
       body.printing-rx-card #rxPrintSheet {
+        display: block !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        direction: rtl;
+        unicode-bidi: isolate;
+        font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+        max-width: 190mm;
+        margin: 0 auto;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body.printing-pmap #pmapPrintSheet {
         display: block !important;
         background: #ffffff !important;
         color: #0f172a !important;
@@ -1194,15 +1207,29 @@
     html:not(.dark) .pro-renal-tier-g5 { background: #fff1f2 !important; border-color: #e11d48 !important; color: #881337 !important; }
     html:not(.dark) .pro-renal-tier-g5 .pro-renal-tier-badge { background: #ffe4e6 !important; color: #be123c !important; }
 
-    /* Responsive 2x2 mobile / 4-col desktop thumb-friendly Pro navigation grid */
+    /* Responsive 2x2 + hero mobile / 5-col desktop thumb-friendly Pro navigation grid */
     .pro-tool-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.45rem;
     }
+    .pro-tool-grid .pro-tool-pill-hero {
+      grid-column: 1 / -1;
+      flex-direction: row !important;
+      min-height: 52px !important;
+      gap: 0.5rem !important;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.22), rgba(2, 132, 199, 0.18));
+      border-color: rgba(45, 212, 191, 0.48);
+    }
     @media (min-width: 640px) {
       .pro-tool-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .pro-tool-grid .pro-tool-pill-hero {
+        grid-column: auto;
+        flex-direction: column !important;
+        min-height: 62px !important;
+        gap: 0.22rem !important;
       }
     }
     .pro-tool-grid .pro-tool-pill {
@@ -1218,6 +1245,305 @@
       line-height: 1.25;
       border-radius: 0.9rem;
     }
+
+    /* ==================== PICTORIAL MEDICATION MAP (Phase 1 — Elder-Friendly) ==================== */
+    .pmap-ed-card {
+      border-radius: 1rem;
+      padding: 0.85rem;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1.5px solid rgba(45, 212, 191, 0.28);
+    }
+    html:not(.dark) .pmap-ed-card {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .pmap-thumb-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px solid #99f6e4;
+    }
+    .pmap-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pmap-form-btn {
+      padding: 0.38rem 0.62rem;
+      border-radius: 0.7rem;
+      font-size: 0.71rem;
+      font-weight: 800;
+      border: 1.5px solid rgba(100, 116, 139, 0.42);
+      background: rgba(15, 23, 42, 0.55);
+      color: #cbd5e1;
+      transition: all 0.14s ease;
+    }
+    .pmap-form-btn.active {
+      background: rgba(13, 148, 136, 0.24);
+      border-color: #2dd4bf;
+      color: #5eead4;
+    }
+    html:not(.dark) .pmap-form-btn { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+    html:not(.dark) .pmap-form-btn.active { background: #f0fdfa; color: #0f766e; border-color: #0d9488; }
+    .pmap-slot-toggle {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 0.85rem;
+      padding: 0.45rem 0.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.18rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border: 1.5px solid rgba(100, 116, 139, 0.38);
+      background: rgba(15, 23, 42, 0.45);
+      color: #94a3b8;
+      transition: all 0.14s ease;
+    }
+    .pmap-slot-toggle.active[data-slot="morning"] { background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #fde68a; }
+    .pmap-slot-toggle.active[data-slot="noon"]    { background: rgba(234, 179, 8, 0.22); border-color: #eab308; color: #fef08a; }
+    .pmap-slot-toggle.active[data-slot="evening"] { background: rgba(249, 115, 22, 0.22); border-color: #f97316; color: #fed7aa; }
+    .pmap-slot-toggle.active[data-slot="night"]   { background: rgba(99, 102, 241, 0.26); border-color: #818cf8; color: #c7d2fe; }
+    html:not(.dark) .pmap-slot-toggle { background: #ffffff; color: #64748b; border-color: #cbd5e1; }
+    html:not(.dark) .pmap-slot-toggle.active[data-slot="morning"] { background: #fffbeb; border-color: #d97706; color: #92400e; }
+    html:not(.dark) .pmap-slot-toggle.active[data-slot="noon"]    { background: #fefce8; border-color: #ca8a04; color: #854d0e; }
+    html:not(.dark) .pmap-slot-toggle.active[data-slot="evening"] { background: #fff7ed; border-color: #ea580c; color: #9a3412; }
+    html:not(.dark) .pmap-slot-toggle.active[data-slot="night"]   { background: #eef2ff; border-color: #4f46e5; color: #3730a3; }
+    .pmap-dose-btn {
+      padding: 0.34rem 0.45rem;
+      border-radius: 0.65rem;
+      font-size: 0.69rem;
+      font-weight: 800;
+      border: 1.5px solid rgba(100, 116, 139, 0.4);
+      background: rgba(15, 23, 42, 0.65);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+    }
+    .pmap-dose-btn.active { background: #0d9488; border-color: #2dd4bf; color: #ffffff; }
+    html:not(.dark) .pmap-dose-btn { background: #ffffff; color: #1e293b; border-color: #cbd5e1; }
+    html:not(.dark) .pmap-dose-btn.active { background: #0d9488; border-color: #0f766e; color: #ffffff; }
+    .pmap-food-btn {
+      padding: 0.36rem 0.62rem;
+      border-radius: 0.7rem;
+      font-size: 0.71rem;
+      font-weight: 800;
+      border: 1.5px solid rgba(100, 116, 139, 0.42);
+      background: rgba(15, 23, 42, 0.55);
+      color: #cbd5e1;
+    }
+    .pmap-food-btn.active[data-food="before"] { background: rgba(249, 115, 22, 0.24); border-color: #f97316; color: #fed7aa; }
+    .pmap-food-btn.active[data-food="after"]  { background: rgba(16, 185, 129, 0.24); border-color: #10b981; color: #a7f3d0; }
+    .pmap-food-btn.active[data-food="with"]   { background: rgba(14, 165, 233, 0.24); border-color: #0ea5e9; color: #bae6fd; }
+    .pmap-food-btn.active[data-food="any"]    { background: rgba(148, 163, 184, 0.24); border-color: #94a3b8; color: #f1f5f9; }
+    html:not(.dark) .pmap-food-btn { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+    html:not(.dark) .pmap-food-btn.active[data-food="before"] { background: #fff7ed; border-color: #ea580c; color: #c2410c; }
+    html:not(.dark) .pmap-food-btn.active[data-food="after"]  { background: #ecfdf5; border-color: #059669; color: #047857; }
+    html:not(.dark) .pmap-food-btn.active[data-food="with"]   { background: #eff6ff; border-color: #0284c7; color: #0369a1; }
+    html:not(.dark) .pmap-food-btn.active[data-food="any"]    { background: #f1f5f9; border-color: #64748b; color: #334155; }
+
+    /* ALWAYS bright high-contrast elder-friendly preview & print paper */
+    .pmap-paper {
+      background: #ffffff !important;
+      color: #0f2937 !important;
+      border-radius: 1.15rem;
+      overflow: hidden;
+      border: 2px solid #99f6e4;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+      direction: rtl;
+    }
+    .pmap-paper * { box-sizing: border-box; }
+    .pmap-paper svg { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+    .pmap-hdr {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%) !important;
+      color: #ffffff !important;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .pmap-logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 0.85rem;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+    }
+    .pmap-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+    .pmap-title-strip {
+      background: #f0fdfa !important;
+      border-bottom: 1.5px solid #99f6e4;
+      padding: 0.65rem 1.05rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .pmap-body { padding: 0.85rem; display: flex; flex-direction: column; gap: 0.75rem; background: #ffffff !important; }
+    .pmap-drug-row {
+      border: 1.8px solid #cbd5e1;
+      border-radius: 1rem;
+      padding: 0.75rem;
+      background: #ffffff !important;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .pmap-drug-top { display: flex; align-items: flex-start; gap: 0.75rem; }
+    .pmap-box-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 0.9rem;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .pmap-box-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pmap-food-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1.2px solid transparent;
+    }
+    .pmap-food-before { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
+    .pmap-food-after  { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+    .pmap-food-with   { background: #eff6ff; color: #0369a1; border-color: #93c5fd; }
+    .pmap-food-any    { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .pmap-dur-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24rem;
+      padding: 0.2rem 0.56rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #f0fdfa;
+      color: #0f766e;
+      border: 1.2px solid #99f6e4;
+    }
+    .pmap-note-line {
+      background: #fefce8;
+      border: 1.2px solid #facc15;
+      border-radius: 0.65rem;
+      padding: 0.32rem 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #854d0e;
+      line-height: 1.45;
+    }
+    .pmap-strip-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.42rem;
+    }
+    .pmap-cell {
+      border-radius: 0.85rem;
+      padding: 0.45rem 0.22rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.2rem;
+      min-height: 82px;
+      border: 1.6px solid #e2e8f0;
+      background: #f8fafc;
+      color: #94a3b8;
+    }
+    .pmap-cell.on-morning { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+    .pmap-cell.on-noon    { background: #fef9c3; border-color: #eab308; color: #854d0e; }
+    .pmap-cell.on-evening { background: #fff7ed; border-color: #f97316; color: #9a3412; }
+    .pmap-cell.on-night   { background: #eef2ff; border-color: #6366f1; color: #3730a3; }
+    .pmap-cell-lbl { font-size: 0.66rem; font-weight: 900; line-height: 1.15; }
+    .pmap-cell-amt { font-size: 0.78rem; font-weight: 900; line-height: 1.2; color: #0f2937; word-break: break-word; }
+    .pmap-cell-off { font-size: 1.1rem; font-weight: 900; color: #cbd5e1; margin-top: 0.55rem; }
+    .pmap-ftr {
+      background: #f0fdfa !important;
+      border-top: 1.8px solid #99f6e4;
+      padding: 0.75rem 0.95rem 0.65rem;
+      text-align: center;
+      color: #0f2937 !important;
+    }
+    .pmap-ftr-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem 0.85rem;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #0f2937;
+    }
+    .pmap-ftr-safe { font-size: 0.7rem; font-weight: 800; color: #475569; margin-top: 0.35rem; line-height: 1.5; }
+    .pmap-ftr-sig { font-size: 0.64rem; font-weight: 800; color: #0d9488; margin-top: 0.3rem; opacity: 0.9; }
+    .pmap-cam-btn {
+      min-height: 40px;
+      padding: 0.4rem 0.65rem;
+      border-radius: 0.75rem;
+      font-size: 0.73rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff;
+      border: 1px solid #2dd4bf;
+    }
+    .pmap-gal-btn {
+      min-height: 40px;
+      padding: 0.4rem 0.65rem;
+      border-radius: 0.75rem;
+      font-size: 0.73rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      background: rgba(30, 41, 59, 0.75);
+      color: #e2e8f0;
+      border: 1px solid rgba(100, 116, 139, 0.5);
+    }
+    html:not(.dark) .pmap-gal-btn { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .pmap-launch-chip {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 0.85rem;
+      padding: 0.45rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.16), rgba(2, 132, 199, 0.14));
+      border: 1.5px solid rgba(45, 212, 191, 0.45);
+      color: #2dd4bf;
+    }
+    html:not(.dark) .pmap-launch-chip { background: #f0fdfa; color: #0f766e; border-color: #5eead4; }
     .pro-tool-ico { font-size: 1.22rem; line-height: 1; }
     .pro-tool-lbl { font-weight: 800; }
     .pro-tool-num { font-size: 0.6rem; opacity: 0.72; font-weight: 800; }
@@ -2790,6 +3116,12 @@
             <span class="pro-tool-lbl">بطاقة إرشاد</span>
             <span class="pro-tool-num" dir="ltr">4 • Rx Card</span>
           </button>
+          <button type="button" id="proToolBtn-map" role="tab" aria-selected="false" onclick="selectProTool('map')" class="pro-tool-pill pro-tool-pill-hero">
+            <span class="pro-tool-lock hidden" aria-hidden="true">🔒</span>
+            <span class="pro-tool-ico" aria-hidden="true">🗺️</span>
+            <span class="pro-tool-lbl">الروشتة المصوّرة (Pro)</span>
+            <span class="pro-tool-num" dir="ltr">5 • Pictorial</span>
+          </button>
         </div>
       </div>
 
@@ -3352,6 +3684,9 @@
             <span>🏥 لم تُضبط هوية صيدليتك بعد — خصّص البطاقة باسم وشعار صيدليتك!</span>
             <button type="button" onclick="openPharmacyBrandingSettings()" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs hover:opacity-95 transition">أضف اسم صيدليتك هنا</button>
           </div>
+          <button type="button" onclick="selectProTool('map')" class="pmap-launch-chip hover:opacity-95 transition">
+            <span>🗺️</span><span>لديك عدة أدوية؟ افتح <strong>الروشتة المصوّرة (Pro)</strong> لكبار السن (1–6 أدوية بصور العلب)</span>
+          </button>
 
           <!-- Form Fields -->
           <div class="space-y-3">
@@ -3448,6 +3783,80 @@
             </button>
             <button type="button" onclick="copyRxCardText()" class="rxc-btn-cpy min-h-[46px] rounded-xl px-3 py-2.5 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
               <span>📋</span><span>نسخ نص الإرشاد</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PRO TOOL #5: PICTORIAL MEDICATION MAP (Phase 1) ==================== -->
+      <div id="proTool-map" class="hidden space-y-4">
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-500/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-400/20">
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-teal-400">🗺️ الروشتة المصوّرة لكبار السن والأمّيين</h3>
+              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                أنشئ خريطة بصرية واضحة لـ <strong>1 إلى 6 أدوية</strong> بصور العلب الحقيقية وأيقونات الأوقات (الفطور / الغداء / العشاء / النوم) — تعمل 100% دون إنترنت.
+              </p>
+            </div>
+            <span class="pro-badge">Pro #5</span>
+          </div>
+
+          <!-- Missing Branding Hint -->
+          <div id="pmapBrandHint" class="rxc-hint-banner flex flex-wrap items-center justify-between gap-2">
+            <span>🏥 لم تُضبط هوية صيدليتك بعد — أضف اسم وشعار صيدليتك ليظهر أعلى وأسفل الخريطة!</span>
+            <button type="button" onclick="openPharmacyBrandingSettings()" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs hover:opacity-95 transition">أضف اسم صيدليتك هنا</button>
+          </div>
+
+          <!-- Top Rx Info -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="pmapPatient" class="block text-xs font-bold mb-1 text-slate-300">اسم المريض (اختياري)</label>
+              <input id="pmapPatient" type="text" oninput="renderPmapPreview()" placeholder="مثال: الحاج عبدالله / أم محمد" class="pb-input" />
+            </div>
+            <div class="rounded-xl px-3 py-2.5 border border-teal-500/25 bg-teal-500/10 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10.5px] font-bold text-teal-400">هوية الصيدلية والتاريخ (تلقائي)</div>
+                <div id="pmapBrandSummary" class="text-xs font-extrabold truncate">صيدليتك — تُسحب من الإعدادات</div>
+              </div>
+              <button type="button" onclick="openPharmacyBrandingSettings()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border border-teal-400/40 bg-teal-500/15 text-teal-400 shrink-0 hover:bg-teal-500/25 transition">تعديل ⚙️</button>
+            </div>
+          </div>
+
+          <!-- Medication Editor Cards (1 to 6) -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs sm:text-sm font-black text-teal-400">أدوية الوصفة</h4>
+              <span id="pmapCountPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-500/15 text-teal-400 border border-teal-500/30">1 / 6 أدوية</span>
+            </div>
+            <div id="pmapEditorsList" class="space-y-3"></div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="pmapAddDrugBtn" type="button" onclick="addPmapDrug()" class="min-h-[44px] flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-black bg-teal-500 text-slate-950 hover:bg-teal-400 transition">
+                + إضافة دواء للروشتة
+              </button>
+              <button type="button" onclick="resetPmapForm()" class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-600/50 bg-slate-800/70 text-slate-300 hover:bg-slate-700 transition">
+                🔄 مسح وبدء روشتة جديدة
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live High-Contrast Preview & Export -->
+        <div class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/30">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-extrabold text-teal-400">👁️ معاينة «خريطة استخدام الأدوية» النهائية</h4>
+            <span class="text-[11px] text-slate-400">خلفية بيضاء ساطعة ومناسبة لكبار السن والطباعة</span>
+          </div>
+          <div id="pmapPreview" class="pmap-paper"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+            <button type="button" onclick="downloadPmapPNG()" class="rxc-btn-png min-h-[48px] rounded-xl px-3 py-2.5 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
+              <span>📸</span><span>حفظ كصورة عالية الدقة (<bdi dir="ltr">PNG</bdi>)</span>
+            </button>
+            <button type="button" onclick="sharePmapWhatsApp()" class="rxc-btn-wa min-h-[48px] rounded-xl px-3 py-2.5 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
+              <span>📲</span><span>مشاركة عبر واتساب / التطبيقات</span>
+            </button>
+            <button type="button" onclick="printPmapSheet()" class="rxc-btn-prt min-h-[48px] rounded-xl px-3 py-2.5 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
+              <span>🖨️</span><span>طباعة مباشرة (<bdi dir="ltr">A4 / A5</bdi>)</span>
             </button>
           </div>
         </div>
@@ -4077,6 +4486,7 @@
   <!-- Dedicated Print Sheets (visible only in @media print) -->
   <div id="orgPrintSheet" aria-hidden="true"></div>
   <div id="rxPrintSheet" aria-hidden="true"></div>
+  <div id="pmapPrintSheet" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-extrabold text-xs shadow-xl"></div>
@@ -7979,7 +8389,7 @@ function jumpToOrganizerWithBrand(chronicRefId) {
 }
 
 // ==================== TAB: ADVANCED CLINICAL TOOLS (PharmaVision Pro — v3.5.0) ====================
-const PRO_TOOLS = ['iv', 'renal', 'conc', 'card'];
+const PRO_TOOLS = ['iv', 'renal', 'conc', 'card', 'map'];
 const PRO_CONC_SUBS = ['pct', 'dil', 'unit'];
 let proIvUnit = 'hours';
 let proIvFactorMode = '20';
@@ -8010,7 +8420,8 @@ const PRO_TOOL_TITLES = {
   iv: 'فعّل PharmaVision Pro لفتح حاسبة معدل التسريب الوريدي',
   renal: 'فعّل PharmaVision Pro لفتح حاسبة وظائف الكلى (Cockcroft-Gault)',
   conc: 'فعّل PharmaVision Pro لفتح حاسبة التركيزات والتخفيفات السريعة',
-  card: 'فعّل PharmaVision Pro لفتح مولّد بطاقة الإرشاد الدوائي باسم الصيدلية'
+  card: 'فعّل PharmaVision Pro لفتح مولّد بطاقة الإرشاد الدوائي باسم الصيدلية',
+  map: 'فعّل PharmaVision Pro لفتح الروشتة المصوّرة لكبار السن والأمّيين'
 };
 
 function selectProTool(toolId) {
@@ -8041,6 +8452,8 @@ function selectProTool(toolId) {
     selectProConcSub(proConcSub, false);
   } else if (toolId === 'card' && typeof renderRxCardPreview === 'function') {
     renderRxCardPreview();
+  } else if (toolId === 'map' && typeof renderPmapPreview === 'function') {
+    renderPmapPreview();
   }
 }
 
@@ -10533,6 +10946,7 @@ function savePharmacyBrandFromUI() {
   if (!savePharmacyBrand(draft)) return;
   syncPharmacyBrandUI();
   renderRxCardPreview();
+  if (typeof renderPmapPreview === 'function') renderPmapPreview();
   showToast('تم حفظ هوية الصيدلية بنجاح ✅');
 }
 
@@ -10543,6 +10957,7 @@ function resetPharmacyBrandDefaults() {
   try { localStorage.removeItem(PHARMACY_BRAND_KEY); } catch {}
   syncPharmacyBrandUI();
   renderRxCardPreview();
+  if (typeof renderPmapPreview === 'function') renderPmapPreview();
   showToast('تمت استعادة الإعدادات الافتراضية لهوية الصيدلية ↺');
 }
 
@@ -11541,6 +11956,1273 @@ function initPharmacyBrandAndCard() {
   });
 }
 
+// ==================== PICTORIAL MEDICATION MAP — PHASE 1 (Pro, 100% Offline) ====================
+const PMAP_MAX_DRUGS = 6;
+const PMAP_PHOTO_SIZE = 360;
+const PMAP_SAFETY_NOTE = 'الرجاء الالتزام بمواعيد الجرعات وعدم إيقاف العلاج دون استشارة الطبيب أو الصيدلي';
+const PMAP_SIGNATURE = 'أُعدّت بواسطة PharmaVision Pro — المساعد الدوائي البصري';
+
+const PMAP_FORMS = [
+  { id: 'tablet',    label: 'أقراص',      bg: '#EFF6FF', border: '#93C5FD', color: '#0284C7', isSolid: true,  defaultAmt: '1' },
+  { id: 'capsule',   label: 'كبسولات',    bg: '#F5F3FF', border: '#C4B5FD', color: '#7C3AED', isSolid: true,  defaultAmt: '1' },
+  { id: 'syrup',     label: 'شراب',       bg: '#ECFEFF', border: '#67E8F9', color: '#0891B2', isSolid: false, defaultAmt: '5 مل' },
+  { id: 'drops',     label: 'قطرة',       bg: '#EFF6FF', border: '#7DD3FC', color: '#0369A1', isSolid: false, defaultAmt: 'نقطتان' },
+  { id: 'cream',     label: 'كريم/مرهم',  bg: '#ECFDF5', border: '#6EE7B7', color: '#059669', isSolid: false, defaultAmt: 'دهان موضعي' },
+  { id: 'inhaler',   label: 'بخاخ',       bg: '#F0FDFA', border: '#5EEAD4', color: '#0D9488', isSolid: false, defaultAmt: 'بختان' },
+  { id: 'injection', label: 'حقنة',       bg: '#FFF1F2', border: '#FDA4AF', color: '#E11D48', isSolid: false, defaultAmt: 'حقنة واحدة' }
+];
+const PMAP_FORM_MAP = Object.fromEntries(PMAP_FORMS.map(f => [f.id, f]));
+
+const PMAP_SLOTS = [
+  { id: 'morning', label: 'الصباح / الفطور', short: 'الفطور', bg: '#FFFBEB', border: '#F59E0B', text: '#92400E', accent: '#D97706' },
+  { id: 'noon',    label: 'الظهر / الغداء',  short: 'الغداء', bg: '#FEF9C3', border: '#EAB308', text: '#854D0E', accent: '#CA8A04' },
+  { id: 'evening', label: 'المساء / العشاء', short: 'العشاء', bg: '#FFF7ED', border: '#F97316', text: '#9A3412', accent: '#EA580C' },
+  { id: 'night',   label: 'قبل النوم',       short: 'النوم',  bg: '#EEF2FF', border: '#6366F1', text: '#3730A3', accent: '#4F46E5' }
+];
+
+const PMAP_FOODS = [
+  { id: 'before', label: 'قبل الأكل', bg: '#FFF7ED', border: '#FDBA74', text: '#C2410C' },
+  { id: 'after',  label: 'بعد الأكل', bg: '#ECFDF5', border: '#6EE7B7', text: '#047857' },
+  { id: 'with',   label: 'مع الأكل',  bg: '#EFF6FF', border: '#93C5FD', text: '#0369A1' },
+  { id: 'any',    label: 'في أي وقت', bg: '#F1F5F9', border: '#CBD5E1', text: '#334155' }
+];
+const PMAP_FOOD_MAP = Object.fromEntries(PMAP_FOODS.map(f => [f.id, f]));
+
+const PMAP_SOLID_OPTS = [
+  { val: '0.5', label: '½ نصف حبة', short: 'نصف حبة' },
+  { val: '1',   label: '1 حبة',     short: 'حبة واحدة' },
+  { val: '1.5', label: '1.5 حبة',   short: 'حبة ونصف' },
+  { val: '2',   label: '2 حبتان',   short: 'حبتان' }
+];
+
+const PMAP_LIQUID_PRESETS = {
+  syrup:     ['2.5 مل', '5 مل', '7.5 مل', '10 مل'],
+  drops:     ['نقطة', 'نقطتان', '3 نقط', '5 نقط'],
+  cream:     ['دهان موضعي', 'طبقة رقيقة', 'موضعي صباحاً/مساءً'],
+  inhaler:   ['بخة واحدة', 'بختان'],
+  injection: ['حقنة واحدة', 'أمبول واحد']
+};
+
+const PMAP_DUR_PRESETS = ['5 أيام', '7 أيام', '10 أيام', '14 يوماً', 'علاج مستمر شهرياً', 'عند اللزوم'];
+
+let pmapSeq = 1;
+let pmapDrugs = [];
+let pmapAcCache = null;
+let pmapAcHits = {};
+
+function createPmapDrug(overrides = {}) {
+  const form = overrides.form && PMAP_FORM_MAP[overrides.form] ? overrides.form : 'tablet';
+  const fMeta = PMAP_FORM_MAP[form];
+  return Object.assign({
+    id: `pm_${pmapSeq++}`,
+    name: '',
+    form,
+    photoDataUrl: '',
+    food: 'after',
+    duration: '',
+    note: '',
+    slots: {
+      morning: { on: true, amt: fMeta.defaultAmt },
+      noon:    { on: false, amt: fMeta.defaultAmt },
+      evening: { on: false, amt: fMeta.defaultAmt },
+      night:   { on: false, amt: fMeta.defaultAmt }
+    }
+  }, overrides);
+}
+
+function getPmapFormSvg(formId, size = 48) {
+  const f = PMAP_FORM_MAP[formId] || PMAP_FORM_MAP.tablet;
+  const col = f.color;
+  switch (formId) {
+    case 'capsule':
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <g transform="rotate(-38 32 32)">
+          <rect x="11" y="21" width="42" height="22" rx="11" fill="#ffffff" stroke="${col}" stroke-width="3.2"/>
+          <path d="M22 21H32V43H22C15.9 43 11 38.1 11 32C11 25.9 15.9 21 22 21Z" fill="${col}"/>
+          <line x1="18" y1="27" x2="27" y2="27" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+        </g></svg>`;
+    case 'syrup':
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="24" y="8" width="16" height="8" rx="2.5" fill="${col}"/>
+        <path d="M25 16H39V22L45 30V50C45 53.3 42.3 56 39 56H25C21.7 56 19 53.3 19 50V30L25 22V16Z" fill="#cffafe" stroke="${col}" stroke-width="3"/>
+        <rect x="22" y="34" width="20" height="17" rx="3" fill="${col}" opacity="0.88"/>
+        <path d="M29 42.5H35M32 39.5V45.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>`;
+    case 'drops':
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 8C32 8 15 27.5 15 39C15 48.4 22.6 56 32 56C41.4 56 49 48.4 49 39C49 27.5 32 8 32 8Z" fill="#dbeafe" stroke="${col}" stroke-width="3.2"/>
+        <path d="M24 40C24 44.8 27.6 48.5 32 48.5" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="38" cy="36" r="3" fill="#ffffff" opacity="0.85"/>
+      </svg>`;
+    case 'cream':
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="19" y="10" width="26" height="9" rx="2.5" fill="${col}"/>
+        <path d="M21 19H43L40 48H24L21 19Z" fill="#d1fae5" stroke="${col}" stroke-width="3"/>
+        <rect x="26" y="48" width="12" height="7" rx="2" fill="${col}"/>
+        <path d="M28 32H36M32 28V36" stroke="${col}" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`;
+    case 'inhaler':
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="25" y="9" width="14" height="16" rx="3" fill="#ccfbf1" stroke="${col}" stroke-width="2.8"/>
+        <path d="M22 23H42V44C42 46.2 40.2 48 38 48H21L13 48V38H22V23Z" fill="${col}"/>
+        <circle cx="10" cy="36" r="2.2" fill="${col}" opacity="0.7"/>
+        <circle cx="7" cy="42" r="2" fill="${col}" opacity="0.5"/>
+        <circle cx="10" cy="48" r="1.8" fill="${col}" opacity="0.4"/>
+      </svg>`;
+    case 'injection':
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <g transform="rotate(-45 32 32)">
+          <rect x="24" y="16" width="16" height="28" rx="3" fill="#ffe4e6" stroke="${col}" stroke-width="3"/>
+          <rect x="26" y="29" width="12" height="13" fill="${col}" opacity="0.8"/>
+          <line x1="28" y1="8" x2="36" y2="8" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="32" y1="8" x2="32" y2="16" stroke="${col}" stroke-width="3"/>
+          <line x1="32" y1="44" x2="32" y2="57" stroke="${col}" stroke-width="2.8" stroke-linecap="round"/>
+        </g></svg>`;
+    default: // tablet
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="26" cy="36" r="15" fill="#dbeafe" stroke="${col}" stroke-width="3.2"/>
+        <line x1="16" y1="26" x2="36" y2="46" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="42" cy="22" r="11" fill="#ffffff" stroke="${col}" stroke-width="3"/>
+        <line x1="34" y1="22" x2="50" y2="22" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`;
+  }
+}
+
+function getPmapSlotSvg(slotId, size = 24, active = true) {
+  const op = active ? '1' : '0.42';
+  switch (slotId) {
+    case 'morning':
+      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" opacity="${op}" aria-hidden="true">
+        <path d="M5 23H27" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M9 23A7 7 0 0 1 23 23" fill="#FDE68A" stroke="#D97706" stroke-width="2.4"/>
+        <path d="M16 7V11M8.5 12L11 14.5M23.5 12L21 14.5" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`;
+    case 'noon':
+      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" opacity="${op}" aria-hidden="true">
+        <circle cx="16" cy="16" r="6.5" fill="#FDE047" stroke="#CA8A04" stroke-width="2.4"/>
+        <path d="M16 4V7.5M16 24.5V28M4 16H7.5M24.5 16H28M7.5 7.5L10 10M22 22L24.5 24.5M24.5 7.5L22 10M10 22L7.5 24.5" stroke="#CA8A04" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>`;
+    case 'evening':
+      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" opacity="${op}" aria-hidden="true">
+        <path d="M5 21H27" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M9 21A7 7 0 0 1 23 21" fill="#FDBA74" stroke="#EA580C" stroke-width="2.4"/>
+        <path d="M16 11V14M12 26H20" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`;
+    default: // night
+      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" opacity="${op}" aria-hidden="true">
+        <path d="M21 20.5A8.5 8.5 0 0 1 11.5 9A8.5 8.5 0 1 0 23 19.5C22.4 20 21.7 20.3 21 20.5Z" fill="#C7D2FE" stroke="#4F46E5" stroke-width="2.3" stroke-linejoin="round"/>
+        <circle cx="22.5" cy="9.5" r="1.4" fill="#4F46E5"/>
+        <circle cx="25.5" cy="14" r="1.1" fill="#6366F1"/>
+      </svg>`;
+  }
+}
+
+function getPmapPillGraphicSvg(formId, amtVal, scale = 1) {
+  const col = (PMAP_FORM_MAP[formId] || PMAP_FORM_MAP.tablet).color;
+  const h = Math.round(22 * scale);
+  const w1 = Math.round(22 * scale);
+  const drawOne = (kind) => {
+    if (formId === 'capsule') {
+      if (kind === 'half') {
+        return `<svg width="${Math.round(16 * scale)}" height="${h}" viewBox="0 0 18 24" fill="none" aria-hidden="true">
+          <path d="M9 2H11C13.8 2 16 4.2 16 7V17C16 19.8 13.8 22 11 22H9V2Z" fill="${col}"/>
+          <line x1="9" y1="2" x2="9" y2="22" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+        </svg>`;
+      }
+      return `<svg width="${Math.round(20 * scale)}" height="${h}" viewBox="0 0 22 24" fill="none" aria-hidden="true">
+        <g transform="rotate(-22 11 12)">
+          <rect x="6" y="2" width="10" height="20" rx="5" fill="#ffffff" stroke="${col}" stroke-width="2.2"/>
+          <path d="M6 12V7C6 4.2 8.2 2 11 2C13.8 2 16 4.2 16 7V12H6Z" fill="${col}"/>
+        </g></svg>`;
+    }
+    if (kind === 'half') {
+      return `<svg width="${Math.round(14 * scale)}" height="${h}" viewBox="0 0 14 24" fill="none" aria-hidden="true">
+        <path d="M12 3A9 9 0 0 0 12 21V3Z" fill="#dbeafe" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="12" y1="2" x2="12" y2="22" stroke="${col}" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+      </svg>`;
+    }
+    return `<svg width="${w1}" height="${h}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.2" fill="#dbeafe" stroke="${col}" stroke-width="2.2"/>
+      <line x1="5.2" y1="12" x2="18.8" y2="12" stroke="${col}" stroke-width="1.9" stroke-linecap="round"/>
+    </svg>`;
+  };
+  const v = String(amtVal || '1').trim();
+  if (v === '0.5') return `<span style="display:inline-flex;align-items:center;gap:2px;">${drawOne('half')}</span>`;
+  if (v === '1.5') return `<span style="display:inline-flex;align-items:center;gap:2px;">${drawOne('full')}${drawOne('half')}</span>`;
+  if (v === '2')   return `<span style="display:inline-flex;align-items:center;gap:2px;">${drawOne('full')}${drawOne('full')}</span>`;
+  return `<span style="display:inline-flex;align-items:center;gap:2px;">${drawOne('full')}</span>`;
+}
+
+function getPmapSolidLabel(amtVal) {
+  const hit = PMAP_SOLID_OPTS.find(o => o.val === String(amtVal));
+  return hit ? hit.short : `${amtVal} حبة`;
+}
+
+function findPmapDrug(id) {
+  return pmapDrugs.find(d => d.id === id) || null;
+}
+
+function inferPmapFormFromText(formText) {
+  const s = normBrandText(formText || '');
+  if (!s) return null;
+  if (s.includes('كبسول') || s.includes('capsule')) return 'capsule';
+  if (s.includes('شراب') || s.includes('معلق') || s.includes('syrup') || s.includes('susp')) return 'syrup';
+  if (s.includes('قطر') || s.includes('نقط') || s.includes('drop')) return 'drops';
+  if (s.includes('كريم') || s.includes('مرهم') || s.includes('جل') || s.includes('cream') || s.includes('gel') || s.includes('oint')) return 'cream';
+  if (s.includes('بخاخ') || s.includes('inhal') || s.includes('spray')) return 'inhaler';
+  if (s.includes('حقن') || s.includes('قلم') || s.includes('امبول') || s.includes('inject') || s.includes('pen')) return 'injection';
+  if (s.includes('اقراص') || s.includes('قرص') || s.includes('tab')) return 'tablet';
+  return null;
+}
+
+function compressPmapBoxPhoto(img) {
+  const size = PMAP_PHOTO_SIZE;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  // White backdrop for transparent PNGs
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, size, size);
+  const iw = img.naturalWidth || img.width || size;
+  const ih = img.naturalHeight || img.height || size;
+  const side = Math.min(iw, ih);
+  const sx = Math.max(0, (iw - side) / 2);
+  const sy = Math.max(0, (ih - side) / 2);
+  ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+  return c.toDataURL('image/jpeg', 0.78);
+}
+
+function handlePmapPhotoUpload(drugId, input) {
+  if (typeof requireProAccess === 'function' && !requireProAccess('الروشتة المصوّرة (Pro)')) {
+    if (input) input.value = '';
+    return;
+  }
+  const d = findPmapDrug(drugId);
+  const file = input && input.files && input.files[0];
+  if (!d || !file) return;
+  if (!file.type || !file.type.startsWith('image/')) {
+    showToast('يرجى اختيار صورة صالحة للعلبة (JPG / PNG / WebP) ⚠️');
+    input.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        d.photoDataUrl = compressPmapBoxPhoto(img);
+        renderPmapEditors();
+        renderPmapPreview();
+        showToast('تم قصّ وضغط صورة العلبة تلقائياً (360×360) ✅');
+      } catch {
+        showToast('تعذّرت معالجة الصورة، جرّب صورة أخرى ⚠️');
+      }
+      input.value = '';
+    };
+    img.onerror = () => {
+      showToast('ملف الصورة غير صالح أو تالف ⚠️');
+      input.value = '';
+    };
+    img.src = String(reader.result || '');
+  };
+  reader.onerror = () => {
+    showToast('تعذّرت قراءة ملف الصورة ⚠️');
+    input.value = '';
+  };
+  reader.readAsDataURL(file);
+}
+
+function removePmapPhoto(drugId) {
+  const d = findPmapDrug(drugId);
+  if (!d) return;
+  d.photoDataUrl = '';
+  renderPmapEditors();
+  renderPmapPreview();
+}
+
+function addPmapDrug() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('الروشتة المصوّرة (Pro)')) return;
+  if (pmapDrugs.length >= PMAP_MAX_DRUGS) {
+    showToast(`الحد الأقصى للبطاقة الواحدة هو ${PMAP_MAX_DRUGS} أدوية ⚠️`);
+    return;
+  }
+  pmapDrugs.push(createPmapDrug());
+  renderPmapEditors();
+  renderPmapPreview();
+}
+
+function removePmapDrug(drugId) {
+  if (pmapDrugs.length <= 1) {
+    pmapDrugs[0] = createPmapDrug();
+    renderPmapEditors();
+    renderPmapPreview();
+    showToast('تم تفريغ خانة الدواء (يجب بقاء دواء واحد على الأقل)');
+    return;
+  }
+  pmapDrugs = pmapDrugs.filter(d => d.id !== drugId);
+  renderPmapEditors();
+  renderPmapPreview();
+}
+
+function setPmapDrugForm(drugId, formId) {
+  const d = findPmapDrug(drugId);
+  const fMeta = PMAP_FORM_MAP[formId];
+  if (!d || !fMeta) return;
+  const prevSolid = (PMAP_FORM_MAP[d.form] || {}).isSolid;
+  d.form = formId;
+  if (prevSolid !== fMeta.isSolid) {
+    PMAP_SLOTS.forEach(s => { d.slots[s.id].amt = fMeta.defaultAmt; });
+  } else if (!fMeta.isSolid) {
+    PMAP_SLOTS.forEach(s => {
+      if (!d.slots[s.id].amt || ['0.5', '1', '1.5', '2'].includes(d.slots[s.id].amt)) {
+        d.slots[s.id].amt = fMeta.defaultAmt;
+      }
+    });
+  }
+  renderPmapEditors();
+  renderPmapPreview();
+}
+
+function togglePmapSlot(drugId, slotId) {
+  const d = findPmapDrug(drugId);
+  if (!d || !d.slots[slotId]) return;
+  d.slots[slotId].on = !d.slots[slotId].on;
+  if (d.slots[slotId].on && !d.slots[slotId].amt) {
+    d.slots[slotId].amt = (PMAP_FORM_MAP[d.form] || PMAP_FORM_MAP.tablet).defaultAmt;
+  }
+  renderPmapEditors();
+  renderPmapPreview();
+}
+
+function setPmapSlotAmt(drugId, slotId, amt, rerenderEditor = true) {
+  const d = findPmapDrug(drugId);
+  if (!d || !d.slots[slotId]) return;
+  d.slots[slotId].amt = amt;
+  d.slots[slotId].on = true;
+  if (rerenderEditor) renderPmapEditors();
+  renderPmapPreview();
+}
+
+function setPmapFood(drugId, foodId) {
+  const d = findPmapDrug(drugId);
+  if (!d || !PMAP_FOOD_MAP[foodId]) return;
+  d.food = foodId;
+  renderPmapEditors();
+  renderPmapPreview();
+}
+
+function setPmapField(drugId, field, value, rerenderEditor = false) {
+  const d = findPmapDrug(drugId);
+  if (!d) return;
+  d[field] = value;
+  if (rerenderEditor) renderPmapEditors();
+  renderPmapPreview();
+}
+
+function closeAllPmapDropdowns() {
+  document.querySelectorAll('.pmap-ac-list').forEach(el => el.classList.add('hidden'));
+}
+
+function onPmapDrugNameInput(drugId, value) {
+  const d = findPmapDrug(drugId);
+  if (!d) return;
+  d.name = value;
+  renderPmapPreview();
+
+  const dd = document.getElementById(`pmapAc_${drugId}`);
+  if (!dd) return;
+  const q = normBrandText(value || '');
+  if (!q || q.length < 2) {
+    dd.classList.add('hidden');
+    dd.innerHTML = '';
+    return;
+  }
+  if (!pmapAcCache && typeof buildMrxIndex === 'function') {
+    pmapAcCache = buildMrxIndex().filter(x => x.src === 'brand' || x.src === 'dose' || x.src === 'eq');
+  }
+  const tokens = q.split(' ').filter(Boolean);
+  const hits = (pmapAcCache || []).filter(it => {
+    const blob = `${it.searchPrimary || ''} ${it.searchSecondary || ''}`;
+    return tokens.every(t => blob.includes(t));
+  }).slice(0, 6);
+  pmapAcHits[drugId] = hits;
+  if (!hits.length) {
+    dd.classList.add('hidden');
+    dd.innerHTML = '';
+    return;
+  }
+  dd.innerHTML = hits.map((it, idx) => `
+    <button type="button" role="option" onclick="selectPmapAcHit('${escHtml(drugId)}', ${idx})" class="mrx-ac-item">
+      <div class="min-w-0">
+        <div class="text-xs font-extrabold leading-snug">${escHtml(it.display)}</div>
+        <div class="text-[10.5px] text-slate-400 mt-0.5"><bdi dir="ltr">${escHtml(it.activeEn || it.activeAr || '')}</bdi>${it.form ? ' • ' + escHtml(it.form) : ''}</div>
+      </div>
+      <span class="mrx-ac-src">${escHtml(it.srcLabel || '')}</span>
+    </button>`).join('');
+  dd.classList.remove('hidden');
+}
+
+function selectPmapAcHit(drugId, idx) {
+  const d = findPmapDrug(drugId);
+  const it = (pmapAcHits[drugId] || [])[idx];
+  if (!d || !it) return;
+  const strength = it.strength ? ` ${it.strength}` : '';
+  const hasStrength = it.strength && it.display.includes(it.strength.split(' ')[0]);
+  d.name = (hasStrength ? it.display : `${it.display}${strength}`).trim();
+  const inferred = inferPmapFormFromText(it.form || it.display);
+  if (inferred) {
+    const prevSolid = (PMAP_FORM_MAP[d.form] || {}).isSolid;
+    const nextMeta = PMAP_FORM_MAP[inferred];
+    d.form = inferred;
+    if (prevSolid !== nextMeta.isSolid) {
+      PMAP_SLOTS.forEach(s => { d.slots[s.id].amt = nextMeta.defaultAmt; });
+    }
+  }
+  closeAllPmapDropdowns();
+  renderPmapEditors();
+  renderPmapPreview();
+}
+
+function renderPmapEditors() {
+  const listEl = document.getElementById('pmapEditorsList');
+  const cntPill = document.getElementById('pmapCountPill');
+  const addBtn = document.getElementById('pmapAddDrugBtn');
+  if (cntPill) cntPill.textContent = `${pmapDrugs.length} / ${PMAP_MAX_DRUGS} أدوية`;
+  if (addBtn) {
+    const full = pmapDrugs.length >= PMAP_MAX_DRUGS;
+    addBtn.disabled = full;
+    addBtn.classList.toggle('opacity-50', full);
+    addBtn.textContent = full ? `اكتمل الحد الأقصى (${PMAP_MAX_DRUGS} / ${PMAP_MAX_DRUGS})` : '+ إضافة دواء للروشتة';
+  }
+  if (!listEl) return;
+
+  listEl.innerHTML = pmapDrugs.map((d, idx) => {
+    const fMeta = PMAP_FORM_MAP[d.form] || PMAP_FORM_MAP.tablet;
+    const presets = PMAP_LIQUID_PRESETS[d.form] || [];
+    const thumbHtml = isSafeImageDataUrl(d.photoDataUrl)
+      ? `<img src="${d.photoDataUrl}" alt="صورة علبة الدواء ${idx + 1}" />`
+      : getPmapFormSvg(d.form, 52);
+
+    const activeSlotEditors = PMAP_SLOTS.filter(s => d.slots[s.id].on).map(s => {
+      const slotAmt = d.slots[s.id].amt;
+      if (fMeta.isSolid) {
+        return `
+          <div class="rounded-xl p-2 border border-slate-500/30 bg-slate-900/30 space-y-1.5">
+            <div class="text-[11px] font-extrabold" style="color:${s.accent};">${escHtml(s.label)} — اختر المقدار البصري:</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${PMAP_SOLID_OPTS.map(o => `
+                <button type="button" onclick="setPmapSlotAmt('${d.id}','${s.id}','${o.val}')" class="pmap-dose-btn${String(slotAmt) === o.val ? ' active' : ''}">
+                  ${getPmapPillGraphicSvg(d.form, o.val, 0.72)}
+                  <span>${escHtml(o.label)}</span>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="rounded-xl p-2 border border-slate-500/30 bg-slate-900/30 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold" style="color:${s.accent};">${escHtml(s.label)} — المقدار:</span>
+            <input type="text" value="${escHtml(slotAmt)}" oninput="setPmapSlotAmt('${d.id}','${s.id}',this.value,false)" placeholder="مثال: 5 مل / نقطتان" class="pb-input" style="max-width:165px;min-height:36px;padding:0.35rem 0.6rem;font-size:0.78rem;" />
+          </div>
+          ${presets.length ? `<div class="flex flex-wrap gap-1.5">${presets.map(p => `<button type="button" onclick="setPmapSlotAmt('${d.id}','${s.id}','${escHtml(p)}')" class="pmap-dose-btn${slotAmt === p ? ' active' : ''}">${escHtml(p)}</button>`).join('')}</div>` : ''}
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="pmap-ed-card space-y-3" data-pmap-card="${d.id}">
+        <div class="flex items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-1.5">
+            <span class="w-6 h-6 rounded-full bg-teal-500 text-slate-950 font-black text-xs inline-flex items-center justify-center">${idx + 1}</span>
+            <span class="text-xs font-black">الدواء رقم ${idx + 1}</span>
+          </div>
+          <button type="button" onclick="removePmapDrug('${d.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/35 hover:bg-rose-500/25 transition">
+            ${pmapDrugs.length > 1 ? '🗑️ حذف' : '🔄 تفريغ'}
+          </button>
+        </div>
+
+        <!-- Photo capture / gallery + Thumbnail -->
+        <div class="flex items-center gap-3">
+          <div class="pmap-thumb-box" style="border-color:${fMeta.border};background:${isSafeImageDataUrl(d.photoDataUrl) ? '#FFFFFF' : fMeta.bg};">
+            ${thumbHtml}
+          </div>
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <div class="text-[11px] font-bold text-slate-400">صورة العلبة الحقيقية (تُقص تلقائياً 360×360 أوفلاين)</div>
+            <div class="flex flex-wrap gap-1.5">
+              <label class="pmap-cam-btn cursor-pointer">
+                <span>📷</span><span>تصوير العلبة</span>
+                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePmapPhotoUpload('${d.id}', this)" />
+              </label>
+              <label class="pmap-gal-btn cursor-pointer">
+                <span>🖼️</span><span>من المعرض</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handlePmapPhotoUpload('${d.id}', this)" />
+              </label>
+              ${isSafeImageDataUrl(d.photoDataUrl) ? `<button type="button" onclick="removePmapPhoto('${d.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/35">حذف الصورة</button>` : ''}
+            </div>
+          </div>
+        </div>
+
+        <!-- Dosage Form fallback buttons -->
+        <div class="space-y-1">
+          <div class="text-[11px] font-bold text-slate-400">الشكل الصيدلاني (بديل تلقائي عند عدم التصوير وتحديد نوع المقدار)</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${PMAP_FORMS.map(f => `<button type="button" onclick="setPmapDrugForm('${d.id}','${f.id}')" class="pmap-form-btn${d.form === f.id ? ' active' : ''}">${escHtml(f.label)}</button>`).join('')}
+          </div>
+        </div>
+
+        <!-- Name & strength with optional autocomplete -->
+        <div class="mrx-ac-wrap">
+          <label class="block text-[11px] font-bold mb-1 text-slate-400">اسم الدواء والتركيز</label>
+          <input type="text" autocomplete="off" value="${escHtml(d.name)}" oninput="onPmapDrugNameInput('${d.id}', this.value)" onfocus="onPmapDrugNameInput('${d.id}', this.value)" placeholder="مثال: أملور 5 ملجم / بروفين شراب 100 ملجم/5 مل" class="pb-input" />
+          <div id="pmapAc_${d.id}" class="pmap-ac-list mrx-ac-list hidden" role="listbox" aria-label="اقتراحات أسماء الأدوية"></div>
+        </div>
+
+        <!-- 4 visual time slots -->
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-400">أوقات الجرعة اليومية (اضغط لتفعيل أو إيقاف كل وقت)</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            ${PMAP_SLOTS.map(s => `
+              <button type="button" data-slot="${s.id}" onclick="togglePmapSlot('${d.id}','${s.id}')" class="pmap-slot-toggle${d.slots[s.id].on ? ' active' : ''}" aria-pressed="${d.slots[s.id].on}">
+                ${getPmapSlotSvg(s.id, 22, d.slots[s.id].on)}
+                <span>${escHtml(s.short)}</span>
+              </button>`).join('')}
+          </div>
+          ${activeSlotEditors ? `<div class="space-y-1.5 pt-1">${activeSlotEditors}</div>` : '<div class="text-[11px] text-amber-400 font-bold">⚠️ اختر وقتاً واحداً على الأقل ليظهر في خريطة المريض.</div>'}
+        </div>
+
+        <!-- Food relation -->
+        <div class="space-y-1">
+          <div class="text-[11px] font-bold text-slate-400">العلاقة بالطعام</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${PMAP_FOODS.map(fd => `<button type="button" data-food="${fd.id}" onclick="setPmapFood('${d.id}','${fd.id}')" class="pmap-food-btn${d.food === fd.id ? ' active' : ''}">${escHtml(fd.label)}</button>`).join('')}
+          </div>
+        </div>
+
+        <!-- Short note & duration -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold mb-1 text-slate-400">ملاحظة قصيرة (اختياري)</label>
+            <input type="text" value="${escHtml(d.note)}" oninput="setPmapField('${d.id}','note',this.value,false)" placeholder="مثال: لا يُكسر القرص / يُرجّ جيداً" class="pb-input" style="min-height:40px;font-size:0.8rem;" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1 text-slate-400">مدة الاستخدام (اختياري)</label>
+            <input type="text" value="${escHtml(d.duration)}" oninput="setPmapField('${d.id}','duration',this.value,false)" placeholder="مثال: 7 أيام / علاج مستمر شهرياً" class="pb-input" style="min-height:40px;font-size:0.8rem;" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1">
+          ${PMAP_DUR_PRESETS.map(p => `<button type="button" onclick="setPmapField('${d.id}','duration','${escHtml(p)}',true)" class="pmap-dose-btn${d.duration === p ? ' active' : ''}" style="font-size:0.65rem;padding:0.25rem 0.5rem;">${escHtml(p)}</button>`).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function getPmapData() {
+  const patient = (document.getElementById('pmapPatient')?.value || '').trim();
+  const storedBrand = loadPharmacyBrand();
+  const brand = (storedBrand.pharmacyName || storedBrand.pharmacistName || storedBrand.address || storedBrand.phone || storedBrand.logoDataUrl)
+    ? storedBrand
+    : pharmacyBrand;
+  pharmacyBrand = brand;
+  return {
+    patient,
+    drugs: pmapDrugs.map(d => ({
+      id: d.id,
+      name: (d.name || '').trim(),
+      form: d.form,
+      photoDataUrl: isSafeImageDataUrl(d.photoDataUrl) ? d.photoDataUrl : '',
+      food: d.food || 'after',
+      duration: (d.duration || '').trim(),
+      note: (d.note || '').trim(),
+      slots: {
+        morning: Object.assign({}, d.slots.morning),
+        noon:    Object.assign({}, d.slots.noon),
+        evening: Object.assign({}, d.slots.evening),
+        night:   Object.assign({}, d.slots.night)
+      }
+    })),
+    date: getRxLocalDateStr(),
+    brand,
+    hasBrand: isPharmacyBrandConfigured(brand)
+  };
+}
+
+function buildPmapSheetHtml(data = getPmapData()) {
+  const pName = data.hasBrand ? data.brand.pharmacyName : 'صيدليتك (أضف الاسم من الإعدادات)';
+  const pSub = (data.brand && data.brand.pharmacistName)
+    ? `إشراف: ${data.brand.pharmacistName}`
+    : 'الصيدلي المشرف — إرشاد دوائي بصري';
+  const logoHtml = (data.brand && isSafeImageDataUrl(data.brand.logoDataUrl))
+    ? `<img src="${data.brand.logoDataUrl}" alt="شعار الصيدلية" />`
+    : getDefaultPharmacyLogoSvg(32);
+
+  const rowsHtml = data.drugs.map((d, idx) => {
+    const fMeta = PMAP_FORM_MAP[d.form] || PMAP_FORM_MAP.tablet;
+    const foodMeta = PMAP_FOOD_MAP[d.food] || PMAP_FOOD_MAP.after;
+    const boxHtml = d.photoDataUrl
+      ? `<img src="${d.photoDataUrl}" alt="${escHtml(d.name || 'صورة الدواء')}" />`
+      : getPmapFormSvg(d.form, 58);
+
+    const cellsHtml = PMAP_SLOTS.map(s => {
+      const sl = d.slots[s.id];
+      if (!sl || !sl.on) {
+        return `<div class="pmap-cell">
+          ${getPmapSlotSvg(s.id, 22, false)}
+          <div class="pmap-cell-lbl">${escHtml(s.short)}</div>
+          <div class="pmap-cell-off">—</div>
+        </div>`;
+      }
+      const amtContent = fMeta.isSolid
+        ? `<div style="margin:0.12rem 0;">${getPmapPillGraphicSvg(d.form, sl.amt, 0.96)}</div>
+           <div class="pmap-cell-amt">${escHtml(getPmapSolidLabel(sl.amt))}</div>`
+        : `<div class="pmap-cell-amt" style="margin-top:0.35rem;font-size:0.84rem;color:#0f2937;">${escHtml(sl.amt || fMeta.defaultAmt)}</div>`;
+      return `<div class="pmap-cell on-${s.id}">
+        ${getPmapSlotSvg(s.id, 24, true)}
+        <div class="pmap-cell-lbl" style="color:${s.text};">${escHtml(s.short)}</div>
+        ${amtContent}
+      </div>`;
+    }).join('');
+
+    return `
+      <div class="pmap-drug-row">
+        <div class="pmap-drug-top">
+          <div class="pmap-box-img" style="border-color:${d.photoDataUrl ? '#94a3b8' : fMeta.border};background:${d.photoDataUrl ? '#ffffff' : fMeta.bg};">
+            ${boxHtml}
+          </div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.35rem;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.35rem;">
+              <div style="font-size:0.96rem;font-weight:900;color:#0f2937;line-height:1.35;">${escHtml(d.name || `الدواء رقم ${idx + 1}`)}</div>
+              <span style="flex-shrink:0;width:22px;height:22px;border-radius:9999px;background:#0d9488;color:#ffffff;font-size:0.72rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;">${idx + 1}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+              <span class="pmap-food-pill pmap-food-${d.food}">${RX_SVG_ICONS.food}<span>${escHtml(foodMeta.label)}</span></span>
+              ${d.duration ? `<span class="pmap-dur-pill">${RX_SVG_ICONS.calendar}<span>${escHtml(d.duration)}</span></span>` : ''}
+            </div>
+            ${d.note ? `<div class="pmap-note-line">${RX_SVG_ICONS.alert} <span>${escHtml(d.note)}</span></div>` : ''}
+          </div>
+        </div>
+        <div class="pmap-strip-4">${cellsHtml}</div>
+      </div>`;
+  }).join('');
+
+  const footItems = [];
+  if (data.hasBrand) footItems.push(`<span>${escHtml(data.brand.pharmacyName)}</span>`);
+  if (data.brand && data.brand.address) footItems.push(`<span style="display:inline-flex;align-items:center;gap:0.2rem;">${RX_SVG_ICONS.pin}<span>${escHtml(data.brand.address)}</span></span>`);
+  if (data.brand && data.brand.phone) footItems.push(`<span style="display:inline-flex;align-items:center;gap:0.2rem;">${RX_SVG_ICONS.phone}<span dir="ltr" style="unicode-bidi:isolate;">${escHtml(data.brand.phone)}</span></span>`);
+
+  return `
+    <div class="pmap-hdr">
+      <div style="display:flex;align-items:center;gap:0.65rem;min-width:0;">
+        <div class="pmap-logo-box">${logoHtml}</div>
+        <div style="min-width:0;line-height:1.35;">
+          <div style="font-size:1.02rem;font-weight:900;">${escHtml(pName)}</div>
+          <div style="font-size:0.72rem;font-weight:700;opacity:0.93;">${escHtml(pSub)}</div>
+        </div>
+      </div>
+      <div style="text-align:left;flex-shrink:0;font-size:0.68rem;font-weight:800;opacity:0.94;">
+        <div>التاريخ</div>
+        <div dir="ltr" style="unicode-bidi:isolate;">${escHtml(data.date)}</div>
+      </div>
+    </div>
+    <div class="pmap-title-strip">
+      <div style="font-size:0.92rem;font-weight:900;color:#0f766e;">خريطة استخدام الأدوية</div>
+      ${data.patient
+        ? `<div style="font-size:0.86rem;font-weight:900;color:#0f2937;">اسم المريض: <span style="color:#0284c7;">${escHtml(data.patient)}</span></div>`
+        : `<div style="font-size:0.76rem;font-weight:800;color:#475569;">${data.drugs.length} أدوية في الوصفة</div>`}
+    </div>
+    <div class="pmap-body">${rowsHtml}</div>
+    <div class="pmap-ftr">
+      ${footItems.length ? `<div class="pmap-ftr-brand">${footItems.join('')}</div>` : ''}
+      <div class="pmap-ftr-safe">${escHtml(PMAP_SAFETY_NOTE)}</div>
+      <div class="pmap-ftr-sig">${escHtml(PMAP_SIGNATURE)}</div>
+    </div>`;
+}
+
+function renderPmapPreview() {
+  const data = getPmapData();
+  const prev = document.getElementById('pmapPreview');
+  const hint = document.getElementById('pmapBrandHint');
+  const sum = document.getElementById('pmapBrandSummary');
+  if (hint) hint.classList.toggle('hidden', data.hasBrand);
+  if (sum) {
+    if (data.hasBrand) {
+      const phPart = data.brand.phone ? ` • <bdi dir="ltr">${escHtml(data.brand.phone)}</bdi>` : '';
+      sum.innerHTML = `${escHtml(data.brand.pharmacyName)}${phPart} • <bdi dir="ltr">${escHtml(data.date)}</bdi>`;
+    } else {
+      sum.innerHTML = `لم تُضبط الهوية بعد • <bdi dir="ltr">${escHtml(data.date)}</bdi>`;
+    }
+  }
+  if (prev) prev.innerHTML = buildPmapSheetHtml(data);
+}
+
+function drawPmapFormCanvasIcon(ctx, formId, cx, cy, s) {
+  const f = PMAP_FORM_MAP[formId] || PMAP_FORM_MAP.tablet;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  if (formId === 'capsule') {
+    ctx.rotate(-0.62);
+    rxcRoundRect(ctx, -s * 0.42, -s * 0.22, s * 0.84, s * 0.44, s * 0.22);
+    ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = f.color; ctx.stroke();
+    ctx.save();
+    rxcRoundRect(ctx, -s * 0.42, -s * 0.22, s * 0.84, s * 0.44, s * 0.22);
+    ctx.clip();
+    ctx.fillStyle = f.color;
+    ctx.fillRect(-s * 0.44, -s * 0.24, s * 0.44, s * 0.48);
+    ctx.restore();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-s * 0.26, -s * 0.08); ctx.lineTo(-s * 0.08, -s * 0.08); ctx.stroke();
+  } else if (formId === 'syrup') {
+    ctx.fillStyle = f.color;
+    rxcRoundRect(ctx, -s * 0.16, -s * 0.44, s * 0.32, s * 0.14, 4); ctx.fill();
+    rxcRoundRect(ctx, -s * 0.26, -s * 0.22, s * 0.52, s * 0.64, 12);
+    ctx.fillStyle = '#CFFAFE'; ctx.fill();
+    ctx.strokeStyle = f.color; ctx.lineWidth = 4; ctx.stroke();
+    rxcRoundRect(ctx, -s * 0.20, s * 0.04, s * 0.40, s * 0.30, 6);
+    ctx.fillStyle = f.color; ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(-s * 0.08, s * 0.19); ctx.lineTo(s * 0.08, s * 0.19); ctx.moveTo(0, s * 0.11); ctx.lineTo(0, s * 0.27); ctx.stroke();
+  } else if (formId === 'drops') {
+    ctx.beginPath();
+    ctx.moveTo(0, -s * 0.44);
+    ctx.bezierCurveTo(s * 0.34, -s * 0.04, s * 0.34, s * 0.18, s * 0.30, s * 0.22);
+    ctx.arc(0, s * 0.16, s * 0.30, 0, Math.PI, false);
+    ctx.bezierCurveTo(-s * 0.34, s * 0.18, -s * 0.34, -s * 0.04, 0, -s * 0.44);
+    ctx.fillStyle = '#DBEAFE'; ctx.fill();
+    ctx.strokeStyle = f.color; ctx.lineWidth = 4.2; ctx.stroke();
+    ctx.strokeStyle = f.color; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.arc(0, s * 0.16, s * 0.15, Math.PI * 0.6, Math.PI * 0.98); ctx.stroke();
+  } else if (formId === 'cream') {
+    ctx.fillStyle = f.color;
+    rxcRoundRect(ctx, -s * 0.26, -s * 0.42, s * 0.52, s * 0.14, 5); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.22, -s * 0.28); ctx.lineTo(s * 0.22, -s * 0.28);
+    ctx.lineTo(s * 0.16, s * 0.28); ctx.lineTo(-s * 0.16, s * 0.28); ctx.closePath();
+    ctx.fillStyle = '#D1FAE5'; ctx.fill();
+    ctx.strokeStyle = f.color; ctx.lineWidth = 4; ctx.stroke();
+    rxcRoundRect(ctx, -s * 0.12, s * 0.28, s * 0.24, s * 0.14, 4);
+    ctx.fillStyle = f.color; ctx.fill();
+    ctx.strokeStyle = f.color; ctx.lineWidth = 3.8;
+    ctx.beginPath(); ctx.moveTo(-s * 0.09, 0); ctx.lineTo(s * 0.09, 0); ctx.moveTo(0, -s * 0.09); ctx.lineTo(0, s * 0.09); ctx.stroke();
+  } else if (formId === 'inhaler') {
+    rxcRoundRect(ctx, -s * 0.10, -s * 0.42, s * 0.24, s * 0.28, 5);
+    ctx.fillStyle = '#CCFBF1'; ctx.fill();
+    ctx.strokeStyle = f.color; ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.16, -s * 0.16); ctx.lineTo(s * 0.20, -s * 0.16);
+    ctx.lineTo(s * 0.20, s * 0.34); ctx.lineTo(-s * 0.34, s * 0.34);
+    ctx.lineTo(-s * 0.34, s * 0.14); ctx.lineTo(-s * 0.16, s * 0.14); ctx.closePath();
+    ctx.fillStyle = f.color; ctx.fill();
+    ctx.fillStyle = f.color;
+    [[-0.44, 0.16], [-0.48, 0.26], [-0.42, 0.34]].forEach(([dx, dy]) => {
+      ctx.beginPath(); ctx.arc(s * dx, s * dy, 3.2, 0, Math.PI * 2); ctx.fill();
+    });
+  } else if (formId === 'injection') {
+    ctx.rotate(-0.78);
+    rxcRoundRect(ctx, -s * 0.14, -s * 0.24, s * 0.28, s * 0.50, 5);
+    ctx.fillStyle = '#FFE4E6'; ctx.fill();
+    ctx.strokeStyle = f.color; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = f.color;
+    ctx.fillRect(-s * 0.11, -s * 0.02, s * 0.22, s * 0.25);
+    ctx.strokeStyle = f.color; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-s * 0.10, -s * 0.42); ctx.lineTo(s * 0.10, -s * 0.42);
+    ctx.moveTo(0, -s * 0.42); ctx.lineTo(0, -s * 0.24);
+    ctx.moveTo(0, s * 0.26); ctx.lineTo(0, s * 0.48); ctx.stroke();
+  } else {
+    // tablet
+    ctx.fillStyle = '#DBEAFE'; ctx.strokeStyle = f.color; ctx.lineWidth = 4.2;
+    ctx.beginPath(); ctx.arc(-s * 0.12, s * 0.10, s * 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.29, -s * 0.07); ctx.lineTo(s * 0.05, s * 0.27); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.arc(s * 0.19, -s * 0.16, s * 0.19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(s * 0.05, -s * 0.16); ctx.lineTo(s * 0.33, -s * 0.16); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawPmapSlotCanvasIcon(ctx, slotId, cx, cy, r, active) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.globalAlpha = active ? 1 : 0.38;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (slotId === 'morning') {
+    ctx.strokeStyle = '#D97706'; ctx.lineWidth = 3.6;
+    ctx.beginPath(); ctx.moveTo(-r * 0.95, r * 0.45); ctx.lineTo(r * 0.95, r * 0.45); ctx.stroke();
+    ctx.fillStyle = '#FDE68A';
+    ctx.beginPath(); ctx.arc(0, r * 0.45, r * 0.56, Math.PI, 0, false); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 0.85); ctx.lineTo(0, -r * 0.45);
+    ctx.moveTo(-r * 0.65, -r * 0.45); ctx.lineTo(-r * 0.42, -r * 0.22);
+    ctx.moveTo(r * 0.65, -r * 0.45); ctx.lineTo(r * 0.42, -r * 0.22);
+    ctx.stroke();
+  } else if (slotId === 'noon') {
+    ctx.fillStyle = '#FDE047'; ctx.strokeStyle = '#CA8A04'; ctx.lineWidth = 3.4;
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.50, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72);
+      ctx.lineTo(Math.cos(a) * r * 0.96, Math.sin(a) * r * 0.96);
+      ctx.stroke();
+    }
+  } else if (slotId === 'evening') {
+    ctx.strokeStyle = '#EA580C'; ctx.lineWidth = 3.6;
+    ctx.beginPath(); ctx.moveTo(-r * 0.95, r * 0.30); ctx.lineTo(r * 0.95, r * 0.30); ctx.stroke();
+    ctx.fillStyle = '#FDBA74';
+    ctx.beginPath(); ctx.arc(0, r * 0.30, r * 0.56, Math.PI, 0, false); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-r * 0.45, r * 0.72); ctx.lineTo(r * 0.45, r * 0.72); ctx.stroke();
+  } else {
+    ctx.fillStyle = '#C7D2FE'; ctx.strokeStyle = '#4F46E5'; ctx.lineWidth = 3.4;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.72, 0.22 * Math.PI, 1.78 * Math.PI, false);
+    ctx.quadraticCurveTo(-r * 0.15, -r * 0.05, r * 0.56, r * 0.46);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#4F46E5';
+    ctx.beginPath(); ctx.arc(r * 0.48, -r * 0.48, 2.8, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(r * 0.74, -r * 0.16, 2.2, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawPmapPillGraphicCanvas(ctx, formId, amtVal, cx, cy) {
+  const col = (PMAP_FORM_MAP[formId] || PMAP_FORM_MAP.tablet).color;
+  const v = String(amtVal || '1').trim();
+  const units = v === '0.5' ? ['half'] : (v === '1.5' ? ['full', 'half'] : (v === '2' ? ['full', 'full'] : ['full']));
+  const gap = 8;
+  const uW = 34;
+  const totalW = units.reduce((acc, u, i) => acc + (u === 'half' ? 20 : uW) + (i ? gap : 0), 0);
+  let x = cx - totalW / 2;
+  ctx.save();
+  units.forEach(u => {
+    const w = u === 'half' ? 20 : uW;
+    const ux = x + w / 2;
+    ctx.save();
+    ctx.translate(ux, cy);
+    if (formId === 'capsule') {
+      if (u === 'half') {
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-8, -14, 16, 28, [0, 8, 8, 0]) : ctx.rect(-8, -14, 16, 28); ctx.fill();
+        ctx.setLineDash([4, 3]); ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(-8, -14); ctx.lineTo(-8, 14); ctx.stroke();
+      } else {
+        ctx.rotate(-0.35);
+        rxcRoundRect(ctx, -8, -16, 16, 32, 8);
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke();
+        ctx.save();
+        rxcRoundRect(ctx, -8, -16, 16, 32, 8); ctx.clip();
+        ctx.fillStyle = col; ctx.fillRect(-9, -17, 18, 17);
+        ctx.restore();
+      }
+    } else if (u === 'half') {
+      ctx.fillStyle = '#DBEAFE'; ctx.strokeStyle = col; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(6, 0, 14, Math.PI * 0.5, Math.PI * 1.5, false); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.setLineDash([4, 3]); ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(6, -15); ctx.lineTo(6, 15); ctx.stroke();
+    } else {
+      ctx.fillStyle = '#DBEAFE'; ctx.strokeStyle = col; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, 14.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-10.5, 0); ctx.lineTo(10.5, 0); ctx.lineWidth = 2.6; ctx.stroke();
+    }
+    ctx.restore();
+    x += w + gap;
+  });
+  ctx.restore();
+}
+
+async function renderPmapCanvas(data = getPmapData()) {
+  if (document.fonts && document.fonts.ready) {
+    try { await document.fonts.ready; } catch {}
+  }
+  const [logoImg, ...drugImgs] = await Promise.all([
+    loadImgFromDataUrl(data.brand && data.brand.logoDataUrl),
+    ...data.drugs.map(d => loadImgFromDataUrl(d.photoDataUrl))
+  ]);
+
+  // Explicit bright elder-friendly medical palette — NEVER reads CSS or Dark Mode
+  const C = {
+    cardBg: '#FFFFFF',
+    mintBg: '#F0FDFA',
+    mintBorder: '#99F6E4',
+    teal: '#0D9488',
+    tealDark: '#0F766E',
+    blue: '#0284C7',
+    navy: '#0F2937',
+    sub: '#475569',
+    border: '#CBD5E1',
+    noteBg: '#FEFCE8',
+    noteBorder: '#FACC15',
+    noteText: '#854D0E',
+    offBg: '#F8FAFC',
+    offBorder: '#E2E8F0',
+    offText: '#94A3B8'
+  };
+
+  const W = 1080;
+  const pad = 42;
+  const innerW = W - pad * 2;
+  const boxSize = 156;
+  const rowPad = 24;
+  const rowInnerW = innerW - rowPad * 2;
+  const textAreaW = rowInnerW - boxSize - 26 - 48; // space beside photo & row badge
+
+  const mc = document.createElement('canvas').getContext('2d');
+  mc.direction = 'rtl';
+
+  const pName = data.hasBrand ? data.brand.pharmacyName : 'صيدلية / خريطة الأدوية';
+  const pSub = (data.brand && data.brand.pharmacistName)
+    ? `إشراف: ${data.brand.pharmacistName}`
+    : 'الصيدلي المشرف — إرشاد دوائي بصري';
+  const logoSize = 104;
+  const hdrTextMaxW = innerW - logoSize - 220;
+
+  mc.font = '900 38px Cairo, Tajawal, system-ui, sans-serif';
+  const pNameLines = measureWrappedLines(mc, pName, hdrTextMaxW);
+  mc.font = '700 24px Cairo, Tajawal, system-ui, sans-serif';
+  const pSubLines = measureWrappedLines(mc, pSub, hdrTextMaxW);
+  const hdrH = Math.max(158, 52 + pNameLines.length * 46 + pSubLines.length * 34);
+
+  const titleStripH = 86;
+
+  // Measure each drug row dynamically
+  const rowLayouts = data.drugs.map((d, idx) => {
+    mc.font = '900 34px Cairo, Tajawal, system-ui, sans-serif';
+    const nameLines = measureWrappedLines(mc, d.name || `الدواء رقم ${idx + 1}`, textAreaW);
+    mc.font = '800 23px Cairo, Tajawal, system-ui, sans-serif';
+    const noteLines = d.note ? measureWrappedLines(mc, d.note, textAreaW + 24) : [];
+    const pillsRowH = 44;
+    const noteH = noteLines.length ? (noteLines.length * 32 + 18) : 0;
+    const textColH = nameLines.length * 44 + 12 + pillsRowH + (noteH ? 12 + noteH : 0);
+    const topH = Math.max(boxSize, textColH);
+    const stripH = 148;
+    const totalH = rowPad + topH + 22 + stripH + rowPad;
+    return { nameLines, noteLines, topH, stripH, totalH };
+  });
+
+  const rowsGap = 24;
+  const bodyTop = hdrH + titleStripH + 28;
+  const bodyH = rowLayouts.reduce((s, r, i) => s + r.totalH + (i ? rowsGap : 0), 0) + 56;
+
+  const ftrParts = [];
+  if (data.hasBrand) ftrParts.push(data.brand.pharmacyName);
+  if (data.brand && data.brand.address) ftrParts.push(data.brand.address);
+  mc.font = '800 24px Cairo, Tajawal, system-ui, sans-serif';
+  const ftrLine1 = ftrParts.length ? measureWrappedLines(mc, ftrParts.join(' • '), innerW - 30) : [];
+  const ftrPhone = (data.brand && data.brand.phone) ? data.brand.phone : '';
+  mc.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
+  const safetyLines = measureWrappedLines(mc, PMAP_SAFETY_NOTE, innerW - 20);
+  const ftrH = 56
+    + (ftrLine1.length ? ftrLine1.length * 34 : 0)
+    + (ftrPhone ? 36 : 0)
+    + (!ftrLine1.length && !ftrPhone ? 34 : 0)
+    + 12 + safetyLines.length * 30
+    + 42;
+
+  const H = hdrH + titleStripH + bodyH + ftrH;
+  // Scale >= 2 for razor sharp export, clamped safely within mobile Canvas limits (~14M px)
+  const rawBudget = W * H * 4;
+  const scale = rawBudget > 14500000 ? Math.max(1.5, Math.sqrt(14500000 / (W * H))) : 2;
+
+  const c = document.createElement('canvas');
+  c.width = Math.round(W * scale);
+  c.height = Math.round(H * scale);
+  const ctx = c.getContext('2d');
+  ctx.scale(scale, scale);
+  ctx.globalAlpha = 1;
+  ctx.textBaseline = 'alphabetic';
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
+
+  // White page backdrop
+  ctx.fillStyle = C.cardBg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Header gradient
+  const grad = ctx.createLinearGradient(0, 0, W, hdrH);
+  grad.addColorStop(0, C.teal);
+  grad.addColorStop(1, C.blue);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, hdrH);
+
+  // Logo square (right side in RTL)
+  const logoX = W - pad - logoSize;
+  const logoY = (hdrH - logoSize) / 2;
+  drawCardBox(ctx, logoX, logoY, logoSize, logoSize, 20, C.cardBg, null, 0);
+  if (logoImg) {
+    ctx.save();
+    rxcRoundRect(ctx, logoX + 8, logoY + 8, logoSize - 16, logoSize - 16, 14);
+    ctx.clip();
+    const sc = Math.min((logoSize - 16) / logoImg.width, (logoSize - 16) / logoImg.height);
+    const dw = logoImg.width * sc;
+    const dh = logoImg.height * sc;
+    ctx.drawImage(logoImg, logoX + (logoSize - dw) / 2, logoY + (logoSize - dh) / 2, dw, dh);
+    ctx.restore();
+    ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.globalAlpha = 1;
+  } else {
+    drawCardBox(ctx, logoX + 43, logoY + 20, 18, 64, 7, C.teal, null, 0);
+    drawCardBox(ctx, logoX + 20, logoY + 43, 64, 18, 7, C.teal, null, 0);
+    ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(logoX + 52, logoY + 52, 6, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Header text
+  const textRight = logoX - 24;
+  let hy = (hdrH - (pNameLines.length * 46 + pSubLines.length * 34)) / 2 + 34;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '900 38px Cairo, Tajawal, system-ui, sans-serif';
+  pNameLines.forEach(ln => { ctx.fillText(ln, textRight, hy, hdrTextMaxW); hy += 46; });
+  ctx.font = '700 24px Cairo, Tajawal, system-ui, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.95)';
+  pSubLines.forEach(ln => { ctx.fillText(ln, textRight, hy, hdrTextMaxW); hy += 34; });
+
+  // Date left side
+  ctx.save();
+  ctx.textAlign = 'left'; ctx.direction = 'ltr';
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = '800 20px Cairo, Tajawal, system-ui, sans-serif';
+  ctx.fillText('التاريخ', pad, hdrH / 2 - 8);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
+  ctx.fillText(data.date, pad, hdrH / 2 + 24);
+  ctx.restore();
+
+  // Mint title strip
+  ctx.fillStyle = C.mintBg;
+  ctx.fillRect(0, hdrH, W, titleStripH);
+  ctx.fillStyle = C.mintBorder;
+  ctx.fillRect(0, hdrH + titleStripH - 3, W, 3);
+  ctx.direction = 'rtl'; ctx.textAlign = 'right';
+  ctx.fillStyle = C.tealDark; ctx.font = '900 31px Cairo, Tajawal, system-ui, sans-serif';
+  ctx.fillText('خريطة استخدام الأدوية', W - pad, hdrH + 54);
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.font = '900 27px Cairo, Tajawal, system-ui, sans-serif';
+  ctx.fillStyle = data.patient ? C.blue : C.sub;
+  ctx.fillText(data.patient ? `المريض: ${data.patient}` : `${data.drugs.length} أدوية في الوصفة`, pad, hdrH + 54, innerW * 0.52);
+  ctx.restore();
+
+  // Drug cards
+  let y = bodyTop;
+  data.drugs.forEach((d, idx) => {
+    const lay = rowLayouts[idx];
+    const fMeta = PMAP_FORM_MAP[d.form] || PMAP_FORM_MAP.tablet;
+    const foodMeta = PMAP_FOOD_MAP[d.food] || PMAP_FOOD_MAP.after;
+    const photoImg = drugImgs[idx];
+
+    drawCardBox(ctx, pad, y, innerW, lay.totalH, 26, '#FFFFFF', C.border, 3);
+
+    // Square box image (right side)
+    const bx = W - pad - rowPad - boxSize;
+    const by = y + rowPad;
+    drawCardBox(ctx, bx, by, boxSize, boxSize, 22, photoImg ? '#FFFFFF' : fMeta.bg, photoImg ? '#94A3B8' : fMeta.border, 3.5);
+    if (photoImg) {
+      ctx.save();
+      rxcRoundRect(ctx, bx + 4, by + 4, boxSize - 8, boxSize - 8, 18);
+      ctx.clip();
+      ctx.drawImage(photoImg, bx + 4, by + 4, boxSize - 8, boxSize - 8);
+      ctx.restore();
+      ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.globalAlpha = 1;
+    } else {
+      drawPmapFormCanvasIcon(ctx, d.form, bx + boxSize / 2, by + boxSize / 2, 108);
+    }
+
+    // Index badge (top-left of row)
+    const numX = pad + rowPad;
+    const numY = y + rowPad;
+    drawCardBox(ctx, numX, numY, 42, 42, 21, C.teal, null, 0);
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
+    ctx.fillText(String(idx + 1), numX + 21, numY + 29);
+    ctx.restore();
+
+    // Name + food/duration pills + note
+    const txR = bx - 24;
+    let ty = by + 32;
+    ctx.fillStyle = C.navy; ctx.font = '900 34px Cairo, Tajawal, system-ui, sans-serif';
+    lay.nameLines.forEach(ln => { ctx.fillText(ln, txR, ty, textAreaW); ty += 44; });
+    ty += 6;
+
+    // Food pill + optional duration pill
+    ctx.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
+    const foodLabel = foodMeta.label;
+    const foodW = Math.min(textAreaW, ctx.measureText(foodLabel).width + 38);
+    drawCardBox(ctx, txR - foodW, ty - 26, foodW, 40, 20, foodMeta.bg, foodMeta.border, 2.2);
+    ctx.fillStyle = foodMeta.text;
+    ctx.fillText(foodLabel, txR - 19, ty + 2);
+
+    if (d.duration) {
+      const durW = Math.min(textAreaW - foodW + 20, ctx.measureText(d.duration).width + 36);
+      const dxR = txR - foodW - 14;
+      if (dxR - durW >= pad + rowPad) {
+        drawCardBox(ctx, dxR - durW, ty - 26, durW, 40, 20, C.mintBg, C.mintBorder, 2.2);
+        ctx.fillStyle = C.tealDark;
+        ctx.fillText(d.duration, dxR - 18, ty + 2);
+      }
+    }
+    ty += 34;
+
+    if (lay.noteLines.length) {
+      const nW = txR - (pad + rowPad);
+      const nH = lay.noteLines.length * 32 + 16;
+      drawCardBox(ctx, pad + rowPad, ty - 8, nW, nH, 14, C.noteBg, C.noteBorder, 2);
+      ctx.fillStyle = C.noteText; ctx.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
+      let ny = ty + 20;
+      lay.noteLines.forEach(ln => { ctx.fillText(ln, txR - 16, ny, nW - 32); ny += 32; });
+    }
+
+    // 4-Slot Horizontal Visual Strip (RTL: الفطور right -> النوم left)
+    const stripY = by + lay.topH + 22;
+    const sGap = 14;
+    const sW = (rowInnerW - sGap * 3) / 4;
+    PMAP_SLOTS.forEach((s, si) => {
+      const sx = (W - pad - rowPad) - (si + 1) * sW - si * sGap;
+      const sl = d.slots[s.id];
+      const on = !!(sl && sl.on);
+      drawCardBox(ctx, sx, stripY, sW, lay.stripH, 20, on ? s.bg : C.offBg, on ? s.border : C.offBorder, on ? 3 : 2);
+      drawPmapSlotCanvasIcon(ctx, s.id, sx + sW / 2, stripY + 30, 20, on);
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = on ? s.text : C.offText;
+      ctx.font = '900 21px Cairo, Tajawal, system-ui, sans-serif';
+      ctx.fillText(s.short, sx + sW / 2, stripY + 69);
+      if (!on) {
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '900 36px Cairo, Tajawal, system-ui, sans-serif';
+        ctx.fillText('—', sx + sW / 2, stripY + 118);
+      } else if (fMeta.isSolid) {
+        drawPmapPillGraphicCanvas(ctx, d.form, sl.amt, sx + sW / 2, stripY + 95);
+        ctx.fillStyle = C.navy;
+        ctx.font = '900 21px Cairo, Tajawal, system-ui, sans-serif';
+        ctx.fillText(getPmapSolidLabel(sl.amt), sx + sW / 2, stripY + 134, sW - 14);
+      } else {
+        ctx.fillStyle = C.navy;
+        ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
+        ctx.fillText(sl.amt || fMeta.defaultAmt, sx + sW / 2, stripY + 114, sW - 16);
+      }
+      ctx.restore();
+    });
+
+    y += lay.totalH + rowsGap;
+  });
+
+  // Footer & signature
+  const fy0 = H - ftrH;
+  ctx.fillStyle = C.mintBg;
+  ctx.fillRect(0, fy0, W, ftrH);
+  ctx.fillStyle = C.mintBorder;
+  ctx.fillRect(0, fy0, W, 3);
+
+  ctx.save();
+  ctx.textAlign = 'center';
+  let curFy = fy0 + 40;
+  ctx.fillStyle = C.navy; ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
+  ftrLine1.forEach(ln => { ctx.fillText(ln, W / 2, curFy, innerW); curFy += 34; });
+  if (ftrPhone) {
+    ctx.save();
+    ctx.direction = 'ltr';
+    ctx.fillStyle = C.tealDark; ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
+    ctx.fillText(ftrPhone, W / 2, curFy, innerW);
+    ctx.restore();
+    curFy += 36;
+  }
+  if (!ftrLine1.length && !ftrPhone) {
+    ctx.fillText('PharmaVision Pro — أداة الصيدلي البصرية', W / 2, curFy, innerW);
+    curFy += 34;
+  }
+  curFy += 8;
+  ctx.fillStyle = C.sub; ctx.font = '800 21px Cairo, Tajawal, system-ui, sans-serif';
+  safetyLines.forEach(ln => { ctx.fillText(ln, W / 2, curFy, innerW); curFy += 30; });
+  ctx.fillStyle = C.teal; ctx.font = '900 19px Cairo, Tajawal, system-ui, sans-serif';
+  ctx.fillText(PMAP_SIGNATURE, W / 2, H - 18, innerW);
+  ctx.restore();
+
+  return c;
+}
+
+async function downloadPmapPNG() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('تصدير الروشتة المصوّرة (PNG)')) return;
+  try {
+    const data = getPmapData();
+    const canvas = await renderPmapCanvas(data);
+    const link = document.createElement('a');
+    link.download = `pharmavision-pictorial-map-${data.date}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('تم حفظ الروشتة المصوّرة كصورة عالية الدقة PNG 📸');
+  } catch (err) {
+    console.error('[Pmap PNG]', err);
+    showToast('تعذّر توليد الصورة — حاول مرة أخرى ⚠️');
+  }
+}
+
+async function sharePmapWhatsApp() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('مشاركة الروشتة المصوّرة')) return;
+  const data = getPmapData();
+  try {
+    const canvas = await renderPmapCanvas(data);
+    const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    const filename = `pharmavision-pictorial-map-${data.date}.png`;
+    if (blob && typeof File === 'function' && navigator.canShare) {
+      const file = new File([blob], filename, { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'خريطة استخدام الأدوية',
+          text: data.patient ? `خريطة استخدام الأدوية — ${data.patient}` : 'خريطة استخدام الأدوية'
+        });
+        return;
+      }
+    }
+    if (blob) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = url;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('المتصفح لا يدعم المشاركة المباشرة للملفات — تم تنزيل الصورة لإرسالها في واتساب 📲');
+      return;
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+  }
+  await downloadPmapPNG();
+}
+
+function printPmapSheet() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('طباعة الروشتة المصوّرة (A4/A5)')) return;
+  const sheet = document.getElementById('pmapPrintSheet');
+  if (!sheet) return;
+  const data = getPmapData();
+  sheet.innerHTML = `<div class="pmap-paper" style="box-shadow:none;border-radius:14px;">${buildPmapSheetHtml(data)}</div>`;
+  document.body.classList.add('printing-pmap');
+  const cleanup = () => document.body.classList.remove('printing-pmap');
+  window.addEventListener('afterprint', cleanup, { once: true });
+  setTimeout(() => window.print(), 60);
+  setTimeout(cleanup, 3000);
+}
+
+function resetPmapForm() {
+  const pEl = document.getElementById('pmapPatient');
+  if (pEl) pEl.value = '';
+  pmapDrugs = [createPmapDrug()];
+  renderPmapEditors();
+  renderPmapPreview();
+  showToast('تم تفريغ الروشتة المصوّرة لبدء وصفة جديدة 🔄');
+}
+
+function initPmap() {
+  if (!pmapDrugs.length) pmapDrugs = [createPmapDrug()];
+  renderPmapEditors();
+  renderPmapPreview();
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest || !e.target.closest('#proTool-map .mrx-ac-wrap')) {
+      closeAllPmapDropdowns();
+    }
+  });
+}
+
 // ==================== OFFLINE LICENSE ENGINE & 7-DAY TRIAL (v3.9.0) ====================
 const PV_LICENSE_KEY = 'pharmavision_license_v1';
 const PV_TRIAL_DAYS = 7;
@@ -12533,6 +14215,7 @@ function bootPharmaVision() {
   safeInit('proDil', () => calcProDil());
   safeInit('proUnits', () => calcProUnits());
   safeInit('brandAndCard', () => initPharmacyBrandAndCard());
+  safeInit('pmap', () => initPmap());
   safeInit('backupStatus', () => renderBackupLastStatus());
   safeInit('errorCards', () => renderErrorCards());
   safeInit('organizer', () => renderOrganizer());
