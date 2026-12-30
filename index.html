@@ -1445,6 +1445,9 @@
       border: 1.2px solid #99f6e4;
     }
     .pmap-note-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.35rem;
       background: #fefce8;
       border: 1.2px solid #facc15;
       border-radius: 0.65rem;
@@ -12546,6 +12549,51 @@ function getPmapData() {
   };
 }
 
+function getPmapCellFormSvg(formId, size = 24) {
+  const f = PMAP_FORM_MAP[formId] || PMAP_FORM_MAP.tablet;
+  if (formId === 'syrup') {
+    const col = f.color;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M5 17C5 21.2 8.2 24 12.2 24C16.2 24 19 21.2 19 17H5Z" fill="#cffafe" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M6.8 18.8H17.2C16.8 21.2 14.9 22.6 12.2 22.6C9.5 22.6 7.4 21.2 6.8 18.8Z" fill="${col}"/>
+      <line x1="19" y1="17" x2="27.5" y2="12.5" stroke="${col}" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="12" cy="9.5" r="2.2" fill="${col}" opacity="0.85"/>
+    </svg>`;
+  }
+  return getPmapFormSvg(formId, size);
+}
+
+function getPmapFoodSvg(foodId, color, size = 14) {
+  if (foodId === 'any') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="${color}" stroke-width="2.2"/>
+      <path d="M12 7V12L15.2 14" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  }
+  if (foodId === 'before') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="15" cy="14" r="6" stroke="${color}" stroke-width="2"/>
+      <path d="M6 4V11M4 4V8C4 9.1 4.9 10 6 10C7.1 10 8 9.1 8 8V4M6 11V20" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M15 11V14L17 15.2" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  }
+  // after / with — crisp plate + spoon/fork cue
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="13" r="6.5" fill="${color}" fill-opacity="0.14" stroke="${color}" stroke-width="2"/>
+    <circle cx="12" cy="13" r="3" stroke="${color}" stroke-width="1.6"/>
+    <path d="M3.5 5V10.5M2.2 5V8C2.2 9 2.8 9.6 3.5 9.6C4.2 9.6 4.8 9 4.8 8V5M3.5 10.5V19" stroke="${color}" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M20.5 5C19.3 5 18.8 6.5 18.8 8.3C18.8 9.7 19.4 10.7 20.5 10.9V19" stroke="${color}" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function getPmapAlertSvg(size = 15) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:0.12rem;" aria-hidden="true">
+    <path d="M12 3L21.5 19.5H2.5L12 3Z" fill="#fde047" stroke="#ca8a04" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M12 9.2V13.8" stroke="#854d0e" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="12" cy="16.8" r="1.2" fill="#854d0e"/>
+  </svg>`;
+}
+
 function buildPmapSheetHtml(data = getPmapData()) {
   const pName = data.hasBrand ? data.brand.pharmacyName : 'صيدليتك (أضف الاسم من الإعدادات)';
   const pSub = (data.brand && data.brand.pharmacistName)
@@ -12574,7 +12622,8 @@ function buildPmapSheetHtml(data = getPmapData()) {
       const amtContent = fMeta.isSolid
         ? `<div style="margin:0.12rem 0;">${getPmapPillGraphicSvg(d.form, sl.amt, 0.96)}</div>
            <div class="pmap-cell-amt">${escHtml(getPmapSolidLabel(sl.amt))}</div>`
-        : `<div class="pmap-cell-amt" style="margin-top:0.35rem;font-size:0.84rem;color:#0f2937;">${escHtml(sl.amt || fMeta.defaultAmt)}</div>`;
+        : `<div style="margin:0.12rem 0;">${getPmapCellFormSvg(d.form, 24)}</div>
+           <div class="pmap-cell-amt">${escHtml(sl.amt || fMeta.defaultAmt)}</div>`;
       return `<div class="pmap-cell on-${s.id}">
         ${getPmapSlotSvg(s.id, 24, true)}
         <div class="pmap-cell-lbl" style="color:${s.text};">${escHtml(s.short)}</div>
@@ -12594,10 +12643,10 @@ function buildPmapSheetHtml(data = getPmapData()) {
               <span style="flex-shrink:0;width:22px;height:22px;border-radius:9999px;background:#0d9488;color:#ffffff;font-size:0.72rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;">${idx + 1}</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
-              <span class="pmap-food-pill pmap-food-${d.food}">${RX_SVG_ICONS.food}<span>${escHtml(foodMeta.label)}</span></span>
+              <span class="pmap-food-pill pmap-food-${d.food}">${getPmapFoodSvg(d.food, foodMeta.text, 14)}<span>${escHtml(foodMeta.label)}</span></span>
               ${d.duration ? `<span class="pmap-dur-pill">${RX_SVG_ICONS.calendar}<span>${escHtml(d.duration)}</span></span>` : ''}
             </div>
-            ${d.note ? `<div class="pmap-note-line">${RX_SVG_ICONS.alert} <span>${escHtml(d.note)}</span></div>` : ''}
+            ${d.note ? `<div class="pmap-note-line">${getPmapAlertSvg(15)}<span>${escHtml(d.note)}</span></div>` : ''}
           </div>
         </div>
         <div class="pmap-strip-4">${cellsHtml}</div>
@@ -12833,6 +12882,98 @@ function drawPmapPillGraphicCanvas(ctx, formId, amtVal, cx, cy) {
   ctx.restore();
 }
 
+function drawPmapCellFormCanvasIcon(ctx, formId, cx, cy, s) {
+  if (formId === 'syrup') {
+    const col = (PMAP_FORM_MAP.syrup || {}).color || '#0891B2';
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    // Medicine spoon bowl + cyan liquid + angled handle + drop
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.42, 0);
+    ctx.lineTo(s * 0.16, 0);
+    ctx.arc(-s * 0.13, 0, s * 0.29, 0, Math.PI, false);
+    ctx.closePath();
+    ctx.fillStyle = '#CFFAFE'; ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.34, s * 0.08);
+    ctx.lineTo(s * 0.08, s * 0.08);
+    ctx.arc(-s * 0.13, s * 0.08, s * 0.21, 0, Math.PI, false);
+    ctx.closePath();
+    ctx.fillStyle = col; ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(s * 0.16, 0);
+    ctx.lineTo(s * 0.50, -s * 0.20);
+    ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(-s * 0.13, -s * 0.24, 3.6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    return;
+  }
+  drawPmapFormCanvasIcon(ctx, formId, cx, cy, s * 1.18);
+}
+
+function drawPmapFoodCanvasIcon(ctx, foodId, cx, cy, r, color) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 2.1;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (foodId === 'any') {
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -r * 0.45); ctx.lineTo(0, 0); ctx.lineTo(r * 0.35, r * 0.22); ctx.stroke();
+  } else if (foodId === 'before') {
+    // Clock + fork cue for before meals
+    ctx.beginPath(); ctx.arc(-r * 0.18, r * 0.12, r * 0.62, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-r * 0.18, -r * 0.18); ctx.lineTo(-r * 0.18, r * 0.12); ctx.lineTo(r * 0.08, r * 0.26); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(r * 0.72, -r * 0.75); ctx.lineTo(r * 0.72, r * 0.78);
+    ctx.moveTo(r * 0.54, -r * 0.75); ctx.lineTo(r * 0.54, -r * 0.25);
+    ctx.moveTo(r * 0.90, -r * 0.75); ctx.lineTo(r * 0.90, -r * 0.25);
+    ctx.stroke();
+  } else {
+    // Plate + fork/spoon for after / with meals
+    ctx.globalAlpha = 0.16;
+    ctx.beginPath(); ctx.arc(0, r * 0.05, r * 0.56, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(0, r * 0.05, r * 0.56, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, r * 0.05, r * 0.26, 0, Math.PI * 2); ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.lineWidth = 1.9;
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.85, -r * 0.65); ctx.lineTo(-r * 0.85, r * 0.65);
+    ctx.moveTo(r * 0.85, -r * 0.55); ctx.lineTo(r * 0.85, r * 0.65);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawPmapAlertCanvasIcon(ctx, cx, cy, r) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.beginPath();
+  ctx.moveTo(0, -r);
+  ctx.lineTo(r * 1.08, r * 0.82);
+  ctx.lineTo(-r * 1.08, r * 0.82);
+  ctx.closePath();
+  ctx.fillStyle = '#FDE047';
+  ctx.fill();
+  ctx.strokeStyle = '#CA8A04';
+  ctx.lineWidth = 2.4;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  ctx.strokeStyle = '#854D0E';
+  ctx.lineWidth = 2.6;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, -r * 0.32); ctx.lineTo(0, r * 0.22); ctx.stroke();
+  ctx.fillStyle = '#854D0E';
+  ctx.beginPath(); ctx.arc(0, r * 0.52, 1.8, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
 async function renderPmapCanvas(data = getPmapData()) {
   if (document.fonts && document.fonts.ready) {
     try { await document.fonts.ready; } catch {}
@@ -12891,8 +13032,9 @@ async function renderPmapCanvas(data = getPmapData()) {
   const rowLayouts = data.drugs.map((d, idx) => {
     mc.font = '900 34px Cairo, Tajawal, system-ui, sans-serif';
     const nameLines = measureWrappedLines(mc, d.name || `الدواء رقم ${idx + 1}`, textAreaW);
-    mc.font = '800 23px Cairo, Tajawal, system-ui, sans-serif';
-    const noteLines = d.note ? measureWrappedLines(mc, d.note, textAreaW + 24) : [];
+    mc.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
+    const noteWrapW = rowInnerW - boxSize - 24 - 62;
+    const noteLines = d.note ? measureWrappedLines(mc, d.note, noteWrapW) : [];
     const pillsRowH = 44;
     const noteH = noteLines.length ? (noteLines.length * 32 + 18) : 0;
     const textColH = nameLines.length * 44 + 12 + pillsRowH + (noteH ? 12 + noteH : 0);
@@ -12912,14 +13054,15 @@ async function renderPmapCanvas(data = getPmapData()) {
   mc.font = '800 24px Cairo, Tajawal, system-ui, sans-serif';
   const ftrLine1 = ftrParts.length ? measureWrappedLines(mc, ftrParts.join(' • '), innerW - 30) : [];
   const ftrPhone = (data.brand && data.brand.phone) ? data.brand.phone : '';
+  const hasAnyFtrBrand = ftrLine1.length > 0 || !!ftrPhone;
   mc.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
   const safetyLines = measureWrappedLines(mc, PMAP_SAFETY_NOTE, innerW - 20);
-  const ftrH = 56
+  const ftrH = 48
     + (ftrLine1.length ? ftrLine1.length * 34 : 0)
     + (ftrPhone ? 36 : 0)
-    + (!ftrLine1.length && !ftrPhone ? 34 : 0)
-    + 12 + safetyLines.length * 30
-    + 42;
+    + (hasAnyFtrBrand ? 12 : 0)
+    + safetyLines.length * 30
+    + 44;
 
   const H = hdrH + titleStripH + bodyH + ftrH;
   // Scale >= 2 for razor sharp export, clamped safely within mobile Canvas limits (~14M px)
@@ -13043,13 +13186,14 @@ async function renderPmapCanvas(data = getPmapData()) {
     lay.nameLines.forEach(ln => { ctx.fillText(ln, txR, ty, textAreaW); ty += 44; });
     ty += 6;
 
-    // Food pill + optional duration pill
+    // Food pill with vector icon + optional duration pill
     ctx.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
     const foodLabel = foodMeta.label;
-    const foodW = Math.min(textAreaW, ctx.measureText(foodLabel).width + 38);
+    const foodW = Math.min(textAreaW, ctx.measureText(foodLabel).width + 64);
     drawCardBox(ctx, txR - foodW, ty - 26, foodW, 40, 20, foodMeta.bg, foodMeta.border, 2.2);
+    drawPmapFoodCanvasIcon(ctx, d.food, txR - 23, ty - 6, 10.5, foodMeta.text);
     ctx.fillStyle = foodMeta.text;
-    ctx.fillText(foodLabel, txR - 19, ty + 2);
+    ctx.fillText(foodLabel, txR - 42, ty + 2);
 
     if (d.duration) {
       const durW = Math.min(textAreaW - foodW + 20, ctx.measureText(d.duration).width + 36);
@@ -13066,9 +13210,10 @@ async function renderPmapCanvas(data = getPmapData()) {
       const nW = txR - (pad + rowPad);
       const nH = lay.noteLines.length * 32 + 16;
       drawCardBox(ctx, pad + rowPad, ty - 8, nW, nH, 14, C.noteBg, C.noteBorder, 2);
+      drawPmapAlertCanvasIcon(ctx, txR - 26, ty + 14, 11);
       ctx.fillStyle = C.noteText; ctx.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
-      let ny = ty + 20;
-      lay.noteLines.forEach(ln => { ctx.fillText(ln, txR - 16, ny, nW - 32); ny += 32; });
+      let ny = ty + 21;
+      lay.noteLines.forEach(ln => { ctx.fillText(ln, txR - 46, ny, nW - 62); ny += 32; });
     }
 
     // 4-Slot Horizontal Visual Strip (RTL: الفطور right -> النوم left)
@@ -13096,9 +13241,10 @@ async function renderPmapCanvas(data = getPmapData()) {
         ctx.font = '900 21px Cairo, Tajawal, system-ui, sans-serif';
         ctx.fillText(getPmapSolidLabel(sl.amt), sx + sW / 2, stripY + 134, sW - 14);
       } else {
+        drawPmapCellFormCanvasIcon(ctx, d.form, sx + sW / 2, stripY + 95, 34);
         ctx.fillStyle = C.navy;
-        ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
-        ctx.fillText(sl.amt || fMeta.defaultAmt, sx + sW / 2, stripY + 114, sW - 16);
+        ctx.font = '900 22px Cairo, Tajawal, system-ui, sans-serif';
+        ctx.fillText(sl.amt || fMeta.defaultAmt, sx + sW / 2, stripY + 134, sW - 14);
       }
       ctx.restore();
     });
@@ -13106,7 +13252,7 @@ async function renderPmapCanvas(data = getPmapData()) {
     y += lay.totalH + rowsGap;
   });
 
-  // Footer & signature
+  // Footer & signature (hide duplicate fallback brand text when pharmacy identity is blank)
   const fy0 = H - ftrH;
   ctx.fillStyle = C.mintBg;
   ctx.fillRect(0, fy0, W, ftrH);
@@ -13115,7 +13261,7 @@ async function renderPmapCanvas(data = getPmapData()) {
 
   ctx.save();
   ctx.textAlign = 'center';
-  let curFy = fy0 + 40;
+  let curFy = fy0 + 38;
   ctx.fillStyle = C.navy; ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
   ftrLine1.forEach(ln => { ctx.fillText(ln, W / 2, curFy, innerW); curFy += 34; });
   if (ftrPhone) {
@@ -13126,11 +13272,7 @@ async function renderPmapCanvas(data = getPmapData()) {
     ctx.restore();
     curFy += 36;
   }
-  if (!ftrLine1.length && !ftrPhone) {
-    ctx.fillText('PharmaVision Pro — أداة الصيدلي البصرية', W / 2, curFy, innerW);
-    curFy += 34;
-  }
-  curFy += 8;
+  if (hasAnyFtrBrand) curFy += 8;
   ctx.fillStyle = C.sub; ctx.font = '800 21px Cairo, Tajawal, system-ui, sans-serif';
   safetyLines.forEach(ln => { ctx.fillText(ln, W / 2, curFy, innerW); curFy += 30; });
   ctx.fillStyle = C.teal; ctx.font = '900 19px Cairo, Tajawal, system-ui, sans-serif';
