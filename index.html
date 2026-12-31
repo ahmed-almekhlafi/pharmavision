@@ -1531,6 +1531,212 @@
       border: 1px solid rgba(100, 116, 139, 0.5);
     }
     html:not(.dark) .pmap-gal-btn { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+
+    /* ==================== PICTORIAL MEDICATION MAP — PHASE 2 (Clinical Shield + Records) ==================== */
+    .pmap-dose-launch-btn {
+      width: 100%;
+      margin-top: 0.45rem;
+      min-height: 44px;
+      padding: 0.52rem 0.9rem;
+      border-radius: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: rgba(2, 132, 199, 0.16);
+      color: #7dd3fc;
+      border: 1.5px solid rgba(56, 189, 248, 0.52);
+      transition: all 0.15s ease;
+    }
+    .pmap-dose-launch-btn:hover { background: rgba(2, 132, 199, 0.28); }
+    html:not(.dark) .pmap-dose-launch-btn { background: #eff6ff !important; color: #0369a1 !important; border-color: #0284c7 !important; }
+    .pmap-toolbar-btn {
+      min-height: 42px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.85rem;
+      font-size: 0.76rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+    .pmap-save-btn {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff;
+      border: 1px solid #2dd4bf;
+    }
+    .pmap-save-btn:hover { opacity: 0.94; }
+    .pmap-hist-btn {
+      background: rgba(15, 23, 42, 0.72);
+      color: #e2e8f0;
+      border: 1.5px solid rgba(45, 212, 191, 0.45);
+    }
+    .pmap-hist-btn:hover { background: rgba(13, 148, 136, 0.22); }
+    html:not(.dark) .pmap-hist-btn { background: #f0fdfa; color: #0f766e; border-color: #0d9488; }
+    .pmap-records-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 0.38rem;
+      border-radius: 9999px;
+      font-size: 0.69rem;
+      font-weight: 900;
+      background: #0d9488;
+      color: #ffffff;
+    }
+    .pmap-editing-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(14, 165, 233, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    html:not(.dark) .pmap-editing-chip { background: #eff6ff; color: #0369a1; border-color: #38bdf8; }
+    .pmap-linked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      margin-top: 0.3rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    html:not(.dark) .pmap-linked-pill { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+    .pmap-unlinked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      margin-top: 0.3rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.12);
+      color: #94a3b8;
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+    }
+    html:not(.dark) .pmap-unlinked-pill { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .pmap-shield-wrap {
+      border-radius: 1rem;
+      padding: 0.85rem;
+      border: 1.5px solid rgba(100, 116, 139, 0.38);
+      background: rgba(15, 23, 42, 0.6);
+    }
+    html:not(.dark) .pmap-shield-wrap { background: #f8fafc; border-color: #cbd5e1; }
+    .pmap-shield-hdr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .pmap-shield-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.65rem;
+      font-weight: 900;
+      background: rgba(15, 23, 42, 0.65);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.38);
+    }
+    html:not(.dark) .pmap-shield-pill { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+    .pmap-shield-high {
+      border-radius: 0.85rem;
+      padding: 0.72rem 0.85rem;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1.5px solid rgba(251, 113, 133, 0.65);
+      color: #ffe4e6;
+    }
+    html:not(.dark) .pmap-shield-high { background: #fff1f2 !important; border-color: #e11d48 !important; color: #881337 !important; }
+    .pmap-shield-mod {
+      border-radius: 0.85rem;
+      padding: 0.72rem 0.85rem;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid rgba(251, 191, 36, 0.58);
+      color: #fef3c7;
+    }
+    html:not(.dark) .pmap-shield-mod { background: #fffbeb !important; border-color: #d97706 !important; color: #78350f !important; }
+    .pmap-shield-low {
+      border-radius: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: #fef08a;
+    }
+    html:not(.dark) .pmap-shield-low { background: #fefce8 !important; border-color: #ca8a04 !important; color: #713f12 !important; }
+    .pmap-shield-dup {
+      border-radius: 0.85rem;
+      padding: 0.72rem 0.85rem;
+      background: rgba(249, 115, 22, 0.18);
+      border: 1.5px solid rgba(251, 146, 60, 0.62);
+      color: #ffedd5;
+    }
+    html:not(.dark) .pmap-shield-dup { background: #fff7ed !important; border-color: #ea580c !important; color: #7c2d12 !important; }
+    .pmap-shield-clean {
+      border-radius: 0.85rem;
+      padding: 0.62rem 0.85rem;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+    }
+    html:not(.dark) .pmap-shield-clean { background: #ecfdf5 !important; border-color: #059669 !important; color: #065f46 !important; }
+    .pmap-rec-card {
+      border-radius: 1rem;
+      padding: 0.78rem 0.85rem;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1.5px solid rgba(100, 116, 139, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+    }
+    html:not(.dark) .pmap-rec-card { background: #f8fafc; border-color: #cbd5e1; }
+    .pmap-rec-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pmap-rec-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pmap-rec-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.18rem 0.55rem;
+      margin-top: 0.22rem;
+      font-size: 0.66rem;
+      color: #94a3b8;
+    }
+    html:not(.dark) .pmap-rec-meta { color: #475569; }
+    .pmap-rec-meta > span,
+    .pmap-rec-meta > bdi {
+      white-space: nowrap;
+    }
     .pmap-launch-chip {
       width: 100%;
       min-height: 42px;
@@ -2626,6 +2832,11 @@
           <button id="openRxCardFromDoseBtn" type="button" onclick="openRxCardFromDose()" class="rxc-dose-launch-btn">
             <span>🏥</span>
             <span>إصدار بطاقة إرشاد للمريض</span>
+            <span class="pro-badge">Pro</span>
+          </button>
+          <button id="addDoseToPmapBtn" type="button" onclick="addDoseCalcToPmap()" class="pmap-dose-launch-btn">
+            <span>🗺️</span>
+            <span>إضافة للروشتة المصوّرة</span>
             <span class="pro-badge">Pro</span>
           </button>
         </div>
@@ -3791,17 +4002,34 @@
         </div>
       </div>
 
-      <!-- ==================== PRO TOOL #5: PICTORIAL MEDICATION MAP (Phase 1) ==================== -->
+      <!-- ==================== PRO TOOL #5: PICTORIAL MEDICATION MAP (Phase 1 & 2) ==================== -->
       <div id="proTool-map" class="hidden space-y-4">
         <div class="glass rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-500/30">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-400/20">
             <div>
               <h3 class="text-base sm:text-lg font-black text-teal-400">🗺️ الروشتة المصوّرة لكبار السن والأمّيين</h3>
               <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
-                أنشئ خريطة بصرية واضحة لـ <strong>1 إلى 6 أدوية</strong> بصور العلب الحقيقية وأيقونات الأوقات (الفطور / الغداء / العشاء / النوم) — تعمل 100% دون إنترنت.
+                أنشئ خريطة بصرية واضحة لـ <strong>1 إلى 6 أدوية</strong> بصور العلب الحقيقية وفحص التداخلات وسجل المرضى المزمنين — تعمل 100% دون إنترنت.
               </p>
             </div>
             <span class="pro-badge">Pro #5</span>
+          </div>
+
+          <!-- Chronic Patient Records Toolbar (IndexedDB — 100% Offline) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl p-2.5 border border-teal-500/25 bg-teal-500/5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="pmapSaveRxBtn" type="button" onclick="handlePmapSaveClick()" class="pmap-toolbar-btn pmap-save-btn">
+                <span>💾</span><span>حفظ الروشتة</span>
+              </button>
+              <button id="pmapOpenHistoryBtn" type="button" onclick="openPmapHistoryModal()" class="pmap-toolbar-btn pmap-hist-btn">
+                <span>🗂️</span><span>سجل المرضى المحفوظ</span>
+                <span id="pmapRecordsBadge" class="pmap-records-badge">0</span>
+              </button>
+            </div>
+            <span id="pmapEditingChip" class="pmap-editing-chip hidden">
+              <span>✏️ قيد تعديل روشتة محفوظة</span>
+              <button type="button" onclick="detachPmapEditingRecord()" class="font-black hover:opacity-75" aria-label="فصل التعديل والبدء كنسخة جديدة">×</button>
+            </span>
           </div>
 
           <!-- Missing Branding Hint -->
@@ -3816,13 +4044,17 @@
               <label for="pmapPatient" class="block text-xs font-bold mb-1 text-slate-300">اسم المريض (اختياري)</label>
               <input id="pmapPatient" type="text" oninput="renderPmapPreview()" placeholder="مثال: الحاج عبدالله / أم محمد" class="pb-input" />
             </div>
-            <div class="rounded-xl px-3 py-2.5 border border-teal-500/25 bg-teal-500/10 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-[10.5px] font-bold text-teal-400">هوية الصيدلية والتاريخ (تلقائي)</div>
-                <div id="pmapBrandSummary" class="text-xs font-extrabold truncate">صيدليتك — تُسحب من الإعدادات</div>
-              </div>
-              <button type="button" onclick="openPharmacyBrandingSettings()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border border-teal-400/40 bg-teal-500/15 text-teal-400 shrink-0 hover:bg-teal-500/25 transition">تعديل ⚙️</button>
+            <div>
+              <label for="pmapPatientPhone" class="block text-xs font-bold mb-1 text-slate-300">رقم هاتف المريض / الواتساب (اختياري — يُحفظ في السجل)</label>
+              <input id="pmapPatientPhone" type="tel" dir="ltr" placeholder="77XXXXXXX" class="pb-input" style="text-align:right;" />
             </div>
+          </div>
+          <div class="rounded-xl px-3 py-2.5 border border-teal-500/25 bg-teal-500/10 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10.5px] font-bold text-teal-400">هوية الصيدلية والتاريخ (تلقائي)</div>
+              <div id="pmapBrandSummary" class="text-xs font-extrabold truncate">صيدليتك — تُسحب من الإعدادات</div>
+            </div>
+            <button type="button" onclick="openPharmacyBrandingSettings()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border border-teal-400/40 bg-teal-500/15 text-teal-400 shrink-0 hover:bg-teal-500/25 transition">تعديل ⚙️</button>
           </div>
 
           <!-- Medication Editor Cards (1 to 6) -->
@@ -3842,6 +4074,9 @@
             </div>
           </div>
         </div>
+
+        <!-- Pharmacist-Only Automatic Clinical Safety Shield (NEVER exported to PNG or printed!) -->
+        <div id="pmapSafetyShield" class="hidden pmap-shield-wrap space-y-2.5" role="region" aria-label="درع الأمان السريري للصيدلي"></div>
 
         <!-- Live High-Contrast Preview & Export -->
         <div class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/30">
@@ -4254,7 +4489,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.12.1</span>
+        <span class="font-bold">PharmaVision v3.13.0</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -4484,6 +4719,71 @@
         <li>على <strong>آيفون (Safari):</strong> اضغط زر المشاركة بالأسفل ← اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</li>
       </ol>
       <button onclick="closeInstallGuide()" class="w-full py-2 rounded-xl bg-sky-500 text-slate-950 text-xs font-extrabold mt-2">فهمت</button>
+    </div>
+  </div>
+
+  <!-- Pictorial Medication Map: Saved Chronic Patient Records Modal (IndexedDB) -->
+  <div id="pmapHistoryModal" role="dialog" aria-modal="true" aria-labelledby="pmapHistoryTitle" onclick="if(event.target===this) closePmapHistoryModal()" style="z-index: 70;" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="glass rounded-3xl w-full max-w-lg max-h-[88vh] flex flex-col p-4 sm:p-5 space-y-3 border border-teal-500/40 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-400/20 shrink-0">
+        <div class="min-w-0">
+          <h3 id="pmapHistoryTitle" class="text-base font-black text-teal-400 flex items-center gap-1.5">
+            <span>🗂️</span><span>سجل المرضى المحفوظ</span>
+            <span id="pmapHistoryModalCount" class="pmap-records-badge">0</span>
+          </h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">يُحفظ محلياً في قاعدة بيانات الجهاز (<bdi dir="ltr">IndexedDB</bdi>) مع صور العلب — أوفلاين 100%.</p>
+        </div>
+        <button type="button" onclick="closePmapHistoryModal()" aria-label="إغلاق سجل المرضى" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+      </div>
+      <div class="shrink-0">
+        <input id="pmapHistorySearch" type="search" oninput="renderPmapHistoryList(this.value)" placeholder="ابحث بالاسم أو الهاتف أو الدواء..." autocomplete="off" class="pb-input" style="min-height:42px;font-size:0.8rem;" />
+      </div>
+      <div id="pmapHistoryList" class="overflow-y-auto space-y-2.5 pr-0.5 flex-1 min-h-[120px]"></div>
+    </div>
+  </div>
+
+  <!-- Pictorial Medication Map: Update Existing vs Save New Modal -->
+  <div id="pmapSaveChoiceModal" role="dialog" aria-modal="true" aria-labelledby="pmapSaveChoiceTitle" onclick="if(event.target===this) closePmapSaveChoiceModal()" style="z-index: 75;" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl w-full max-w-sm p-5 space-y-3.5 border border-sky-500/40 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-400/20">
+        <h3 id="pmapSaveChoiceTitle" class="text-base font-black text-sky-400">💾 حفظ تعديلات الروشتة</h3>
+        <button type="button" onclick="closePmapSaveChoiceModal()" aria-label="إلغاء الحفظ" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+      </div>
+      <p id="pmapSaveChoiceDesc" class="text-xs leading-relaxed opacity-90">هذه الروشتة مفتوحة من سجل المرضى المحفوظ. هل تريد تحديث نفس الروشتة أم حفظها كروشتة جديدة؟</p>
+      <div class="space-y-2">
+        <button type="button" onclick="confirmPmapSaveChoice(true)" class="w-full min-h-[46px] rounded-xl px-4 py-2.5 text-xs font-black bg-teal-500 text-slate-950 hover:bg-teal-400 transition">
+          🔄 تحديث نفس الروشتة
+        </button>
+        <button type="button" onclick="confirmPmapSaveChoice(false)" class="w-full min-h-[46px] rounded-xl px-4 py-2.5 text-xs font-black bg-sky-500/20 text-sky-300 border border-sky-400/45 hover:bg-sky-500/30 transition">
+          ➕ حفظ كروشتة جديدة
+        </button>
+        <button type="button" onclick="closePmapSaveChoiceModal()" class="w-full min-h-[40px] rounded-xl px-4 py-2 text-xs font-bold bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/25 transition">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pictorial Medication Map: High-Risk Interaction Export Gate Modal (Pharmacist Only) -->
+  <div id="pmapHighRiskModal" role="dialog" aria-modal="true" aria-labelledby="pmapHighRiskTitle" onclick="if(event.target===this) closePmapHighRiskModal()" style="z-index: 75;" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl w-full max-w-md p-5 space-y-3.5 border-2 border-rose-500/70 shadow-2xl">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-rose-500/30">
+        <h3 id="pmapHighRiskTitle" class="text-base font-black text-rose-400">🚨 تنبيه تداخل دوائي خطير</h3>
+        <button type="button" onclick="closePmapHighRiskModal()" aria-label="إغلاق التنبيه" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm font-extrabold leading-relaxed">
+        يوجد تداخل دوائي خطير في هذه الروشتة، هل أنت متأكد من المتابعة للتصدير؟
+      </p>
+      <div id="pmapHighRiskDetails" class="space-y-1.5 text-xs"></div>
+      <p class="text-[11px] opacity-80 leading-relaxed">هذا التنبيه يظهر للصيدلي فقط ولن يُطبع على صورة أو ورقة المريض.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closePmapHighRiskModal()" class="min-h-[46px] rounded-xl px-3 py-2.5 text-xs font-black bg-teal-500 text-slate-950 hover:bg-teal-400 transition">
+          مراجعة الروشتة
+        </button>
+        <button type="button" onclick="confirmPmapHighRiskExport()" class="min-h-[46px] rounded-xl px-3 py-2.5 text-xs font-black bg-rose-600 text-white hover:bg-rose-500 transition">
+          متابعة التصدير
+        </button>
+      </div>
     </div>
   </div>
 
@@ -12012,12 +12312,20 @@ const PMAP_DUR_PRESETS = ['5 أيام', '7 أيام', '10 أيام', '14 يوم�
 let pmapSeq = 1;
 let pmapDrugs = [];
 let pmapAcCache = null;
+let pmapAllAcCache = null;
 let pmapAcHits = {};
+let pmapLastSafety = { checkedCount: 0, namedCount: 0, hasHigh: false, sevCounts: { high: 0, mod: 0, low: 0 }, findings: [], dups: [], unmatched: [] };
+let pmapPendingExportFn = null;
+let pmapCurrentRecordId = null;
+let pmapCurrentRecordCreatedAt = null;
+let pmapRecordsCache = [];
+let pmapConfirmDeleteId = null;
+let pmapIdbPromise = null;
 
 function createPmapDrug(overrides = {}) {
   const form = overrides.form && PMAP_FORM_MAP[overrides.form] ? overrides.form : 'tablet';
   const fMeta = PMAP_FORM_MAP[form];
-  return Object.assign({
+  const base = {
     id: `pm_${pmapSeq++}`,
     name: '',
     form,
@@ -12025,13 +12333,15 @@ function createPmapDrug(overrides = {}) {
     food: 'after',
     duration: '',
     note: '',
+    clinicalMeta: null,
     slots: {
       morning: { on: true, amt: fMeta.defaultAmt },
       noon:    { on: false, amt: fMeta.defaultAmt },
       evening: { on: false, amt: fMeta.defaultAmt },
       night:   { on: false, amt: fMeta.defaultAmt }
     }
-  }, overrides);
+  };
+  return Object.assign(base, overrides);
 }
 
 function getPmapFormSvg(formId, size = 48) {
@@ -12328,10 +12638,130 @@ function closeAllPmapDropdowns() {
   document.querySelectorAll('.pmap-ac-list').forEach(el => el.classList.add('hidden'));
 }
 
+function getPmapAllAcIndex() {
+  if (!pmapAllAcCache && typeof buildMrxIndex === 'function') {
+    pmapAllAcCache = buildMrxIndex();
+  }
+  return pmapAllAcCache || [];
+}
+
+function getPmapSearchAcIndex() {
+  if (!pmapAcCache) {
+    pmapAcCache = getPmapAllAcIndex().filter(x => x.src === 'brand' || x.src === 'dose' || x.src === 'eq');
+  }
+  return pmapAcCache;
+}
+
+function buildPmapClinicalMetaFromItem(it, matchedName) {
+  if (!it) return null;
+  const dupKeys = Array.isArray(it.dupKeys) ? [...it.dupKeys] : [];
+  const baseKeys = Array.isArray(it.baseKeys) ? [...it.baseKeys] : [];
+  const radarIds = Array.isArray(it.radarIds) ? [...it.radarIds] : [];
+  if (!dupKeys.length && !baseKeys.length && !radarIds.length) return null;
+  return {
+    matchedName: String(matchedName || '').trim(),
+    activeAr: String(it.activeAr || '').trim(),
+    activeEn: String(it.activeEn || '').trim(),
+    dupKeys,
+    baseKeys,
+    radarIds,
+    sourceUid: String(it.uid || '')
+  };
+}
+
+function pmapStripNoiseForMatch(s) {
+  return normBrandText(s || '')
+    .replace(/\b\d+(?:\.\d+)?\s*(mg|mcg|g|ml|iu|er|sr|xr|cr|ir|ملجم|مكجم|جم|مل|وحدة|ممتد|المفعول)?\b/gu, ' ')
+    .replace(/\b(اقراص|قرص|كبسولات|كبسولة|شراب|معلق|فموي|قطرة|قطرات|نقط|كريم|مرهم|جل|بخاخ|حقن|حقنة|امبول|تحاميل|tab|tabs|tablet|tablets|cap|caps|capsule|syrup|susp|drops|cream|gel|oint|inhaler|spray)\b/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function resolvePmapDrugClinical(d) {
+  if (!d) return null;
+  const rawName = String(d.name || '').trim();
+  const qNorm = normBrandText(rawName);
+  if (!qNorm) return null;
+
+  // 1) Stored metadata from autocomplete or Dose Calculator (only if name still matches)
+  if (d.clinicalMeta && normBrandText(d.clinicalMeta.matchedName || '') === qNorm) {
+    return d.clinicalMeta;
+  }
+
+  // 2) Automatic fallback resolution for manually typed names (brands, equivalents, dose meds, generics)
+  if (qNorm.length < 2) return null;
+  const all = getPmapAllAcIndex();
+  const srcRank = { brand: 0, dose: 1, eq: 2, gen: 3 };
+  const qStripped = pmapStripNoiseForMatch(rawName);
+  const qTokens = qNorm.split(' ').filter(Boolean);
+  let best = null;
+  let bestScore = 0;
+
+  for (let i = 0; i < all.length; i++) {
+    const it = all[i];
+    const dispNorm = normBrandText(it.display || '');
+    const dispNoParen = String(it.display || '').replace(/\(.*?\)/g, ' ').trim();
+    const dispEnNorm = normBrandText(it.displayEn || '');
+    const dispStripped = pmapStripNoiseForMatch(it.display || '');
+    const dispBaseStripped = pmapStripNoiseForMatch(dispNoParen);
+    const dispEnStripped = pmapStripNoiseForMatch(it.displayEn || '');
+    const pNorm = normBrandText(it.searchPrimary || '');
+    const rPen = (srcRank[it.src] ?? 4);
+    let score = 0;
+
+    if ((dispNorm && qNorm === dispNorm) || (dispEnNorm && qNorm === dispEnNorm)) {
+      score = 1000 - rPen;
+    } else if (qStripped && qStripped.length >= 3 && (
+      (dispStripped && qStripped === dispStripped) ||
+      (dispBaseStripped && qStripped === dispBaseStripped) ||
+      (dispEnStripped && qStripped === dispEnStripped)
+    )) {
+      // Exact brand base match (e.g. "بنادول إكسترا" == "بنادول إكسترا" or "موتيلين 10" -> "موتيلين (Motilin)")
+      const strengthBonus = it.strength && qNorm.includes(normBrandText(it.strength.split(' ')[0])) ? 25 : 0;
+      const baseLen = Math.max(dispStripped.length, dispBaseStripped.length);
+      score = 900 + Math.min(40, baseLen) + strengthBonus - rPen;
+    } else if (dispBaseStripped && dispBaseStripped.length >= 3 && qNorm.startsWith(dispBaseStripped + ' ')) {
+      score = 785 + Math.min(50, dispBaseStripped.length) - rPen;
+    } else if (dispStripped && dispStripped.length >= 3 && qNorm.startsWith(dispStripped + ' ')) {
+      score = 780 + Math.min(50, dispStripped.length) - rPen;
+    } else if (dispEnStripped && dispEnStripped.length >= 3 && qNorm.startsWith(dispEnStripped + ' ')) {
+      score = 760 + Math.min(50, dispEnStripped.length) - rPen;
+    } else if (it.src === 'gen' && qStripped.length >= 4 && pNorm.split(' ').some(t => t.length >= 4 && t === qStripped)) {
+      score = 720 - rPen;
+    } else if (qTokens.length >= 2 && pNorm && qTokens.every(t => t.length >= 2 && pNorm.includes(t))) {
+      // Only accept multi-token subset match when primary name shares all tokens (e.g. "فلوكسونيب 40")
+      const lenRatio = Math.min(40, Math.round((qNorm.length / Math.max(1, pNorm.length)) * 40));
+      score = 620 + lenRatio - rPen;
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      best = it;
+    }
+  }
+  return best ? buildPmapClinicalMetaFromItem(best, rawName) : null;
+}
+
+function buildPmapLinkStatusHtml(d) {
+  const rawName = String((d && d.name) || '').trim();
+  if (!rawName) return '';
+  const meta = resolvePmapDrugClinical(d);
+  if (meta && (meta.activeEn || meta.activeAr)) {
+    const lbl = meta.activeEn || meta.activeAr;
+    return `<div class="pmap-linked-pill" title="تُستخدم هذه المادة في الفحص التلقائي فقط ولا تظهر للمريض"><span>✓ مرتبط للفحص السريري:</span> <bdi dir="ltr">${escHtml(lbl)}</bdi></div>`;
+  }
+  return `<div class="pmap-unlinked-pill"><span>ℹ️ اسم حر (غير مرتبط بقاعدة التداخلات) — اختر من القائمة للتفعيل التلقائي</span></div>`;
+}
+
 function onPmapDrugNameInput(drugId, value) {
   const d = findPmapDrug(drugId);
   if (!d) return;
   d.name = value;
+  if (d.clinicalMeta && normBrandText(d.clinicalMeta.matchedName || '') !== normBrandText(value || '')) {
+    d.clinicalMeta = null;
+  }
+  const stEl = document.getElementById(`pmapLinkStatus_${drugId}`);
+  if (stEl) stEl.innerHTML = buildPmapLinkStatusHtml(d);
   renderPmapPreview();
 
   const dd = document.getElementById(`pmapAc_${drugId}`);
@@ -12342,14 +12772,25 @@ function onPmapDrugNameInput(drugId, value) {
     dd.innerHTML = '';
     return;
   }
-  if (!pmapAcCache && typeof buildMrxIndex === 'function') {
-    pmapAcCache = buildMrxIndex().filter(x => x.src === 'brand' || x.src === 'dose' || x.src === 'eq');
-  }
+  const srcRank = { brand: 0, dose: 1, eq: 2, gen: 3 };
   const tokens = q.split(' ').filter(Boolean);
-  const hits = (pmapAcCache || []).filter(it => {
-    const blob = `${it.searchPrimary || ''} ${it.searchSecondary || ''}`;
-    return tokens.every(t => blob.includes(t));
-  }).slice(0, 6);
+  const hits = getPmapSearchAcIndex()
+    .map(it => {
+      const pNorm = it.searchPrimary || '';
+      const blob = `${pNorm} ${it.searchSecondary || ''}`;
+      if (!tokens.every(t => blob.includes(t))) return null;
+      let rank = 30;
+      if (pNorm === q || normBrandText(it.display || '') === q) rank = 0;
+      else if (pNorm.startsWith(q)) rank = 5;
+      else if (tokens.every(t => pNorm.includes(t))) rank = 12;
+      rank += (srcRank[it.src] ?? 4);
+      return { it, rank };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.rank - b.rank || (a.it.display || '').length - (b.it.display || '').length)
+    .slice(0, 7)
+    .map(x => x.it);
+
   pmapAcHits[drugId] = hits;
   if (!hits.length) {
     dd.classList.add('hidden');
@@ -12374,6 +12815,7 @@ function selectPmapAcHit(drugId, idx) {
   const strength = it.strength ? ` ${it.strength}` : '';
   const hasStrength = it.strength && it.display.includes(it.strength.split(' ')[0]);
   d.name = (hasStrength ? it.display : `${it.display}${strength}`).trim();
+  d.clinicalMeta = buildPmapClinicalMetaFromItem(it, d.name);
   const inferred = inferPmapFormFromText(it.form || it.display);
   if (inferred) {
     const prevSolid = (PMAP_FORM_MAP[d.form] || {}).isSolid;
@@ -12474,11 +12916,12 @@ function renderPmapEditors() {
           </div>
         </div>
 
-        <!-- Name & strength with optional autocomplete -->
+        <!-- Name & strength with smart autocomplete + hidden active linking -->
         <div class="mrx-ac-wrap">
           <label class="block text-[11px] font-bold mb-1 text-slate-400">اسم الدواء والتركيز</label>
-          <input type="text" autocomplete="off" value="${escHtml(d.name)}" oninput="onPmapDrugNameInput('${d.id}', this.value)" onfocus="onPmapDrugNameInput('${d.id}', this.value)" placeholder="مثال: أملور 5 ملجم / بروفين شراب 100 ملجم/5 مل" class="pb-input" />
+          <input type="text" autocomplete="off" value="${escHtml(d.name)}" oninput="onPmapDrugNameInput('${d.id}', this.value)" onfocus="onPmapDrugNameInput('${d.id}', this.value)" placeholder="مثال: أملور 5 ملجم / فلوكسونيب / بروفين شراب" class="pb-input" />
           <div id="pmapAc_${d.id}" class="pmap-ac-list mrx-ac-list hidden" role="listbox" aria-label="اقتراحات أسماء الأدوية"></div>
+          <div id="pmapLinkStatus_${d.id}">${buildPmapLinkStatusHtml(d)}</div>
         </div>
 
         <!-- 4 visual time slots -->
@@ -12687,6 +13130,128 @@ function buildPmapSheetHtml(data = getPmapData()) {
     </div>`;
 }
 
+function evaluatePmapSafety() {
+  const named = pmapDrugs.filter(d => String(d.name || '').trim().length > 0);
+  const resolved = [];
+  const unmatched = [];
+  named.forEach(d => {
+    const meta = resolvePmapDrugClinical(d);
+    if (meta && ((meta.dupKeys && meta.dupKeys.length) || (meta.baseKeys && meta.baseKeys.length) || (meta.radarIds && meta.radarIds.length))) {
+      resolved.push({
+        uid: d.id,
+        display: String(d.name || '').trim(),
+        activeAr: meta.activeAr || '',
+        activeEn: meta.activeEn || '',
+        dupKeys: Array.isArray(meta.dupKeys) ? meta.dupKeys : [],
+        baseKeys: Array.isArray(meta.baseKeys) ? meta.baseKeys : [],
+        radarIds: Array.isArray(meta.radarIds) ? meta.radarIds : []
+      });
+    } else {
+      unmatched.push(String(d.name || '').trim());
+    }
+  });
+
+  if (resolved.length < 2 || typeof evaluateMrxPrescription !== 'function') {
+    pmapLastSafety = {
+      checkedCount: resolved.length,
+      namedCount: named.length,
+      hasHigh: false,
+      sevCounts: { high: 0, mod: 0, low: 0 },
+      findings: [],
+      dups: [],
+      unmatched
+    };
+    return pmapLastSafety;
+  }
+
+  const rep = evaluateMrxPrescription(resolved);
+  pmapLastSafety = {
+    checkedCount: resolved.length,
+    namedCount: named.length,
+    hasHigh: (rep.sevCounts && rep.sevCounts.high > 0) || false,
+    sevCounts: rep.sevCounts || { high: 0, mod: 0, low: 0 },
+    findings: rep.findings || [],
+    dups: rep.dups || [],
+    unmatched
+  };
+  return pmapLastSafety;
+}
+
+function renderPmapSafetyShield() {
+  const box = document.getElementById('pmapSafetyShield');
+  const safety = evaluatePmapSafety();
+  if (!box) return;
+
+  if (safety.namedCount < 2) {
+    box.classList.add('hidden');
+    box.innerHTML = '';
+    return;
+  }
+
+  const hasAlerts = safety.findings.length > 0 || safety.dups.length > 0;
+  const hdrHtml = `
+    <div class="pmap-shield-hdr">
+      <div class="text-xs sm:text-sm font-black ${safety.hasHigh ? 'text-rose-400' : (hasAlerts ? 'text-amber-400' : 'text-emerald-400')}">
+        🛡️ درع الأمان السريري التلقائي
+      </div>
+      <span class="pmap-shield-pill">👁️ للصيدلي فقط — لا يظهر في الصورة أو الطباعة</span>
+    </div>`;
+
+  if (!hasAlerts && safety.checkedCount >= 2) {
+    const unmatchedNote = safety.unmatched.length
+      ? `<div class="text-[11px] opacity-80 mt-1">ℹ️ أسماء لم تُطابق بقاعدة التداخلات (مكتوبة يدوياً): ${safety.unmatched.map(n => escHtml(n)).join('، ')}</div>`
+      : '';
+    box.innerHTML = hdrHtml + `
+      <div class="pmap-shield-clean text-xs">
+        <div class="font-extrabold">✅ لم يُرصد تداخل دوائي مسجّل أو تكرار للمادة الفعالة بين <bdi dir="ltr">${safety.checkedCount}</bdi> أدوية مرتبطة</div>
+        ${unmatchedNote}
+      </div>`;
+    box.classList.remove('hidden');
+    return;
+  }
+
+  if (!hasAlerts && safety.checkedCount < 2) {
+    box.innerHTML = hdrHtml + `
+      <div class="text-[11.5px] opacity-85 leading-relaxed">
+        ℹ️ تم إدخال <bdi dir="ltr">${safety.namedCount}</bdi> أدوية لكن لم تُطابق كلها بقاعدة التداخلات بعد (${safety.unmatched.map(n => escHtml(n)).join('، ')}). اختر الدواء من قائمة الاقتراحات لتفعيل الفحص التلقائي الكامل.
+      </div>`;
+    box.classList.remove('hidden');
+    return;
+  }
+
+  const findingsHtml = safety.findings.map(item => {
+    const isHigh = item.level === 'high';
+    const isMod = item.level === 'mod';
+    const cls = isHigh ? 'pmap-shield-high' : (isMod ? 'pmap-shield-mod' : 'pmap-shield-low');
+    const sevTxt = isHigh ? '🔴 تداخل خطير / ممنوع' : (isMod ? '🟠 تداخل متوسط' : '🟡 ملاحظة طفيفة');
+    const rec = item.safeAlt || item.advice || '';
+    return `
+      <div class="${cls} space-y-1">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="text-xs font-black">${escHtml(item.a.display)} + ${escHtml(item.b.display)}</div>
+          <span class="px-2 py-0.5 rounded-full text-[10.5px] font-black bg-black/20">${sevTxt}</span>
+        </div>
+        <div class="text-[11.5px] font-extrabold opacity-95">${escHtml(item.title || '')}</div>
+        <div class="text-[11px] opacity-90 leading-relaxed">${escHtml(item.desc || '')}</div>
+        ${rec ? `<div class="text-[11px] font-bold leading-relaxed pt-0.5">💡 التوصية: ${escHtml(rec)}</div>` : ''}
+      </div>`;
+  }).join('');
+
+  const dupsHtml = safety.dups.map(dup => `
+    <div class="pmap-shield-dup space-y-1">
+      <div class="text-xs font-black">⚠️ تنبيه: تكرار نفس المادة الفعالة بين (${escHtml(dup.a.display)}) و(${escHtml(dup.b.display)})</div>
+      <div class="text-[11px] font-bold opacity-95">${formatMrxBidiLabel(dup.label || '')}</div>
+      <div class="text-[11px] opacity-90 leading-relaxed">${escHtml(dup.desc || '')}</div>
+    </div>`).join('');
+
+  const unmatchedNote = safety.unmatched.length
+    ? `<div class="text-[10.5px] opacity-75">ℹ️ لم تُفحص أسماء مكتوبة يدوياً غير مرتبطة: ${safety.unmatched.map(n => escHtml(n)).join('، ')}</div>`
+    : '';
+
+  box.innerHTML = hdrHtml + findingsHtml + dupsHtml + unmatchedNote;
+  box.classList.remove('hidden');
+}
+
 function renderPmapPreview() {
   const data = getPmapData();
   const prev = document.getElementById('pmapPreview');
@@ -12702,6 +13267,7 @@ function renderPmapPreview() {
     }
   }
   if (prev) prev.innerHTML = buildPmapSheetHtml(data);
+  renderPmapSafetyShield();
 }
 
 function drawPmapFormCanvasIcon(ctx, formId, cx, cy, s) {
@@ -13283,8 +13849,40 @@ async function renderPmapCanvas(data = getPmapData()) {
   return c;
 }
 
-async function downloadPmapPNG() {
-  if (typeof requireProAccess === 'function' && !requireProAccess('تصدير الروشتة المصوّرة (PNG)')) return;
+function closePmapHighRiskModal() {
+  const m = document.getElementById('pmapHighRiskModal');
+  if (m) m.classList.add('hidden');
+  pmapPendingExportFn = null;
+}
+
+function confirmPmapHighRiskExport() {
+  const fn = pmapPendingExportFn;
+  closePmapHighRiskModal();
+  if (typeof fn === 'function') fn();
+}
+
+function guardPmapExport(featureLabel, runFn) {
+  if (typeof requireProAccess === 'function' && !requireProAccess(featureLabel)) return;
+  const safety = evaluatePmapSafety();
+  if (safety.hasHigh) {
+    const det = document.getElementById('pmapHighRiskDetails');
+    if (det) {
+      const highs = safety.findings.filter(f => f.level === 'high');
+      det.innerHTML = highs.map(f => `
+        <div class="pmap-shield-high text-[11.5px] leading-relaxed">
+          <div class="font-black">🔴 ${escHtml(f.a.display)} + ${escHtml(f.b.display)}</div>
+          <div class="opacity-95">${escHtml(f.title || '')}</div>
+        </div>`).join('');
+    }
+    pmapPendingExportFn = runFn;
+    const m = document.getElementById('pmapHighRiskModal');
+    if (m) m.classList.remove('hidden');
+    return;
+  }
+  runFn();
+}
+
+async function execDownloadPmapPNG() {
   try {
     const data = getPmapData();
     const canvas = await renderPmapCanvas(data);
@@ -13299,8 +13897,11 @@ async function downloadPmapPNG() {
   }
 }
 
-async function sharePmapWhatsApp() {
-  if (typeof requireProAccess === 'function' && !requireProAccess('مشاركة الروشتة المصوّرة')) return;
+function downloadPmapPNG() {
+  guardPmapExport('تصدير الروشتة المصوّرة (PNG)', () => { execDownloadPmapPNG(); });
+}
+
+async function execSharePmapWhatsApp() {
   const data = getPmapData();
   try {
     const canvas = await renderPmapCanvas(data);
@@ -13330,11 +13931,14 @@ async function sharePmapWhatsApp() {
   } catch (err) {
     if (err && err.name === 'AbortError') return;
   }
-  await downloadPmapPNG();
+  await execDownloadPmapPNG();
 }
 
-function printPmapSheet() {
-  if (typeof requireProAccess === 'function' && !requireProAccess('طباعة الروشتة المصوّرة (A4/A5)')) return;
+function sharePmapWhatsApp() {
+  guardPmapExport('مشاركة الروشتة المصوّرة', () => { execSharePmapWhatsApp(); });
+}
+
+function execPrintPmapSheet() {
   const sheet = document.getElementById('pmapPrintSheet');
   if (!sheet) return;
   const data = getPmapData();
@@ -13346,9 +13950,472 @@ function printPmapSheet() {
   setTimeout(cleanup, 3000);
 }
 
+function printPmapSheet() {
+  guardPmapExport('طباعة الروشتة المصوّرة (A4/A5)', () => { execPrintPmapSheet(); });
+}
+
+// ==================== PICTORIAL MAP PHASE 2: DOSE CALC QUICK LINK ====================
+function addDoseCalcToPmap() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('إضافة للروشتة المصوّرة (Pro)')) return;
+  if (!lastCalc && typeof calculateDose === 'function') {
+    calculateDose();
+  }
+  if (!lastCalc) {
+    showToast('⚠️ يرجى اختيار دواء وحساب جرعة صالحة أولاً');
+    return;
+  }
+
+  const medKey = document.getElementById('medSelect')?.value || '';
+  const med = (typeof MEDS !== 'undefined' && medKey) ? MEDS[medKey] : null;
+  const metaRaw = (typeof resolveDoseMedToMrxMeta === 'function' && medKey)
+    ? resolveDoseMedToMrxMeta(medKey, med)
+    : null;
+
+  const isTopical = med && med.type === 'topical';
+  const form = isTopical ? 'cream' : ((med && med.isDrops) ? 'drops' : 'syrup');
+  const amtText = String(lastCalc.mlText || (PMAP_FORM_MAP[form] || PMAP_FORM_MAP.syrup).defaultAmt).trim();
+
+  const count = Number(lastCalc.dosesCount) || 0;
+  const intH = Number(lastCalc.intervalH) || 0;
+  let onMorning = false, onNoon = false, onEvening = false, onNight = false;
+  if (count === 1 || intH >= 24) {
+    onMorning = true;
+  } else if (count === 2 || intH === 12) {
+    onMorning = true; onEvening = true;
+  } else if (count === 3 || intH === 8) {
+    onMorning = true; onNoon = true; onEvening = true;
+  } else {
+    onMorning = true; onNoon = true; onEvening = true; onNight = true;
+  }
+
+  const kLow = medKey.toLowerCase();
+  const food = (kLow.startsWith('ibu') || kLow.startsWith('aug') || kLow.startsWith('iron') || kLow.startsWith('pred')) ? 'after' : 'any';
+  let duration = '';
+  if (med && med.cat === 'antibiotic' && typeof abxCourseState !== 'undefined' && abxCourseState.courseDays) {
+    duration = `${abxCourseState.courseDays} أيام`;
+  } else if (med && med.cat === 'fever') {
+    duration = 'عند اللزوم';
+  }
+  const note = form === 'drops' ? 'تُقاس بالقطّارة المرفقة' : (form === 'syrup' ? 'يُرجّ جيداً قبل الاستخدام' : '');
+  const drugName = String(lastCalc.medName || (med && med.name) || '').trim();
+  const clinicalMeta = metaRaw ? {
+    matchedName: drugName,
+    activeAr: String(metaRaw.activeAr || '').trim(),
+    activeEn: String(metaRaw.activeEn || '').trim(),
+    dupKeys: Array.isArray(metaRaw.dupKeys) ? [...metaRaw.dupKeys] : [],
+    baseKeys: Array.isArray(metaRaw.baseKeys) ? [...metaRaw.baseKeys] : [],
+    radarIds: Array.isArray(metaRaw.radarIds) ? [...metaRaw.radarIds] : [],
+    sourceUid: `dose:${medKey}`
+  } : null;
+
+  const newDrugData = {
+    name: drugName,
+    form,
+    photoDataUrl: '',
+    food,
+    duration,
+    note,
+    clinicalMeta,
+    slots: {
+      morning: { on: onMorning, amt: amtText },
+      noon:    { on: onNoon,    amt: amtText },
+      evening: { on: onEvening, amt: amtText },
+      night:   { on: onNight,   amt: amtText }
+    }
+  };
+
+  if (!pmapDrugs.length) pmapDrugs = [createPmapDrug()];
+  const emptyIdx = pmapDrugs.findIndex(x => !String(x.name || '').trim() && !x.photoDataUrl);
+  if (emptyIdx !== -1) {
+    pmapDrugs[emptyIdx] = createPmapDrug(Object.assign({ id: pmapDrugs[emptyIdx].id }, newDrugData));
+  } else if (pmapDrugs.length < PMAP_MAX_DRUGS) {
+    pmapDrugs.push(createPmapDrug(newDrugData));
+  } else {
+    showToast(`الحد الأقصى للروشتة المصوّرة هو ${PMAP_MAX_DRUGS} أدوية — احذف دواءً أولاً ⚠️`);
+    if (typeof switchTab === 'function') switchTab('pro');
+    if (typeof selectProTool === 'function') selectProTool('map');
+    return;
+  }
+
+  const pEl = document.getElementById('pmapPatient');
+  if (pEl && !pEl.value.trim() && lastCalc.patient && lastCalc.patient !== 'المريض') {
+    pEl.value = lastCalc.patient;
+  }
+
+  if (typeof switchTab === 'function') switchTab('pro');
+  if (typeof selectProTool === 'function') selectProTool('map');
+  renderPmapEditors();
+  renderPmapPreview();
+  setTimeout(() => {
+    const el = document.getElementById('proTool-map');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+  showToast(`تمت إضافة «${drugName}» (${amtText}) إلى الروشتة المصوّرة ✅`);
+}
+
+// ==================== PICTORIAL MAP PHASE 2: INDEXEDDB CHRONIC RECORDS ====================
+const PMAP_IDB_NAME = 'pharmavision_pmap_db';
+const PMAP_IDB_VERSION = 1;
+const PMAP_IDB_STORE = 'records';
+
+function pmapIdbOpen() {
+  if (pmapIdbPromise) return pmapIdbPromise;
+  pmapIdbPromise = new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined') {
+      reject(new Error('IndexedDB unavailable'));
+      return;
+    }
+    const req = indexedDB.open(PMAP_IDB_NAME, PMAP_IDB_VERSION);
+    req.onupgradeneeded = (ev) => {
+      const db = ev.target.result;
+      if (!db.objectStoreNames.contains(PMAP_IDB_STORE)) {
+        const store = db.createObjectStore(PMAP_IDB_STORE, { keyPath: 'id' });
+        store.createIndex('updatedAt', 'updatedAt', { unique: false });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => {
+      pmapIdbPromise = null;
+      reject(req.error || new Error('IndexedDB open error'));
+    };
+    req.onblocked = () => {
+      pmapIdbPromise = null;
+      reject(new Error('IndexedDB blocked'));
+    };
+  });
+  return pmapIdbPromise;
+}
+
+async function pmapIdbPut(rec) {
+  const db = await pmapIdbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PMAP_IDB_STORE, 'readwrite');
+    tx.objectStore(PMAP_IDB_STORE).put(rec);
+    tx.oncomplete = () => resolve(rec);
+    tx.onerror = () => reject(tx.error || new Error('IndexedDB put error'));
+  });
+}
+
+async function pmapIdbGetAll() {
+  const db = await pmapIdbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PMAP_IDB_STORE, 'readonly');
+    const req = tx.objectStore(PMAP_IDB_STORE).getAll();
+    req.onsuccess = () => {
+      const rows = Array.isArray(req.result) ? req.result : [];
+      rows.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+      resolve(rows);
+    };
+    req.onerror = () => reject(req.error || new Error('IndexedDB getAll error'));
+  });
+}
+
+async function pmapIdbDelete(id) {
+  const db = await pmapIdbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PMAP_IDB_STORE, 'readwrite');
+    tx.objectStore(PMAP_IDB_STORE).delete(id);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error || new Error('IndexedDB delete error'));
+  });
+}
+
+function syncPmapEditingChip() {
+  const chip = document.getElementById('pmapEditingChip');
+  if (chip) chip.classList.toggle('hidden', !pmapCurrentRecordId);
+}
+
+function detachPmapEditingRecord() {
+  pmapCurrentRecordId = null;
+  pmapCurrentRecordCreatedAt = null;
+  syncPmapEditingChip();
+  showToast('تم فصل الروشتة — عند الحفظ ستُنشأ نسخة جديدة');
+}
+
+async function refreshPmapRecordsBadge() {
+  try {
+    const rows = await pmapIdbGetAll();
+    pmapRecordsCache = rows;
+    const badge = document.getElementById('pmapRecordsBadge');
+    const mBadge = document.getElementById('pmapHistoryModalCount');
+    if (badge) badge.textContent = String(rows.length);
+    if (mBadge) mBadge.textContent = String(rows.length);
+    return rows;
+  } catch {
+    return [];
+  }
+}
+
+function formatPmapRecDate(iso) {
+  if (!iso) return '';
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return String(iso).slice(0, 10);
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const d = String(dt.getDate()).padStart(2, '0');
+  const hh = String(dt.getHours()).padStart(2, '0');
+  const mm = String(dt.getMinutes()).padStart(2, '0');
+  return `${y}-${m}-${d} ${hh}:${mm}`;
+}
+
+function serializePmapDrugsForStorage() {
+  return pmapDrugs.map(d => ({
+    id: d.id,
+    name: String(d.name || '').trim(),
+    form: d.form && PMAP_FORM_MAP[d.form] ? d.form : 'tablet',
+    photoDataUrl: isSafeImageDataUrl(d.photoDataUrl) ? d.photoDataUrl : '',
+    food: d.food && PMAP_FOOD_MAP[d.food] ? d.food : 'after',
+    duration: String(d.duration || '').trim(),
+    note: String(d.note || '').trim(),
+    clinicalMeta: d.clinicalMeta ? {
+      matchedName: String(d.clinicalMeta.matchedName || '').trim(),
+      activeAr: String(d.clinicalMeta.activeAr || '').trim(),
+      activeEn: String(d.clinicalMeta.activeEn || '').trim(),
+      dupKeys: Array.isArray(d.clinicalMeta.dupKeys) ? [...d.clinicalMeta.dupKeys] : [],
+      baseKeys: Array.isArray(d.clinicalMeta.baseKeys) ? [...d.clinicalMeta.baseKeys] : [],
+      radarIds: Array.isArray(d.clinicalMeta.radarIds) ? [...d.clinicalMeta.radarIds] : [],
+      sourceUid: String(d.clinicalMeta.sourceUid || '')
+    } : null,
+    slots: {
+      morning: Object.assign({}, d.slots.morning),
+      noon:    Object.assign({}, d.slots.noon),
+      evening: Object.assign({}, d.slots.evening),
+      night:   Object.assign({}, d.slots.night)
+    }
+  }));
+}
+
+function closePmapSaveChoiceModal() {
+  const m = document.getElementById('pmapSaveChoiceModal');
+  if (m) m.classList.add('hidden');
+}
+
+function confirmPmapSaveChoice(updateExisting) {
+  closePmapSaveChoiceModal();
+  savePmapRecord(updateExisting);
+}
+
+function handlePmapSaveClick() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('حفظ سجل المرضى (Pro)')) return;
+  const hasContent = pmapDrugs.some(d => String(d.name || '').trim() || isSafeImageDataUrl(d.photoDataUrl));
+  if (!hasContent) {
+    showToast('⚠️ أضف اسم دواء واحد على الأقل قبل حفظ الروشتة');
+    return;
+  }
+  if (pmapCurrentRecordId) {
+    const desc = document.getElementById('pmapSaveChoiceDesc');
+    const pName = (document.getElementById('pmapPatient')?.value || '').trim();
+    if (desc) {
+      desc.textContent = pName
+        ? `الروشتة المفتوحة خاصة بـ «${pName}». هل تريد تحديث نفس السجل أم حفظها كروشتة جديدة؟`
+        : 'هذه الروشتة مفتوحة من سجل المرضى المحفوظ. هل تريد تحديث نفس الروشتة أم حفظها كروشتة جديدة؟';
+    }
+    const m = document.getElementById('pmapSaveChoiceModal');
+    if (m) m.classList.remove('hidden');
+    return;
+  }
+  savePmapRecord(false);
+}
+
+async function savePmapRecord(updateExisting) {
+  const pName = (document.getElementById('pmapPatient')?.value || '').trim() || 'مريض بدون اسم';
+  const pPhone = (document.getElementById('pmapPatientPhone')?.value || '').trim();
+  const nowIso = new Date().toISOString();
+  const isUpdate = !!(updateExisting && pmapCurrentRecordId);
+  const rec = {
+    id: isUpdate ? pmapCurrentRecordId : `pmrec_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    patient: pName,
+    phone: pPhone,
+    createdAt: isUpdate && pmapCurrentRecordCreatedAt ? pmapCurrentRecordCreatedAt : nowIso,
+    updatedAt: nowIso,
+    drugs: serializePmapDrugsForStorage()
+  };
+  try {
+    await pmapIdbPut(rec);
+    pmapCurrentRecordId = rec.id;
+    pmapCurrentRecordCreatedAt = rec.createdAt;
+    syncPmapEditingChip();
+    await refreshPmapRecordsBadge();
+    showToast(isUpdate ? `تم تحديث روشتة «${pName}» بنجاح ✅` : `تم حفظ روشتة «${pName}» في سجل المرضى ✅`);
+  } catch (err) {
+    console.error('[Pmap IDB Save]', err);
+    showToast('تعذّر الحفظ في قاعدة بيانات المتصفح (IndexedDB) — تأكد من المساحة أو عدم التصفح الخفي ⚠️');
+  }
+}
+
+async function openPmapHistoryModal() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('سجل المرضى المحفوظ (Pro)')) return;
+  pmapConfirmDeleteId = null;
+  const searchEl = document.getElementById('pmapHistorySearch');
+  if (searchEl) searchEl.value = '';
+  const m = document.getElementById('pmapHistoryModal');
+  if (m) m.classList.remove('hidden');
+  const listEl = document.getElementById('pmapHistoryList');
+  if (listEl) listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">جاري تحميل السجل المحلي...</div>`;
+  try {
+    await refreshPmapRecordsBadge();
+    renderPmapHistoryList('');
+  } catch {
+    if (listEl) listEl.innerHTML = `<div class="text-center py-6 text-xs text-rose-400 font-bold">تعذّر فتح قاعدة البيانات المحلية (IndexedDB) على هذا المتصفح.</div>`;
+  }
+}
+
+function closePmapHistoryModal() {
+  pmapConfirmDeleteId = null;
+  const m = document.getElementById('pmapHistoryModal');
+  if (m) m.classList.add('hidden');
+}
+
+function renderPmapHistoryList(rawQuery = '') {
+  const listEl = document.getElementById('pmapHistoryList');
+  const mBadge = document.getElementById('pmapHistoryModalCount');
+  if (!listEl) return;
+  const q = normBrandText(rawQuery || '');
+  const qDigits = String(rawQuery || '').replace(/\D+/g, '');
+  const filtered = pmapRecordsCache.filter(rec => {
+    if (!q && !qDigits) return true;
+    const pNorm = normBrandText(rec.patient || '');
+    const phDigits = String(rec.phone || '').replace(/\D+/g, '');
+    const drugsText = normBrandText((rec.drugs || []).map(d => `${d.name || ''} ${(d.clinicalMeta && d.clinicalMeta.activeEn) || ''} ${(d.clinicalMeta && d.clinicalMeta.activeAr) || ''}`).join(' '));
+    return (q && (pNorm.includes(q) || drugsText.includes(q))) || (qDigits && phDigits.includes(qDigits));
+  });
+  if (mBadge) mBadge.textContent = String(pmapRecordsCache.length);
+
+  if (!pmapRecordsCache.length) {
+    listEl.innerHTML = `
+      <div class="rounded-2xl p-6 text-center space-y-1.5 border border-dashed border-slate-500/35">
+        <div class="text-2xl">🗂️</div>
+        <div class="text-xs font-extrabold">لا توجد روشتات محفوظة بعد</div>
+        <div class="text-[11px] text-slate-400 leading-relaxed">جهّز روشتة مريض ثم اضغط «حفظ الروشتة» للوصول إليها بسرعة لاحقاً مع صور العلب.</div>
+      </div>`;
+    return;
+  }
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400 font-bold">لا توجد نتائج مطابقة للبحث.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(rec => {
+    const drugs = Array.isArray(rec.drugs) ? rec.drugs : [];
+    const photoCount = drugs.filter(d => isSafeImageDataUrl(d.photoDataUrl)).length;
+    const firstPhoto = drugs.find(d => isSafeImageDataUrl(d.photoDataUrl));
+    const namesPreview = drugs.map(d => (d.name || 'دواء')).slice(0, 4).join(' • ') + (drugs.length > 4 ? ` (+${drugs.length - 4})` : '');
+    const isConfirming = pmapConfirmDeleteId === rec.id;
+    const thumbHtml = firstPhoto
+      ? `<span class="pmap-rec-thumb"><img src="${firstPhoto.photoDataUrl}" alt="صورة" /></span>`
+      : `<span class="pmap-rec-thumb text-sm">💊</span>`;
+    const isCurrent = pmapCurrentRecordId === rec.id;
+
+    return `
+      <article class="pmap-rec-card${isCurrent ? ' border-sky-400/70' : ''}">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-start gap-2.5 min-w-0">
+            ${thumbHtml}
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-black truncate">${escHtml(rec.patient || 'مريض بدون اسم')}${isCurrent ? ' <span class="text-[10px] text-sky-400">(مفتوحة الآن)</span>' : ''}</div>
+              <div class="pmap-rec-meta">
+                <span class="font-bold text-teal-400">${drugs.length} أدوية</span>
+                ${photoCount ? `<span>• 📷 <bdi dir="ltr">${photoCount}</bdi></span>` : ''}
+                ${rec.phone ? `<span>• <bdi dir="ltr">${escHtml(rec.phone)}</bdi></span>` : ''}
+                <span>• <bdi dir="ltr">${escHtml(formatPmapRecDate(rec.updatedAt || rec.createdAt))}</bdi></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-[11px] opacity-85 leading-relaxed line-clamp-2">${escHtml(namesPreview || 'بدون أسماء أدوية')}</div>
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <button type="button" onclick="loadPmapRecord('${escHtml(rec.id)}')" class="flex-1 min-h-[38px] rounded-xl px-3 py-1.5 text-[11.5px] font-black bg-teal-500 text-slate-950 hover:bg-teal-400 transition">
+            ✏️ فتح وتعديل
+          </button>
+          ${isConfirming
+            ? `<button type="button" onclick="deletePmapRecord('${escHtml(rec.id)}')" class="min-h-[38px] rounded-xl px-3 py-1.5 text-[11.5px] font-black bg-rose-600 text-white hover:bg-rose-500 transition">تأكيد الحذف</button>
+               <button type="button" onclick="cancelDeletePmapRecord()" class="min-h-[38px] rounded-xl px-2.5 py-1.5 text-[11px] font-bold bg-slate-500/20 hover:bg-slate-500/30 transition">إلغاء</button>`
+            : `<button type="button" onclick="requestDeletePmapRecord('${escHtml(rec.id)}')" class="min-h-[38px] rounded-xl px-3 py-1.5 text-[11.5px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/35 hover:bg-rose-500/25 transition">🗑️ حذف</button>`}
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function loadPmapRecord(recId) {
+  const rec = pmapRecordsCache.find(r => r.id === recId);
+  if (!rec) {
+    showToast('تعذّر العثور على هذا السجل ⚠️');
+    return;
+  }
+  const pEl = document.getElementById('pmapPatient');
+  const phEl = document.getElementById('pmapPatientPhone');
+  if (pEl) pEl.value = rec.patient === 'مريض بدون اسم' ? '' : (rec.patient || '');
+  if (phEl) phEl.value = rec.phone || '';
+
+  const loadedDrugs = (Array.isArray(rec.drugs) ? rec.drugs : []).slice(0, PMAP_MAX_DRUGS).map(raw => {
+    const form = raw.form && PMAP_FORM_MAP[raw.form] ? raw.form : 'tablet';
+    const defAmt = PMAP_FORM_MAP[form].defaultAmt;
+    return createPmapDrug({
+      name: String(raw.name || ''),
+      form,
+      photoDataUrl: isSafeImageDataUrl(raw.photoDataUrl) ? raw.photoDataUrl : '',
+      food: raw.food && PMAP_FOOD_MAP[raw.food] ? raw.food : 'after',
+      duration: String(raw.duration || ''),
+      note: String(raw.note || ''),
+      clinicalMeta: raw.clinicalMeta ? Object.assign({}, raw.clinicalMeta) : null,
+      slots: {
+        morning: Object.assign({ on: false, amt: defAmt }, raw.slots && raw.slots.morning),
+        noon:    Object.assign({ on: false, amt: defAmt }, raw.slots && raw.slots.noon),
+        evening: Object.assign({ on: false, amt: defAmt }, raw.slots && raw.slots.evening),
+        night:   Object.assign({ on: false, amt: defAmt }, raw.slots && raw.slots.night)
+      }
+    });
+  });
+  pmapDrugs = loadedDrugs.length ? loadedDrugs : [createPmapDrug()];
+  pmapCurrentRecordId = rec.id;
+  pmapCurrentRecordCreatedAt = rec.createdAt || rec.updatedAt || null;
+  syncPmapEditingChip();
+  closePmapHistoryModal();
+  renderPmapEditors();
+  renderPmapPreview();
+  showToast(`تم فتح روشتة «${rec.patient || 'المريض'}» للتعديل ✅`);
+  setTimeout(() => {
+    const el = document.getElementById('proTool-map');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+}
+
+function requestDeletePmapRecord(recId) {
+  pmapConfirmDeleteId = recId;
+  renderPmapHistoryList(document.getElementById('pmapHistorySearch')?.value || '');
+}
+
+function cancelDeletePmapRecord() {
+  pmapConfirmDeleteId = null;
+  renderPmapHistoryList(document.getElementById('pmapHistorySearch')?.value || '');
+}
+
+async function deletePmapRecord(recId) {
+  try {
+    await pmapIdbDelete(recId);
+    if (pmapCurrentRecordId === recId) {
+      pmapCurrentRecordId = null;
+      pmapCurrentRecordCreatedAt = null;
+      syncPmapEditingChip();
+    }
+    pmapConfirmDeleteId = null;
+    await refreshPmapRecordsBadge();
+    renderPmapHistoryList(document.getElementById('pmapHistorySearch')?.value || '');
+    showToast('تم حذف الروشتة من السجل المحفوظ 🗑️');
+  } catch (err) {
+    console.error('[Pmap IDB Delete]', err);
+    showToast('تعذّر حذف السجل من قاعدة البيانات ⚠️');
+  }
+}
+
 function resetPmapForm() {
   const pEl = document.getElementById('pmapPatient');
+  const phEl = document.getElementById('pmapPatientPhone');
   if (pEl) pEl.value = '';
+  if (phEl) phEl.value = '';
+  pmapCurrentRecordId = null;
+  pmapCurrentRecordCreatedAt = null;
+  syncPmapEditingChip();
   pmapDrugs = [createPmapDrug()];
   renderPmapEditors();
   renderPmapPreview();
@@ -13357,8 +14424,10 @@ function resetPmapForm() {
 
 function initPmap() {
   if (!pmapDrugs.length) pmapDrugs = [createPmapDrug()];
+  syncPmapEditingChip();
   renderPmapEditors();
   renderPmapPreview();
+  refreshPmapRecordsBadge();
   document.addEventListener('click', (e) => {
     if (!e.target.closest || !e.target.closest('#proTool-map .mrx-ac-wrap')) {
       closeAllPmapDropdowns();
@@ -13705,12 +14774,18 @@ function applyProLicenseUI() {
     });
   }
 
-  // 3) Dose tab launch button label
+  // 3) Dose tab launch button labels
   const doseBtn = document.getElementById('openRxCardFromDoseBtn');
   if (doseBtn) {
     doseBtn.innerHTML = unlocked
       ? '<span>🏥</span><span>إصدار بطاقة إرشاد للمريض (<bdi dir="ltr">Pro</bdi>)</span>'
       : '<span>🔒</span><span>إصدار بطاقة إرشاد للمريض (<bdi dir="ltr">Pro</bdi>)</span>';
+  }
+  const pmapDoseBtn = document.getElementById('addDoseToPmapBtn');
+  if (pmapDoseBtn) {
+    pmapDoseBtn.innerHTML = unlocked
+      ? '<span>🗺️</span><span>إضافة للروشتة المصوّرة (<bdi dir="ltr">Pro</bdi>)</span>'
+      : '<span>🔒</span><span>إضافة للروشتة المصوّرة (<bdi dir="ltr">Pro</bdi>)</span>';
   }
 
   // 4) Pro tab tool locks + #proGateCard
