@@ -1952,6 +1952,24 @@
     @media (max-width: 420px) {
       .pmap-voice-actions { grid-template-columns: 1fr; }
     }
+    .pmap-voice-hd-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border: 1.5px solid #38bdf8;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    .pmap-voice-hd-btn:hover { opacity: 0.94; }
+    .pmap-voice-hd-btn:active { transform: scale(0.99); }
     .pmap-launch-chip {
       width: 100%;
       min-height: 42px;
@@ -4357,23 +4375,43 @@
               <span id="pmapVoiceMetaFmt" class="pmap-voice-pill">MP4</span>
             </div>
 
-            <div class="pmap-voice-actions">
-              <button id="pmapVoiceShareBtn" type="button" onclick="sharePmapVoiceCard()" class="rxc-btn-wa min-h-[46px] rounded-xl px-3 py-2 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
-                <span>📲</span><span>مشاركة البطاقة الناطقة (واتساب)</span>
+            <div class="space-y-2">
+              <button id="pmapVoicePhotoPlusAudioBtn" type="button" onclick="sharePmapPhotoPlusAudio()" class="rxc-btn-wa w-full min-h-[50px] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition shadow-lg">
+                <span>📲</span><span>مشاركة الصورة الحادّة + الصوت (الأوضح لواتساب)</span>
               </button>
-              <button id="pmapVoiceDownloadBtn" type="button" onclick="downloadPmapVoiceCard()" class="rxc-btn-png min-h-[46px] rounded-xl px-3 py-2 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
+
+              <!-- Revealed automatically if browser does not support sharing PNG + audio together -->
+              <div id="pmapVoiceSplitShareBox" class="hidden rounded-xl p-2.5 border border-sky-400/40 bg-sky-500/10 space-y-2">
+                <div class="text-[11px] font-bold text-center opacity-90">متصفحك لا يدعم إرسال ملفين مختلفين معاً — أرسلهما بالترتيب بضغطة لكل زر:</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="sharePmapSplitPng()" class="min-h-[42px] rounded-xl px-2.5 py-2 text-[11.5px] font-black bg-teal-500 text-slate-950 hover:bg-teal-400 transition">
+                    1. إرسال الصورة الحادّة
+                  </button>
+                  <button type="button" onclick="sharePmapSplitAudio()" class="min-h-[42px] rounded-xl px-2.5 py-2 text-[11.5px] font-black bg-sky-500 text-slate-950 hover:bg-sky-400 transition">
+                    2. إرسال الصوت
+                  </button>
+                </div>
+              </div>
+
+              <div id="pmapVoiceVideoShareWrap" class="space-y-1">
+                <button id="pmapVoiceShareBtn" type="button" onclick="sharePmapVoiceCard()" class="pmap-voice-hd-btn">
+                  <span>🎬</span><span>مشاركة كفيديو ناطق HD</span>
+                </button>
+                <p id="pmapVoiceHdHint" class="text-[10.5px] text-center opacity-80 leading-relaxed">
+                  لأعلى وضوح للكتابة في الفيديو، اضغط خيار <strong>HD</strong> أعلى شاشة واتساب قبل الإرسال.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+              <button id="pmapVoiceDownloadBtn" type="button" onclick="downloadPmapVoiceCard()" class="rxc-btn-png min-h-[42px] rounded-xl px-2 py-1.5 text-[11px] font-black flex items-center justify-center gap-1 hover:opacity-95 transition">
                 <span>💾</span><span id="pmapVoiceDownloadLbl">تحميل الفيديو</span>
               </button>
-            </div>
-            <button id="pmapVoicePhotoPlusAudioBtn" type="button" onclick="sharePmapPhotoPlusAudio()" class="hidden w-full min-h-[44px] rounded-xl px-3 py-2 text-xs font-black bg-sky-600 text-white hover:bg-sky-500 transition">
-              📸 + 🎙️ مشاركة الصورة + الصوت
-            </button>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="reRecordPmapVoice()" class="min-h-[40px] rounded-xl px-3 py-1.5 text-[11.5px] font-extrabold bg-slate-500/20 hover:bg-slate-500/30 border border-slate-400/30 transition">
-                🔁 إعادة التسجيل
+              <button type="button" onclick="reRecordPmapVoice()" class="min-h-[42px] rounded-xl px-2 py-1.5 text-[11px] font-extrabold bg-slate-500/20 hover:bg-slate-500/30 border border-slate-400/30 transition">
+                🔁 إعادة
               </button>
-              <button type="button" onclick="deletePmapVoiceCard()" class="min-h-[40px] rounded-xl px-3 py-1.5 text-[11.5px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/35 hover:bg-rose-500/25 transition">
-                🗑️ حذف التسجيل
+              <button type="button" onclick="deletePmapVoiceCard()" class="min-h-[42px] rounded-xl px-2 py-1.5 text-[11px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/35 hover:bg-rose-500/25 transition">
+                🗑️ حذف
               </button>
             </div>
           </div>
@@ -4790,7 +4828,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.14.0</span>
+        <span class="font-bold">PharmaVision v3.15.0</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -14729,13 +14767,15 @@ async function deletePmapRecord(recId) {
   }
 }
 
-// ==================== PICTORIAL MAP PHASE 3: TALKING VOICE CARD (100% OFFLINE) ====================
+// ==================== PICTORIAL MAP PHASE 3: TALKING VOICE CARD (HD 1080p + GOLDEN MODE, 100% OFFLINE) ====================
 const PMAP_VOICE_MAX_SEC = 60;
-const PMAP_VOICE_FPS = 12;
-const PMAP_VOICE_VIDEO_BPS = 650000;
-const PMAP_VOICE_AUDIO_BPS = 64000;
-const PMAP_VOICE_TARGET_W = 720;
-const PMAP_VOICE_BAR_H = 68;
+const PMAP_VOICE_FPS = 10;
+const PMAP_VOICE_FRAME_MS = 100;
+const PMAP_VOICE_STOP_FLUSH_MS = 400;
+const PMAP_VOICE_VIDEO_BPS = 3000000;
+const PMAP_VOICE_AUDIO_BPS = 96000;
+const PMAP_VOICE_TARGET_W = 1080;
+const PMAP_VOICE_BAR_H = 96;
 
 const PMAP_VIDEO_MIME_CANDIDATES = [
   { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4', isMp4: true },
@@ -14751,28 +14791,36 @@ const PMAP_AUDIO_MIME_CANDIDATES = [
   { mime: 'audio/webm',             ext: 'webm', isMp4: false }
 ];
 
-let pmapVoiceResult = null;     // { blob, mimeType, ext, isVideo, isMp4, durationSec, width, height, snapshotSig }
+let pmapVoiceResult = null;
 let pmapVoiceObjectUrl = '';
 let pmapVoiceState = {
   starting: false,
   recording: false,
+  stopping: false,
   canceling: false,
   mode: 'video', // 'video' | 'audio'
   startedAtMs: 0,
   elapsedSec: 0,
   mimeInfo: null,
   chunks: [],
+  audioChunks: [],
   recorder: null,
+  audioRecorder: null,
+  audioMimeInfo: null,
+  pendingStops: 0,
   micStream: null,
   canvasStream: null,
   combinedStream: null,
   audioCtx: null,
   analyser: null,
   freqData: null,
-  rafId: null,
+  framePumpId: null,
   timerId: null,
+  stopFlushTimerId: null,
   failsafeStopId: null,
   baseCanvas: null,
+  pngBlob: null,
+  pngName: '',
   vidCanvas: null,
   vidCtx: null,
   vidW: 0,
@@ -14780,14 +14828,30 @@ let pmapVoiceState = {
   cardH: 0,
   barH: 0,
   snapshotSig: '',
-  lastLevel: 0
+  lastLevel: 0,
+  finalizedOnce: false,
+  recVideoRawMime: '',
+  recAudioRawMime: '',
+  recIsVideoMode: false,
+  recDurationSec: 0
 };
+
+function cleanPmapMimeType(rawMime, fallback = 'video/mp4') {
+  return String(rawMime || fallback).split(';')[0].trim().toLowerCase() || fallback;
+}
 
 function formatPmapVoiceTime(sec) {
   const s = Math.max(0, Math.floor(Number(sec) || 0));
   const mm = String(Math.floor(s / 60)).padStart(2, '0');
   const ss = String(s % 60).padStart(2, '0');
   return `${mm}:${ss}`;
+}
+
+function formatPmapVoiceTimeTenths(sec) {
+  const total = Math.max(0, Number(sec) || 0);
+  const whole = Math.floor(total);
+  const tenth = Math.min(9, Math.floor((total - whole) * 10));
+  return `${formatPmapVoiceTime(whole)}.${tenth}`;
 }
 
 function formatPmapVoiceSize(bytes) {
@@ -14888,14 +14952,14 @@ function pickPmapAudioMimeType() {
 }
 
 function computePmapVideoDims(baseW, baseH) {
-  const maxVidH = 1920;
+  const maxVidH = 2560;
   let vidW = PMAP_VOICE_TARGET_W;
   let cardH = Math.round(baseH * (vidW / Math.max(1, baseW)));
   const barH = PMAP_VOICE_BAR_H;
   if (cardH + barH > maxVidH) {
     const maxCardH = maxVidH - barH;
     vidW = Math.floor((baseW * (maxCardH / Math.max(1, baseH))) / 2) * 2;
-    vidW = Math.max(360, vidW);
+    vidW = Math.max(540, vidW);
     cardH = Math.round(baseH * (vidW / Math.max(1, baseW)));
   }
   let vidH = cardH + barH;
@@ -14904,6 +14968,7 @@ function computePmapVideoDims(baseW, baseH) {
 }
 
 function drawPmapVoiceVideoBar(ctx, vidW, cardH, barH, elapsedSec, freqData, level) {
+  const sc = vidW / 1080;
   const grad = ctx.createLinearGradient(0, cardH, vidW, cardH + barH);
   grad.addColorStop(0, '#0F2937');
   grad.addColorStop(1, '#0D9488');
@@ -14911,74 +14976,73 @@ function drawPmapVoiceVideoBar(ctx, vidW, cardH, barH, elapsedSec, freqData, lev
   ctx.fillStyle = grad;
   ctx.fillRect(0, cardH, vidW, barH);
   ctx.fillStyle = '#2DD4BF';
-  ctx.fillRect(0, cardH, vidW, 3);
+  ctx.fillRect(0, cardH, vidW, Math.max(3, Math.round(4 * sc)));
 
   const midY = cardH + barH / 2 + 1;
 
-  // Right side (RTL): Pulsing speaker badge
-  const spX = vidW - 44;
-  const pulseR = 20 + Math.min(8, level * 12);
+  // Right side (RTL): Crisp scaled pulsing speaker badge
+  const spX = vidW - Math.round(62 * sc);
+  const pulseR = Math.round((29 + Math.min(10, level * 14)) * sc);
   ctx.beginPath();
   ctx.arc(spX, midY, pulseR, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(45, 212, 191, 0.22)';
+  ctx.fillStyle = 'rgba(45, 212, 191, 0.24)';
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(spX, midY, 18, 0, Math.PI * 2);
+  ctx.arc(spX, midY, Math.round(25 * sc), 0, Math.PI * 2);
   ctx.fillStyle = '#FFFFFF';
   ctx.fill();
-  // Speaker vector icon
   ctx.fillStyle = '#0F766E';
   ctx.beginPath();
-  ctx.moveTo(spX - 7, midY - 4);
-  ctx.lineTo(spX - 3, midY - 4);
-  ctx.lineTo(spX + 3, midY - 9);
-  ctx.lineTo(spX + 3, midY + 9);
-  ctx.lineTo(spX - 3, midY + 4);
-  ctx.lineTo(spX - 7, midY + 4);
+  ctx.moveTo(spX - 10 * sc, midY - 6 * sc);
+  ctx.lineTo(spX - 4 * sc, midY - 6 * sc);
+  ctx.lineTo(spX + 4 * sc, midY - 13 * sc);
+  ctx.lineTo(spX + 4 * sc, midY + 13 * sc);
+  ctx.lineTo(spX - 4 * sc, midY + 6 * sc);
+  ctx.lineTo(spX - 10 * sc, midY + 6 * sc);
   ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = '#0D9488';
-  ctx.lineWidth = 2;
+  ctx.lineWidth = Math.max(2, 2.8 * sc);
   ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(spX + 3, midY, 6 + level * 2, -0.7, 0.7); ctx.stroke();
-  ctx.beginPath(); ctx.arc(spX + 3, midY, 10 + level * 3, -0.65, 0.65); ctx.stroke();
+  ctx.beginPath(); ctx.arc(spX + 4 * sc, midY, (8 + level * 2.5) * sc, -0.7, 0.7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(spX + 4 * sc, midY, (14 + level * 4) * sc, -0.65, 0.65); ctx.stroke();
 
-  // Left side (LTR): Elapsed time pill
-  const timerTxt = formatPmapVoiceTime(elapsedSec);
-  const pillW = 88;
-  const pillH = 34;
-  const pillX = 20;
+  // Left side (LTR): Ultra-sharp elapsed timer pill with tenths (MM:SS.d)
+  const timerTxt = formatPmapVoiceTimeTenths(elapsedSec);
+  const pillW = Math.round(158 * sc);
+  const pillH = Math.round(52 * sc);
+  const pillX = Math.round(28 * sc);
   const pillY = midY - pillH / 2;
-  rxcRoundRect(ctx, pillX, pillY, pillW, pillH, 17);
-  ctx.fillStyle = 'rgba(255,255,255,0.94)';
+  rxcRoundRect(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.96)';
   ctx.fill();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.direction = 'ltr';
   ctx.fillStyle = '#0F2937';
-  ctx.font = '900 18px Cairo, system-ui, sans-serif';
+  ctx.font = `900 ${Math.round(28 * sc)}px Cairo, Tajawal, system-ui, sans-serif`;
   ctx.fillText(timerTxt, pillX + pillW / 2, midY + 1);
 
-  // Center: Live audio waveform bars (26 bars)
-  const bars = 26;
-  const areaLeft = pillX + pillW + 22;
-  const areaRight = spX - 34;
-  const areaW = Math.max(120, areaRight - areaLeft);
+  // Center: Live audio waveform bars (30 bars)
+  const bars = 30;
+  const areaLeft = pillX + pillW + Math.round(28 * sc);
+  const areaRight = spX - Math.round(48 * sc);
+  const areaW = Math.max(160, areaRight - areaLeft);
   const step = areaW / bars;
-  const barW = Math.max(4, step * 0.56);
-  const maxBarH = barH - 22;
-  const tNow = elapsedSec * 4.5;
+  const barW = Math.max(5, step * 0.56);
+  const maxBarH = barH - Math.round(30 * sc);
+  const tNow = elapsedSec * 5;
   for (let i = 0; i < bars; i++) {
     let amp = 0.14 + 0.08 * Math.abs(Math.sin(tNow + i * 0.45));
     if (freqData && freqData.length) {
       const bin = Math.min(freqData.length - 1, Math.floor((i / bars) * (freqData.length * 0.7)));
       amp = Math.max(amp, (freqData[bin] || 0) / 255);
     }
-    const bh = Math.max(6, Math.min(maxBarH, amp * maxBarH));
+    const bh = Math.max(8 * sc, Math.min(maxBarH, amp * maxBarH));
     const bx = areaLeft + i * step + (step - barW) / 2;
     const by = midY - bh / 2;
     rxcRoundRect(ctx, bx, by, barW, bh, barW / 2);
-    ctx.fillStyle = amp > 0.45 ? '#FFFFFF' : 'rgba(204, 251, 241, 0.85)';
+    ctx.fillStyle = amp > 0.45 ? '#FFFFFF' : 'rgba(204, 251, 241, 0.88)';
     ctx.fill();
   }
   ctx.restore();
@@ -15020,13 +15084,17 @@ function revokePmapVoiceUrl() {
 }
 
 function releasePmapMicResources() {
-  if (pmapVoiceState.rafId) {
-    cancelAnimationFrame(pmapVoiceState.rafId);
-    pmapVoiceState.rafId = null;
+  if (pmapVoiceState.framePumpId) {
+    clearInterval(pmapVoiceState.framePumpId);
+    pmapVoiceState.framePumpId = null;
   }
   if (pmapVoiceState.timerId) {
     clearInterval(pmapVoiceState.timerId);
     pmapVoiceState.timerId = null;
+  }
+  if (pmapVoiceState.stopFlushTimerId) {
+    clearTimeout(pmapVoiceState.stopFlushTimerId);
+    pmapVoiceState.stopFlushTimerId = null;
   }
   if (pmapVoiceState.failsafeStopId) {
     clearTimeout(pmapVoiceState.failsafeStopId);
@@ -15048,18 +15116,69 @@ function releasePmapMicResources() {
   }
 }
 
-function syncPmapVoiceRecButtonUI(isRecording) {
+function syncPmapVoiceRecButtonUI(mode) {
+  // mode: 'idle' | 'recording' | 'flushing'
   const btn = document.getElementById('pmapVoiceRecBtn');
   const meter = document.getElementById('pmapVoiceMeterBox');
   const tip = document.getElementById('pmapVoiceTip');
+  const isRec = mode === 'recording';
+  const isFlush = mode === 'flushing';
   if (btn) {
-    btn.classList.toggle('is-recording', isRecording);
-    btn.innerHTML = isRecording
-      ? '<span>⏹️</span><span>إيقاف التسجيل</span>'
-      : '<span>🎙️</span><span>بدء التسجيل الصوتي للروشتة</span>';
+    btn.disabled = isFlush;
+    btn.classList.toggle('is-recording', isRec || isFlush);
+    btn.innerHTML = isFlush
+      ? '<span>⏳</span><span>جاري إنهاء وحفظ آخر ثانية...</span>'
+      : (isRec
+          ? '<span>⏹️</span><span>إيقاف التسجيل</span>'
+          : '<span>🎙️</span><span>بدء التسجيل الصوتي للروشتة</span>');
   }
-  if (meter) meter.classList.toggle('hidden', !isRecording);
-  if (tip) tip.classList.toggle('hidden', isRecording);
+  if (meter) meter.classList.toggle('hidden', !isRec && !isFlush);
+  if (tip) tip.classList.toggle('hidden', isRec || isFlush);
+}
+
+function buildPmapVoiceFilename(ext, prefix = 'PharmaVision-VoiceCard') {
+  const data = getPmapData();
+  const rawPatient = (data.patient || '').trim();
+  const safeName = rawPatient
+    ? rawPatient.replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '_')
+    : data.date;
+  return `${prefix}-${safeName}.${ext || 'mp4'}`;
+}
+
+function rebuildPmapPrebuiltFiles(res) {
+  if (!res || typeof File !== 'function') return res;
+  const nowTs = Date.now();
+  if (res.blob && res.isVideo) {
+    const cMime = cleanPmapMimeType(res.mimeType, 'video/mp4');
+    res.mimeType = cMime;
+    res.videoFile = new File([res.blob], buildPmapVoiceFilename(res.ext || 'mp4'), {
+      type: cMime,
+      lastModified: nowTs
+    });
+  } else {
+    res.videoFile = null;
+  }
+  const audBlob = res.audioBlob || (!res.isVideo ? res.blob : null);
+  const audRawMime = res.audioMimeType || (!res.isVideo ? res.mimeType : '');
+  const audExt = res.audioExt || (!res.isVideo ? (res.ext || 'm4a') : 'm4a');
+  if (audBlob) {
+    const cAudMime = cleanPmapMimeType(audRawMime, 'audio/mp4');
+    res.audioMimeType = cAudMime;
+    res.audioExt = audExt;
+    res.audioFile = new File([audBlob], buildPmapVoiceFilename(audExt, 'PharmaVision-VoiceNote'), {
+      type: cAudMime,
+      lastModified: nowTs
+    });
+  } else {
+    res.audioFile = null;
+  }
+  if (res.pngBlob) {
+    res.pngFile = new File([res.pngBlob], buildPmapVoiceFilename('png', 'PharmaVision-Card'), {
+      type: 'image/png',
+      lastModified: nowTs
+    });
+  }
+  return res;
 }
 
 function renderPmapVoicePreview() {
@@ -15072,19 +15191,25 @@ function renderPmapVoicePreview() {
   const modeNote = document.getElementById('pmapVoiceModeNote');
   const dlLbl = document.getElementById('pmapVoiceDownloadLbl');
   const pairBtn = document.getElementById('pmapVoicePhotoPlusAudioBtn');
+  const splitBox = document.getElementById('pmapVoiceSplitShareBox');
+  const vidShareWrap = document.getElementById('pmapVoiceVideoShareWrap');
   if (!wrap) return;
+
+  if (splitBox) splitBox.classList.add('hidden');
 
   if (!pmapVoiceResult || !pmapVoiceResult.blob) {
     wrap.classList.add('hidden');
     if (vidEl) { vidEl.removeAttribute('src'); vidEl.classList.add('hidden'); }
     if (audEl) { audEl.removeAttribute('src'); audEl.classList.add('hidden'); }
     if (modeNote) modeNote.classList.add('hidden');
-    if (pairBtn) pairBtn.classList.add('hidden');
     return;
   }
 
   revokePmapVoiceUrl();
   pmapVoiceObjectUrl = URL.createObjectURL(pmapVoiceResult.blob);
+
+  const hasPair = !!(pmapVoiceResult.pngFile && pmapVoiceResult.audioFile);
+  if (pairBtn) pairBtn.classList.toggle('hidden', !hasPair);
 
   if (pmapVoiceResult.isVideo) {
     if (vidEl) {
@@ -15092,8 +15217,8 @@ function renderPmapVoicePreview() {
       vidEl.classList.remove('hidden');
     }
     if (audEl) { audEl.removeAttribute('src'); audEl.classList.add('hidden'); }
+    if (vidShareWrap) vidShareWrap.classList.remove('hidden');
     if (dlLbl) dlLbl.textContent = 'تحميل الفيديو';
-    if (pairBtn) pairBtn.classList.add('hidden');
     if (fmtEl) {
       const dims = pmapVoiceResult.width && pmapVoiceResult.height
         ? ` • ${pmapVoiceResult.width}×${pmapVoiceResult.height}`
@@ -15102,7 +15227,7 @@ function renderPmapVoicePreview() {
     }
     if (modeNote) {
       if (!pmapVoiceResult.isMp4) {
-        modeNote.textContent = 'ℹ️ متصفحك سجّل بصيغة WebM لعدم دعم MP4 المباشر — تعمل في المتصفحات ومعظم أجهزة واتساب، ويمكن إرسالها كمستند أو حفظ الصورة الثابتة عند الحاجة.';
+        modeNote.textContent = 'ℹ️ متصفحك سجّل الفيديو بصيغة WebM لعدم دعم MP4 المباشر — نوصي بزر «مشاركة الصورة الحادّة + الصوت» بالأعلى لأفضل وضوح على واتساب.';
         modeNote.classList.remove('hidden');
       } else {
         modeNote.classList.add('hidden');
@@ -15114,11 +15239,11 @@ function renderPmapVoicePreview() {
       audEl.classList.remove('hidden');
     }
     if (vidEl) { vidEl.removeAttribute('src'); vidEl.classList.add('hidden'); }
+    if (vidShareWrap) vidShareWrap.classList.add('hidden');
     if (dlLbl) dlLbl.textContent = 'تحميل الصوت';
-    if (pairBtn) pairBtn.classList.remove('hidden');
     if (fmtEl) fmtEl.innerHTML = `صوت (<bdi dir="ltr">${escHtml(String(pmapVoiceResult.ext || 'm4a').toUpperCase())}</bdi>)`;
     if (modeNote) {
-      modeNote.textContent = 'ℹ️ وضع بديل آمن: تم تسجيل مقطع صوتي خفيف لأن المتصفح لا يدعم دمج الفيديو المباشر. استخدم زر «مشاركة الصورة + الصوت» بالأسفل.';
+      modeNote.textContent = 'ℹ️ وضع بديل آمن: تم تسجيل مقطع صوتي خفيف لأن المتصفح لا يدعم دمج الفيديو المباشر. استخدم زر «مشاركة الصورة الحادّة + الصوت» بالأعلى.';
       modeNote.classList.remove('hidden');
     }
   }
@@ -15144,6 +15269,7 @@ function getPmapMicErrorArabic(err) {
 }
 
 async function togglePmapVoiceRecording() {
+  if (pmapVoiceState.stopping) return;
   if (pmapVoiceState.recording) {
     stopPmapVoiceRecording();
     return;
@@ -15151,9 +15277,82 @@ async function togglePmapVoiceRecording() {
   await startPmapVoiceRecording();
 }
 
+function finalizePmapRecordingNow() {
+  if (pmapVoiceState.finalizedOnce) return;
+  pmapVoiceState.finalizedOnce = true;
+
+  const wasCanceled = pmapVoiceState.canceling;
+  const isVideoMode = pmapVoiceState.recIsVideoMode;
+  const vChunks = pmapVoiceState.chunks.slice();
+  const aChunks = pmapVoiceState.audioChunks.slice();
+  const elapsed = pmapVoiceState.recDurationSec || Math.max(1, Math.min(PMAP_VOICE_MAX_SEC, Math.round((Date.now() - pmapVoiceState.startedAtMs) / 1000)));
+  const rawVidMime = pmapVoiceState.recVideoRawMime || (isVideoMode ? 'video/mp4' : 'audio/mp4');
+  const rawAudMime = pmapVoiceState.recAudioRawMime || 'audio/mp4';
+  const cleanVidMime = cleanPmapMimeType(rawVidMime, isVideoMode ? 'video/mp4' : 'audio/mp4');
+  const cleanAudMime = cleanPmapMimeType(rawAudMime, 'audio/mp4');
+  const vidLower = cleanVidMime.toLowerCase();
+  const isMp4 = vidLower.includes('mp4');
+  const vidExt = isVideoMode
+    ? (isMp4 ? 'mp4' : 'webm')
+    : (isMp4 ? 'm4a' : (vidLower.includes('ogg') ? 'ogg' : 'webm'));
+  const audExt = cleanAudMime.includes('mp4') ? 'm4a' : (cleanAudMime.includes('ogg') ? 'ogg' : 'webm');
+
+  const pngBlob = pmapVoiceState.pngBlob || null;
+  const snapSig = pmapVoiceState.snapshotSig;
+  const vidW = isVideoMode ? pmapVoiceState.vidW : 0;
+  const vidH = isVideoMode ? pmapVoiceState.vidH : 0;
+
+  pmapVoiceState.recording = false;
+  pmapVoiceState.stopping = false;
+  pmapVoiceState.starting = false;
+  pmapVoiceState.recorder = null;
+  pmapVoiceState.audioRecorder = null;
+  pmapVoiceState.chunks = [];
+  pmapVoiceState.audioChunks = [];
+  releasePmapMicResources();
+  syncPmapVoiceRecButtonUI('idle');
+
+  if (wasCanceled || (!vChunks.length && !aChunks.length)) return;
+
+  const mainBlob = vChunks.length
+    ? new Blob(vChunks, { type: cleanVidMime })
+    : new Blob(aChunks, { type: cleanAudMime });
+  const parallelAudioBlob = isVideoMode
+    ? (aChunks.length ? new Blob(aChunks, { type: cleanAudMime }) : null)
+    : mainBlob;
+
+  const resObj = {
+    blob: mainBlob,
+    mimeType: vChunks.length ? cleanVidMime : cleanAudMime,
+    ext: vChunks.length ? vidExt : audExt,
+    isVideo: isVideoMode && vChunks.length > 0,
+    isMp4: vChunks.length ? isMp4 : cleanAudMime.includes('mp4'),
+    durationSec: elapsed,
+    width: vidW,
+    height: vidH,
+    snapshotSig: snapSig,
+    audioBlob: parallelAudioBlob,
+    audioMimeType: cleanAudMime,
+    audioExt: audExt,
+    pngBlob
+  };
+  pmapVoiceResult = rebuildPmapPrebuiltFiles(resObj);
+  renderPmapVoicePreview();
+  showToast(pmapVoiceResult.isVideo
+    ? `البطاقة الناطقة HD جاهزة (${formatPmapVoiceTime(elapsed)}) ✅`
+    : `تم تسجيل الإرشاد الصوتي (${formatPmapVoiceTime(elapsed)}) ✅`);
+}
+
+function onPmapSingleRecorderStopped() {
+  pmapVoiceState.pendingStops = Math.max(0, pmapVoiceState.pendingStops - 1);
+  if (pmapVoiceState.pendingStops === 0 || pmapVoiceState.canceling) {
+    finalizePmapRecordingNow();
+  }
+}
+
 async function startPmapVoiceRecording() {
   if (typeof requireProAccess === 'function' && !requireProAccess('الإرشاد الصوتي الناطق (Pro)')) return;
-  if (pmapVoiceState.starting || pmapVoiceState.recording) return;
+  if (pmapVoiceState.starting || pmapVoiceState.recording || pmapVoiceState.stopping) return;
   setPmapVoiceError('');
 
   if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
@@ -15166,21 +15365,25 @@ async function startPmapVoiceRecording() {
   }
 
   pmapVoiceState.starting = true;
+  pmapVoiceState.stopping = false;
   pmapVoiceState.canceling = false;
+  pmapVoiceState.finalizedOnce = false;
   let micStream = null;
   try {
-    // 1) Render bright elder-friendly base card (NO clinical warnings ever!)
+    // 1) Render ultra-sharp bright base card (2160px wide, zero clinical warnings ever!)
     const data = getPmapData();
     const snapSig = computePmapSnapshotSig(data);
     const baseCanvas = await renderPmapCanvas(data);
+    const pngBlob = await new Promise(res => {
+      try { baseCanvas.toBlob(res, 'image/png'); } catch { res(null); }
+    });
 
-    // 2) Request microphone audio
+    // 2) Request microphone audio once (shared between video + parallel audio recorders)
     micStream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       video: false
     });
 
-    // If user navigated away while waiting for permission prompt, stop immediately!
     if (pmapVoiceState.canceling) {
       micStream.getTracks().forEach(t => { try { t.stop(); } catch {} });
       pmapVoiceState.starting = false;
@@ -15190,8 +15393,14 @@ async function startPmapVoiceRecording() {
     pmapVoiceState.micStream = micStream;
     pmapVoiceState.snapshotSig = snapSig;
     pmapVoiceState.baseCanvas = baseCanvas;
+    pmapVoiceState.pngBlob = pngBlob;
+    pmapVoiceState.pngName = buildPmapVoiceFilename('png', 'PharmaVision-Card');
     pmapVoiceState.chunks = [];
+    pmapVoiceState.audioChunks = [];
     pmapVoiceState.elapsedSec = 0;
+    pmapVoiceState.recDurationSec = 0;
+    pmapVoiceState.recVideoRawMime = '';
+    pmapVoiceState.recAudioRawMime = '';
 
     // 3) Connect Web Audio AnalyserNode (NEVER connected to destination -> zero feedback)
     try {
@@ -15212,9 +15421,11 @@ async function startPmapVoiceRecording() {
       }
     } catch {}
 
-    // 4) Prepare even-dimension video canvas & choose optimal WhatsApp codec (fallback gracefully to audio-only)
+    // 4) Prepare 1080px even-dimension video canvas with high-quality smoothing & 3Mbps bitrate
     let recorder = null;
+    let audioRecorder = null;
     let chosenMime = null;
+    let chosenAudioMime = pickPmapAudioMimeType();
     let isVideoMode = false;
 
     const vidCanvas = document.createElement('canvas');
@@ -15226,6 +15437,8 @@ async function startPmapVoiceRecording() {
       vidCanvas.width = dims.vidW;
       vidCanvas.height = dims.vidH;
       const vCtx = vidCanvas.getContext('2d');
+      vCtx.imageSmoothingEnabled = true;
+      vCtx.imageSmoothingQuality = 'high';
       vCtx.drawImage(baseCanvas, 0, 0, dims.vidW, dims.cardH);
       drawPmapVoiceVideoBar(vCtx, dims.vidW, dims.cardH, dims.barH, 0, pmapVoiceState.freqData, 0);
 
@@ -15260,93 +15473,81 @@ async function startPmapVoiceRecording() {
       }
     }
 
-    if (!recorder) {
-      const audCand = pickPmapAudioMimeType();
-      const opts = { audioBitsPerSecond: PMAP_VOICE_AUDIO_BPS };
-      if (audCand.mime) opts.mimeType = audCand.mime;
-      recorder = new MediaRecorder(micStream, opts);
-      chosenMime = audCand;
-      isVideoMode = false;
+    // 5) Launch lightweight parallel audio-only MediaRecorder (Golden Mode) — or primary in fallback mode
+    if (isVideoMode) {
+      try {
+        const aOpts = { audioBitsPerSecond: PMAP_VOICE_AUDIO_BPS };
+        if (chosenAudioMime && chosenAudioMime.mime) aOpts.mimeType = chosenAudioMime.mime;
+        audioRecorder = new MediaRecorder(micStream, aOpts);
+      } catch (audErr) {
+        console.warn('[Pmap Voice] Parallel audio recorder unavailable on this device:', audErr);
+        audioRecorder = null;
+      }
+    } else {
+      const aOpts = { audioBitsPerSecond: PMAP_VOICE_AUDIO_BPS };
+      if (chosenAudioMime && chosenAudioMime.mime) aOpts.mimeType = chosenAudioMime.mime;
+      recorder = new MediaRecorder(micStream, aOpts);
+      chosenMime = chosenAudioMime;
     }
 
     pmapVoiceState.mode = isVideoMode ? 'video' : 'audio';
+    pmapVoiceState.recIsVideoMode = isVideoMode;
     pmapVoiceState.mimeInfo = chosenMime;
+    pmapVoiceState.audioMimeInfo = chosenAudioMime;
     pmapVoiceState.recorder = recorder;
+    pmapVoiceState.audioRecorder = audioRecorder;
+    pmapVoiceState.pendingStops = audioRecorder ? 2 : 1;
     pmapVoiceState.startedAtMs = Date.now();
     pmapVoiceState.recording = true;
     pmapVoiceState.starting = false;
 
     recorder.ondataavailable = (ev) => {
-      if (ev && ev.data && ev.data.size > 0) {
-        pmapVoiceState.chunks.push(ev.data);
-      }
+      if (ev && ev.data && ev.data.size > 0) pmapVoiceState.chunks.push(ev.data);
     };
-
     recorder.onstop = () => {
-      const wasCanceled = pmapVoiceState.canceling;
-      const chunks = pmapVoiceState.chunks.slice();
-      const elapsed = Math.max(1, Math.min(PMAP_VOICE_MAX_SEC, Math.round((Date.now() - pmapVoiceState.startedAtMs) / 1000)));
-      const recMime = (recorder.mimeType || (chosenMime && chosenMime.mime) || (isVideoMode ? 'video/webm' : 'audio/webm')).trim();
-      const lowerMime = recMime.toLowerCase();
-      const isMp4 = lowerMime.includes('mp4');
-      const ext = isVideoMode
-        ? (isMp4 ? 'mp4' : 'webm')
-        : (isMp4 ? 'm4a' : (lowerMime.includes('ogg') ? 'ogg' : 'webm'));
-
-      pmapVoiceState.recording = false;
-      pmapVoiceState.recorder = null;
-      pmapVoiceState.chunks = [];
-      releasePmapMicResources();
-      syncPmapVoiceRecButtonUI(false);
-
-      if (wasCanceled || !chunks.length) return;
-
-      const blob = new Blob(chunks, { type: recMime });
-      pmapVoiceResult = {
-        blob,
-        mimeType: recMime,
-        ext,
-        isVideo: isVideoMode,
-        isMp4,
-        durationSec: elapsed,
-        width: isVideoMode ? pmapVoiceState.vidW : 0,
-        height: isVideoMode ? pmapVoiceState.vidH : 0,
-        snapshotSig: pmapVoiceState.snapshotSig
-      };
-      renderPmapVoicePreview();
-      showToast(isVideoMode ? `البطاقة الناطقة جاهزة (${formatPmapVoiceTime(elapsed)}) ✅` : `تم تسجيل الإرشاد الصوتي (${formatPmapVoiceTime(elapsed)}) ✅`);
+      pmapVoiceState.recVideoRawMime = recorder.mimeType || (chosenMime && chosenMime.mime) || '';
+      onPmapSingleRecorderStopped();
     };
-
     recorder.onerror = () => {
-      releasePmapMicResources();
-      pmapVoiceState.recording = false;
-      pmapVoiceState.recorder = null;
-      syncPmapVoiceRecButtonUI(false);
-      setPmapVoiceError('حدث خطأ أثناء التسجيل. يرجى إعادة المحاولة.');
+      if (!pmapVoiceState.audioRecorder) {
+        releasePmapMicResources();
+        pmapVoiceState.recording = false;
+        pmapVoiceState.stopping = false;
+        pmapVoiceState.recorder = null;
+        syncPmapVoiceRecButtonUI('idle');
+        setPmapVoiceError('حدث خطأ أثناء التسجيل. يرجى إعادة المحاولة.');
+      } else {
+        onPmapSingleRecorderStopped();
+      }
     };
 
-    // Start live timer & visualizer loop
+    if (audioRecorder) {
+      audioRecorder.ondataavailable = (ev) => {
+        if (ev && ev.data && ev.data.size > 0) pmapVoiceState.audioChunks.push(ev.data);
+      };
+      audioRecorder.onstop = () => {
+        pmapVoiceState.recAudioRawMime = audioRecorder.mimeType || (chosenAudioMime && chosenAudioMime.mime) || '';
+        onPmapSingleRecorderStopped();
+      };
+      audioRecorder.onerror = () => {
+        pmapVoiceState.audioChunks = [];
+        onPmapSingleRecorderStopped();
+      };
+    }
+
+    // 6) Steady 10fps setInterval frame pump (100ms) redrawing bar + tenths timer so video & audio durations match exactly!
     const timerEl = document.getElementById('pmapVoiceTimer');
-    if (timerEl) timerEl.textContent = `00:00 / 01:00`;
-    syncPmapVoiceRecButtonUI(true);
+    if (timerEl) timerEl.textContent = '00:00 / 01:00';
+    syncPmapVoiceRecButtonUI('recording');
 
-    pmapVoiceState.timerId = setInterval(() => {
-      const sec = Math.min(PMAP_VOICE_MAX_SEC, Math.floor((Date.now() - pmapVoiceState.startedAtMs) / 1000));
-      pmapVoiceState.elapsedSec = sec;
-      if (timerEl) timerEl.textContent = `${formatPmapVoiceTime(sec)} / 01:00`;
-      if (sec >= PMAP_VOICE_MAX_SEC) {
-        stopPmapVoiceRecording();
-      }
-    }, 250);
-
-    const tickFrame = () => {
-      if (!pmapVoiceState.recording) return;
+    const pumpTick = () => {
+      if (!pmapVoiceState.recording && !pmapVoiceState.stopping) return;
+      const elSec = (Date.now() - pmapVoiceState.startedAtMs) / 1000;
       if (pmapVoiceState.analyser && pmapVoiceState.freqData) {
         try { pmapVoiceState.analyser.getByteFrequencyData(pmapVoiceState.freqData); } catch {}
       }
       drawPmapEditorMeter(pmapVoiceState.freqData);
       if (pmapVoiceState.mode === 'video' && pmapVoiceState.vidCtx) {
-        const elSec = (Date.now() - pmapVoiceState.startedAtMs) / 1000;
         drawPmapVoiceVideoBar(
           pmapVoiceState.vidCtx,
           pmapVoiceState.vidW,
@@ -15356,69 +15557,85 @@ async function startPmapVoiceRecording() {
           pmapVoiceState.freqData,
           pmapVoiceState.lastLevel
         );
+        try {
+          const vt = pmapVoiceState.canvasStream && pmapVoiceState.canvasStream.getVideoTracks()[0];
+          if (vt && typeof vt.requestFrame === 'function') vt.requestFrame();
+        } catch {}
       }
-      pmapVoiceState.rafId = requestAnimationFrame(tickFrame);
     };
-    pmapVoiceState.rafId = requestAnimationFrame(tickFrame);
+    pumpTick();
+    pmapVoiceState.framePumpId = setInterval(pumpTick, PMAP_VOICE_FRAME_MS);
 
-    recorder.start(250);
+    pmapVoiceState.timerId = setInterval(() => {
+      if (pmapVoiceState.stopping) return;
+      const sec = Math.min(PMAP_VOICE_MAX_SEC, Math.floor((Date.now() - pmapVoiceState.startedAtMs) / 1000));
+      pmapVoiceState.elapsedSec = sec;
+      if (timerEl) timerEl.textContent = `${formatPmapVoiceTime(sec)} / 01:00`;
+      if (sec >= PMAP_VOICE_MAX_SEC) {
+        stopPmapVoiceRecording();
+      }
+    }, 250);
+
+    // 7) Start WITHOUT timeslice so browser produces a single contiguous, unfragmented MP4 for WhatsApp!
+    recorder.start();
+    if (audioRecorder) audioRecorder.start();
   } catch (err) {
     console.error('[Pmap Voice Start]', err);
     if (micStream) micStream.getTracks().forEach(t => { try { t.stop(); } catch {} });
     releasePmapMicResources();
     pmapVoiceState.starting = false;
     pmapVoiceState.recording = false;
-    syncPmapVoiceRecButtonUI(false);
+    pmapVoiceState.stopping = false;
+    syncPmapVoiceRecButtonUI('idle');
     setPmapVoiceError(getPmapMicErrorArabic(err));
   }
 }
 
-function stopPmapVoiceRecording() {
-  if (!pmapVoiceState.recording || !pmapVoiceState.recorder) {
-    releasePmapMicResources();
-    syncPmapVoiceRecButtonUI(false);
+function stopPmapVoiceRecording(immediate = false) {
+  if (!pmapVoiceState.recording || pmapVoiceState.stopping) {
+    if (!pmapVoiceState.recording && !pmapVoiceState.stopping) {
+      releasePmapMicResources();
+      syncPmapVoiceRecButtonUI('idle');
+    }
     return;
   }
-  const rec = pmapVoiceState.recorder;
-  if (pmapVoiceState.mode === 'video' && pmapVoiceState.vidCtx && pmapVoiceState.baseCanvas) {
-    try {
-      pmapVoiceState.vidCtx.drawImage(pmapVoiceState.baseCanvas, 0, 0, pmapVoiceState.vidW, pmapVoiceState.cardH);
-      drawPmapVoiceVideoBar(
-        pmapVoiceState.vidCtx,
-        pmapVoiceState.vidW,
-        pmapVoiceState.cardH,
-        pmapVoiceState.barH,
-        (Date.now() - pmapVoiceState.startedAtMs) / 1000,
-        pmapVoiceState.freqData,
-        0
-      );
-    } catch {}
-  }
-  if (pmapVoiceState.rafId) {
-    cancelAnimationFrame(pmapVoiceState.rafId);
-    pmapVoiceState.rafId = null;
-  }
+
+  pmapVoiceState.stopping = true;
+  pmapVoiceState.recDurationSec = Math.max(1, Math.min(PMAP_VOICE_MAX_SEC, Math.round((Date.now() - pmapVoiceState.startedAtMs) / 1000)));
   if (pmapVoiceState.timerId) {
     clearInterval(pmapVoiceState.timerId);
     pmapVoiceState.timerId = null;
   }
-  try {
-    if (rec.state !== 'inactive') rec.stop();
-  } catch {
-    releasePmapMicResources();
-    pmapVoiceState.recording = false;
-    pmapVoiceState.recorder = null;
-    syncPmapVoiceRecButtonUI(false);
-    return;
+  syncPmapVoiceRecButtonUI('flushing');
+
+  const triggerStop = () => {
+    pmapVoiceState.stopFlushTimerId = null;
+    const vRec = pmapVoiceState.recorder;
+    const aRec = pmapVoiceState.audioRecorder;
+    let startedStops = 0;
+    try {
+      if (vRec && vRec.state !== 'inactive') { vRec.stop(); startedStops++; }
+    } catch {}
+    try {
+      if (aRec && aRec.state !== 'inactive') { aRec.stop(); startedStops++; }
+    } catch {}
+    if (!startedStops) {
+      finalizePmapRecordingNow();
+      return;
+    }
+    // Failsafe guarantee in case an older mobile WebView never fires onstop
+    if (pmapVoiceState.failsafeStopId) clearTimeout(pmapVoiceState.failsafeStopId);
+    pmapVoiceState.failsafeStopId = setTimeout(() => {
+      finalizePmapRecordingNow();
+    }, 1800);
+  };
+
+  // Keep mic + frame pump alive for 400ms to flush the last spoken syllable before calling .stop()
+  if (immediate) {
+    triggerStop();
+  } else {
+    pmapVoiceState.stopFlushTimerId = setTimeout(triggerStop, PMAP_VOICE_STOP_FLUSH_MS);
   }
-  // Failsafe guarantee so the mobile red microphone indicator can never stay stuck
-  if (pmapVoiceState.failsafeStopId) clearTimeout(pmapVoiceState.failsafeStopId);
-  pmapVoiceState.failsafeStopId = setTimeout(() => {
-    releasePmapMicResources();
-    pmapVoiceState.recording = false;
-    pmapVoiceState.recorder = null;
-    syncPmapVoiceRecButtonUI(false);
-  }, 600);
 }
 
 function stopPmapVoiceIfActive() {
@@ -15428,22 +15645,30 @@ function stopPmapVoiceIfActive() {
     pmapVoiceState.starting = false;
     return;
   }
-  if (pmapVoiceState.recording) {
-    stopPmapVoiceRecording();
+  if (pmapVoiceState.recording && !pmapVoiceState.stopping) {
+    stopPmapVoiceRecording(true);
   }
 }
 
 function cleanupPmapVoiceMedia(clearResult = false) {
   pmapVoiceState.canceling = true;
+  pmapVoiceState.finalizedOnce = true;
   if (pmapVoiceState.recorder && pmapVoiceState.recorder.state !== 'inactive') {
     try { pmapVoiceState.recorder.stop(); } catch {}
+  }
+  if (pmapVoiceState.audioRecorder && pmapVoiceState.audioRecorder.state !== 'inactive') {
+    try { pmapVoiceState.audioRecorder.stop(); } catch {}
   }
   releasePmapMicResources();
   pmapVoiceState.starting = false;
   pmapVoiceState.recording = false;
+  pmapVoiceState.stopping = false;
   pmapVoiceState.recorder = null;
+  pmapVoiceState.audioRecorder = null;
   pmapVoiceState.chunks = [];
-  syncPmapVoiceRecButtonUI(false);
+  pmapVoiceState.audioChunks = [];
+  pmapVoiceState.pendingStops = 0;
+  syncPmapVoiceRecButtonUI('idle');
   setPmapVoiceError('');
   if (clearResult) {
     pmapVoiceResult = null;
@@ -15462,15 +15687,6 @@ function reRecordPmapVoice() {
   startPmapVoiceRecording();
 }
 
-function buildPmapVoiceFilename(ext) {
-  const data = getPmapData();
-  const rawPatient = (data.patient || '').trim();
-  const safeName = rawPatient
-    ? rawPatient.replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '_')
-    : data.date;
-  return `PharmaVision-VoiceCard-${safeName}.${ext || 'mp4'}`;
-}
-
 function execDownloadPmapVoiceCard() {
   if (!pmapVoiceResult || !pmapVoiceResult.blob) return;
   const filename = buildPmapVoiceFilename(pmapVoiceResult.ext);
@@ -15480,92 +15696,135 @@ function execDownloadPmapVoiceCard() {
   a.href = url;
   a.click();
   setTimeout(() => { try { URL.revokeObjectURL(url); } catch {} }, 4000);
-  showToast(`تم تنزيل ${pmapVoiceResult.isVideo ? 'الفيديو الناطق' : 'المقطع الصوتي'}: ${filename} 💾`);
+  showToast(`تم تنزيل ${pmapVoiceResult.isVideo ? 'الفيديو الناطق HD' : 'المقطع الصوتي'}: ${filename} 💾`);
 }
 
 function downloadPmapVoiceCard() {
   guardPmapExport('تحميل البطاقة الناطقة (Pro)', () => { execDownloadPmapVoiceCard(); });
 }
 
-async function execSharePmapVoiceCard() {
-  if (!pmapVoiceResult || !pmapVoiceResult.blob) return;
-  const data = getPmapData();
-  const filename = buildPmapVoiceFilename(pmapVoiceResult.ext);
+function invokePmapDirectShare(files, title, text, onCannotShare) {
+  if (!files || !files.length) return;
   try {
-    if (typeof File === 'function' && navigator.canShare) {
-      const file = new File([pmapVoiceResult.blob], filename, { type: pmapVoiceResult.mimeType || 'video/mp4' });
-      if (navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: 'البطاقة الناطقة لاستخدام الأدوية',
-          text: data.patient ? `شرح صوتي لطريقة استخدام أدوية ${data.patient}` : 'شرح صوتي لطريقة استخدام الأدوية'
-        });
+    if (typeof navigator.share === 'function') {
+      const supported = typeof navigator.canShare !== 'function' || navigator.canShare({ files });
+      if (supported) {
+        // Called synchronously on the click stack — ZERO preceding await!
+        const p = navigator.share({ files, title, text });
+        if (p && typeof p.catch === 'function') {
+          p.catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            console.warn('[Pmap Direct Share]', err);
+            showToast('تعذّرت المشاركة المباشرة من المتصفح — جرّب زر التحميل ⚠️');
+          });
+        }
         return;
       }
     }
   } catch (err) {
     if (err && err.name === 'AbortError') return;
+    console.warn('[Pmap Direct Share sync]', err);
+    showToast('تعذّرت المشاركة المباشرة — جرّب زر التحميل ⚠️');
+    return;
   }
-  execDownloadPmapVoiceCard();
-  showToast('المتصفح لا يدعم المشاركة المباشرة — تم تنزيل الملف لإرساله عبر واتساب 📲');
+  if (typeof onCannotShare === 'function') onCannotShare();
+}
+
+function execSharePmapVoiceCard() {
+  if (!pmapVoiceResult || !pmapVoiceResult.blob) return;
+  if (!pmapVoiceResult.videoFile) rebuildPmapPrebuiltFiles(pmapVoiceResult);
+  const file = pmapVoiceResult.videoFile || pmapVoiceResult.audioFile;
+  if (!file) return;
+  const data = getPmapData();
+  invokePmapDirectShare(
+    [file],
+    'البطاقة الناطقة لاستخدام الأدوية',
+    data.patient ? `شرح صوتي لطريقة استخدام أدوية ${data.patient}` : 'شرح صوتي لطريقة استخدام الأدوية',
+    () => {
+      execDownloadPmapVoiceCard();
+      showToast('المتصفح لا يدعم المشاركة المباشرة لهذا الملف — تم تنزيله لإرساله عبر واتساب 📲');
+    }
+  );
 }
 
 function sharePmapVoiceCard() {
-  guardPmapExport('مشاركة البطاقة الناطقة (Pro)', () => { execSharePmapVoiceCard(); });
+  guardPmapExport('مشاركة كفيديو ناطق HD (Pro)', () => { execSharePmapVoiceCard(); });
 }
 
-async function execSharePmapPhotoPlusAudio() {
-  if (!pmapVoiceResult || !pmapVoiceResult.blob) return;
-  const data = getPmapData();
-  try {
-    const canvas = await renderPmapCanvas(data);
-    const pngBlob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-    const pngName = `pharmavision-pictorial-map-${data.date}.png`;
-    const audName = buildPmapVoiceFilename(pmapVoiceResult.ext || 'm4a');
-    if (pngBlob && typeof File === 'function' && navigator.canShare) {
-      const pngFile = new File([pngBlob], pngName, { type: 'image/png' });
-      const audFile = new File([pmapVoiceResult.blob], audName, { type: pmapVoiceResult.mimeType || 'audio/webm' });
-      if (navigator.canShare({ files: [pngFile, audFile] })) {
-        await navigator.share({
-          files: [pngFile, audFile],
-          title: 'خريطة الأدوية + الإرشاد الصوتي',
-          text: data.patient ? `خريطة الأدوية والشرح الصوتي — ${data.patient}` : 'خريطة الأدوية والشرح الصوتي'
-        });
-        return;
-      }
-    }
-    if (pngBlob) {
-      const pu = URL.createObjectURL(pngBlob);
-      const pa = document.createElement('a');
-      pa.download = pngName;
-      pa.href = pu;
-      pa.click();
-      setTimeout(() => { try { URL.revokeObjectURL(pu); } catch {} }, 4000);
-    }
-    execDownloadPmapVoiceCard();
-    showToast('تم تنزيل الصورة + المقطع الصوتي لإرسالهما معاً في واتساب 📲');
-  } catch (err) {
-    if (err && err.name === 'AbortError') return;
-    execDownloadPmapVoiceCard();
+function execSharePmapPhotoPlusAudio() {
+  if (!pmapVoiceResult) return;
+  if (!pmapVoiceResult.audioFile || !pmapVoiceResult.pngFile) rebuildPmapPrebuiltFiles(pmapVoiceResult);
+  const pngFile = pmapVoiceResult.pngFile;
+  const audFile = pmapVoiceResult.audioFile;
+  if (!pngFile || !audFile) {
+    showToast('جاري تجهيز الصورة الحادّة — حاول مجدداً بعد لحظة');
+    return;
   }
+  const data = getPmapData();
+  invokePmapDirectShare(
+    [pngFile, audFile],
+    'خريطة الأدوية + الإرشاد الصوتي',
+    data.patient ? `خريطة الأدوية والشرح الصوتي — ${data.patient}` : 'خريطة الأدوية والشرح الصوتي',
+    () => {
+      const splitBox = document.getElementById('pmapVoiceSplitShareBox');
+      if (splitBox) splitBox.classList.remove('hidden');
+      showToast('اضغط «1. إرسال الصورة الحادّة» ثم «2. إرسال الصوت» لإرسالهما بوضوح تام في واتساب');
+    }
+  );
 }
 
 function sharePmapPhotoPlusAudio() {
-  guardPmapExport('مشاركة الصورة + الصوت (Pro)', () => { execSharePmapPhotoPlusAudio(); });
+  guardPmapExport('مشاركة الصورة الحادّة + الصوت (Pro)', () => { execSharePmapPhotoPlusAudio(); });
+}
+
+function sharePmapSplitPng() {
+  guardPmapExport('إرسال الصورة الحادّة (Pro)', () => {
+    if (!pmapVoiceResult || !pmapVoiceResult.pngFile) return;
+    invokePmapDirectShare([pmapVoiceResult.pngFile], 'خريطة استخدام الأدوية', '', () => {
+      const u = URL.createObjectURL(pmapVoiceResult.pngBlob);
+      const a = document.createElement('a');
+      a.download = pmapVoiceResult.pngFile.name;
+      a.href = u;
+      a.click();
+      setTimeout(() => { try { URL.revokeObjectURL(u); } catch {} }, 4000);
+      showToast('تم تنزيل الصورة الحادّة PNG 📸');
+    });
+  });
+}
+
+function sharePmapSplitAudio() {
+  guardPmapExport('إرسال الصوت الكامل (Pro)', () => {
+    if (!pmapVoiceResult || !pmapVoiceResult.audioFile) return;
+    invokePmapDirectShare([pmapVoiceResult.audioFile], 'الشرح الصوتي للروشتة', '', () => {
+      const blob = pmapVoiceResult.audioBlob || pmapVoiceResult.blob;
+      if (!blob) return;
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = pmapVoiceResult.audioFile.name;
+      a.href = u;
+      a.click();
+      setTimeout(() => { try { URL.revokeObjectURL(u); } catch {} }, 4000);
+      showToast('تم تنزيل الصوت الكامل 🎙️');
+    });
+  });
 }
 
 function getPmapVoiceRecordForStorage() {
   if (!pmapVoiceResult || !pmapVoiceResult.blob) return null;
   return {
     blob: pmapVoiceResult.blob,
-    mimeType: pmapVoiceResult.mimeType || '',
+    mimeType: cleanPmapMimeType(pmapVoiceResult.mimeType, pmapVoiceResult.isVideo ? 'video/mp4' : 'audio/mp4'),
     ext: pmapVoiceResult.ext || 'mp4',
     isVideo: !!pmapVoiceResult.isVideo,
     isMp4: !!pmapVoiceResult.isMp4,
     durationSec: Number(pmapVoiceResult.durationSec) || 0,
     width: Number(pmapVoiceResult.width) || 0,
     height: Number(pmapVoiceResult.height) || 0,
-    snapshotSig: pmapVoiceResult.snapshotSig || ''
+    snapshotSig: pmapVoiceResult.snapshotSig || '',
+    audioBlob: pmapVoiceResult.audioBlob || null,
+    audioMimeType: pmapVoiceResult.audioMimeType ? cleanPmapMimeType(pmapVoiceResult.audioMimeType, 'audio/mp4') : '',
+    audioExt: pmapVoiceResult.audioExt || 'm4a',
+    pngBlob: pmapVoiceResult.pngBlob || null
   };
 }
 
@@ -15576,18 +15835,36 @@ function restorePmapVoiceFromRecord(vr) {
     renderPmapVoicePreview();
     return;
   }
-  pmapVoiceResult = {
+  const resObj = {
     blob: vr.blob,
-    mimeType: vr.mimeType || (vr.blob && vr.blob.type) || 'video/mp4',
+    mimeType: cleanPmapMimeType(vr.mimeType || (vr.blob && vr.blob.type), vr.isVideo ? 'video/mp4' : 'audio/mp4'),
     ext: vr.ext || (vr.isVideo ? 'mp4' : 'm4a'),
     isVideo: !!vr.isVideo,
     isMp4: !!vr.isMp4,
     durationSec: Number(vr.durationSec) || 0,
     width: Number(vr.width) || 0,
     height: Number(vr.height) || 0,
-    snapshotSig: vr.snapshotSig || computePmapSnapshotSig()
+    snapshotSig: vr.snapshotSig || computePmapSnapshotSig(),
+    audioBlob: vr.audioBlob || (!vr.isVideo ? vr.blob : null),
+    audioMimeType: vr.audioMimeType || (!vr.isVideo ? vr.mimeType : ''),
+    audioExt: vr.audioExt || (!vr.isVideo ? (vr.ext || 'm4a') : 'm4a'),
+    pngBlob: vr.pngBlob || null
   };
+  pmapVoiceResult = rebuildPmapPrebuiltFiles(resObj);
   renderPmapVoicePreview();
+  if (!pmapVoiceResult.pngBlob && typeof renderPmapCanvas === 'function') {
+    const snapRef = pmapVoiceResult;
+    renderPmapCanvas(getPmapData()).then(c => {
+      c.toBlob(b => {
+        if (b && pmapVoiceResult === snapRef) {
+          snapRef.pngBlob = b;
+          rebuildPmapPrebuiltFiles(snapRef);
+          const pairBtn = document.getElementById('pmapVoicePhotoPlusAudioBtn');
+          if (pairBtn) pairBtn.classList.toggle('hidden', !(snapRef.pngFile && snapRef.audioFile));
+        }
+      }, 'image/png');
+    }).catch(() => {});
+  }
 }
 
 function resetPmapForm() {
