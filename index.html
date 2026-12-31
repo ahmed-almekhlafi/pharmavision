@@ -4382,17 +4382,9 @@
                 </button>
               </div>
 
-              <div id="pmapVoiceSeparateBox" class="rounded-xl p-2.5 border border-slate-400/35 space-y-1.5" style="background:rgba(148,163,184,0.10);">
-                <div class="text-[11px] font-bold opacity-80">أو مشاركة منفصلة:</div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button id="pmapVoiceOnlyPngBtn" type="button" onclick="sharePmapSplitPng()" class="pmap-gal-btn w-full min-h-[40px] rounded-xl px-2 py-1.5 text-[11px] font-black">
-                    <span>🖼️</span><span>إرسال الصورة فقط (<bdi dir="ltr">PNG</bdi>)</span>
-                  </button>
-                  <button id="pmapVoiceOnlyAudBtn" type="button" onclick="sharePmapSplitAudio()" class="pmap-gal-btn w-full min-h-[40px] rounded-xl px-2 py-1.5 text-[11px] font-black">
-                    <span>🎙️</span><span>إرسال الصوت فقط</span>
-                  </button>
-                </div>
-              </div>
+              <button id="pmapVoiceOnlyPngBtn" type="button" onclick="sharePmapSplitPng()" class="pmap-gal-btn w-full min-h-[44px] rounded-xl px-3 py-2 text-xs font-black">
+                <span>🖼️</span><span>مشاركة الصورة فقط (<bdi dir="ltr">PNG</bdi>)</span>
+              </button>
             </div>
 
             <div class="grid grid-cols-3 gap-1.5 pt-0.5">
@@ -4400,7 +4392,7 @@
                 <span>💾</span><span id="pmapVoiceDownloadLbl">تحميل الفيديو</span>
               </button>
               <button type="button" onclick="reRecordPmapVoice()" class="min-h-[42px] rounded-xl px-2 py-1.5 text-[11px] font-extrabold bg-slate-500/20 hover:bg-slate-500/30 border border-slate-400/30 transition">
-                🔁 إعادة
+                🔁 إعادة التسجيل
               </button>
               <button type="button" onclick="deletePmapVoiceCard()" class="min-h-[42px] rounded-xl px-2 py-1.5 text-[11px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/35 hover:bg-rose-500/25 transition">
                 🗑️ حذف
@@ -4820,7 +4812,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.15.1</span>
+        <span class="font-bold">PharmaVision v3.15.2</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -15182,9 +15174,7 @@ function renderPmapVoicePreview() {
   const fmtEl = document.getElementById('pmapVoiceMetaFmt');
   const modeNote = document.getElementById('pmapVoiceModeNote');
   const dlLbl = document.getElementById('pmapVoiceDownloadLbl');
-  const sepBox = document.getElementById('pmapVoiceSeparateBox');
   const pngBtn = document.getElementById('pmapVoiceOnlyPngBtn');
-  const audBtn = document.getElementById('pmapVoiceOnlyAudBtn');
   const vidShareWrap = document.getElementById('pmapVoiceVideoShareWrap');
   if (!wrap) return;
 
@@ -15199,11 +15189,7 @@ function renderPmapVoicePreview() {
   revokePmapVoiceUrl();
   pmapVoiceObjectUrl = URL.createObjectURL(pmapVoiceResult.blob);
 
-  const hasPng = !!pmapVoiceResult.pngFile;
-  const hasAud = !!pmapVoiceResult.audioFile;
-  if (pngBtn) pngBtn.classList.toggle('hidden', !hasPng);
-  if (audBtn) audBtn.classList.toggle('hidden', !hasAud);
-  if (sepBox) sepBox.classList.toggle('hidden', !hasPng && !hasAud);
+  if (pngBtn) pngBtn.classList.toggle('hidden', !pmapVoiceResult.pngFile);
 
   if (pmapVoiceResult.isVideo) {
     if (vidEl) {
@@ -15221,7 +15207,7 @@ function renderPmapVoicePreview() {
     }
     if (modeNote) {
       if (!pmapVoiceResult.isMp4) {
-        modeNote.textContent = 'ℹ️ متصفحك سجّل الفيديو بصيغة WebM لعدم دعم MP4 المباشر — يمكنك استخدام «أو مشاركة منفصلة» بالأسفل لإرسال الصورة والصوت كلٍّ على حدة.';
+        modeNote.textContent = 'ℹ️ متصفحك سجّل الفيديو بصيغة WebM لعدم دعم MP4 المباشر — يمكنك استخدام «مشاركة الصورة فقط (PNG)» أو تنزيل الفيديو.';
         modeNote.classList.remove('hidden');
       } else {
         modeNote.classList.add('hidden');
@@ -15237,7 +15223,7 @@ function renderPmapVoicePreview() {
     if (dlLbl) dlLbl.textContent = 'تحميل الصوت';
     if (fmtEl) fmtEl.innerHTML = `صوت (<bdi dir="ltr">${escHtml(String(pmapVoiceResult.ext || 'm4a').toUpperCase())}</bdi>)`;
     if (modeNote) {
-      modeNote.textContent = 'ℹ️ وضع بديل آمن: تم تسجيل مقطع صوتي خفيف لأن المتصفح لا يدعم دمج الفيديو المباشر. استخدم زرَّي «إرسال الصورة فقط» و«إرسال الصوت فقط» بالأسفل.';
+      modeNote.textContent = 'ℹ️ وضع بديل آمن: تم تسجيل مقطع صوتي خفيف لأن المتصفح لا يدعم دمج الفيديو المباشر. يمكنك مشاركة الصورة فقط (PNG) أو تحميل الصوت.';
       modeNote.classList.remove('hidden');
     }
   }
@@ -15467,17 +15453,8 @@ async function startPmapVoiceRecording() {
       }
     }
 
-    // 5) Launch lightweight parallel audio-only MediaRecorder (Golden Mode) — or primary in fallback mode
-    if (isVideoMode) {
-      try {
-        const aOpts = { audioBitsPerSecond: PMAP_VOICE_AUDIO_BPS };
-        if (chosenAudioMime && chosenAudioMime.mime) aOpts.mimeType = chosenAudioMime.mime;
-        audioRecorder = new MediaRecorder(micStream, aOpts);
-      } catch (audErr) {
-        console.warn('[Pmap Voice] Parallel audio recorder unavailable on this device:', audErr);
-        audioRecorder = null;
-      }
-    } else {
+    // 5) Audio-only fallback recorder ONLY when video capture is unavailable (saves memory in video mode)
+    if (!isVideoMode) {
       const aOpts = { audioBitsPerSecond: PMAP_VOICE_AUDIO_BPS };
       if (chosenAudioMime && chosenAudioMime.mime) aOpts.mimeType = chosenAudioMime.mime;
       recorder = new MediaRecorder(micStream, aOpts);
@@ -15746,7 +15723,7 @@ function sharePmapVoiceCard() {
 }
 
 function sharePmapSplitPng() {
-  guardPmapExport('إرسال الصورة فقط PNG (Pro)', () => {
+  guardPmapExport('مشاركة الصورة فقط PNG (Pro)', () => {
     if (!pmapVoiceResult || !pmapVoiceResult.pngFile) {
       showToast('جاري تجهيز الصورة الحادّة — حاول مجدداً بعد لحظة');
       return;
@@ -15759,26 +15736,6 @@ function sharePmapSplitPng() {
       a.click();
       setTimeout(() => { try { URL.revokeObjectURL(u); } catch {} }, 4000);
       showToast('تم تنزيل الصورة الحادّة PNG 📸');
-    });
-  });
-}
-
-function sharePmapSplitAudio() {
-  guardPmapExport('إرسال الصوت فقط (Pro)', () => {
-    if (!pmapVoiceResult || !pmapVoiceResult.audioFile) {
-      showToast('لا يوجد تسجيل صوتي منفصل حالياً');
-      return;
-    }
-    invokePmapDirectShare([pmapVoiceResult.audioFile], 'الشرح الصوتي للروشتة', '', () => {
-      const blob = pmapVoiceResult.audioBlob || pmapVoiceResult.blob;
-      if (!blob) return;
-      const u = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.download = pmapVoiceResult.audioFile.name;
-      a.href = u;
-      a.click();
-      setTimeout(() => { try { URL.revokeObjectURL(u); } catch {} }, 4000);
-      showToast('تم تنزيل الصوت فقط 🎙️');
     });
   });
 }
@@ -15834,9 +15791,7 @@ function restorePmapVoiceFromRecord(vr) {
           snapRef.pngBlob = b;
           rebuildPmapPrebuiltFiles(snapRef);
           const pngBtn = document.getElementById('pmapVoiceOnlyPngBtn');
-          const sepBox = document.getElementById('pmapVoiceSeparateBox');
           if (pngBtn) pngBtn.classList.toggle('hidden', !snapRef.pngFile);
-          if (sepBox) sepBox.classList.toggle('hidden', !snapRef.pngFile && !snapRef.audioFile);
         }
       }, 'image/png');
     }).catch(() => {});
