@@ -1737,6 +1737,221 @@
     .pmap-rec-meta > bdi {
       white-space: nowrap;
     }
+
+    /* ==================== PICTORIAL MEDICATION MAP — PHASE 3 (Voice Talking Card) ==================== */
+    .pmap-voice-card {
+      border-radius: 1.15rem;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.58);
+      border: 1.5px solid rgba(56, 189, 248, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 0.78rem;
+    }
+    html:not(.dark) .pmap-voice-card {
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+    }
+    .pmap-cue-box {
+      border-radius: 0.9rem;
+      border: 1.5px solid rgba(45, 212, 191, 0.3);
+      background: rgba(13, 148, 136, 0.1);
+      padding: 0.65rem 0.8rem;
+    }
+    html:not(.dark) .pmap-cue-box {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+    .pmap-cue-summary {
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #2dd4bf;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .pmap-cue-summary::-webkit-details-marker { display: none; }
+    html:not(.dark) .pmap-cue-summary { color: #0f766e; }
+    .pmap-cue-text {
+      margin-top: 0.55rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed rgba(45, 212, 191, 0.32);
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.75;
+      color: #e2e8f0;
+      white-space: pre-line;
+    }
+    html:not(.dark) .pmap-cue-text { color: #0f2937; }
+    .pmap-voice-rec-btn {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 0.95rem;
+      padding: 0.65rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      color: #ffffff;
+      border: 1.5px solid #2dd4bf;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);
+      transition: transform 0.14s ease, opacity 0.14s ease, background 0.18s ease;
+    }
+    .pmap-voice-rec-btn:hover { opacity: 0.95; }
+    .pmap-voice-rec-btn:active { transform: scale(0.99); }
+    .pmap-voice-rec-btn.is-recording {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      border-color: #fda4af;
+      box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.22);
+      animation: pmapRecPulse 1.35s ease-in-out infinite;
+    }
+    @keyframes pmapRecPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.42); }
+      50% { box-shadow: 0 0 0 7px rgba(244, 63, 94, 0); }
+    }
+    .pmap-voice-meter-box {
+      border-radius: 0.85rem;
+      padding: 0.55rem 0.75rem;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1.5px solid rgba(244, 63, 94, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    html:not(.dark) .pmap-voice-meter-box {
+      background: #0f2937;
+      border-color: #fb7185;
+      color: #f8fafc;
+    }
+    .pmap-voice-timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #fda4af !important;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pmap-voice-rec-label {
+      color: #fecdd3 !important;
+      font-size: 0.72rem;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .pmap-voice-meter-box.hidden,
+    .pmap-voice-preview-box.hidden,
+    .pmap-voice-card .hidden {
+      display: none !important;
+    }
+    .pmap-voice-meter-canvas {
+      width: 100%;
+      height: 36px;
+      display: block;
+      border-radius: 0.5rem;
+    }
+    .pmap-voice-preview-box {
+      border-radius: 1rem;
+      padding: 0.75rem;
+      background: rgba(2, 6, 23, 0.42);
+      border: 1.5px solid rgba(45, 212, 191, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    html:not(.dark) .pmap-voice-preview-box {
+      background: #ffffff;
+      border-color: #99f6e4;
+    }
+    .pmap-voice-video {
+      width: 100%;
+      max-height: 420px;
+      border-radius: 0.85rem;
+      background: #0f2937;
+      display: block;
+      object-fit: contain;
+    }
+    .pmap-voice-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.3rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .pmap-voice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24rem;
+      padding: 0.18rem 0.56rem;
+      border-radius: 9999px;
+      background: rgba(13, 148, 136, 0.18);
+      color: #5eead4;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+    html:not(.dark) .pmap-voice-pill {
+      background: #f0fdfa;
+      color: #0f766e;
+      border-color: #5eead4;
+    }
+    .pmap-voice-stale {
+      border-radius: 0.8rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.73rem;
+      font-weight: 800;
+      line-height: 1.5;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+    }
+    html:not(.dark) .pmap-voice-stale {
+      background: #fffbeb;
+      border-color: #d97706;
+      color: #92400e;
+    }
+    .pmap-voice-info {
+      border-radius: 0.78rem;
+      padding: 0.5rem 0.72rem;
+      font-size: 0.71rem;
+      font-weight: 700;
+      line-height: 1.5;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    html:not(.dark) .pmap-voice-info {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #0369a1;
+    }
+    .pmap-voice-err {
+      border-radius: 0.85rem;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      line-height: 1.55;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1.5px solid rgba(251, 113, 133, 0.55);
+      color: #ffe4e6;
+    }
+    html:not(.dark) .pmap-voice-err {
+      background: #fff1f2;
+      border-color: #e11d48;
+      color: #881337;
+    }
+    .pmap-voice-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (max-width: 420px) {
+      .pmap-voice-actions { grid-template-columns: 1fr; }
+    }
     .pmap-launch-chip {
       width: 100%;
       min-height: 42px;
@@ -4078,6 +4293,92 @@
         <!-- Pharmacist-Only Automatic Clinical Safety Shield (NEVER exported to PNG or printed!) -->
         <div id="pmapSafetyShield" class="hidden pmap-shield-wrap space-y-2.5" role="region" aria-label="درع الأمان السريري للصيدلي"></div>
 
+        <!-- Phase 3: Optional Talking Medication Card Studio (100% Offline, MediaRecorder + Canvas) -->
+        <div id="pmapVoiceCard" class="pmap-voice-card" role="region" aria-label="الإرشاد الصوتي الناطق لواتساب">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-sky-400/20">
+            <div class="min-w-0">
+              <h4 class="text-sm sm:text-base font-black text-sky-400 flex items-center gap-1.5">
+                <span>🎙️</span><span>الإرشاد الصوتي الناطق لواتساب (اختياري)</span>
+              </h4>
+              <p class="text-[11px] opacity-80 mt-0.5 leading-relaxed">
+                سجّل شرحك الصوتي ليُدمج فوراً مع بطاقة الروشتة الساطعة (دون تنبيهات الصيدلي) جاهزاً للإرسال على واتساب — 100% أوفلاين.
+              </p>
+            </div>
+            <span class="pro-badge">Pro</span>
+          </div>
+
+          <!-- Collapsible Smart Auto-Cue Card -->
+          <details id="pmapVoiceCueDetails" class="pmap-cue-box">
+            <summary class="pmap-cue-summary">
+              <span>📋 مُلقّن نصي ذكي للصيدلي (15–30 ثانية)</span>
+              <span class="text-[11px] opacity-85 shrink-0 whitespace-nowrap">فتح / طي ▾</span>
+            </summary>
+            <div id="pmapVoiceCueText" class="pmap-cue-text"></div>
+          </details>
+
+          <!-- Recording Controls -->
+          <div class="space-y-2.5">
+            <button id="pmapVoiceRecBtn" type="button" onclick="togglePmapVoiceRecording()" class="pmap-voice-rec-btn">
+              <span>🎙️</span><span>بدء التسجيل الصوتي للروشتة</span>
+            </button>
+            <div id="pmapVoiceTip" class="text-[11px] text-center opacity-80 leading-relaxed">
+              المدة المثالية لواتساب: <strong>15–30 ثانية</strong> (يتوقف تلقائياً عند 60 ثانية للحفاظ على حجم خفيف).
+            </div>
+
+            <!-- Active Recording Live Meter & Timer -->
+            <div id="pmapVoiceMeterBox" class="hidden pmap-voice-meter-box">
+              <div class="flex items-center justify-between gap-2">
+                <span class="pmap-voice-rec-label inline-flex items-center gap-1.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse inline-block shrink-0"></span>
+                  <span>جاري التسجيل... تحدّث بوضوح قرب الميكروفون</span>
+                </span>
+                <span id="pmapVoiceTimer" class="pmap-voice-timer" dir="ltr">00:00 / 01:00</span>
+              </div>
+              <canvas id="pmapVoiceMeter" width="320" height="36" class="pmap-voice-meter-canvas" aria-hidden="true"></canvas>
+            </div>
+
+            <!-- Error Message Box -->
+            <div id="pmapVoiceError" class="hidden pmap-voice-err" role="alert"></div>
+          </div>
+
+          <!-- Instant Recorded Preview & Actions -->
+          <div id="pmapVoicePreviewWrap" class="hidden pmap-voice-preview-box">
+            <div id="pmapVoiceStaleWarn" class="hidden pmap-voice-stale">
+              ⚠️ تم تعديل الروشتة بعد التسجيل — أعد التسجيل لتحديث البطاقة الناطقة.
+            </div>
+            <div id="pmapVoiceModeNote" class="hidden pmap-voice-info"></div>
+
+            <video id="pmapVoiceVideo" class="hidden pmap-voice-video" controls playsinline preload="metadata"></video>
+            <audio id="pmapVoiceAudio" class="hidden w-full" controls preload="metadata"></audio>
+
+            <div class="pmap-voice-meta-row">
+              <span id="pmapVoiceMetaDur" class="pmap-voice-pill">⏱️ 00:00</span>
+              <span id="pmapVoiceMetaSize" class="pmap-voice-pill">📦 0.0 MB</span>
+              <span id="pmapVoiceMetaFmt" class="pmap-voice-pill">MP4</span>
+            </div>
+
+            <div class="pmap-voice-actions">
+              <button id="pmapVoiceShareBtn" type="button" onclick="sharePmapVoiceCard()" class="rxc-btn-wa min-h-[46px] rounded-xl px-3 py-2 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
+                <span>📲</span><span>مشاركة البطاقة الناطقة (واتساب)</span>
+              </button>
+              <button id="pmapVoiceDownloadBtn" type="button" onclick="downloadPmapVoiceCard()" class="rxc-btn-png min-h-[46px] rounded-xl px-3 py-2 text-xs font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition">
+                <span>💾</span><span id="pmapVoiceDownloadLbl">تحميل الفيديو</span>
+              </button>
+            </div>
+            <button id="pmapVoicePhotoPlusAudioBtn" type="button" onclick="sharePmapPhotoPlusAudio()" class="hidden w-full min-h-[44px] rounded-xl px-3 py-2 text-xs font-black bg-sky-600 text-white hover:bg-sky-500 transition">
+              📸 + 🎙️ مشاركة الصورة + الصوت
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="reRecordPmapVoice()" class="min-h-[40px] rounded-xl px-3 py-1.5 text-[11.5px] font-extrabold bg-slate-500/20 hover:bg-slate-500/30 border border-slate-400/30 transition">
+                🔁 إعادة التسجيل
+              </button>
+              <button type="button" onclick="deletePmapVoiceCard()" class="min-h-[40px] rounded-xl px-3 py-1.5 text-[11.5px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/35 hover:bg-rose-500/25 transition">
+                🗑️ حذف التسجيل
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Live High-Contrast Preview & Export -->
         <div class="glass rounded-2xl p-4 sm:p-5 space-y-3 border border-teal-500/30">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -4489,7 +4790,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.13.0</span>
+        <span class="font-bold">PharmaVision v3.14.0</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -4557,7 +4858,7 @@
             <span class="pro-badge">Pro</span>
           </div>
           <ul class="space-y-1 text-[11px] font-bold leading-relaxed">
-            <li>★ الروشتة المصوّرة لكبار السن والأمّيين (تصوير علب الأدوية الحقيقية + أيقونات بصرية لـ 1–6 أدوية جاهزة للواتساب والطباعة).</li>
+            <li>★ الروشتة المصوّرة والناطقة بالصوت (تصوير علب الأدوية + فحص تداخلات تلقائي + تسجيل إرشاد صوتي وفيديو جاهز لواتساب وحفظ سجلات المزمنين).</li>
             <li>★ هوية الصيدلية وبطاقة الإرشاد الدوائي باسم وشعار الصيدلية (<bdi dir="ltr">PNG / WhatsApp / PDF</bdi>).</li>
             <li>★ رادار التداخلات المتعدد (فحص <bdi dir="ltr">3</bdi> إلى <bdi dir="ltr">6</bdi> أدوية دفعة واحدة).</li>
             <li>★ حزمة الحاسبات السريرية (التسريب الوريدي، وظائف الكلى، والتركيزات والتخفيفات).</li>
@@ -4885,6 +5186,9 @@ function switchTab(id) {
   if (id !== 'adme' && typeof admeTimer !== 'undefined' && admeTimer) {
     clearInterval(admeTimer);
     admeTimer = null;
+  }
+  if (id !== 'pro' && typeof stopPmapVoiceIfActive === 'function') {
+    stopPmapVoiceIfActive();
   }
   if (id === 'adme') drawCurve(currentCurveMode);
   if (id === 'organizer' && typeof renderOrganizer === 'function') renderOrganizer();
@@ -8732,6 +9036,9 @@ function selectProTool(toolId) {
   if (!PRO_TOOLS.includes(toolId)) return;
   lastSelectedProTool = toolId;
   const unlocked = typeof hasProAccess === 'function' ? hasProAccess() : true;
+  if ((!unlocked || toolId !== 'map') && typeof stopPmapVoiceIfActive === 'function') {
+    stopPmapVoiceIfActive();
+  }
   const gate = document.getElementById('proGateCard');
   const gateTitle = document.getElementById('proGateTitle');
   PRO_TOOLS.forEach(t => {
@@ -13268,6 +13575,8 @@ function renderPmapPreview() {
   }
   if (prev) prev.innerHTML = buildPmapSheetHtml(data);
   renderPmapSafetyShield();
+  if (typeof renderPmapVoiceCue === 'function') renderPmapVoiceCue(data);
+  if (typeof syncPmapVoiceStaleWarn === 'function') syncPmapVoiceStaleWarn(data);
 }
 
 function drawPmapFormCanvasIcon(ctx, formId, cx, cy, s) {
@@ -14222,13 +14531,17 @@ async function savePmapRecord(updateExisting) {
   const pPhone = (document.getElementById('pmapPatientPhone')?.value || '').trim();
   const nowIso = new Date().toISOString();
   const isUpdate = !!(updateExisting && pmapCurrentRecordId);
+  const voiceRecord = (typeof getPmapVoiceRecordForStorage === 'function')
+    ? getPmapVoiceRecordForStorage()
+    : null;
   const rec = {
     id: isUpdate ? pmapCurrentRecordId : `pmrec_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
     patient: pName,
     phone: pPhone,
     createdAt: isUpdate && pmapCurrentRecordCreatedAt ? pmapCurrentRecordCreatedAt : nowIso,
     updatedAt: nowIso,
-    drugs: serializePmapDrugsForStorage()
+    drugs: serializePmapDrugsForStorage(),
+    voiceRecord: voiceRecord || null
   };
   try {
     await pmapIdbPut(rec);
@@ -14236,7 +14549,8 @@ async function savePmapRecord(updateExisting) {
     pmapCurrentRecordCreatedAt = rec.createdAt;
     syncPmapEditingChip();
     await refreshPmapRecordsBadge();
-    showToast(isUpdate ? `تم تحديث روشتة «${pName}» بنجاح ✅` : `تم حفظ روشتة «${pName}» في سجل المرضى ✅`);
+    const mediaNote = voiceRecord ? (voiceRecord.isVideo ? ' (مع الفيديو الناطق)' : ' (مع الصوت)') : '';
+    showToast(isUpdate ? `تم تحديث روشتة «${pName}»${mediaNote} بنجاح ✅` : `تم حفظ روشتة «${pName}»${mediaNote} في سجل المرضى ✅`);
   } catch (err) {
     console.error('[Pmap IDB Save]', err);
     showToast('تعذّر الحفظ في قاعدة بيانات المتصفح (IndexedDB) — تأكد من المساحة أو عدم التصفح الخفي ⚠️');
@@ -14298,6 +14612,8 @@ function renderPmapHistoryList(rawQuery = '') {
   listEl.innerHTML = filtered.map(rec => {
     const drugs = Array.isArray(rec.drugs) ? rec.drugs : [];
     const photoCount = drugs.filter(d => isSafeImageDataUrl(d.photoDataUrl)).length;
+    const hasVoice = !!(rec.voiceRecord && rec.voiceRecord.blob);
+    const voiceLabel = hasVoice ? (rec.voiceRecord.isVideo ? '🎬 فيديو' : '🎙️ صوت') : '';
     const firstPhoto = drugs.find(d => isSafeImageDataUrl(d.photoDataUrl));
     const namesPreview = drugs.map(d => (d.name || 'دواء')).slice(0, 4).join(' • ') + (drugs.length > 4 ? ` (+${drugs.length - 4})` : '');
     const isConfirming = pmapConfirmDeleteId === rec.id;
@@ -14316,6 +14632,7 @@ function renderPmapHistoryList(rawQuery = '') {
               <div class="pmap-rec-meta">
                 <span class="font-bold text-teal-400">${drugs.length} أدوية</span>
                 ${photoCount ? `<span>• 📷 <bdi dir="ltr">${photoCount}</bdi></span>` : ''}
+                ${hasVoice ? `<span class="font-bold text-sky-400">• ${voiceLabel}</span>` : ''}
                 ${rec.phone ? `<span>• <bdi dir="ltr">${escHtml(rec.phone)}</bdi></span>` : ''}
                 <span>• <bdi dir="ltr">${escHtml(formatPmapRecDate(rec.updatedAt || rec.createdAt))}</bdi></span>
               </div>
@@ -14342,6 +14659,7 @@ function loadPmapRecord(recId) {
     showToast('تعذّر العثور على هذا السجل ⚠️');
     return;
   }
+  if (typeof cleanupPmapVoiceMedia === 'function') cleanupPmapVoiceMedia(true);
   const pEl = document.getElementById('pmapPatient');
   const phEl = document.getElementById('pmapPatientPhone');
   if (pEl) pEl.value = rec.patient === 'مريض بدون اسم' ? '' : (rec.patient || '');
@@ -14372,6 +14690,9 @@ function loadPmapRecord(recId) {
   syncPmapEditingChip();
   closePmapHistoryModal();
   renderPmapEditors();
+  if (typeof restorePmapVoiceFromRecord === 'function') {
+    restorePmapVoiceFromRecord(rec.voiceRecord || null);
+  }
   renderPmapPreview();
   showToast(`تم فتح روشتة «${rec.patient || 'المريض'}» للتعديل ✅`);
   setTimeout(() => {
@@ -14408,7 +14729,869 @@ async function deletePmapRecord(recId) {
   }
 }
 
+// ==================== PICTORIAL MAP PHASE 3: TALKING VOICE CARD (100% OFFLINE) ====================
+const PMAP_VOICE_MAX_SEC = 60;
+const PMAP_VOICE_FPS = 12;
+const PMAP_VOICE_VIDEO_BPS = 650000;
+const PMAP_VOICE_AUDIO_BPS = 64000;
+const PMAP_VOICE_TARGET_W = 720;
+const PMAP_VOICE_BAR_H = 68;
+
+const PMAP_VIDEO_MIME_CANDIDATES = [
+  { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4', isMp4: true },
+  { mime: 'video/mp4;codecs=avc1,mp4a.40.2',        ext: 'mp4', isMp4: true },
+  { mime: 'video/mp4',                              ext: 'mp4', isMp4: true },
+  { mime: 'video/webm;codecs=vp8,opus',             ext: 'webm', isMp4: false },
+  { mime: 'video/webm',                             ext: 'webm', isMp4: false }
+];
+
+const PMAP_AUDIO_MIME_CANDIDATES = [
+  { mime: 'audio/mp4',              ext: 'm4a', isMp4: true },
+  { mime: 'audio/webm;codecs=opus', ext: 'webm', isMp4: false },
+  { mime: 'audio/webm',             ext: 'webm', isMp4: false }
+];
+
+let pmapVoiceResult = null;     // { blob, mimeType, ext, isVideo, isMp4, durationSec, width, height, snapshotSig }
+let pmapVoiceObjectUrl = '';
+let pmapVoiceState = {
+  starting: false,
+  recording: false,
+  canceling: false,
+  mode: 'video', // 'video' | 'audio'
+  startedAtMs: 0,
+  elapsedSec: 0,
+  mimeInfo: null,
+  chunks: [],
+  recorder: null,
+  micStream: null,
+  canvasStream: null,
+  combinedStream: null,
+  audioCtx: null,
+  analyser: null,
+  freqData: null,
+  rafId: null,
+  timerId: null,
+  failsafeStopId: null,
+  baseCanvas: null,
+  vidCanvas: null,
+  vidCtx: null,
+  vidW: 0,
+  vidH: 0,
+  cardH: 0,
+  barH: 0,
+  snapshotSig: '',
+  lastLevel: 0
+};
+
+function formatPmapVoiceTime(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
+function formatPmapVoiceSize(bytes) {
+  const b = Number(bytes) || 0;
+  if (b < 1024 * 1024) return `${Math.max(1, Math.round(b / 1024))} KB`;
+  return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function computePmapSnapshotSig(data = getPmapData()) {
+  const b = data.brand || {};
+  const bKey = `${b.pharmacyName || ''}|${b.pharmacistName || ''}|${b.address || ''}|${b.phone || ''}|${(b.logoDataUrl || '').length}`;
+  const dKey = (data.drugs || []).map(d => {
+    const ph = d.photoDataUrl || '';
+    const phKey = ph ? `${ph.length}:${ph.slice(-16)}` : '0';
+    const slKey = PMAP_SLOTS.map(s => `${s.id}:${d.slots[s.id]?.on ? 1 : 0}:${d.slots[s.id]?.amt || ''}`).join(',');
+    return `${d.name}|${d.form}|${d.food}|${d.duration}|${d.note}|${phKey}|${slKey}`;
+  }).join('||');
+  return `${data.patient || ''}|${data.date || ''}|${bKey}||${dKey}`;
+}
+
+function buildPmapVoiceCueText(data = getPmapData()) {
+  const greeting = data.patient
+    ? `السلام عليكم ورحمة الله، أهلاً ${data.patient}. هذه طريقة استخدام أدويتك بوضوح:`
+    : 'السلام عليكم ورحمة الله، هذه طريقة استخدام أدويتك بوضوح:';
+  const lines = [greeting, ''];
+  (data.drugs || []).forEach((d, idx) => {
+    const name = d.name || `الدواء رقم ${idx + 1}`;
+    const fMeta = PMAP_FORM_MAP[d.form] || PMAP_FORM_MAP.tablet;
+    const foodLbl = (PMAP_FOOD_MAP[d.food] || PMAP_FOOD_MAP.after).label;
+    const activeSlots = PMAP_SLOTS.filter(s => d.slots && d.slots[s.id] && d.slots[s.id].on);
+    let slotTxt = 'حسب إرشاد الصيدلي';
+    if (activeSlots.length) {
+      const amts = [...new Set(activeSlots.map(s => fMeta.isSolid ? getPmapSolidLabel(d.slots[s.id].amt) : (d.slots[s.id].amt || fMeta.defaultAmt)))];
+      const timesTxt = activeSlots.map(s => s.short).join(' و');
+      slotTxt = amts.length === 1
+        ? `${amts[0]} في وقت ${timesTxt}`
+        : activeSlots.map(s => `${fMeta.isSolid ? getPmapSolidLabel(d.slots[s.id].amt) : (d.slots[s.id].amt || fMeta.defaultAmt)} عند ${s.short}`).join('، ');
+    }
+    const notePart = d.note ? ` — ملاحظة: ${d.note}` : '';
+    const durPart = d.duration ? ` — المدة: ${d.duration}` : '';
+    lines.push(`${idx + 1}) ${name}: ${slotTxt} (${foodLbl})${durPart}${notePart}.`);
+  });
+  lines.push('');
+  lines.push('التزم بالمواعيد الموضّحة بالصور، ولا توقف العلاج دون استشارة الطبيب أو الصيدلي. بالشفاء العاجل!');
+  return lines.join('\n');
+}
+
+function renderPmapVoiceCue(data = getPmapData()) {
+  const el = document.getElementById('pmapVoiceCueText');
+  if (el) el.textContent = buildPmapVoiceCueText(data);
+}
+
+function syncPmapVoiceStaleWarn(data = getPmapData()) {
+  const w = document.getElementById('pmapVoiceStaleWarn');
+  if (!w) return;
+  if (!pmapVoiceResult || !pmapVoiceResult.snapshotSig) {
+    w.classList.add('hidden');
+    return;
+  }
+  const changed = computePmapSnapshotSig(data) !== pmapVoiceResult.snapshotSig;
+  w.classList.toggle('hidden', !changed);
+}
+
+function setPmapVoiceError(msg) {
+  const el = document.getElementById('pmapVoiceError');
+  if (!el) return;
+  if (!msg) {
+    el.textContent = '';
+    el.classList.add('hidden');
+    return;
+  }
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+function pickPmapVideoMimeType() {
+  if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+    return null;
+  }
+  for (const cand of PMAP_VIDEO_MIME_CANDIDATES) {
+    try {
+      if (MediaRecorder.isTypeSupported(cand.mime)) return cand;
+    } catch {}
+  }
+  return null;
+}
+
+function pickPmapAudioMimeType() {
+  if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+    return { mime: '', ext: 'webm', isMp4: false };
+  }
+  for (const cand of PMAP_AUDIO_MIME_CANDIDATES) {
+    try {
+      if (MediaRecorder.isTypeSupported(cand.mime)) return cand;
+    } catch {}
+  }
+  return { mime: '', ext: 'webm', isMp4: false };
+}
+
+function computePmapVideoDims(baseW, baseH) {
+  const maxVidH = 1920;
+  let vidW = PMAP_VOICE_TARGET_W;
+  let cardH = Math.round(baseH * (vidW / Math.max(1, baseW)));
+  const barH = PMAP_VOICE_BAR_H;
+  if (cardH + barH > maxVidH) {
+    const maxCardH = maxVidH - barH;
+    vidW = Math.floor((baseW * (maxCardH / Math.max(1, baseH))) / 2) * 2;
+    vidW = Math.max(360, vidW);
+    cardH = Math.round(baseH * (vidW / Math.max(1, baseW)));
+  }
+  let vidH = cardH + barH;
+  if (vidH % 2 !== 0) vidH += 1;
+  return { vidW, vidH, cardH, barH: vidH - cardH };
+}
+
+function drawPmapVoiceVideoBar(ctx, vidW, cardH, barH, elapsedSec, freqData, level) {
+  const grad = ctx.createLinearGradient(0, cardH, vidW, cardH + barH);
+  grad.addColorStop(0, '#0F2937');
+  grad.addColorStop(1, '#0D9488');
+  ctx.save();
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, cardH, vidW, barH);
+  ctx.fillStyle = '#2DD4BF';
+  ctx.fillRect(0, cardH, vidW, 3);
+
+  const midY = cardH + barH / 2 + 1;
+
+  // Right side (RTL): Pulsing speaker badge
+  const spX = vidW - 44;
+  const pulseR = 20 + Math.min(8, level * 12);
+  ctx.beginPath();
+  ctx.arc(spX, midY, pulseR, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(45, 212, 191, 0.22)';
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(spX, midY, 18, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  // Speaker vector icon
+  ctx.fillStyle = '#0F766E';
+  ctx.beginPath();
+  ctx.moveTo(spX - 7, midY - 4);
+  ctx.lineTo(spX - 3, midY - 4);
+  ctx.lineTo(spX + 3, midY - 9);
+  ctx.lineTo(spX + 3, midY + 9);
+  ctx.lineTo(spX - 3, midY + 4);
+  ctx.lineTo(spX - 7, midY + 4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#0D9488';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(spX + 3, midY, 6 + level * 2, -0.7, 0.7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(spX + 3, midY, 10 + level * 3, -0.65, 0.65); ctx.stroke();
+
+  // Left side (LTR): Elapsed time pill
+  const timerTxt = formatPmapVoiceTime(elapsedSec);
+  const pillW = 88;
+  const pillH = 34;
+  const pillX = 20;
+  const pillY = midY - pillH / 2;
+  rxcRoundRect(ctx, pillX, pillY, pillW, pillH, 17);
+  ctx.fillStyle = 'rgba(255,255,255,0.94)';
+  ctx.fill();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.direction = 'ltr';
+  ctx.fillStyle = '#0F2937';
+  ctx.font = '900 18px Cairo, system-ui, sans-serif';
+  ctx.fillText(timerTxt, pillX + pillW / 2, midY + 1);
+
+  // Center: Live audio waveform bars (26 bars)
+  const bars = 26;
+  const areaLeft = pillX + pillW + 22;
+  const areaRight = spX - 34;
+  const areaW = Math.max(120, areaRight - areaLeft);
+  const step = areaW / bars;
+  const barW = Math.max(4, step * 0.56);
+  const maxBarH = barH - 22;
+  const tNow = elapsedSec * 4.5;
+  for (let i = 0; i < bars; i++) {
+    let amp = 0.14 + 0.08 * Math.abs(Math.sin(tNow + i * 0.45));
+    if (freqData && freqData.length) {
+      const bin = Math.min(freqData.length - 1, Math.floor((i / bars) * (freqData.length * 0.7)));
+      amp = Math.max(amp, (freqData[bin] || 0) / 255);
+    }
+    const bh = Math.max(6, Math.min(maxBarH, amp * maxBarH));
+    const bx = areaLeft + i * step + (step - barW) / 2;
+    const by = midY - bh / 2;
+    rxcRoundRect(ctx, bx, by, barW, bh, barW / 2);
+    ctx.fillStyle = amp > 0.45 ? '#FFFFFF' : 'rgba(204, 251, 241, 0.85)';
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawPmapEditorMeter(freqData) {
+  const c = document.getElementById('pmapVoiceMeter');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  if (!ctx) return;
+  const w = c.width;
+  const h = c.height;
+  ctx.clearRect(0, 0, w, h);
+  const bars = 28;
+  const step = w / bars;
+  const barW = Math.max(4, step * 0.58);
+  let sum = 0;
+  for (let i = 0; i < bars; i++) {
+    const bin = freqData && freqData.length
+      ? Math.min(freqData.length - 1, Math.floor((i / bars) * (freqData.length * 0.7)))
+      : 0;
+    const val = freqData ? (freqData[bin] || 0) / 255 : 0;
+    sum += val;
+    const bh = Math.max(4, val * (h - 6));
+    const x = i * step + (step - barW) / 2;
+    const y = (h - bh) / 2;
+    ctx.fillStyle = val > 0.7 ? '#FB7185' : (val > 0.35 ? '#2DD4BF' : '#38BDF8');
+    rxcRoundRect(ctx, x, y, barW, bh, 3);
+    ctx.fill();
+  }
+  pmapVoiceState.lastLevel = bars ? Math.min(1, sum / bars) : 0;
+}
+
+function revokePmapVoiceUrl() {
+  if (pmapVoiceObjectUrl) {
+    try { URL.revokeObjectURL(pmapVoiceObjectUrl); } catch {}
+    pmapVoiceObjectUrl = '';
+  }
+}
+
+function releasePmapMicResources() {
+  if (pmapVoiceState.rafId) {
+    cancelAnimationFrame(pmapVoiceState.rafId);
+    pmapVoiceState.rafId = null;
+  }
+  if (pmapVoiceState.timerId) {
+    clearInterval(pmapVoiceState.timerId);
+    pmapVoiceState.timerId = null;
+  }
+  if (pmapVoiceState.failsafeStopId) {
+    clearTimeout(pmapVoiceState.failsafeStopId);
+    pmapVoiceState.failsafeStopId = null;
+  }
+  [pmapVoiceState.micStream, pmapVoiceState.canvasStream, pmapVoiceState.combinedStream].forEach(stream => {
+    if (stream && typeof stream.getTracks === 'function') {
+      stream.getTracks().forEach(t => { try { t.stop(); } catch {} });
+    }
+  });
+  pmapVoiceState.micStream = null;
+  pmapVoiceState.canvasStream = null;
+  pmapVoiceState.combinedStream = null;
+  if (pmapVoiceState.audioCtx) {
+    try { pmapVoiceState.audioCtx.close().catch(() => {}); } catch {}
+    pmapVoiceState.audioCtx = null;
+    pmapVoiceState.analyser = null;
+    pmapVoiceState.freqData = null;
+  }
+}
+
+function syncPmapVoiceRecButtonUI(isRecording) {
+  const btn = document.getElementById('pmapVoiceRecBtn');
+  const meter = document.getElementById('pmapVoiceMeterBox');
+  const tip = document.getElementById('pmapVoiceTip');
+  if (btn) {
+    btn.classList.toggle('is-recording', isRecording);
+    btn.innerHTML = isRecording
+      ? '<span>⏹️</span><span>إيقاف التسجيل</span>'
+      : '<span>🎙️</span><span>بدء التسجيل الصوتي للروشتة</span>';
+  }
+  if (meter) meter.classList.toggle('hidden', !isRecording);
+  if (tip) tip.classList.toggle('hidden', isRecording);
+}
+
+function renderPmapVoicePreview() {
+  const wrap = document.getElementById('pmapVoicePreviewWrap');
+  const vidEl = document.getElementById('pmapVoiceVideo');
+  const audEl = document.getElementById('pmapVoiceAudio');
+  const durEl = document.getElementById('pmapVoiceMetaDur');
+  const sizeEl = document.getElementById('pmapVoiceMetaSize');
+  const fmtEl = document.getElementById('pmapVoiceMetaFmt');
+  const modeNote = document.getElementById('pmapVoiceModeNote');
+  const dlLbl = document.getElementById('pmapVoiceDownloadLbl');
+  const pairBtn = document.getElementById('pmapVoicePhotoPlusAudioBtn');
+  if (!wrap) return;
+
+  if (!pmapVoiceResult || !pmapVoiceResult.blob) {
+    wrap.classList.add('hidden');
+    if (vidEl) { vidEl.removeAttribute('src'); vidEl.classList.add('hidden'); }
+    if (audEl) { audEl.removeAttribute('src'); audEl.classList.add('hidden'); }
+    if (modeNote) modeNote.classList.add('hidden');
+    if (pairBtn) pairBtn.classList.add('hidden');
+    return;
+  }
+
+  revokePmapVoiceUrl();
+  pmapVoiceObjectUrl = URL.createObjectURL(pmapVoiceResult.blob);
+
+  if (pmapVoiceResult.isVideo) {
+    if (vidEl) {
+      vidEl.src = pmapVoiceObjectUrl;
+      vidEl.classList.remove('hidden');
+    }
+    if (audEl) { audEl.removeAttribute('src'); audEl.classList.add('hidden'); }
+    if (dlLbl) dlLbl.textContent = 'تحميل الفيديو';
+    if (pairBtn) pairBtn.classList.add('hidden');
+    if (fmtEl) {
+      const dims = pmapVoiceResult.width && pmapVoiceResult.height
+        ? ` • ${pmapVoiceResult.width}×${pmapVoiceResult.height}`
+        : '';
+      fmtEl.innerHTML = `<bdi dir="ltr">${escHtml(String(pmapVoiceResult.ext || 'mp4').toUpperCase())}${escHtml(dims)}</bdi>`;
+    }
+    if (modeNote) {
+      if (!pmapVoiceResult.isMp4) {
+        modeNote.textContent = 'ℹ️ متصفحك سجّل بصيغة WebM لعدم دعم MP4 المباشر — تعمل في المتصفحات ومعظم أجهزة واتساب، ويمكن إرسالها كمستند أو حفظ الصورة الثابتة عند الحاجة.';
+        modeNote.classList.remove('hidden');
+      } else {
+        modeNote.classList.add('hidden');
+      }
+    }
+  } else {
+    if (audEl) {
+      audEl.src = pmapVoiceObjectUrl;
+      audEl.classList.remove('hidden');
+    }
+    if (vidEl) { vidEl.removeAttribute('src'); vidEl.classList.add('hidden'); }
+    if (dlLbl) dlLbl.textContent = 'تحميل الصوت';
+    if (pairBtn) pairBtn.classList.remove('hidden');
+    if (fmtEl) fmtEl.innerHTML = `صوت (<bdi dir="ltr">${escHtml(String(pmapVoiceResult.ext || 'm4a').toUpperCase())}</bdi>)`;
+    if (modeNote) {
+      modeNote.textContent = 'ℹ️ وضع بديل آمن: تم تسجيل مقطع صوتي خفيف لأن المتصفح لا يدعم دمج الفيديو المباشر. استخدم زر «مشاركة الصورة + الصوت» بالأسفل.';
+      modeNote.classList.remove('hidden');
+    }
+  }
+
+  if (durEl) durEl.innerHTML = `⏱️ <bdi dir="ltr">${escHtml(formatPmapVoiceTime(pmapVoiceResult.durationSec))}</bdi>`;
+  if (sizeEl) sizeEl.innerHTML = `📦 <bdi dir="ltr">${escHtml(formatPmapVoiceSize(pmapVoiceResult.blob.size))}</bdi>`;
+  wrap.classList.remove('hidden');
+  syncPmapVoiceStaleWarn();
+}
+
+function getPmapMicErrorArabic(err) {
+  const name = (err && err.name) || '';
+  if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') {
+    return 'تم رفض إذن الميكروفون. اسمح للموقع باستخدام الميكروفون من إعدادات المتصفح ثم حاول مرة أخرى.';
+  }
+  if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+    return 'لم يُعثر على ميكروفون متصل بهذا الجهاز.';
+  }
+  if (name === 'NotReadableError' || name === 'TrackStartError') {
+    return 'الميكروفون مشغول حالياً بتطبيق آخر. أغلق التطبيق الآخر وحاول مجدداً.';
+  }
+  return 'تعذّر بدء التسجيل الصوتي على هذا المتصفح. جرّب متصفح Chrome أو Safari حديثاً.';
+}
+
+async function togglePmapVoiceRecording() {
+  if (pmapVoiceState.recording) {
+    stopPmapVoiceRecording();
+    return;
+  }
+  await startPmapVoiceRecording();
+}
+
+async function startPmapVoiceRecording() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('الإرشاد الصوتي الناطق (Pro)')) return;
+  if (pmapVoiceState.starting || pmapVoiceState.recording) return;
+  setPmapVoiceError('');
+
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+    setPmapVoiceError('هذا المتصفح لا يدعم التسجيل الصوتي المباشر (تأكد من فتح التطبيق عبر HTTPS أو Chrome / Safari حديث).');
+    return;
+  }
+  if (typeof MediaRecorder === 'undefined') {
+    setPmapVoiceError('المتصفح الحالي لا يدعم أداة التسجيل (MediaRecorder). يرجى تحديث المتصفح.');
+    return;
+  }
+
+  pmapVoiceState.starting = true;
+  pmapVoiceState.canceling = false;
+  let micStream = null;
+  try {
+    // 1) Render bright elder-friendly base card (NO clinical warnings ever!)
+    const data = getPmapData();
+    const snapSig = computePmapSnapshotSig(data);
+    const baseCanvas = await renderPmapCanvas(data);
+
+    // 2) Request microphone audio
+    micStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      video: false
+    });
+
+    // If user navigated away while waiting for permission prompt, stop immediately!
+    if (pmapVoiceState.canceling) {
+      micStream.getTracks().forEach(t => { try { t.stop(); } catch {} });
+      pmapVoiceState.starting = false;
+      return;
+    }
+
+    pmapVoiceState.micStream = micStream;
+    pmapVoiceState.snapshotSig = snapSig;
+    pmapVoiceState.baseCanvas = baseCanvas;
+    pmapVoiceState.chunks = [];
+    pmapVoiceState.elapsedSec = 0;
+
+    // 3) Connect Web Audio AnalyserNode (NEVER connected to destination -> zero feedback)
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        const audioCtx = new AC();
+        if (audioCtx.state === 'suspended') {
+          try { await audioCtx.resume(); } catch {}
+        }
+        const srcNode = audioCtx.createMediaStreamSource(micStream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        analyser.smoothingTimeConstant = 0.72;
+        srcNode.connect(analyser);
+        pmapVoiceState.audioCtx = audioCtx;
+        pmapVoiceState.analyser = analyser;
+        pmapVoiceState.freqData = new Uint8Array(analyser.frequencyBinCount);
+      }
+    } catch {}
+
+    // 4) Prepare even-dimension video canvas & choose optimal WhatsApp codec (fallback gracefully to audio-only)
+    let recorder = null;
+    let chosenMime = null;
+    let isVideoMode = false;
+
+    const vidCanvas = document.createElement('canvas');
+    const canCapture = typeof vidCanvas.captureStream === 'function';
+    const videoCand = canCapture ? pickPmapVideoMimeType() : null;
+
+    if (canCapture && videoCand) {
+      const dims = computePmapVideoDims(baseCanvas.width, baseCanvas.height);
+      vidCanvas.width = dims.vidW;
+      vidCanvas.height = dims.vidH;
+      const vCtx = vidCanvas.getContext('2d');
+      vCtx.drawImage(baseCanvas, 0, 0, dims.vidW, dims.cardH);
+      drawPmapVoiceVideoBar(vCtx, dims.vidW, dims.cardH, dims.barH, 0, pmapVoiceState.freqData, 0);
+
+      try {
+        const cStream = vidCanvas.captureStream(PMAP_VOICE_FPS);
+        const combined = new MediaStream([
+          ...cStream.getVideoTracks(),
+          ...micStream.getAudioTracks()
+        ]);
+        recorder = new MediaRecorder(combined, {
+          mimeType: videoCand.mime,
+          videoBitsPerSecond: PMAP_VOICE_VIDEO_BPS,
+          audioBitsPerSecond: PMAP_VOICE_AUDIO_BPS
+        });
+        pmapVoiceState.canvasStream = cStream;
+        pmapVoiceState.combinedStream = combined;
+        pmapVoiceState.vidCanvas = vidCanvas;
+        pmapVoiceState.vidCtx = vCtx;
+        pmapVoiceState.vidW = dims.vidW;
+        pmapVoiceState.vidH = dims.vidH;
+        pmapVoiceState.cardH = dims.cardH;
+        pmapVoiceState.barH = dims.barH;
+        chosenMime = videoCand;
+        isVideoMode = true;
+      } catch (vidErr) {
+        console.warn('[Pmap Voice] Video recorder init failed, falling back to audio-only:', vidErr);
+        if (pmapVoiceState.canvasStream) {
+          pmapVoiceState.canvasStream.getTracks().forEach(t => { try { t.stop(); } catch {} });
+          pmapVoiceState.canvasStream = null;
+        }
+        pmapVoiceState.combinedStream = null;
+      }
+    }
+
+    if (!recorder) {
+      const audCand = pickPmapAudioMimeType();
+      const opts = { audioBitsPerSecond: PMAP_VOICE_AUDIO_BPS };
+      if (audCand.mime) opts.mimeType = audCand.mime;
+      recorder = new MediaRecorder(micStream, opts);
+      chosenMime = audCand;
+      isVideoMode = false;
+    }
+
+    pmapVoiceState.mode = isVideoMode ? 'video' : 'audio';
+    pmapVoiceState.mimeInfo = chosenMime;
+    pmapVoiceState.recorder = recorder;
+    pmapVoiceState.startedAtMs = Date.now();
+    pmapVoiceState.recording = true;
+    pmapVoiceState.starting = false;
+
+    recorder.ondataavailable = (ev) => {
+      if (ev && ev.data && ev.data.size > 0) {
+        pmapVoiceState.chunks.push(ev.data);
+      }
+    };
+
+    recorder.onstop = () => {
+      const wasCanceled = pmapVoiceState.canceling;
+      const chunks = pmapVoiceState.chunks.slice();
+      const elapsed = Math.max(1, Math.min(PMAP_VOICE_MAX_SEC, Math.round((Date.now() - pmapVoiceState.startedAtMs) / 1000)));
+      const recMime = (recorder.mimeType || (chosenMime && chosenMime.mime) || (isVideoMode ? 'video/webm' : 'audio/webm')).trim();
+      const lowerMime = recMime.toLowerCase();
+      const isMp4 = lowerMime.includes('mp4');
+      const ext = isVideoMode
+        ? (isMp4 ? 'mp4' : 'webm')
+        : (isMp4 ? 'm4a' : (lowerMime.includes('ogg') ? 'ogg' : 'webm'));
+
+      pmapVoiceState.recording = false;
+      pmapVoiceState.recorder = null;
+      pmapVoiceState.chunks = [];
+      releasePmapMicResources();
+      syncPmapVoiceRecButtonUI(false);
+
+      if (wasCanceled || !chunks.length) return;
+
+      const blob = new Blob(chunks, { type: recMime });
+      pmapVoiceResult = {
+        blob,
+        mimeType: recMime,
+        ext,
+        isVideo: isVideoMode,
+        isMp4,
+        durationSec: elapsed,
+        width: isVideoMode ? pmapVoiceState.vidW : 0,
+        height: isVideoMode ? pmapVoiceState.vidH : 0,
+        snapshotSig: pmapVoiceState.snapshotSig
+      };
+      renderPmapVoicePreview();
+      showToast(isVideoMode ? `البطاقة الناطقة جاهزة (${formatPmapVoiceTime(elapsed)}) ✅` : `تم تسجيل الإرشاد الصوتي (${formatPmapVoiceTime(elapsed)}) ✅`);
+    };
+
+    recorder.onerror = () => {
+      releasePmapMicResources();
+      pmapVoiceState.recording = false;
+      pmapVoiceState.recorder = null;
+      syncPmapVoiceRecButtonUI(false);
+      setPmapVoiceError('حدث خطأ أثناء التسجيل. يرجى إعادة المحاولة.');
+    };
+
+    // Start live timer & visualizer loop
+    const timerEl = document.getElementById('pmapVoiceTimer');
+    if (timerEl) timerEl.textContent = `00:00 / 01:00`;
+    syncPmapVoiceRecButtonUI(true);
+
+    pmapVoiceState.timerId = setInterval(() => {
+      const sec = Math.min(PMAP_VOICE_MAX_SEC, Math.floor((Date.now() - pmapVoiceState.startedAtMs) / 1000));
+      pmapVoiceState.elapsedSec = sec;
+      if (timerEl) timerEl.textContent = `${formatPmapVoiceTime(sec)} / 01:00`;
+      if (sec >= PMAP_VOICE_MAX_SEC) {
+        stopPmapVoiceRecording();
+      }
+    }, 250);
+
+    const tickFrame = () => {
+      if (!pmapVoiceState.recording) return;
+      if (pmapVoiceState.analyser && pmapVoiceState.freqData) {
+        try { pmapVoiceState.analyser.getByteFrequencyData(pmapVoiceState.freqData); } catch {}
+      }
+      drawPmapEditorMeter(pmapVoiceState.freqData);
+      if (pmapVoiceState.mode === 'video' && pmapVoiceState.vidCtx) {
+        const elSec = (Date.now() - pmapVoiceState.startedAtMs) / 1000;
+        drawPmapVoiceVideoBar(
+          pmapVoiceState.vidCtx,
+          pmapVoiceState.vidW,
+          pmapVoiceState.cardH,
+          pmapVoiceState.barH,
+          elSec,
+          pmapVoiceState.freqData,
+          pmapVoiceState.lastLevel
+        );
+      }
+      pmapVoiceState.rafId = requestAnimationFrame(tickFrame);
+    };
+    pmapVoiceState.rafId = requestAnimationFrame(tickFrame);
+
+    recorder.start(250);
+  } catch (err) {
+    console.error('[Pmap Voice Start]', err);
+    if (micStream) micStream.getTracks().forEach(t => { try { t.stop(); } catch {} });
+    releasePmapMicResources();
+    pmapVoiceState.starting = false;
+    pmapVoiceState.recording = false;
+    syncPmapVoiceRecButtonUI(false);
+    setPmapVoiceError(getPmapMicErrorArabic(err));
+  }
+}
+
+function stopPmapVoiceRecording() {
+  if (!pmapVoiceState.recording || !pmapVoiceState.recorder) {
+    releasePmapMicResources();
+    syncPmapVoiceRecButtonUI(false);
+    return;
+  }
+  const rec = pmapVoiceState.recorder;
+  if (pmapVoiceState.mode === 'video' && pmapVoiceState.vidCtx && pmapVoiceState.baseCanvas) {
+    try {
+      pmapVoiceState.vidCtx.drawImage(pmapVoiceState.baseCanvas, 0, 0, pmapVoiceState.vidW, pmapVoiceState.cardH);
+      drawPmapVoiceVideoBar(
+        pmapVoiceState.vidCtx,
+        pmapVoiceState.vidW,
+        pmapVoiceState.cardH,
+        pmapVoiceState.barH,
+        (Date.now() - pmapVoiceState.startedAtMs) / 1000,
+        pmapVoiceState.freqData,
+        0
+      );
+    } catch {}
+  }
+  if (pmapVoiceState.rafId) {
+    cancelAnimationFrame(pmapVoiceState.rafId);
+    pmapVoiceState.rafId = null;
+  }
+  if (pmapVoiceState.timerId) {
+    clearInterval(pmapVoiceState.timerId);
+    pmapVoiceState.timerId = null;
+  }
+  try {
+    if (rec.state !== 'inactive') rec.stop();
+  } catch {
+    releasePmapMicResources();
+    pmapVoiceState.recording = false;
+    pmapVoiceState.recorder = null;
+    syncPmapVoiceRecButtonUI(false);
+    return;
+  }
+  // Failsafe guarantee so the mobile red microphone indicator can never stay stuck
+  if (pmapVoiceState.failsafeStopId) clearTimeout(pmapVoiceState.failsafeStopId);
+  pmapVoiceState.failsafeStopId = setTimeout(() => {
+    releasePmapMicResources();
+    pmapVoiceState.recording = false;
+    pmapVoiceState.recorder = null;
+    syncPmapVoiceRecButtonUI(false);
+  }, 600);
+}
+
+function stopPmapVoiceIfActive() {
+  if (pmapVoiceState.starting && !pmapVoiceState.recording) {
+    pmapVoiceState.canceling = true;
+    releasePmapMicResources();
+    pmapVoiceState.starting = false;
+    return;
+  }
+  if (pmapVoiceState.recording) {
+    stopPmapVoiceRecording();
+  }
+}
+
+function cleanupPmapVoiceMedia(clearResult = false) {
+  pmapVoiceState.canceling = true;
+  if (pmapVoiceState.recorder && pmapVoiceState.recorder.state !== 'inactive') {
+    try { pmapVoiceState.recorder.stop(); } catch {}
+  }
+  releasePmapMicResources();
+  pmapVoiceState.starting = false;
+  pmapVoiceState.recording = false;
+  pmapVoiceState.recorder = null;
+  pmapVoiceState.chunks = [];
+  syncPmapVoiceRecButtonUI(false);
+  setPmapVoiceError('');
+  if (clearResult) {
+    pmapVoiceResult = null;
+    revokePmapVoiceUrl();
+    renderPmapVoicePreview();
+  }
+}
+
+function deletePmapVoiceCard() {
+  cleanupPmapVoiceMedia(true);
+  showToast('تم حذف التسجيل الصوتي وتحرير الذاكرة 🗑️');
+}
+
+function reRecordPmapVoice() {
+  cleanupPmapVoiceMedia(true);
+  startPmapVoiceRecording();
+}
+
+function buildPmapVoiceFilename(ext) {
+  const data = getPmapData();
+  const rawPatient = (data.patient || '').trim();
+  const safeName = rawPatient
+    ? rawPatient.replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '_')
+    : data.date;
+  return `PharmaVision-VoiceCard-${safeName}.${ext || 'mp4'}`;
+}
+
+function execDownloadPmapVoiceCard() {
+  if (!pmapVoiceResult || !pmapVoiceResult.blob) return;
+  const filename = buildPmapVoiceFilename(pmapVoiceResult.ext);
+  const url = URL.createObjectURL(pmapVoiceResult.blob);
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = url;
+  a.click();
+  setTimeout(() => { try { URL.revokeObjectURL(url); } catch {} }, 4000);
+  showToast(`تم تنزيل ${pmapVoiceResult.isVideo ? 'الفيديو الناطق' : 'المقطع الصوتي'}: ${filename} 💾`);
+}
+
+function downloadPmapVoiceCard() {
+  guardPmapExport('تحميل البطاقة الناطقة (Pro)', () => { execDownloadPmapVoiceCard(); });
+}
+
+async function execSharePmapVoiceCard() {
+  if (!pmapVoiceResult || !pmapVoiceResult.blob) return;
+  const data = getPmapData();
+  const filename = buildPmapVoiceFilename(pmapVoiceResult.ext);
+  try {
+    if (typeof File === 'function' && navigator.canShare) {
+      const file = new File([pmapVoiceResult.blob], filename, { type: pmapVoiceResult.mimeType || 'video/mp4' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'البطاقة الناطقة لاستخدام الأدوية',
+          text: data.patient ? `شرح صوتي لطريقة استخدام أدوية ${data.patient}` : 'شرح صوتي لطريقة استخدام الأدوية'
+        });
+        return;
+      }
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+  }
+  execDownloadPmapVoiceCard();
+  showToast('المتصفح لا يدعم المشاركة المباشرة — تم تنزيل الملف لإرساله عبر واتساب 📲');
+}
+
+function sharePmapVoiceCard() {
+  guardPmapExport('مشاركة البطاقة الناطقة (Pro)', () => { execSharePmapVoiceCard(); });
+}
+
+async function execSharePmapPhotoPlusAudio() {
+  if (!pmapVoiceResult || !pmapVoiceResult.blob) return;
+  const data = getPmapData();
+  try {
+    const canvas = await renderPmapCanvas(data);
+    const pngBlob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    const pngName = `pharmavision-pictorial-map-${data.date}.png`;
+    const audName = buildPmapVoiceFilename(pmapVoiceResult.ext || 'm4a');
+    if (pngBlob && typeof File === 'function' && navigator.canShare) {
+      const pngFile = new File([pngBlob], pngName, { type: 'image/png' });
+      const audFile = new File([pmapVoiceResult.blob], audName, { type: pmapVoiceResult.mimeType || 'audio/webm' });
+      if (navigator.canShare({ files: [pngFile, audFile] })) {
+        await navigator.share({
+          files: [pngFile, audFile],
+          title: 'خريطة الأدوية + الإرشاد الصوتي',
+          text: data.patient ? `خريطة الأدوية والشرح الصوتي — ${data.patient}` : 'خريطة الأدوية والشرح الصوتي'
+        });
+        return;
+      }
+    }
+    if (pngBlob) {
+      const pu = URL.createObjectURL(pngBlob);
+      const pa = document.createElement('a');
+      pa.download = pngName;
+      pa.href = pu;
+      pa.click();
+      setTimeout(() => { try { URL.revokeObjectURL(pu); } catch {} }, 4000);
+    }
+    execDownloadPmapVoiceCard();
+    showToast('تم تنزيل الصورة + المقطع الصوتي لإرسالهما معاً في واتساب 📲');
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+    execDownloadPmapVoiceCard();
+  }
+}
+
+function sharePmapPhotoPlusAudio() {
+  guardPmapExport('مشاركة الصورة + الصوت (Pro)', () => { execSharePmapPhotoPlusAudio(); });
+}
+
+function getPmapVoiceRecordForStorage() {
+  if (!pmapVoiceResult || !pmapVoiceResult.blob) return null;
+  return {
+    blob: pmapVoiceResult.blob,
+    mimeType: pmapVoiceResult.mimeType || '',
+    ext: pmapVoiceResult.ext || 'mp4',
+    isVideo: !!pmapVoiceResult.isVideo,
+    isMp4: !!pmapVoiceResult.isMp4,
+    durationSec: Number(pmapVoiceResult.durationSec) || 0,
+    width: Number(pmapVoiceResult.width) || 0,
+    height: Number(pmapVoiceResult.height) || 0,
+    snapshotSig: pmapVoiceResult.snapshotSig || ''
+  };
+}
+
+function restorePmapVoiceFromRecord(vr) {
+  if (!vr || !vr.blob) {
+    pmapVoiceResult = null;
+    revokePmapVoiceUrl();
+    renderPmapVoicePreview();
+    return;
+  }
+  pmapVoiceResult = {
+    blob: vr.blob,
+    mimeType: vr.mimeType || (vr.blob && vr.blob.type) || 'video/mp4',
+    ext: vr.ext || (vr.isVideo ? 'mp4' : 'm4a'),
+    isVideo: !!vr.isVideo,
+    isMp4: !!vr.isMp4,
+    durationSec: Number(vr.durationSec) || 0,
+    width: Number(vr.width) || 0,
+    height: Number(vr.height) || 0,
+    snapshotSig: vr.snapshotSig || computePmapSnapshotSig()
+  };
+  renderPmapVoicePreview();
+}
+
 function resetPmapForm() {
+  cleanupPmapVoiceMedia(true);
   const pEl = document.getElementById('pmapPatient');
   const phEl = document.getElementById('pmapPatientPhone');
   if (pEl) pEl.value = '';
@@ -14432,6 +15615,13 @@ function initPmap() {
     if (!e.target.closest || !e.target.closest('#proTool-map .mrx-ac-wrap')) {
       closeAllPmapDropdowns();
     }
+  });
+  window.addEventListener('pagehide', () => {
+    cleanupPmapVoiceMedia(false);
+    revokePmapVoiceUrl();
+  });
+  window.addEventListener('beforeunload', () => {
+    cleanupPmapVoiceMedia(false);
   });
 }
 
