@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pharmavision-v3.15.0';
+const CACHE_NAME = 'pharmavision-v3.15.1';
 
 const CORE_ASSETS = [
   './',

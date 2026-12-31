@@ -4376,30 +4376,22 @@
             </div>
 
             <div class="space-y-2">
-              <button id="pmapVoicePhotoPlusAudioBtn" type="button" onclick="sharePmapPhotoPlusAudio()" class="rxc-btn-wa w-full min-h-[50px] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition shadow-lg">
-                <span>📲</span><span>مشاركة الصورة الحادّة + الصوت (الأوضح لواتساب)</span>
-              </button>
-
-              <!-- Revealed automatically if browser does not support sharing PNG + audio together -->
-              <div id="pmapVoiceSplitShareBox" class="hidden rounded-xl p-2.5 border border-sky-400/40 bg-sky-500/10 space-y-2">
-                <div class="text-[11px] font-bold text-center opacity-90">متصفحك لا يدعم إرسال ملفين مختلفين معاً — أرسلهما بالترتيب بضغطة لكل زر:</div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" onclick="sharePmapSplitPng()" class="min-h-[42px] rounded-xl px-2.5 py-2 text-[11.5px] font-black bg-teal-500 text-slate-950 hover:bg-teal-400 transition">
-                    1. إرسال الصورة الحادّة
-                  </button>
-                  <button type="button" onclick="sharePmapSplitAudio()" class="min-h-[42px] rounded-xl px-2.5 py-2 text-[11.5px] font-black bg-sky-500 text-slate-950 hover:bg-sky-400 transition">
-                    2. إرسال الصوت
-                  </button>
-                </div>
+              <div id="pmapVoiceVideoShareWrap">
+                <button id="pmapVoiceShareBtn" type="button" onclick="sharePmapVoiceCard()" class="rxc-btn-wa w-full min-h-[50px] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 hover:opacity-95 active:scale-[0.99] transition shadow-lg">
+                  <span>📲</span><span>مشاركة البطاقة الناطقة لواتساب (فيديو + صوت)</span>
+                </button>
               </div>
 
-              <div id="pmapVoiceVideoShareWrap" class="space-y-1">
-                <button id="pmapVoiceShareBtn" type="button" onclick="sharePmapVoiceCard()" class="pmap-voice-hd-btn">
-                  <span>🎬</span><span>مشاركة كفيديو ناطق HD</span>
-                </button>
-                <p id="pmapVoiceHdHint" class="text-[10.5px] text-center opacity-80 leading-relaxed">
-                  لأعلى وضوح للكتابة في الفيديو، اضغط خيار <strong>HD</strong> أعلى شاشة واتساب قبل الإرسال.
-                </p>
+              <div id="pmapVoiceSeparateBox" class="rounded-xl p-2.5 border border-slate-400/35 space-y-1.5" style="background:rgba(148,163,184,0.10);">
+                <div class="text-[11px] font-bold opacity-80">أو مشاركة منفصلة:</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button id="pmapVoiceOnlyPngBtn" type="button" onclick="sharePmapSplitPng()" class="pmap-gal-btn w-full min-h-[40px] rounded-xl px-2 py-1.5 text-[11px] font-black">
+                    <span>🖼️</span><span>إرسال الصورة فقط (<bdi dir="ltr">PNG</bdi>)</span>
+                  </button>
+                  <button id="pmapVoiceOnlyAudBtn" type="button" onclick="sharePmapSplitAudio()" class="pmap-gal-btn w-full min-h-[40px] rounded-xl px-2 py-1.5 text-[11px] font-black">
+                    <span>🎙️</span><span>إرسال الصوت فقط</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -4828,7 +4820,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.15.0</span>
+        <span class="font-bold">PharmaVision v3.15.1</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -15190,12 +15182,11 @@ function renderPmapVoicePreview() {
   const fmtEl = document.getElementById('pmapVoiceMetaFmt');
   const modeNote = document.getElementById('pmapVoiceModeNote');
   const dlLbl = document.getElementById('pmapVoiceDownloadLbl');
-  const pairBtn = document.getElementById('pmapVoicePhotoPlusAudioBtn');
-  const splitBox = document.getElementById('pmapVoiceSplitShareBox');
+  const sepBox = document.getElementById('pmapVoiceSeparateBox');
+  const pngBtn = document.getElementById('pmapVoiceOnlyPngBtn');
+  const audBtn = document.getElementById('pmapVoiceOnlyAudBtn');
   const vidShareWrap = document.getElementById('pmapVoiceVideoShareWrap');
   if (!wrap) return;
-
-  if (splitBox) splitBox.classList.add('hidden');
 
   if (!pmapVoiceResult || !pmapVoiceResult.blob) {
     wrap.classList.add('hidden');
@@ -15208,8 +15199,11 @@ function renderPmapVoicePreview() {
   revokePmapVoiceUrl();
   pmapVoiceObjectUrl = URL.createObjectURL(pmapVoiceResult.blob);
 
-  const hasPair = !!(pmapVoiceResult.pngFile && pmapVoiceResult.audioFile);
-  if (pairBtn) pairBtn.classList.toggle('hidden', !hasPair);
+  const hasPng = !!pmapVoiceResult.pngFile;
+  const hasAud = !!pmapVoiceResult.audioFile;
+  if (pngBtn) pngBtn.classList.toggle('hidden', !hasPng);
+  if (audBtn) audBtn.classList.toggle('hidden', !hasAud);
+  if (sepBox) sepBox.classList.toggle('hidden', !hasPng && !hasAud);
 
   if (pmapVoiceResult.isVideo) {
     if (vidEl) {
@@ -15227,7 +15221,7 @@ function renderPmapVoicePreview() {
     }
     if (modeNote) {
       if (!pmapVoiceResult.isMp4) {
-        modeNote.textContent = 'ℹ️ متصفحك سجّل الفيديو بصيغة WebM لعدم دعم MP4 المباشر — نوصي بزر «مشاركة الصورة الحادّة + الصوت» بالأعلى لأفضل وضوح على واتساب.';
+        modeNote.textContent = 'ℹ️ متصفحك سجّل الفيديو بصيغة WebM لعدم دعم MP4 المباشر — يمكنك استخدام «أو مشاركة منفصلة» بالأسفل لإرسال الصورة والصوت كلٍّ على حدة.';
         modeNote.classList.remove('hidden');
       } else {
         modeNote.classList.add('hidden');
@@ -15243,7 +15237,7 @@ function renderPmapVoicePreview() {
     if (dlLbl) dlLbl.textContent = 'تحميل الصوت';
     if (fmtEl) fmtEl.innerHTML = `صوت (<bdi dir="ltr">${escHtml(String(pmapVoiceResult.ext || 'm4a').toUpperCase())}</bdi>)`;
     if (modeNote) {
-      modeNote.textContent = 'ℹ️ وضع بديل آمن: تم تسجيل مقطع صوتي خفيف لأن المتصفح لا يدعم دمج الفيديو المباشر. استخدم زر «مشاركة الصورة الحادّة + الصوت» بالأعلى.';
+      modeNote.textContent = 'ℹ️ وضع بديل آمن: تم تسجيل مقطع صوتي خفيف لأن المتصفح لا يدعم دمج الفيديو المباشر. استخدم زرَّي «إرسال الصورة فقط» و«إرسال الصوت فقط» بالأسفل.';
       modeNote.classList.remove('hidden');
     }
   }
@@ -15748,38 +15742,15 @@ function execSharePmapVoiceCard() {
 }
 
 function sharePmapVoiceCard() {
-  guardPmapExport('مشاركة كفيديو ناطق HD (Pro)', () => { execSharePmapVoiceCard(); });
-}
-
-function execSharePmapPhotoPlusAudio() {
-  if (!pmapVoiceResult) return;
-  if (!pmapVoiceResult.audioFile || !pmapVoiceResult.pngFile) rebuildPmapPrebuiltFiles(pmapVoiceResult);
-  const pngFile = pmapVoiceResult.pngFile;
-  const audFile = pmapVoiceResult.audioFile;
-  if (!pngFile || !audFile) {
-    showToast('جاري تجهيز الصورة الحادّة — حاول مجدداً بعد لحظة');
-    return;
-  }
-  const data = getPmapData();
-  invokePmapDirectShare(
-    [pngFile, audFile],
-    'خريطة الأدوية + الإرشاد الصوتي',
-    data.patient ? `خريطة الأدوية والشرح الصوتي — ${data.patient}` : 'خريطة الأدوية والشرح الصوتي',
-    () => {
-      const splitBox = document.getElementById('pmapVoiceSplitShareBox');
-      if (splitBox) splitBox.classList.remove('hidden');
-      showToast('اضغط «1. إرسال الصورة الحادّة» ثم «2. إرسال الصوت» لإرسالهما بوضوح تام في واتساب');
-    }
-  );
-}
-
-function sharePmapPhotoPlusAudio() {
-  guardPmapExport('مشاركة الصورة الحادّة + الصوت (Pro)', () => { execSharePmapPhotoPlusAudio(); });
+  guardPmapExport('مشاركة البطاقة الناطقة لواتساب (Pro)', () => { execSharePmapVoiceCard(); });
 }
 
 function sharePmapSplitPng() {
-  guardPmapExport('إرسال الصورة الحادّة (Pro)', () => {
-    if (!pmapVoiceResult || !pmapVoiceResult.pngFile) return;
+  guardPmapExport('إرسال الصورة فقط PNG (Pro)', () => {
+    if (!pmapVoiceResult || !pmapVoiceResult.pngFile) {
+      showToast('جاري تجهيز الصورة الحادّة — حاول مجدداً بعد لحظة');
+      return;
+    }
     invokePmapDirectShare([pmapVoiceResult.pngFile], 'خريطة استخدام الأدوية', '', () => {
       const u = URL.createObjectURL(pmapVoiceResult.pngBlob);
       const a = document.createElement('a');
@@ -15793,8 +15764,11 @@ function sharePmapSplitPng() {
 }
 
 function sharePmapSplitAudio() {
-  guardPmapExport('إرسال الصوت الكامل (Pro)', () => {
-    if (!pmapVoiceResult || !pmapVoiceResult.audioFile) return;
+  guardPmapExport('إرسال الصوت فقط (Pro)', () => {
+    if (!pmapVoiceResult || !pmapVoiceResult.audioFile) {
+      showToast('لا يوجد تسجيل صوتي منفصل حالياً');
+      return;
+    }
     invokePmapDirectShare([pmapVoiceResult.audioFile], 'الشرح الصوتي للروشتة', '', () => {
       const blob = pmapVoiceResult.audioBlob || pmapVoiceResult.blob;
       if (!blob) return;
@@ -15804,7 +15778,7 @@ function sharePmapSplitAudio() {
       a.href = u;
       a.click();
       setTimeout(() => { try { URL.revokeObjectURL(u); } catch {} }, 4000);
-      showToast('تم تنزيل الصوت الكامل 🎙️');
+      showToast('تم تنزيل الصوت فقط 🎙️');
     });
   });
 }
@@ -15859,8 +15833,10 @@ function restorePmapVoiceFromRecord(vr) {
         if (b && pmapVoiceResult === snapRef) {
           snapRef.pngBlob = b;
           rebuildPmapPrebuiltFiles(snapRef);
-          const pairBtn = document.getElementById('pmapVoicePhotoPlusAudioBtn');
-          if (pairBtn) pairBtn.classList.toggle('hidden', !(snapRef.pngFile && snapRef.audioFile));
+          const pngBtn = document.getElementById('pmapVoiceOnlyPngBtn');
+          const sepBox = document.getElementById('pmapVoiceSeparateBox');
+          if (pngBtn) pngBtn.classList.toggle('hidden', !snapRef.pngFile);
+          if (sepBox) sepBox.classList.toggle('hidden', !snapRef.pngFile && !snapRef.audioFile);
         }
       }, 'image/png');
     }).catch(() => {});
