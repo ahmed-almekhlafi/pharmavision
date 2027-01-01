@@ -1819,13 +1819,161 @@
       margin-top: 0.55rem;
       padding-top: 0.5rem;
       border-top: 1px dashed rgba(45, 212, 191, 0.32);
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      line-height: 1.75;
+      line-height: 1.7;
       color: #e2e8f0;
-      white-space: pre-line;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
     html:not(.dark) .pmap-cue-text { color: #0f2937; }
+    .pmap-cue-toolbar {
+      margin-top: 0.5rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed rgba(45, 212, 191, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .pmap-cue-toolbar.hidden { display: none !important; }
+    .pmap-phonetic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border: 1.4px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.45);
+      color: #bae6fd;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pmap-phonetic-btn.active {
+      background: rgba(2, 132, 199, 0.3);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    html:not(.dark) .pmap-phonetic-btn {
+      background: #ffffff;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+    html:not(.dark) .pmap-phonetic-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .pmap-cue-line {
+      border-radius: 0.65rem;
+      padding: 0.42rem 0.58rem;
+      background: rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(45, 212, 191, 0.16);
+    }
+    html:not(.dark) .pmap-cue-line {
+      background: #ffffff;
+      border-color: #ccfbf1;
+    }
+    .pmap-cue-native {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: #f1f5f9;
+    }
+    html:not(.dark) .pmap-cue-native { color: #0f2937; }
+    .pmap-cue-phonetic {
+      margin-top: 0.25rem;
+      padding-top: 0.22rem;
+      border-top: 1px dashed rgba(56, 189, 248, 0.25);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #7dd3fc;
+    }
+    html:not(.dark) .pmap-cue-phonetic { color: #0369a1; }
+    .pmap-tts-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+    .pmap-tts-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .pmap-tts-btn {
+      flex: 1 1 210px;
+      min-height: 44px;
+      border-radius: 0.85rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      background: rgba(2, 132, 199, 0.16);
+      color: #e0f2fe;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pmap-tts-btn:hover { background: rgba(2, 132, 199, 0.26); }
+    .pmap-tts-btn.is-speaking {
+      background: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
+      border-color: #fb7185;
+      color: #ffffff;
+    }
+    html:not(.dark) .pmap-tts-btn {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0c4a6e;
+    }
+    html:not(.dark) .pmap-tts-btn:hover { background: #bae6fd; }
+    html:not(.dark) .pmap-tts-btn.is-speaking {
+      background: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+    .pmap-tts-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    html:not(.dark) .pmap-tts-badge {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .pmap-tts-notice {
+      border-radius: 0.7rem;
+      padding: 0.42rem 0.65rem;
+      font-size: 0.73rem;
+      font-weight: 800;
+      line-height: 1.5;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+    }
+    .pmap-tts-notice.hidden { display: none !important; }
+    html:not(.dark) .pmap-tts-notice {
+      background: #fefce8;
+      border-color: #facc15;
+      color: #854d0e;
+    }
     .pmap-voice-rec-btn {
       width: 100%;
       min-height: 50px;
@@ -4387,14 +4535,31 @@
             <span class="pro-badge">Pro</span>
           </div>
 
-          <!-- Collapsible Smart Auto-Cue Card -->
+          <!-- Collapsible Smart Teleprompter (stays visible during recording; auto-opens for non-Arabic) -->
           <details id="pmapVoiceCueDetails" class="pmap-cue-box">
             <summary class="pmap-cue-summary">
-              <span>📋 مُلقّن نصي ذكي للصيدلي (15–30 ثانية)</span>
+              <span>📋 المُلقّن الذكي للصيدلي (15–30 ثانية)</span>
               <span class="text-[11px] opacity-85 shrink-0 whitespace-nowrap">فتح / طي ▾</span>
             </summary>
+            <div id="pmapCueToolbar" class="pmap-cue-toolbar hidden">
+              <button id="pmapPhoneticToggleBtn" type="button" onclick="togglePmapPhonetic()" class="pmap-phonetic-btn active" aria-pressed="true">
+                <span>🔤</span><span>نطق مبسّط بالعربية</span>
+              </button>
+              <span id="pmapCueLangTag" class="text-[10.5px] font-extrabold opacity-80" dir="ltr">EN • en-US</span>
+            </div>
             <div id="pmapVoiceCueText" class="pmap-cue-text"></div>
           </details>
+
+          <!-- Instant In-Pharmacy TTS (Web Speech API — 100% Offline) -->
+          <div id="pmapTtsWrap" class="pmap-tts-wrap">
+            <div class="pmap-tts-row">
+              <button id="pmapTtsBtn" type="button" onclick="togglePmapTts()" class="pmap-tts-btn">
+                <span>🔊</span><span>نطق آلي للمريض (داخل الصيدلية)</span>
+              </button>
+              <span class="pmap-tts-badge">🏥 للاستماع المباشر أمام المريض</span>
+            </div>
+            <div id="pmapTtsNotice" class="hidden pmap-tts-notice" role="status"></div>
+          </div>
 
           <!-- Recording Controls -->
           <div class="space-y-2.5">
@@ -4874,7 +5039,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.16.0</span>
+        <span class="font-bold">PharmaVision v3.16.1</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -15336,36 +15501,557 @@ function computePmapSnapshotSig(data = getPmapData()) {
   return `${data.lang || 'ar'}|${data.patient || ''}|${data.date || ''}|${bKey}||${dKey}`;
 }
 
-function buildPmapVoiceCueText(data = getPmapData()) {
-  const greeting = data.patient
-    ? `السلام عليكم ورحمة الله، أهلاً ${data.patient}. هذه طريقة استخدام أدويتك بوضوح:`
-    : 'السلام عليكم ورحمة الله، هذه طريقة استخدام أدويتك بوضوح:';
-  const lines = [greeting, ''];
+// ==================== SMART TELEPROMPTER & IN-PHARMACY TTS (6 LANGUAGES, 100% OFFLINE) ====================
+const RX_SPEECH_LOCALE_MAP = {
+  ar: 'ar-SA',
+  en: 'en-US',
+  fr: 'fr-FR',
+  ur: 'ur-PK',
+  hi: 'hi-IN',
+  tr: 'tr-TR'
+};
+
+const RX_SPEECH_PHONETIC_UNITS = {
+  en: [
+    [/1½\s*tablets?/gi, 'وان آند أ هاف تابليتس'],
+    [/1½\s*capsules?/gi, 'وان آند أ هاف كابسولز'],
+    [/½\s*tablet/gi, 'هاف تابليت'],
+    [/½\s*capsule/gi, 'هاف كابسول'],
+    [/\b2\s*tablets?\b/gi, 'تو تابليتس'],
+    [/\b1\s*tablet\b/gi, 'وان تابليت'],
+    [/\b2\s*capsules?\b/gi, 'تو كابسولز'],
+    [/\b1\s*capsule\b/gi, 'وان كابسول'],
+    [/\b(\d+(?:\.\d+)?)\s*ml\b/gi, '$1 ميلي'],
+    [/\b(\d+(?:\.\d+)?)\s*tsp\b/gi, '$1 تيسپون'],
+    [/\b(\d+(?:\.\d+)?)\s*tbsp\b/gi, '$1 تيبيل سپون'],
+    [/\b(\d+(?:\.\d+)?)\s*drops?\b/gi, '$1 دروبس'],
+    [/\b(\d+(?:\.\d+)?)\s*puffs?\b/gi, '$1 بافس'],
+    [/\b(\d+(?:\.\d+)?)\s*tabs?\b/gi, '$1 تابليتس'],
+    [/\b(\d+(?:\.\d+)?)\s*caps?\b/gi, '$1 كابسولز'],
+    [/\b(\d+(?:\.\d+)?)\s*sachets?\b/gi, '$1 ساشيتس'],
+    [/\b(\d+(?:\.\d+)?)\s*amp(?:oule)?s?\b/gi, '$1 أمبول'],
+    [/\b(\d+(?:\.\d+)?)\s*supp(?:ository|\.)?\b/gi, '$1 سابوزيتوري'],
+    [/Topical cream/gi, 'توبيكال كريم'],
+    [/Thin layer/gi, 'ثين ليير'],
+    [/Topical AM\/PM/gi, 'توبيكال مورنينغ آند إيفنينغ'],
+    [/As needed/gi, 'آز نيديد'],
+    [/Twice daily/gi, 'توايس ديلي'],
+    [/3 times daily/gi, 'ثري تايمز ديلي'],
+    [/Once daily/gi, 'وانس ديلي'],
+    [/Ongoing monthly/gi, 'أونغوينغ مانثلي'],
+    [/1 injection/gi, 'وان إنجيكشن'],
+    [/1 suppository/gi, 'وان سابوزيتوري'],
+    [/1 ampoule/gi, 'وان أمبول'],
+    [/1 sachet/gi, 'وان ساشيه'],
+    [/1 drop/gi, 'وان دروب'],
+    [/2 drops/gi, 'تو دروبس'],
+    [/1 puff/gi, 'وان باف'],
+    [/2 puffs/gi, 'تو بافس']
+  ],
+  fr: [
+    [/1½\s*comprimés?|1½\s*comp\./gi, 'أون إي دومي كومبريميه'],
+    [/½\s*comprimé|½\s*comp\./gi, 'دومي كومبريميه'],
+    [/\b2\s*comprimés?|\b2\s*comp\./gi, 'دو كومبريميه'],
+    [/\b1\s*comprimé|\b1\s*comp\./gi, 'أون كومبريميه'],
+    [/1½\s*gélules?|1½\s*gél\./gi, 'أون إي دومي جيلول'],
+    [/½\s*gélule|½\s*gél\./gi, 'دومي جيلول'],
+    [/\b2\s*gélules?|\b2\s*gél\./gi, 'دو جيلول'],
+    [/\b1\s*gélule|\b1\s*gél\./gi, 'أون جيلول'],
+    [/\b(\d+(?:[.,]\d+)?)\s*ml\b/gi, '$1 ميلي ليتر'],
+    [/(\d+(?:[.,]\d+)?)\s*(?:cuillères?\s+à\s+café|c\.\s*à\s*café)/gi, '$1 كويير آ كافيه'],
+    [/(\d+(?:[.,]\d+)?)\s*(?:cuillères?\s+à\s+soupe|c\.\s*à\s*soupe)/gi, '$1 كويير آ سوب'],
+    [/\b(\d+(?:[.,]\d+)?)\s*gouttes?\b/gi, '$1 غوت'],
+    [/\b(\d+(?:[.,]\d+)?)\s*bouffées?\b/gi, '$1 بوفيه'],
+    [/\b(\d+(?:[.,]\d+)?)\s*sachets?\b/gi, '$1 ساشيه'],
+    [/\b(\d+(?:[.,]\d+)?)\s*ampoules?|\b(\d+(?:[.,]\d+)?)\s*amp\./gi, '$1 أمبول'],
+    [/Application locale/gi, 'أبليكاسيون لوكال'],
+    [/Couche mince/gi, 'كوش مانس'],
+    [/Local matin\/soir/gi, 'لوكال ماتان إي سوار'],
+    [/Au besoin/gi, 'أو بيزوان'],
+    [/2× par jour/gi, 'دو فوا بار جور'],
+    [/3× par jour/gi, 'تروا فوا بار جور'],
+    [/1× par jour/gi, 'أون فوا بار جور'],
+    [/1 suppositoire/gi, 'أون سوبوزيتوار'],
+    [/1 injection/gi, 'أون أنجيكسيون'],
+    [/1 ampoule/gi, 'أون أمبول'],
+    [/1 sachet/gi, 'أون ساشيه']
+  ],
+  ur: [
+    [/ڈیڑھ گولی/g, 'ديرھ غولي'],
+    [/آدھی گولی/g, 'آدهي غولي'],
+    [/2 گولیاں/g, 'دو غوليان'],
+    [/1 گولی/g, 'ايك غولي'],
+    [/گولیاں/g, 'غوليان'],
+    [/گولی/g, 'غولي'],
+    [/ڈیڑھ کیپسول/g, 'ديرھ كابسول'],
+    [/آدھا کیپسول/g, 'آدها كابسول'],
+    [/کیپسول/g, 'كابسول'],
+    [/ملی لیٹر/g, 'ميلي ليتر'],
+    [/چھوٹا چمچ/g, 'جهوتا جمج'],
+    [/بڑا چمچ/g, 'برا جمج'],
+    [/قطرے/g, 'قطري'],
+    [/قطرہ/g, 'قطره'],
+    [/پف/g, 'باف'],
+    [/مقامی استعمال/g, 'مقامي استعمال'],
+    [/پتلی تہہ/g, 'باتلي ته'],
+    [/سپوزٹری/g, 'سابوزتري'],
+    [/ایمپول/g, 'إمبول'],
+    [/ساشے/g, 'ساشيه'],
+    [/انجکشن/g, 'إنجيكشن']
+  ],
+  hi: [
+    [/डेढ़ गोली/g, 'ديرھ غولي'],
+    [/आधी गोली/g, 'آدهي غولي'],
+    [/2 गोलियाँ/g, 'دو غوليان'],
+    [/1 गोली/g, 'ايك غولي'],
+    [/गोलियाँ/g, 'غوليان'],
+    [/गोली/g, 'غولي'],
+    [/डेढ़ कैप्सूल/g, 'ديرھ كابسول'],
+    [/आधा कैप्सूल/g, 'آدها كابسول'],
+    [/कैप्सूल/g, 'كابسول'],
+    [/मिली/g, 'ميلي'],
+    [/छोटा चम्मच/g, 'جهوتا جمج'],
+    [/बड़ा चम्मच/g, 'برا جمج'],
+    [/बूँदें/g, 'بوندين'],
+    [/बूँद/g, 'بوند'],
+    [/पफ़/g, 'باف'],
+    [/बाहरी प्रयोग/g, 'باهاري بريوغ'],
+    [/पतली परत/g, 'باتلي بارات'],
+    [/सपोसिटरी/g, 'سابوزتري'],
+    [/एम्प्यूल/g, 'إمبيول'],
+    [/सैशे/g, 'ساشيه'],
+    [/इंजेक्शन/g, 'إنجيكشن']
+  ],
+  tr: [
+    [/1,5 tablet/gi, 'بير بوجوك تابليت'],
+    [/Yarım hap|Yarım tablet/gi, 'يارم تابليت'],
+    [/\b(\d+(?:[.,]\d+)?)\s*tablet\b/gi, '$1 تابليت'],
+    [/1,5 kapsül/gi, 'بير بوجوك كابسول'],
+    [/Yarım kapsül/gi, 'يارم كابسول'],
+    [/\b(\d+(?:[.,]\d+)?)\s*kapsül\b/gi, '$1 كابسول'],
+    [/\b(\d+(?:[.,]\d+)?)\s*ml\b/gi, '$1 ميلي ليتر'],
+    [/(\d+(?:[.,]\d+)?)\s*tatlı kaşığı/gi, '$1 تاتلي كاشيغي'],
+    [/(\d+(?:[.,]\d+)?)\s*yemek kaşığı/gi, '$1 ييميك كاشيغي'],
+    [/(\d+(?:[.,]\d+)?)\s*damla/gi, '$1 داملا'],
+    [/(\d+(?:[.,]\d+)?)\s*puf/gi, '$1 بوف'],
+    [/Haricen sürün/gi, 'هاريجين سورون'],
+    [/İnce tabaka/gi, 'إنجي تاباكا'],
+    [/Sabah\/Akşam haricen/gi, 'ساباه/آكشام هاريجين'],
+    [/Gerektiğinde/gi, 'غيريكتيغيندي'],
+    [/Günde 2 kez/gi, 'غوندي إيكي كيز'],
+    [/Günde 3 kez/gi, 'غوندي أوج كيز'],
+    [/Günde 1 kez/gi, 'غوندي بير كيز'],
+    [/1 fitil|fitil/gi, 'فيتيل'],
+    [/1 enjeksiyon|enjeksiyon/gi, 'إنجيكسيون'],
+    [/1 ampul|ampul/gi, 'أمبول'],
+    [/1 saşe|saşe/gi, 'ساشيه']
+  ]
+};
+
+const RX_SPEECH_META = {
+  ar: {
+    greet: (p) => (p ? `السلام عليكم ${p}، إليك طريقة استخدام أدويتك:` : 'السلام عليكم، إليك طريقة استخدام أدويتك:'),
+    and: ' و',
+    sep: '، ',
+    slot: { morning: 'الفطور', noon: 'الغداء', evening: 'العشاء', night: 'النوم' },
+    food: { before: 'قبل الأكل', after: 'بعد الأكل', with: 'مع الأكل', any: 'في أي وقت' },
+    emptySlot: 'حسب إرشاد الصيدلي',
+    closing: 'التزم بمواعيد الجرعات ولا توقف العلاج دون استشارة الطبيب أو الصيدلي. بالشفاء العاجل!'
+  },
+  en: {
+    greet: (p) => (p ? `Hello ${p}, here is how to take your medicines:` : 'Hello, here is how to take your medicines:'),
+    greetPh: (p) => (p ? `هيلو ${p}، هير إز هاو تو تيك يور ميديسينز:` : 'هيلو، هير إز هاو تو تيك يور ميديسينز:'),
+    numPh: ['وان', 'تو', 'ثري', 'فور', 'فايف', 'سيكس'],
+    and: ' and ',
+    andPh: ' آند ',
+    sep: ', ',
+    atWord: 'at ',
+    atPh: 'آت ',
+    slot: { morning: 'breakfast', noon: 'lunch', evening: 'dinner', night: 'bedtime' },
+    slotPh: { morning: 'بريكفاست', noon: 'لانش', evening: 'دينر', night: 'بيدتايم' },
+    food: { before: 'before food', after: 'after food', with: 'with food', any: 'at any time' },
+    foodPh: { before: 'بيفور فود', after: 'آفتر فود', with: 'ويذ فود', any: 'آت إني تايم' },
+    emptySlot: 'as directed by your pharmacist',
+    emptySlotPh: 'آز دايريكتد باي يور فارماسيست',
+    closing: 'Please take them on time and do not stop without asking your doctor. Wishing you a speedy recovery!',
+    closingPh: 'بليز تيك ذيم أون تايم آند دو نوت ستوب ويذآوت آسكينغ يور دكتور. ويشينغ يو أ سبيدي ريكوفري!'
+  },
+  fr: {
+    greet: (p) => (p ? `Bonjour ${p}, voici comment prendre vos médicaments :` : 'Bonjour, voici comment prendre vos médicaments :'),
+    greetPh: (p) => (p ? `بونجور ${p}، فواسي كومون بروندر فو ميديكامون:` : 'بونجور، فواسي كومون بروندر فو ميديكامون:'),
+    numPh: ['أون', 'دو', 'تروا', 'كاتر', 'سانك', 'سيس'],
+    and: ' et ',
+    andPh: ' إي ',
+    sep: ', ',
+    atWord: 'au ',
+    atPh: 'أو ',
+    slot: { morning: 'petit-déjeuner', noon: 'déjeuner', evening: 'dîner', night: 'coucher' },
+    slotPh: { morning: 'بيتي ديجونيه', noon: 'ديجونيه', evening: 'دينيه', night: 'كوشيه' },
+    food: { before: 'avant le repas', after: 'après le repas', with: 'avec le repas', any: 'à tout moment' },
+    foodPh: { before: 'أفون لو ريبا', after: 'أبري لو ريبا', with: 'أفيك لو ريبا', any: 'آ تو مومون' },
+    emptySlot: 'selon l’avis du pharmacien',
+    emptySlotPh: 'سيلون لافي دو فارماسيان',
+    closing: 'Respectez les horaires et n’arrêtez pas sans avis médical. Bon rétablissement !',
+    closingPh: 'ريسبكتي ليز أوغير إي ناريتي با سانز أفي ميديكال. بون ريتابليسمون!'
+  },
+  ur: {
+    greet: (p) => (p ? `السلام علیکم ${p}، یہ آپ کی دواؤں کا طریقہ ہے:` : 'السلام علیکم، یہ آپ کی دواؤں کا طریقہ ہے:'),
+    greetPh: (p) => (p ? `السلام عليكم ${p}، ييه آب كي دواؤن كا طريقه هي:` : 'السلام عليكم، ييه آب كي دواؤن كا طريقه هي:'),
+    numPh: ['ايك', 'دو', 'تين', 'جار', 'بانج', 'جهيه'],
+    and: ' اور ',
+    andPh: ' أور ',
+    sep: '، ',
+    atWord: '',
+    atPh: '',
+    slot: { morning: 'ناشتہ', noon: 'دوپہر', evening: 'رات', night: 'سوتے وقت' },
+    slotPh: { morning: 'ناشتا', noon: 'دوبهر', evening: 'رات', night: 'سوتي وقت' },
+    food: { before: 'کھانے سے پہلے', after: 'کھانے کے بعد', with: 'کھانے کے ساتھ', any: 'کسی بھی وقت' },
+    foodPh: { before: 'كهاني سي بهلي', after: 'كهاني كي بعد', with: 'كهاني كي ساته', any: 'كيسي بهي وقت' },
+    emptySlot: 'فارماسسٹ کی ہدایت کے مطابق',
+    emptySlotPh: 'فارماسست كي هدايت كي مطابق',
+    closing: 'براہ کرم وقت پر دوا لیں اور ڈاکٹر سے پوچھے بغیر بند نہ کریں۔ جلد صحت یابی کی دعا ہے!',
+    closingPh: 'براه كرم وقت بر دوا لين أور دكتور سي بوجي بغير بند نه كرين. جلد صحت يابي كي دعا هي!'
+  },
+  hi: {
+    greet: (p) => (p ? `नमस्ते ${p}, यह आपकी दवाइयों को लेने का तरीका है:` : 'नमस्ते, यह आपकी दवाइयों को लेने का तरीका है:'),
+    greetPh: (p) => (p ? `نامستي ${p}، ييه آبكي دواييون كو ليني كا طريقه هي:` : 'نامستي، ييه آبكي دواييون كو ليني كا طريقه هي:'),
+    numPh: ['ايك', 'دو', 'تين', 'جار', 'بانج', 'جهيه'],
+    and: ' और ',
+    andPh: ' أور ',
+    sep: ', ',
+    atWord: '',
+    atPh: '',
+    slot: { morning: 'नाश्ता', noon: 'दोपहर', evening: 'रात', night: 'सोते समय' },
+    slotPh: { morning: 'ناشتا', noon: 'دوبهر', evening: 'رات', night: 'سوتي ساماي' },
+    food: { before: 'खाने से पहले', after: 'खाने के बाद', with: 'खाने के साथ', any: 'कभी भी' },
+    foodPh: { before: 'كهاني سي بهلي', after: 'كهاني كي باد', with: 'كهاني كي ساته', any: 'كابهي بهي' },
+    emptySlot: 'फ़ार्मासिस्ट के निर्देश अनुसार',
+    emptySlotPh: 'فارماسست كي نيرديش أنوسار',
+    closing: 'कृपया समय पर दवा लें और डॉक्टर से पूछे बिना बंद न करें। आपके जल्द स्वस्थ होने की कामना है!',
+    closingPh: 'كريبيا ساماي بار دوا لين أور دكتور سي بوجي بينا باند نا كارين. آبكي جالد سواستھ هوني كي كامنا هي!'
+  },
+  tr: {
+    greet: (p) => (p ? `Merhaba ${p}, işte ilaçlarınızı kullanma şekliniz:` : 'Merhaba, işte ilaçlarınızı kullanma şekliniz:'),
+    greetPh: (p) => (p ? `مرحبا ${p}، إشتي إيلاجلارينيزي كولانما شيكلينيز:` : 'مرحبا، إشتي إيلاجلارينيزي كولانما شيكلينيز:'),
+    numPh: ['بير', 'إيكي', 'أوج', 'دورت', 'بيش', 'آلتي'],
+    and: ' ve ',
+    andPh: ' في ',
+    sep: ', ',
+    atWord: '',
+    atPh: '',
+    slot: { morning: 'kahvaltıda', noon: 'öğlen', evening: 'akşam', night: 'yatarken' },
+    slotPh: { morning: 'كاهفالتيدا', noon: 'أوغلين', evening: 'آكشام', night: 'ياتاركن' },
+    food: { before: 'yemekten önce', after: 'yemekten sonra', with: 'yemekle birlikte', any: 'herhangi bir zaman' },
+    foodPh: { before: 'ييمكتين أونجي', after: 'ييمكتين سونرا', with: 'ييميكلي بيرليكتي', any: 'هيرهينغي بير زامان' },
+    emptySlot: 'eczacınızın önerdiği şekilde',
+    emptySlotPh: 'إيجاجينيزين أونيرديغي شيكيلدي',
+    closing: 'Lütfen ilaçlarınızı zamanında alın ve doktorunuza danışmadan bırakmayın. Geçmiş olsun!',
+    closingPh: 'لوتفين إيلاجلارينيزي زامانيندا ألين في دكتورونوزا دانيشمادان بيراكمايين. غيجميش أولسون!'
+  }
+};
+
+function expandSpokenDoseText(txt, lang) {
+  let s = String(txt || '').trim();
+  if (lang === 'fr') {
+    s = s
+      .replace(/comp\./gi, 'comprimé')
+      .replace(/gél\./gi, 'gélule')
+      .replace(/c\.\s*à\s*café/gi, 'cuillère à café')
+      .replace(/c\.\s*à\s*soupe/gi, 'cuillère à soupe')
+      .replace(/amp\./gi, 'ampoule')
+      .replace(/supp\./gi, 'suppositoire');
+  } else if (lang === 'en') {
+    s = s
+      .replace(/\btabs?\b/gi, 'tablets')
+      .replace(/\bcaps?\b/gi, 'capsules')
+      .replace(/\btsp\b/gi, 'teaspoon')
+      .replace(/\btbsp\b/gi, 'tablespoon')
+      .replace(/\bamp\b/gi, 'ampoule')
+      .replace(/supp\./gi, 'suppository');
+  }
+  return s;
+}
+
+function doseToArabicPhonetic(doseTxt, lang) {
+  if (lang === 'ar' || !doseTxt) return '';
+  let out = String(doseTxt);
+  const rules = RX_SPEECH_PHONETIC_UNITS[lang] || [];
+  for (const [re, rep] of rules) {
+    out = out.replace(re, rep);
+  }
+  return out;
+}
+
+function buildRxSpeechScript(data = getPmapData()) {
+  const lang = normalizePmapLang(data && data.lang);
+  const i18n = getRxCardI18n(lang);
+  const meta = RX_SPEECH_META[lang] || RX_SPEECH_META.ar;
+  const bcp47 = RX_SPEECH_LOCALE_MAP[lang] || 'ar-SA';
+  const patient = (data && data.patient) ? String(data.patient).trim() : '';
+  const isAr = lang === 'ar';
+
+  const lines = [{
+    kind: 'greeting',
+    text: meta.greet(patient),
+    arPhonetic: isAr ? '' : meta.greetPh(patient)
+  }];
+
   (data.drugs || []).forEach((d, idx) => {
-    const name = d.name || `الدواء رقم ${idx + 1}`;
     const fMeta = PMAP_FORM_MAP[d.form] || PMAP_FORM_MAP.tablet;
-    const foodLbl = (PMAP_FOOD_MAP[d.food] || PMAP_FOOD_MAP.after).label;
+    const drugName = (d.name || '').trim() || i18n.drugFallback(idx + 1);
     const activeSlots = PMAP_SLOTS.filter(s => d.slots && d.slots[s.id] && d.slots[s.id].on);
-    let slotTxt = 'حسب إرشاد الصيدلي';
+    const foodLbl = meta.food[d.food] || meta.food.after;
+    const foodPh = isAr ? '' : (meta.foodPh[d.food] || meta.foodPh.after);
+    const numWord = isAr ? `${idx + 1}` : (meta.numPh[idx] || String(idx + 1));
+
+    const fmtDose = (sl) => {
+      if (fMeta.isSolid) return getPmapSolidLabelLocalized(sl.amt, lang, d.form);
+      return translateDoseText(sl.amt || fMeta.defaultAmt, lang);
+    };
+
+    let bodyNative = meta.emptySlot;
+    let bodyPh = isAr ? '' : meta.emptySlotPh;
+    const endPunct = (lang === 'ur') ? '۔' : (lang === 'hi' ? '।' : '.');
+    const sepComma = (lang === 'ar' || lang === 'ur') ? '، ' : ', ';
+    const colon = lang === 'fr' ? ' : ' : ': ';
+
     if (activeSlots.length) {
-      const amts = [...new Set(activeSlots.map(s => fMeta.isSolid ? getPmapSolidLabel(d.slots[s.id].amt) : (d.slots[s.id].amt || fMeta.defaultAmt)))];
-      const timesTxt = activeSlots.map(s => s.short).join(' و');
-      slotTxt = amts.length === 1
-        ? `${amts[0]} في وقت ${timesTxt}`
-        : activeSlots.map(s => `${fMeta.isSolid ? getPmapSolidLabel(d.slots[s.id].amt) : (d.slots[s.id].amt || fMeta.defaultAmt)} عند ${s.short}`).join('، ');
+      const dosesRaw = activeSlots.map(s => fmtDose(d.slots[s.id]));
+      const uniqueDoses = [...new Set(dosesRaw)];
+      const joinSlots = (arr, conj) => {
+        if (arr.length <= 1) return arr[0] || '';
+        if (arr.length === 2) return `${arr[0]}${conj}${arr[1]}`;
+        return `${arr.slice(0, -1).join(meta.sep)}${conj}${arr[arr.length - 1]}`;
+      };
+      if (uniqueDoses.length === 1) {
+        const spokenDose = expandSpokenDoseText(uniqueDoses[0], lang);
+        const slotWords = activeSlots.map(s => meta.slot[s.id]);
+        bodyNative = `${spokenDose}${sepComma}${meta.atWord || ''}${joinSlots(slotWords, meta.and)}`;
+        if (!isAr) {
+          const slotPhWords = activeSlots.map(s => meta.slotPh[s.id]);
+          bodyPh = `${doseToArabicPhonetic(uniqueDoses[0], lang)}، ${meta.atPh || ''}${joinSlots(slotPhWords, meta.andPh)}`;
+        }
+      } else {
+        bodyNative = activeSlots.map((s, si) => `${expandSpokenDoseText(dosesRaw[si], lang)} ${meta.atWord || ''}${meta.slot[s.id]}`).join(meta.sep);
+        if (!isAr) {
+          bodyPh = activeSlots.map((s, si) => `${doseToArabicPhonetic(dosesRaw[si], lang)} ${meta.atPh || ''}${meta.slotPh[s.id]}`).join('، ');
+        }
+      }
     }
-    const notePart = d.note ? ` — ملاحظة: ${d.note}` : '';
-    const durPart = d.duration ? ` — المدة: ${d.duration}` : '';
-    lines.push(`${idx + 1}) ${name}: ${slotTxt} (${foodLbl})${durPart}${notePart}.`);
+
+    lines.push({
+      kind: 'drug',
+      text: `${idx + 1}) ${drugName}${colon}${bodyNative}${sepComma}${foodLbl}${endPunct}`,
+      arPhonetic: isAr ? '' : `${numWord}) ${drugName}: ${bodyPh}، ${foodPh}.`,
+      arPhParts: isAr ? null : { num: numWord, drug: drugName, rest: `${bodyPh}، ${foodPh}.` }
+    });
   });
-  lines.push('');
-  lines.push('التزم بالمواعيد الموضّحة بالصور، ولا توقف العلاج دون استشارة الطبيب أو الصيدلي. بالشفاء العاجل!');
-  return lines.join('\n');
+
+  lines.push({
+    kind: 'closing',
+    text: meta.closing,
+    arPhonetic: isAr ? '' : meta.closingPh
+  });
+
+  return {
+    lang,
+    bcp47,
+    dir: i18n.dir,
+    plainText: lines.map(l => l.text).join('\n'),
+    lines
+  };
+}
+
+let pmapShowPhonetic = true;
+let pmapCueAutoOpenedLang = null;
+let pmapTtsSpeaking = false;
+let pmapTtsActiveLang = null;
+let pmapTtsToken = 0;
+
+function setPmapTtsNotice(msg) {
+  const el = document.getElementById('pmapTtsNotice');
+  if (!el) return;
+  if (!msg) {
+    el.textContent = '';
+    el.classList.add('hidden');
+    return;
+  }
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+function syncPmapTtsBtnUI() {
+  const btn = document.getElementById('pmapTtsBtn');
+  if (!btn) return;
+  btn.classList.toggle('is-speaking', pmapTtsSpeaking);
+  btn.setAttribute('aria-pressed', String(pmapTtsSpeaking));
+  btn.innerHTML = pmapTtsSpeaking
+    ? '<span>⏹</span><span>إيقاف النطق</span>'
+    : '<span>🔊</span><span>نطق آلي للمريض (داخل الصيدلية)</span>';
+}
+
+function stopPmapTts() {
+  pmapTtsToken += 1;
+  pmapTtsSpeaking = false;
+  pmapTtsActiveLang = null;
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis) {
+    try { window.speechSynthesis.cancel(); } catch {}
+  }
+  syncPmapTtsBtnUI();
+}
+
+function findBestOfflineVoice(bcp47Tag) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) {
+    return null;
+  }
+  let voices = [];
+  try { voices = window.speechSynthesis.getVoices() || []; } catch { voices = []; }
+  if (!voices.length) return null;
+  const target = String(bcp47Tag || 'ar-SA').toLowerCase();
+  const prefix = target.split('-')[0];
+  const score = (v) => {
+    const vl = String(v.lang || '').toLowerCase().replace('_', '-');
+    let s = 0;
+    if (vl === target) s += 100;
+    else if (vl.startsWith(prefix + '-') || vl === prefix) s += 60;
+    else return -1;
+    if (v.localService) s += 20;
+    if (v.default) s += 5;
+    return s;
+  };
+  let best = null;
+  let bestScore = -1;
+  for (const v of voices) {
+    const sc = score(v);
+    if (sc > bestScore) { bestScore = sc; best = v; }
+  }
+  return best;
+}
+
+function togglePmapTts() {
+  if (pmapTtsSpeaking) {
+    stopPmapTts();
+    return;
+  }
+  setPmapTtsNotice('');
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance !== 'function') {
+    const msg = 'حزمة صوت هذه اللغة غير مثبّتة على جهازك — يمكنك القراءة من المُلقّن أعلاه';
+    setPmapTtsNotice(msg);
+    showToast(msg);
+    return;
+  }
+
+  const script = buildRxSpeechScript(getPmapData());
+  const voice = findBestOfflineVoice(script.bcp47);
+  if (!voice) {
+    const msg = 'حزمة صوت هذه اللغة غير مثبّتة على جهازك — يمكنك القراءة من المُلقّن أعلاه';
+    setPmapTtsNotice(msg);
+    showToast(msg);
+    return;
+  }
+
+  try { window.speechSynthesis.cancel(); } catch {}
+  const myToken = ++pmapTtsToken;
+  const utter = new SpeechSynthesisUtterance(script.plainText);
+  utter.voice = voice;
+  utter.lang = voice.lang || script.bcp47;
+  utter.rate = 0.92;
+  utter.pitch = 1;
+
+  utter.onstart = () => {
+    if (myToken !== pmapTtsToken) return;
+    pmapTtsSpeaking = true;
+    pmapTtsActiveLang = script.lang;
+    syncPmapTtsBtnUI();
+  };
+  utter.onend = () => {
+    if (myToken !== pmapTtsToken) return;
+    pmapTtsSpeaking = false;
+    pmapTtsActiveLang = null;
+    syncPmapTtsBtnUI();
+  };
+  utter.onerror = () => {
+    if (myToken !== pmapTtsToken) return;
+    pmapTtsSpeaking = false;
+    pmapTtsActiveLang = null;
+    syncPmapTtsBtnUI();
+    const msg = 'حزمة صوت هذه اللغة غير مثبّتة على جهازك — يمكنك القراءة من المُلقّن أعلاه';
+    setPmapTtsNotice(msg);
+  };
+
+  pmapTtsSpeaking = true;
+  pmapTtsActiveLang = script.lang;
+  syncPmapTtsBtnUI();
+  try {
+    window.speechSynthesis.speak(utter);
+  } catch {
+    pmapTtsSpeaking = false;
+    pmapTtsActiveLang = null;
+    syncPmapTtsBtnUI();
+    setPmapTtsNotice('حزمة صوت هذه اللغة غير مثبّتة على جهازك — يمكنك القراءة من المُلقّن أعلاه');
+  }
+}
+
+function togglePmapPhonetic() {
+  pmapShowPhonetic = !pmapShowPhonetic;
+  renderPmapVoiceCue(getPmapData());
+}
+
+function buildPmapVoiceCueText(data = getPmapData()) {
+  return buildRxSpeechScript(data).plainText;
 }
 
 function renderPmapVoiceCue(data = getPmapData()) {
   const el = document.getElementById('pmapVoiceCueText');
-  if (el) el.textContent = buildPmapVoiceCueText(data);
+  const details = document.getElementById('pmapVoiceCueDetails');
+  const toolbar = document.getElementById('pmapCueToolbar');
+  const phBtn = document.getElementById('pmapPhoneticToggleBtn');
+  const langTag = document.getElementById('pmapCueLangTag');
+  const script = buildRxSpeechScript(data);
+  const i18n = getRxCardI18n(script.lang);
+  const isAr = script.lang === 'ar';
+
+  if (pmapTtsSpeaking && pmapTtsActiveLang && pmapTtsActiveLang !== script.lang) {
+    stopPmapTts();
+  }
+  if (pmapTtsActiveLang !== script.lang && !pmapTtsSpeaking) {
+    setPmapTtsNotice('');
+  }
+
+  // Auto-open Teleprompter whenever switching to a non-Arabic patient card language
+  if (details) {
+    if (!isAr && pmapCueAutoOpenedLang !== script.lang) {
+      details.open = true;
+      pmapCueAutoOpenedLang = script.lang;
+    } else if (isAr) {
+      pmapCueAutoOpenedLang = null;
+    }
+  }
+
+  if (toolbar) toolbar.classList.toggle('hidden', isAr);
+  if (phBtn) {
+    phBtn.classList.toggle('active', pmapShowPhonetic);
+    phBtn.setAttribute('aria-pressed', String(pmapShowPhonetic));
+  }
+  if (langTag) langTag.textContent = `${i18n.shortBadge} • ${script.bcp47}`;
+
+  if (el) {
+    el.innerHTML = script.lines.map(ln => {
+      let phInner = '';
+      if (!isAr && pmapShowPhonetic && ln.arPhonetic) {
+        phInner = ln.arPhParts
+          ? `${escHtml(ln.arPhParts.num)}) <bdi>${escHtml(ln.arPhParts.drug)}</bdi>: <bdi>${escHtml(ln.arPhParts.rest)}</bdi>`
+          : escHtml(ln.arPhonetic);
+      }
+      const phHtml = phInner
+        ? `<div class="pmap-cue-phonetic" dir="rtl" lang="ar">${phInner}</div>`
+        : '';
+      return `<div class="pmap-cue-line">
+        <div class="pmap-cue-native" dir="${script.dir}" lang="${script.lang}">${escHtml(ln.text)}</div>
+        ${phHtml}
+      </div>`;
+    }).join('');
+  }
 }
 
 function syncPmapVoiceStaleWarn(data = getPmapData()) {
@@ -15845,6 +16531,7 @@ function onPmapSingleRecorderStopped() {
 }
 
 async function startPmapVoiceRecording() {
+  if (typeof stopPmapTts === 'function') stopPmapTts();
   if (typeof requireProAccess === 'function' && !requireProAccess('الإرشاد الصوتي الناطق (Pro)')) return;
   if (pmapVoiceState.starting || pmapVoiceState.recording || pmapVoiceState.stopping) return;
   setPmapVoiceError('');
@@ -16126,6 +16813,7 @@ function stopPmapVoiceRecording(immediate = false) {
 }
 
 function stopPmapVoiceIfActive() {
+  if (typeof stopPmapTts === 'function') stopPmapTts();
   if (pmapVoiceState.starting && !pmapVoiceState.recording) {
     pmapVoiceState.canceling = true;
     releasePmapMicResources();
@@ -16138,6 +16826,7 @@ function stopPmapVoiceIfActive() {
 }
 
 function cleanupPmapVoiceMedia(clearResult = false) {
+  if (typeof stopPmapTts === 'function') stopPmapTts();
   pmapVoiceState.canceling = true;
   pmapVoiceState.finalizedOnce = true;
   if (pmapVoiceState.recorder && pmapVoiceState.recorder.state !== 'inactive') {
@@ -16337,6 +17026,16 @@ function initPmap() {
   renderPmapEditors();
   renderPmapPreview();
   refreshPmapRecordsBadge();
+  try {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis) {
+      window.speechSynthesis.getVoices();
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', () => {
+          try { window.speechSynthesis.getVoices(); } catch {}
+        });
+      }
+    }
+  } catch {}
   document.addEventListener('click', (e) => {
     if (!e.target.closest || !e.target.closest('#proTool-map .mrx-ac-wrap')) {
       closeAllPmapDropdowns();
