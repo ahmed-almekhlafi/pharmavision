@@ -1207,29 +1207,15 @@
     html:not(.dark) .pro-renal-tier-g5 { background: #fff1f2 !important; border-color: #e11d48 !important; color: #881337 !important; }
     html:not(.dark) .pro-renal-tier-g5 .pro-renal-tier-badge { background: #ffe4e6 !important; color: #be123c !important; }
 
-    /* Responsive 2x2 + hero mobile / 5-col desktop thumb-friendly Pro navigation grid */
+    /* Responsive symmetric 3x2 mobile / 2x3 desktop thumb-friendly Pro navigation grid (6 cards) */
     .pro-tool-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.45rem;
     }
-    .pro-tool-grid .pro-tool-pill-hero {
-      grid-column: 1 / -1;
-      flex-direction: row !important;
-      min-height: 52px !important;
-      gap: 0.5rem !important;
-      background: linear-gradient(135deg, rgba(13, 148, 136, 0.22), rgba(2, 132, 199, 0.18));
-      border-color: rgba(45, 212, 191, 0.48);
-    }
     @media (min-width: 640px) {
       .pro-tool-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-      .pro-tool-grid .pro-tool-pill-hero {
-        grid-column: auto;
-        flex-direction: column !important;
-        min-height: 62px !important;
-        gap: 0.22rem !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
     .pro-tool-grid .pro-tool-pill {
@@ -3537,7 +3523,7 @@
           <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.10.0</span>
         </div>
 
-        <!-- Responsive 2x2 mobile / 4-col desktop thumb-friendly pharmacy navigation -->
+        <!-- Responsive symmetric 3x2 mobile / 2x3 desktop thumb-friendly pharmacy navigation (6 cards) -->
         <div id="proToolStrip" class="pro-tool-grid" role="tablist" aria-label="الأدوات السريرية المتقدمة">
           <button type="button" id="proToolBtn-iv" role="tab" aria-selected="true" onclick="selectProTool('iv')" class="pro-tool-pill active">
             <span class="pro-tool-lock hidden" aria-hidden="true">🔒</span>
@@ -3563,11 +3549,17 @@
             <span class="pro-tool-lbl">بطاقة إرشاد</span>
             <span class="pro-tool-num" dir="ltr">4 • Rx Card</span>
           </button>
-          <button type="button" id="proToolBtn-map" role="tab" aria-selected="false" onclick="selectProTool('map')" class="pro-tool-pill pro-tool-pill-hero">
+          <button type="button" id="proToolBtn-map" role="tab" aria-selected="false" onclick="selectProTool('map')" class="pro-tool-pill">
             <span class="pro-tool-lock hidden" aria-hidden="true">🔒</span>
             <span class="pro-tool-ico" aria-hidden="true">🗺️</span>
             <span class="pro-tool-lbl">الروشتة المصوّرة (Pro)</span>
             <span class="pro-tool-num" dir="ltr">5 • Pictorial</span>
+          </button>
+          <button type="button" id="proToolBtn-multiRx" aria-label="فحص وصفة متعددة (3–6 أدوية) — انتقال مباشر إلى تبويب تداخلات" onclick="openMultiRxFromPro()" class="pro-tool-pill">
+            <span class="pro-tool-lock hidden" aria-hidden="true">🔒</span>
+            <span class="pro-tool-ico" aria-hidden="true">📋</span>
+            <span class="pro-tool-lbl">فحص وصفة متعددة</span>
+            <span class="pro-tool-num" dir="ltr">6 • 3–6 <bdi dir="rtl">أدوية</bdi></span>
           </button>
         </div>
       </div>
@@ -4812,7 +4804,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.15.2</span>
+        <span class="font-bold">PharmaVision v3.15.3</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -9088,6 +9080,22 @@ function selectProTool(toolId) {
   } else if (toolId === 'map' && typeof renderPmapPreview === 'function') {
     renderPmapPreview();
   }
+}
+
+function openMultiRxFromPro() {
+  if (typeof requireProAccess === 'function' && !requireProAccess('فحص وصفة متعددة (3–6 أدوية)')) {
+    return;
+  }
+  if (typeof switchTab === 'function') switchTab('radar');
+  if (typeof setRadarMode === 'function') setRadarMode('multi');
+  requestAnimationFrame(() => {
+    const target = document.getElementById('tab-radar') || document.getElementById('radarMultiProPanel');
+    if (!target) return;
+    const hdr = document.querySelector('header');
+    const hdrH = hdr ? hdr.getBoundingClientRect().height : 0;
+    const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - hdrH - 8);
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch { window.scrollTo(0, y); }
+  });
 }
 
 function setProIvVolumePreset(ml) {
