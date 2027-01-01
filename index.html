@@ -1488,6 +1488,60 @@
     }
     .pmap-ftr-safe { font-size: 0.7rem; font-weight: 800; color: #475569; margin-top: 0.35rem; line-height: 1.5; }
     .pmap-ftr-sig { font-size: 0.64rem; font-weight: 800; color: #0d9488; margin-top: 0.3rem; opacity: 0.9; }
+    .pmap-lang-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+    @media (min-width: 640px) {
+      .pmap-lang-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .pmap-lang-chip {
+      min-height: 38px;
+      padding: 0.35rem 0.4rem;
+      border-radius: 0.72rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: 1.5px solid rgba(148, 163, 184, 0.38);
+      background: rgba(15, 23, 42, 0.48);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pmap-lang-chip:hover { border-color: #38bdf8; }
+    .pmap-lang-chip.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+    html:not(.dark) .pmap-lang-chip {
+      background: #ffffff;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    html:not(.dark) .pmap-lang-chip:hover { border-color: #0284c7; background: #f0f9ff; }
+    html:not(.dark) .pmap-lang-chip.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .pmap-rec-lang-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.05rem 0.42rem;
+      border-radius: 9999px;
+      font-size: 0.62rem;
+      font-weight: 900;
+      background: rgba(2, 132, 199, 0.18);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+    }
+    .pmap-cell-lbl { font-size: clamp(0.55rem, 2.5vw, 0.66rem); overflow-wrap: break-word; hyphens: none; }
+    .pmap-cell-amt { font-size: clamp(0.66rem, 2.9vw, 0.78rem); overflow-wrap: break-word; hyphens: none; }
     .pmap-cam-btn {
       min-height: 40px;
       padding: 0.4rem 0.65rem;
@@ -4257,6 +4311,22 @@
             </span>
           </div>
 
+          <!-- Patient Card Language Selector (6 Offline Languages — image, preview, print & video) -->
+          <div class="rounded-xl p-2.5 border border-sky-500/25 bg-sky-500/5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="text-xs font-black text-sky-400">🌐 لغة بطاقة المريض (للصورة والفيديو)</div>
+              <span id="pmapLangDirBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30" dir="ltr">AR • RTL</span>
+            </div>
+            <div id="pmapLangBar" class="pmap-lang-bar" role="radiogroup" aria-label="لغة بطاقة المريض">
+              <button type="button" data-pmap-lang="ar" role="radio" aria-checked="true" onclick="setPmapLang('ar')" class="pmap-lang-chip active">العربية</button>
+              <button type="button" data-pmap-lang="en" role="radio" aria-checked="false" onclick="setPmapLang('en')" class="pmap-lang-chip" lang="en">English</button>
+              <button type="button" data-pmap-lang="fr" role="radio" aria-checked="false" onclick="setPmapLang('fr')" class="pmap-lang-chip" lang="fr">Français</button>
+              <button type="button" data-pmap-lang="ur" role="radio" aria-checked="false" onclick="setPmapLang('ur')" class="pmap-lang-chip" lang="ur" dir="rtl">اردو</button>
+              <button type="button" data-pmap-lang="hi" role="radio" aria-checked="false" onclick="setPmapLang('hi')" class="pmap-lang-chip" lang="hi">हिन्दी</button>
+              <button type="button" data-pmap-lang="tr" role="radio" aria-checked="false" onclick="setPmapLang('tr')" class="pmap-lang-chip" lang="tr">Türkçe</button>
+            </div>
+          </div>
+
           <!-- Missing Branding Hint -->
           <div id="pmapBrandHint" class="rxc-hint-banner flex flex-wrap items-center justify-between gap-2">
             <span>🏥 لم تُضبط هوية صيدليتك بعد — أضف اسم وشعار صيدليتك ليظهر أعلى وأسفل الخريطة!</span>
@@ -4804,7 +4874,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.15.3</span>
+        <span class="font-bold">PharmaVision v3.16.0</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -12603,6 +12673,280 @@ const PMAP_PHOTO_SIZE = 360;
 const PMAP_SAFETY_NOTE = 'الرجاء الالتزام بمواعيد الجرعات وعدم إيقاف العلاج دون استشارة الطبيب أو الصيدلي';
 const PMAP_SIGNATURE = 'أُعدّت بواسطة PharmaVision Pro — المساعد الدوائي البصري';
 
+// ==================== MULTILINGUAL PATIENT PRESCRIPTION CARD (6 OFFLINE LANGUAGES) ====================
+const RX_CARD_LANG_ORDER = ['ar', 'en', 'fr', 'ur', 'hi', 'tr'];
+const RX_CARD_I18N = {
+  ar: {
+    code: 'ar',
+    shortBadge: 'AR',
+    nativeName: 'العربية',
+    dir: 'rtl',
+    fontStack: "'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif",
+    title: 'الروشتة المصوّرة',
+    mapTitle: 'خريطة استخدام الأدوية',
+    patientLabel: 'المريض',
+    dateLabel: 'التاريخ',
+    voiceGuide: 'إرشاد صوتي',
+    pharmacyFallback: 'صيدلية / خريطة الأدوية',
+    pharmacyPreviewFallback: 'صيدليتك (أضف الاسم من الإعدادات)',
+    supervisorPrefix: 'إشراف: ',
+    supervisorDefault: 'الصيدلي المشرف — إرشاد دوائي بصري',
+    safetyNote: PMAP_SAFETY_NOTE,
+    signature: PMAP_SIGNATURE,
+    drugFallback: (i) => `الدواء رقم ${i}`,
+    medCount: (n) => (n === 1 ? 'دواء واحد في الوصفة' : n === 2 ? 'دواءان في الوصفة' : `${n} أدوية في الوصفة`),
+    food: { before: 'قبل الأكل', after: 'بعد الأكل', with: 'مع الأكل', any: 'في أي وقت' },
+    slots: { morning: 'الفطور', noon: 'الغداء', evening: 'العشاء', night: 'النوم' },
+    solid: { '0.5': 'نصف حبة', '1': 'حبة واحدة', '1.5': 'حبة ونصف', '2': 'حبتان', cap: { '0.5': 'نصف كبسولة', '1': 'كبسولة واحدة', '1.5': 'كبسولة ونصف', '2': 'كبسولتان' }, fallback: (v, isCap) => `${v} ${isCap ? 'كبسولة' : 'حبة'}` }
+  },
+  en: {
+    code: 'en',
+    shortBadge: 'EN',
+    nativeName: 'English',
+    dir: 'ltr',
+    fontStack: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif",
+    title: 'Pictorial Prescription',
+    mapTitle: 'Medication Schedule',
+    patientLabel: 'Patient',
+    dateLabel: 'Date',
+    voiceGuide: 'Voice Guide',
+    pharmacyFallback: 'Pharmacy / Medication Map',
+    pharmacyPreviewFallback: 'Your Pharmacy (set in Settings)',
+    supervisorPrefix: 'Pharmacist: ',
+    supervisorDefault: 'Supervising Pharmacist — Visual Guide',
+    safetyNote: 'Please follow the dosing schedule and do not stop treatment without consulting your doctor or pharmacist.',
+    signature: 'Prepared with PharmaVision Pro — Visual Medication Assistant',
+    drugFallback: (i) => `Medication #${i}`,
+    medCount: (n) => (n === 1 ? '1 medication' : `${n} medications`),
+    food: { before: 'Before food', after: 'After food', with: 'With food', any: 'Anytime' },
+    slots: { morning: 'Breakfast', noon: 'Lunch', evening: 'Dinner', night: 'Bedtime' },
+    solid: { '0.5': '½ tablet', '1': '1 tablet', '1.5': '1½ tablets', '2': '2 tablets', cap: { '0.5': '½ capsule', '1': '1 capsule', '1.5': '1½ capsules', '2': '2 capsules' }, fallback: (v, isCap) => `${v} ${isCap ? 'cap(s)' : 'tab(s)'}` }
+  },
+  fr: {
+    code: 'fr',
+    shortBadge: 'FR',
+    nativeName: 'Français',
+    dir: 'ltr',
+    fontStack: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif",
+    title: 'Ordonnance illustrée',
+    mapTitle: 'Plan de prise',
+    patientLabel: 'Patient',
+    dateLabel: 'Date',
+    voiceGuide: 'Guide vocal',
+    pharmacyFallback: 'Pharmacie / Plan de prise',
+    pharmacyPreviewFallback: 'Votre pharmacie (à régler)',
+    supervisorPrefix: 'Pharmacien : ',
+    supervisorDefault: 'Pharmacien responsable — Guide visuel',
+    safetyNote: 'Veuillez respecter les horaires de prise et ne pas arrêter le traitement sans consulter votre médecin ou pharmacien.',
+    signature: 'Préparé avec PharmaVision Pro — Assistant visuel des médicaments',
+    drugFallback: (i) => `Médicament n°${i}`,
+    medCount: (n) => (n === 1 ? '1 médicament' : `${n} médicaments`),
+    food: { before: 'Avant repas', after: 'Après repas', with: 'Avec repas', any: 'Tout moment' },
+    slots: { morning: 'Petit-déj.', noon: 'Déjeuner', evening: 'Dîner', night: 'Coucher' },
+    solid: { '0.5': '½ comp.', '1': '1 comp.', '1.5': '1½ comp.', '2': '2 comp.', cap: { '0.5': '½ gélule', '1': '1 gélule', '1.5': '1½ gélules', '2': '2 gélules' }, fallback: (v, isCap) => `${v} ${isCap ? 'gél.' : 'comp.'}` }
+  },
+  ur: {
+    code: 'ur',
+    shortBadge: 'UR',
+    nativeName: 'اردو',
+    dir: 'rtl',
+    fontStack: "'Noto Naskh Arabic', 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif",
+    title: 'تصویری نسخہ',
+    mapTitle: 'دوائی استعمال کا نقشہ',
+    patientLabel: 'مریض',
+    dateLabel: 'تاریخ',
+    voiceGuide: 'صوتی رہنمائی',
+    pharmacyFallback: 'فارمیسی / دوائی نقشہ',
+    pharmacyPreviewFallback: 'آپ کی فارمیسی (سیٹنگز سے شامل کریں)',
+    supervisorPrefix: 'نگران: ',
+    supervisorDefault: 'نگران فارماسسٹ — بصری رہنمائی',
+    safetyNote: 'براہ کرم خوراک کے اوقات کی پابندی کریں اور ڈاکٹر یا فارماسسٹ کے مشورے کے بغیر علاج بند نہ کریں۔',
+    signature: 'PharmaVision Pro کے ذریعے تیار کردہ — بصری دوائی معاون',
+    drugFallback: (i) => `دوا نمبر ${i}`,
+    medCount: (n) => (n === 1 ? 'نسخے میں 1 دوا' : `نسخے میں ${n} دوائیں`),
+    food: { before: 'کھانے سے پہلے', after: 'کھانے کے بعد', with: 'کھانے کے ساتھ', any: 'کسی بھی وقت' },
+    slots: { morning: 'ناشتہ', noon: 'دوپہر', evening: 'رات', night: 'سوتے وقت' },
+    solid: { '0.5': 'آدھی گولی', '1': '1 گولی', '1.5': 'ڈیڑھ گولی', '2': '2 گولیاں', cap: { '0.5': 'آدھا کیپسول', '1': '1 کیپسول', '1.5': 'ڈیڑھ کیپسول', '2': '2 کیپسول' }, fallback: (v, isCap) => `${v} ${isCap ? 'کیپسول' : 'گولی'}` }
+  },
+  hi: {
+    code: 'hi',
+    shortBadge: 'HI',
+    nativeName: 'हिन्दी',
+    dir: 'ltr',
+    fontStack: "'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', 'FreeSans', system-ui, sans-serif",
+    title: 'सचित्र पर्चा',
+    mapTitle: 'दवा उपयोग तालिका',
+    patientLabel: 'मरीज़',
+    dateLabel: 'तिथि',
+    voiceGuide: 'ध्वनि निर्देश',
+    pharmacyFallback: 'फ़ार्मेसी / दवा तालिका',
+    pharmacyPreviewFallback: 'आपकी फ़ार्मेसी (सेटिंग्स में जोड़ें)',
+    supervisorPrefix: 'फ़ार्मासिस्ट: ',
+    supervisorDefault: 'प्रभारी फ़ार्मासिस्ट — सचित्र निर्देश',
+    safetyNote: 'कृपया खुराक के समय का पालन करें और डॉक्टर या फ़ार्मासिस्ट से सलाह लिए बिना उपचार बंद न करें।',
+    signature: 'PharmaVision Pro द्वारा तैयार — सचित्र दवा सहायक',
+    drugFallback: (i) => `दवा संख्या ${i}`,
+    medCount: (n) => `${n} दवाइयाँ`,
+    food: { before: 'खाने से पहले', after: 'खाने के बाद', with: 'खाने के साथ', any: 'कभी भी' },
+    slots: { morning: 'नाश्ता', noon: 'दोपहर', evening: 'रात', night: 'सोते समय' },
+    solid: { '0.5': 'आधी गोली', '1': '1 गोली', '1.5': 'डेढ़ गोली', '2': '2 गोलियाँ', cap: { '0.5': 'आधा कैप्सूल', '1': '1 कैप्सूल', '1.5': 'डेढ़ कैप्सूल', '2': '2 कैप्सूल' }, fallback: (v, isCap) => `${v} ${isCap ? 'कैप्सूल' : 'गोली'}` }
+  },
+  tr: {
+    code: 'tr',
+    shortBadge: 'TR',
+    nativeName: 'Türkçe',
+    dir: 'ltr',
+    fontStack: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif",
+    title: 'Resimli Reçete',
+    mapTitle: 'İlaç Kullanım Planı',
+    patientLabel: 'Hasta',
+    dateLabel: 'Tarih',
+    voiceGuide: 'Sesli Rehber',
+    pharmacyFallback: 'Eczane / İlaç Planı',
+    pharmacyPreviewFallback: 'Eczaneniz (Ayarlardan ekleyin)',
+    supervisorPrefix: 'Eczacı: ',
+    supervisorDefault: 'Sorumlu Eczacı — Görsel Rehber',
+    safetyNote: 'Lütfen doz saatlerine uyun ve doktorunuza veya eczacınıza danışmadan tedaviyi bırakmayın.',
+    signature: 'PharmaVision Pro ile hazırlandı — Görsel İlaç Asistanı',
+    drugFallback: (i) => `İlaç #${i}`,
+    medCount: (n) => `${n} ilaç`,
+    food: { before: 'Yemekten önce', after: 'Yemekten sonra', with: 'Yemekle', any: 'Her zaman' },
+    slots: { morning: 'Kahvaltı', noon: 'Öğle', evening: 'Akşam', night: 'Yatarken' },
+    solid: { '0.5': 'Yarım hap', '1': '1 tablet', '1.5': '1,5 tablet', '2': '2 tablet', cap: { '0.5': 'Yarım kapsül', '1': '1 kapsül', '1.5': '1,5 kapsül', '2': '2 kapsül' }, fallback: (v, isCap) => `${v} ${isCap ? 'kapsül' : 'tablet'}` }
+  }
+};
+
+let pmapLang = 'ar';
+
+function normalizePmapLang(code) {
+  const c = String(code || 'ar').trim().toLowerCase();
+  return Object.prototype.hasOwnProperty.call(RX_CARD_I18N, c) ? c : 'ar';
+}
+
+function getRxCardI18n(code = pmapLang) {
+  return RX_CARD_I18N[normalizePmapLang(code)];
+}
+
+// Smart offline translator for common Arabic dose phrases, units, and durations ONLY.
+// Drug names and free clinical notes are intentionally NEVER passed here.
+const RX_DOSE_RULES = [
+  // Multi-word phrases (longest first)
+  { re: /علاج\s+مستمر\s+شهري[\u064B-\u0652]*ا[\u064B-\u0652]*/g, map: { en: 'Ongoing monthly', fr: 'Traitement continu', ur: 'ماہانہ مسلسل علاج', hi: 'नियमित मासिक दवा', tr: 'Düzenli aylık' } },
+  { re: /موضعي\s+صباح[\u064B-\u0652]*ا[\u064B-\u0652]*\s*\/\s*مساء[\u064B-\u0652]*/g, map: { en: 'Topical AM/PM', fr: 'Local matin/soir', ur: 'مقامی صبح/شام', hi: 'सुबह/शाम लगाएँ', tr: 'Sabah/Akşam haricen' } },
+  { re: /(?:3|٣|ثلاث)\s+مرات\s+يومي[\u064B-\u0652]*ا[\u064B-\u0652]*/g, map: { en: '3 times daily', fr: '3× par jour', ur: 'دن میں 3 بار', hi: 'दिन में 3 बार', tr: 'Günde 3 kez' } },
+  { re: /(?:مرتين|مرتان)\s+يومي[\u064B-\u0652]*ا[\u064B-\u0652]*/g, map: { en: 'Twice daily', fr: '2× par jour', ur: 'دن میں دو بار', hi: 'दिन में दो बार', tr: 'Günde 2 kez' } },
+  { re: /مرة\s+يومي[\u064B-\u0652]*ا[\u064B-\u0652]*/g, map: { en: 'Once daily', fr: '1× par jour', ur: 'دن میں ایک بار', hi: 'दिन में एक बार', tr: 'Günde 1 kez' } },
+  { re: /عند\s+اللزوم/g, map: { en: 'As needed', fr: 'Au besoin', ur: 'ضرورت کے وقت', hi: 'ज़रूरत पड़ने पर', tr: 'Gerektiğinde' } },
+  { re: /حب[\u064B-\u0652]*ة\s+ونصف/g, map: { en: '1½ tablets', fr: '1½ comp.', ur: 'ڈیڑھ گولی', hi: 'डेढ़ गोली', tr: '1,5 tablet' } },
+  { re: /كبسول[\u064B-\u0652]*ة\s+ونصف/g, map: { en: '1½ capsules', fr: '1½ gél.', ur: 'ڈیڑھ کیپسول', hi: 'डेढ़ कैप्सूल', tr: '1,5 kapsül' } },
+  { re: /حب[\u064B-\u0652]*ة\s+واحدة/g, map: { en: '1 tablet', fr: '1 comp.', ur: '1 گولی', hi: '1 गोली', tr: '1 tablet' } },
+  { re: /نصف\s+حب[\u064B-\u0652]*ة/g, map: { en: '½ tablet', fr: '½ comp.', ur: 'آدھی گولی', hi: 'आधी गोली', tr: 'Yarım tablet' } },
+  { re: /كبسول[\u064B-\u0652]*ة\s+واحدة/g, map: { en: '1 capsule', fr: '1 gélule', ur: '1 کیپسول', hi: '1 कैप्सूल', tr: '1 kapsül' } },
+  { re: /نصف\s+كبسول[\u064B-\u0652]*ة/g, map: { en: '½ capsule', fr: '½ gélule', ur: 'آدھا کیپسول', hi: 'आधा कैप्सूल', tr: 'Yarım kapsül' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*ملاعق\s+صغيرة|([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*ملعق[\u064B-\u0652]*ة\s+صغيرة/g, num: true, map: { en: 'tsp', fr: 'c. à café', ur: 'چھوٹا چمچ', hi: 'छोटा चम्मच', tr: 'tatlı kaşığı' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*ملاعق\s+كبيرة|([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*ملعق[\u064B-\u0652]*ة\s+كبيرة/g, num: true, map: { en: 'tbsp', fr: 'c. à soupe', ur: 'بڑا چمچ', hi: 'बड़ा चम्मच', tr: 'yemek kaşığı' } },
+  { re: /ملعق[\u064B-\u0652]*ة\s+صغيرة/g, map: { en: '1 tsp', fr: '1 c. à café', ur: '1 چھوٹا چمچ', hi: '1 छोटा चम्मच', tr: '1 tatlı kaşığı' } },
+  { re: /ملعق[\u064B-\u0652]*ة\s+كبيرة/g, map: { en: '1 tbsp', fr: '1 c. à soupe', ur: '1 بڑا چمچ', hi: '1 बड़ा चम्मच', tr: '1 yemek kaşığı' } },
+  { re: /دهان\s+موضعي/g, map: { en: 'Topical cream', fr: 'Application locale', ur: 'مقامی استعمال', hi: 'बाहरी प्रयोग', tr: 'Haricen sürün' } },
+  { re: /طبقة\s+رقيقة/g, map: { en: 'Thin layer', fr: 'Couche mince', ur: 'پتلی تہہ', hi: 'पतली परत', tr: 'İnce tabaka' } },
+  { re: /بخ[\u064B-\u0652]*ة\s+واحدة/g, map: { en: '1 puff', fr: '1 bouffée', ur: '1 پف', hi: '1 पफ़', tr: '1 puf' } },
+  { re: /نقط[\u064B-\u0652]*ة\s+واحدة|قطر[\u064B-\u0652]*ة\s+واحدة/g, map: { en: '1 drop', fr: '1 goutte', ur: '1 قطرہ', hi: '1 बूँद', tr: '1 damla' } },
+  { re: /تحمي?ل[\u064B-\u0652]*ة\s+واحدة/g, map: { en: '1 suppository', fr: '1 suppositoire', ur: '1 سپوزٹری', hi: '1 सपोसिटरी', tr: '1 fitil' } },
+  { re: /حقن[\u064B-\u0652]*ة\s+واحدة/g, map: { en: '1 injection', fr: '1 injection', ur: '1 انجکشن', hi: '1 इंजेक्शन', tr: '1 enjeksiyon' } },
+  { re: /[أا]مبول[\u064B-\u0652]*ة?\s+واحد[ة]?/g, map: { en: '1 ampoule', fr: '1 ampoule', ur: '1 ایمپول', hi: '1 एम्प्यूल', tr: '1 ampul' } },
+  { re: /(?:كيس|ظرف)\s+واحد/g, map: { en: '1 sachet', fr: '1 sachet', ur: '1 ساشے', hi: '1 सैशे', tr: '1 saşe' } },
+  // Dual nouns
+  { re: /(?:حبتان|حبتين)/g, map: { en: '2 tablets', fr: '2 comp.', ur: '2 گولیاں', hi: '2 गोलियाँ', tr: '2 tablet' } },
+  { re: /(?:كبسولتان|كبسولتين)/g, map: { en: '2 capsules', fr: '2 gélules', ur: '2 کیپسول', hi: '2 कैप्सूल', tr: '2 kapsül' } },
+  { re: /(?:نقطتان|نقطتين|قطرتان|قطرتين)/g, map: { en: '2 drops', fr: '2 gouttes', ur: '2 قطرے', hi: '2 बूँदें', tr: '2 damla' } },
+  { re: /(?:بختان|بختين)/g, map: { en: '2 puffs', fr: '2 bouffées', ur: '2 پف', hi: '2 पफ़', tr: '2 puf' } },
+  // Number + unit / duration (preserves digits)
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*مل(?=$|[\s,،/()\-])/g, num: true, map: { en: 'ml', fr: 'ml', ur: 'ملی لیٹر', hi: 'मिली', tr: 'ml' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*(?:نقط|نقطة|قطرات|قطرة)(?=$|[\s,،/()\-])/g, num: true, map: { en: 'drops', fr: 'gouttes', ur: 'قطرے', hi: 'बूँदें', tr: 'damla' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*(?:بخ[\u064B-\u0652]*ات|بخ[\u064B-\u0652]*ة)(?=$|[\s,،/()\-])/g, num: true, map: { en: 'puffs', fr: 'bouffées', ur: 'پف', hi: 'पफ़', tr: 'puf' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*(?:حبات|حبة|أقراص|قرص)(?=$|[\s,،/()\-])/g, num: true, map: { en: 'tabs', fr: 'comp.', ur: 'گولیاں', hi: 'गोलियाँ', tr: 'tablet' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*(?:كبسولات|كبسولة)(?=$|[\s,،/()\-])/g, num: true, map: { en: 'caps', fr: 'gél.', ur: 'کیپسول', hi: 'कैप्सूल', tr: 'kapsül' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*(?:[أا]مبولات|[أا]مبولة|[أا]مبول)(?=$|[\s,،/()\-])/g, num: true, map: { en: 'amp', fr: 'amp.', ur: 'ایمپول', hi: 'एम्प्यूल', tr: 'ampul' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*(?:أكياس|كيس)(?=$|[\s,،/()\-])/g, num: true, map: { en: 'sachets', fr: 'sachets', ur: 'ساشے', hi: 'सैशे', tr: 'saşe' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*(?:تحاميل|تحميلة)(?=$|[\s,،/()\-])/g, num: true, map: { en: 'supp.', fr: 'supp.', ur: 'سپوزٹری', hi: 'सपोसिटरी', tr: 'fitil' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*(?:أيام|يوم[\u064B-\u0652]*ا[\u064B-\u0652]*|يوم)(?=$|[\s,،/()\-])/g, num: true, map: { en: 'days', fr: 'jours', ur: 'دن', hi: 'दिन', tr: 'gün' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*(?:أسابيع|أسبوع[\u064B-\u0652]*ا[\u064B-\u0652]*|أسبوع)(?=$|[\s,،/()\-])/g, num: true, map: { en: 'weeks', fr: 'semaines', ur: 'ہفتے', hi: 'सप्ताह', tr: 'hafta' } },
+  { re: /([0-9٠-٩]+(?:[.,][0-9٠-٩]+)?)\s*(?:أشهر|شهر[\u064B-\u0652]*ا[\u064B-\u0652]*|شهر)(?=$|[\s,،/()\-])/g, num: true, map: { en: 'months', fr: 'mois', ur: 'مہینے', hi: 'महीने', tr: 'ay' } },
+  // Standalone common units
+  { re: /(^|[\s,،/()\-])مل(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'ml', fr: 'ml', ur: 'ملی لیٹر', hi: 'मिली', tr: 'ml' } },
+  { re: /(^|[\s,،/()\-])(?:قطرات|نقط)(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'drops', fr: 'gouttes', ur: 'قطرے', hi: 'बूँदें', tr: 'damla' } },
+  { re: /(^|[\s,،/()\-])(?:قطرة|نقطة)(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'drop', fr: 'goutte', ur: 'قطرہ', hi: 'बूँद', tr: 'damla' } },
+  { re: /(^|[\s,،/()\-])بخ[\u064B-\u0652]*ات(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'puffs', fr: 'bouffées', ur: 'پف', hi: 'पफ़', tr: 'puf' } },
+  { re: /(^|[\s,،/()\-])بخ[\u064B-\u0652]*ة(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'puff', fr: 'bouffée', ur: 'پف', hi: 'पफ़', tr: 'puf' } },
+  { re: /(^|[\s,،/()\-])دهان(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'cream/ointment', fr: 'pommade', ur: 'مرہم/کریم', hi: 'लेप/क्रीम', tr: 'krem' } },
+  { re: /(^|[\s,،/()\-])تحميلة(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'suppository', fr: 'suppositoire', ur: 'سپوزٹری', hi: 'सपोसिटरी', tr: 'fitil' } },
+  { re: /(^|[\s,،/()\-])[أا]مبول(?:ة)?(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'ampoule', fr: 'ampoule', ur: 'ایمپول', hi: 'एम्प्यूल', tr: 'ampul' } },
+  { re: /(^|[\s,،/()\-])كيس(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'sachet', fr: 'sachet', ur: 'ساشے', hi: 'सैशे', tr: 'saşe' } },
+  { re: /(^|[\s,،/()\-])حقنة(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'injection', fr: 'injection', ur: 'انجکشن', hi: 'इंजेक्शन', tr: 'enjeksiyon' } },
+  { re: /(^|[\s,،/()\-])حبة(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'tablet', fr: 'comp.', ur: 'گولی', hi: 'गोली', tr: 'tablet' } },
+  { re: /(^|[\s,،/()\-])كبسولة(?=$|[\s,،/()\-])/g, bound: true, map: { en: 'capsule', fr: 'gélule', ur: 'کیپسول', hi: 'कैप्सूल', tr: 'kapsül' } }
+];
+
+function translateDoseText(rawText, langCode = pmapLang) {
+  const txt = String(rawText ?? '');
+  if (!txt.trim()) return txt;
+  const lang = normalizePmapLang(langCode);
+  if (lang === 'ar') return txt;
+  let out = txt;
+  for (const rule of RX_DOSE_RULES) {
+    const rep = rule.map[lang];
+    if (!rep) continue;
+    if (rule.num) {
+      out = out.replace(rule.re, (...args) => {
+        const numRaw = args[1] || args[2] || '';
+        const normNum = numRaw.replace(/[٠-٩]/g, ch => String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)));
+        return `${normNum} ${rep}`;
+      });
+    } else if (rule.bound) {
+      out = out.replace(rule.re, (_, pre) => `${pre}${rep}`);
+    } else {
+      out = out.replace(rule.re, rep);
+    }
+  }
+  if (out !== txt && (lang === 'en' || lang === 'fr' || lang === 'hi' || lang === 'tr')) {
+    out = out.replace(/،/g, ',');
+  }
+  return out;
+}
+
+function getPmapSolidLabelLocalized(amtVal, langCode = pmapLang, formId = 'tablet') {
+  const i18n = getRxCardI18n(langCode);
+  const v = String(amtVal || '1').trim();
+  const isCap = formId === 'capsule';
+  if (isCap && i18n.solid.cap && i18n.solid.cap[v]) return i18n.solid.cap[v];
+  if (i18n.solid[v]) return i18n.solid[v];
+  return i18n.solid.fallback(v, isCap);
+}
+
+function syncPmapLangUI() {
+  const i18n = getRxCardI18n(pmapLang);
+  const bar = document.getElementById('pmapLangBar');
+  if (bar) {
+    bar.querySelectorAll('[data-pmap-lang]').forEach(btn => {
+      const on = btn.getAttribute('data-pmap-lang') === i18n.code;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-checked', String(on));
+    });
+  }
+  const badge = document.getElementById('pmapLangDirBadge');
+  if (badge) {
+    badge.textContent = `${i18n.shortBadge} • ${i18n.dir.toUpperCase()}`;
+  }
+}
+
+function setPmapLang(langCode, redraw = true) {
+  pmapLang = normalizePmapLang(langCode);
+  syncPmapLangUI();
+  if (redraw && typeof renderPmapPreview === 'function') {
+    renderPmapPreview();
+  }
+}
+
 const PMAP_FORMS = [
   { id: 'tablet',    label: 'أقراص',      bg: '#EFF6FF', border: '#93C5FD', color: '#0284C7', isSolid: true,  defaultAmt: '1' },
   { id: 'capsule',   label: 'كبسولات',    bg: '#F5F3FF', border: '#C4B5FD', color: '#7C3AED', isSolid: true,  defaultAmt: '1' },
@@ -13307,7 +13651,9 @@ function getPmapData() {
     ? storedBrand
     : pharmacyBrand;
   pharmacyBrand = brand;
+  const lang = normalizePmapLang(pmapLang);
   return {
+    lang,
     patient,
     drugs: pmapDrugs.map(d => ({
       id: d.id,
@@ -13376,61 +13722,72 @@ function getPmapAlertSvg(size = 15) {
 }
 
 function buildPmapSheetHtml(data = getPmapData()) {
-  const pName = data.hasBrand ? data.brand.pharmacyName : 'صيدليتك (أضف الاسم من الإعدادات)';
+  const i18n = getRxCardI18n(data.lang);
+  const isRtl = i18n.dir === 'rtl';
+  const pName = data.hasBrand ? data.brand.pharmacyName : i18n.pharmacyPreviewFallback;
   const pSub = (data.brand && data.brand.pharmacistName)
-    ? `إشراف: ${data.brand.pharmacistName}`
-    : 'الصيدلي المشرف — إرشاد دوائي بصري';
+    ? `${i18n.supervisorPrefix}${data.brand.pharmacistName}`
+    : i18n.supervisorDefault;
   const logoHtml = (data.brand && isSafeImageDataUrl(data.brand.logoDataUrl))
-    ? `<img src="${data.brand.logoDataUrl}" alt="شعار الصيدلية" />`
+    ? `<img src="${data.brand.logoDataUrl}" alt="Pharmacy Logo" />`
     : getDefaultPharmacyLogoSvg(32);
 
   const rowsHtml = data.drugs.map((d, idx) => {
     const fMeta = PMAP_FORM_MAP[d.form] || PMAP_FORM_MAP.tablet;
     const foodMeta = PMAP_FOOD_MAP[d.food] || PMAP_FOOD_MAP.after;
+    const foodLabel = i18n.food[d.food] || foodMeta.label;
+    const durLabel = d.duration ? translateDoseText(d.duration, i18n.code) : '';
     const boxHtml = d.photoDataUrl
-      ? `<img src="${d.photoDataUrl}" alt="${escHtml(d.name || 'صورة الدواء')}" />`
+      ? `<img src="${d.photoDataUrl}" alt="${escHtml(d.name || i18n.drugFallback(idx + 1))}" />`
       : getPmapFormSvg(d.form, 58);
 
     const cellsHtml = PMAP_SLOTS.map(s => {
       const sl = d.slots[s.id];
+      const slotShort = i18n.slots[s.id] || s.short;
       if (!sl || !sl.on) {
         return `<div class="pmap-cell">
           ${getPmapSlotSvg(s.id, 22, false)}
-          <div class="pmap-cell-lbl">${escHtml(s.short)}</div>
+          <div class="pmap-cell-lbl">${escHtml(slotShort)}</div>
           <div class="pmap-cell-off">—</div>
         </div>`;
       }
+      const amtText = fMeta.isSolid
+        ? getPmapSolidLabelLocalized(sl.amt, i18n.code, d.form)
+        : translateDoseText(sl.amt || fMeta.defaultAmt, i18n.code);
       const amtContent = fMeta.isSolid
         ? `<div style="margin:0.12rem 0;">${getPmapPillGraphicSvg(d.form, sl.amt, 0.96)}</div>
-           <div class="pmap-cell-amt">${escHtml(getPmapSolidLabel(sl.amt))}</div>`
+           <div class="pmap-cell-amt">${escHtml(amtText)}</div>`
         : `<div style="margin:0.12rem 0;">${getPmapCellFormSvg(d.form, 24)}</div>
-           <div class="pmap-cell-amt">${escHtml(sl.amt || fMeta.defaultAmt)}</div>`;
+           <div class="pmap-cell-amt">${escHtml(amtText)}</div>`;
       return `<div class="pmap-cell on-${s.id}">
         ${getPmapSlotSvg(s.id, 24, true)}
-        <div class="pmap-cell-lbl" style="color:${s.text};">${escHtml(s.short)}</div>
+        <div class="pmap-cell-lbl" style="color:${s.text};">${escHtml(slotShort)}</div>
         ${amtContent}
       </div>`;
     }).join('');
 
+    const badgeEl = `<span style="flex-shrink:0;width:22px;height:22px;border-radius:9999px;background:#0d9488;color:#ffffff;font-size:0.72rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;">${idx + 1}</span>`;
+    const boxEl = `<div class="pmap-box-img" style="border-color:${d.photoDataUrl ? '#94a3b8' : fMeta.border};background:${d.photoDataUrl ? '#ffffff' : fMeta.bg};">${boxHtml}</div>`;
+    const infoEl = `
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.35rem;text-align:${isRtl ? 'right' : 'left'};">
+        <div style="display:flex;align-items:flex-start;justify-content:${isRtl ? 'space-between' : 'flex-start'};gap:0.4rem;">
+          ${isRtl
+            ? `<div style="font-size:0.96rem;font-weight:900;color:#0f2937;line-height:1.35;">${escHtml(d.name || i18n.drugFallback(idx + 1))}</div>${badgeEl}`
+            : `${badgeEl}<div style="font-size:0.96rem;font-weight:900;color:#0f2937;line-height:1.35;min-width:0;">${escHtml(d.name || i18n.drugFallback(idx + 1))}</div>`}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+          <span class="pmap-food-pill pmap-food-${d.food}">${getPmapFoodSvg(d.food, foodMeta.text, 14)}<span>${escHtml(foodLabel)}</span></span>
+          ${durLabel ? `<span class="pmap-dur-pill">${RX_SVG_ICONS.calendar}<span>${escHtml(durLabel)}</span></span>` : ''}
+        </div>
+        ${d.note ? `<div class="pmap-note-line">${getPmapAlertSvg(15)}<span>${escHtml(d.note)}</span></div>` : ''}
+      </div>`;
+
     return `
       <div class="pmap-drug-row">
         <div class="pmap-drug-top">
-          <div class="pmap-box-img" style="border-color:${d.photoDataUrl ? '#94a3b8' : fMeta.border};background:${d.photoDataUrl ? '#ffffff' : fMeta.bg};">
-            ${boxHtml}
-          </div>
-          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.35rem;">
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.35rem;">
-              <div style="font-size:0.96rem;font-weight:900;color:#0f2937;line-height:1.35;">${escHtml(d.name || `الدواء رقم ${idx + 1}`)}</div>
-              <span style="flex-shrink:0;width:22px;height:22px;border-radius:9999px;background:#0d9488;color:#ffffff;font-size:0.72rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;">${idx + 1}</span>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
-              <span class="pmap-food-pill pmap-food-${d.food}">${getPmapFoodSvg(d.food, foodMeta.text, 14)}<span>${escHtml(foodMeta.label)}</span></span>
-              ${d.duration ? `<span class="pmap-dur-pill">${RX_SVG_ICONS.calendar}<span>${escHtml(d.duration)}</span></span>` : ''}
-            </div>
-            ${d.note ? `<div class="pmap-note-line">${getPmapAlertSvg(15)}<span>${escHtml(d.note)}</span></div>` : ''}
-          </div>
+          ${isRtl ? `${boxEl}${infoEl}` : `${infoEl}${boxEl}`}
         </div>
-        <div class="pmap-strip-4">${cellsHtml}</div>
+        <div class="pmap-strip-4" dir="${i18n.dir}">${cellsHtml}</div>
       </div>`;
   }).join('');
 
@@ -13440,30 +13797,30 @@ function buildPmapSheetHtml(data = getPmapData()) {
   if (data.brand && data.brand.phone) footItems.push(`<span style="display:inline-flex;align-items:center;gap:0.2rem;">${RX_SVG_ICONS.phone}<span dir="ltr" style="unicode-bidi:isolate;">${escHtml(data.brand.phone)}</span></span>`);
 
   return `
-    <div class="pmap-hdr">
+    <div class="pmap-hdr" dir="${i18n.dir}" style="font-family:${i18n.fontStack};">
       <div style="display:flex;align-items:center;gap:0.65rem;min-width:0;">
         <div class="pmap-logo-box">${logoHtml}</div>
-        <div style="min-width:0;line-height:1.35;">
+        <div style="min-width:0;line-height:1.35;text-align:${isRtl ? 'right' : 'left'};">
           <div style="font-size:1.02rem;font-weight:900;">${escHtml(pName)}</div>
           <div style="font-size:0.72rem;font-weight:700;opacity:0.93;">${escHtml(pSub)}</div>
         </div>
       </div>
-      <div style="text-align:left;flex-shrink:0;font-size:0.68rem;font-weight:800;opacity:0.94;">
-        <div>التاريخ</div>
+      <div style="text-align:${isRtl ? 'left' : 'right'};flex-shrink:0;font-size:0.68rem;font-weight:800;opacity:0.94;">
+        <div>${escHtml(i18n.dateLabel)}</div>
         <div dir="ltr" style="unicode-bidi:isolate;">${escHtml(data.date)}</div>
       </div>
     </div>
-    <div class="pmap-title-strip">
-      <div style="font-size:0.92rem;font-weight:900;color:#0f766e;">خريطة استخدام الأدوية</div>
+    <div class="pmap-title-strip" dir="${i18n.dir}" style="font-family:${i18n.fontStack};">
+      <div style="font-size:0.92rem;font-weight:900;color:#0f766e;">${escHtml(i18n.mapTitle)}</div>
       ${data.patient
-        ? `<div style="font-size:0.86rem;font-weight:900;color:#0f2937;">اسم المريض: <span style="color:#0284c7;">${escHtml(data.patient)}</span></div>`
-        : `<div style="font-size:0.76rem;font-weight:800;color:#475569;">${data.drugs.length} أدوية في الوصفة</div>`}
+        ? `<div style="font-size:0.86rem;font-weight:900;color:#0f2937;">${escHtml(i18n.patientLabel)}: <span style="color:#0284c7;">${escHtml(data.patient)}</span></div>`
+        : `<div style="font-size:0.76rem;font-weight:800;color:#475569;">${escHtml(i18n.medCount(data.drugs.length))}</div>`}
     </div>
-    <div class="pmap-body">${rowsHtml}</div>
-    <div class="pmap-ftr">
+    <div class="pmap-body" dir="${i18n.dir}" style="font-family:${i18n.fontStack};">${rowsHtml}</div>
+    <div class="pmap-ftr" dir="${i18n.dir}" style="font-family:${i18n.fontStack};">
       ${footItems.length ? `<div class="pmap-ftr-brand">${footItems.join('')}</div>` : ''}
-      <div class="pmap-ftr-safe">${escHtml(PMAP_SAFETY_NOTE)}</div>
-      <div class="pmap-ftr-sig">${escHtml(PMAP_SIGNATURE)}</div>
+      <div class="pmap-ftr-safe">${escHtml(i18n.safetyNote)}</div>
+      <div class="pmap-ftr-sig">${escHtml(i18n.signature)}</div>
     </div>`;
 }
 
@@ -13603,7 +13960,15 @@ function renderPmapPreview() {
       sum.innerHTML = `لم تُضبط الهوية بعد • <bdi dir="ltr">${escHtml(data.date)}</bdi>`;
     }
   }
-  if (prev) prev.innerHTML = buildPmapSheetHtml(data);
+  if (prev) {
+    const i18n = getRxCardI18n(data.lang);
+    prev.setAttribute('dir', i18n.dir);
+    prev.setAttribute('lang', i18n.code);
+    prev.style.direction = i18n.dir;
+    prev.style.fontFamily = i18n.fontStack;
+    prev.innerHTML = buildPmapSheetHtml(data);
+  }
+  syncPmapLangUI();
   renderPmapSafetyShield();
   if (typeof renderPmapVoiceCue === 'function') renderPmapVoiceCue(data);
   if (typeof syncPmapVoiceStaleWarn === 'function') syncPmapVoiceStaleWarn(data);
@@ -13889,6 +14254,34 @@ async function renderPmapCanvas(data = getPmapData()) {
     ...data.drugs.map(d => loadImgFromDataUrl(d.photoDataUrl))
   ]);
 
+  const i18n = getRxCardI18n(data.lang);
+  const isRtl = i18n.dir === 'rtl';
+  const F = i18n.fontStack;
+  const fnt = (w, px) => `${w} ${px}px ${F}`;
+  const alignMain = isRtl ? 'right' : 'left';
+  const dirMain = i18n.dir;
+
+  const fitFontPx = (ctx2d, txt, maxW, weight, startPx, minPx) => {
+    let px = startPx;
+    while (px > minPx) {
+      ctx2d.font = fnt(weight, px);
+      if (ctx2d.measureText(txt).width <= maxW) break;
+      px -= 1;
+    }
+    return px;
+  };
+
+  const layoutSlotText = (ctx2d, txt, maxW, weight, startPx, minPx) => {
+    const s = String(txt || '');
+    ctx2d.font = fnt(weight, startPx);
+    if (ctx2d.measureText(s).width <= maxW) return { px: startPx, lines: [s] };
+    const px = fitFontPx(ctx2d, s, maxW, weight, startPx, minPx);
+    ctx2d.font = fnt(weight, px);
+    if (ctx2d.measureText(s).width <= maxW) return { px, lines: [s] };
+    const wrapped = measureWrappedLines(ctx2d, s, maxW);
+    return { px: minPx, lines: wrapped.slice(0, 2) };
+  };
+
   // Explicit bright elder-friendly medical palette — NEVER reads CSS or Dark Mode
   const C = {
     cardBg: '#FFFFFF',
@@ -13914,40 +14307,75 @@ async function renderPmapCanvas(data = getPmapData()) {
   const boxSize = 156;
   const rowPad = 24;
   const rowInnerW = innerW - rowPad * 2;
-  const textAreaW = rowInnerW - boxSize - 26 - 48; // space beside photo & row badge
+  const badgeW = 42;
+  const textAreaW = isRtl
+    ? (rowInnerW - boxSize - 26 - 48)
+    : (rowInnerW - boxSize - 26 - badgeW - 18);
+  const pillsAvailW = isRtl ? textAreaW : (rowInnerW - boxSize - 26);
 
   const mc = document.createElement('canvas').getContext('2d');
-  mc.direction = 'rtl';
+  mc.direction = dirMain;
 
-  const pName = data.hasBrand ? data.brand.pharmacyName : 'صيدلية / خريطة الأدوية';
+  const pName = data.hasBrand ? data.brand.pharmacyName : i18n.pharmacyFallback;
   const pSub = (data.brand && data.brand.pharmacistName)
-    ? `إشراف: ${data.brand.pharmacistName}`
-    : 'الصيدلي المشرف — إرشاد دوائي بصري';
+    ? `${i18n.supervisorPrefix}${data.brand.pharmacistName}`
+    : i18n.supervisorDefault;
   const logoSize = 104;
   const hdrTextMaxW = innerW - logoSize - 220;
 
-  mc.font = '900 38px Cairo, Tajawal, system-ui, sans-serif';
+  mc.font = fnt(900, 38);
   const pNameLines = measureWrappedLines(mc, pName, hdrTextMaxW);
-  mc.font = '700 24px Cairo, Tajawal, system-ui, sans-serif';
+  mc.font = fnt(700, 24);
   const pSubLines = measureWrappedLines(mc, pSub, hdrTextMaxW);
   const hdrH = Math.max(158, 52 + pNameLines.length * 46 + pSubLines.length * 34);
 
   const titleStripH = 86;
 
-  // Measure each drug row dynamically
+  // Measure each drug row dynamically (including pill wrapping & 2-line slot wrapping)
+  const sGap = 14;
+  const sW = (rowInnerW - sGap * 3) / 4;
   const rowLayouts = data.drugs.map((d, idx) => {
-    mc.font = '900 34px Cairo, Tajawal, system-ui, sans-serif';
-    const nameLines = measureWrappedLines(mc, d.name || `الدواء رقم ${idx + 1}`, textAreaW);
-    mc.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
+    const fMeta = PMAP_FORM_MAP[d.form] || PMAP_FORM_MAP.tablet;
+    const foodLabel = i18n.food[d.food] || (PMAP_FOOD_MAP[d.food] || PMAP_FOOD_MAP.after).label;
+    const durLabel = d.duration ? translateDoseText(d.duration, i18n.code) : '';
+
+    mc.font = fnt(900, 34);
+    const nameLines = measureWrappedLines(mc, d.name || i18n.drugFallback(idx + 1), textAreaW);
+
+    mc.font = fnt(800, 22);
+    const foodW = Math.min(pillsAvailW, mc.measureText(foodLabel).width + 64);
+    const durW = durLabel ? Math.min(pillsAvailW, mc.measureText(durLabel).width + 36) : 0;
+    const wrapDur = !!(durLabel && (foodW + 14 + durW > pillsAvailW));
+    const pillsRowH = wrapDur ? 92 : 44;
+
+    mc.font = fnt(800, 22);
     const noteWrapW = rowInnerW - boxSize - 24 - 62;
     const noteLines = d.note ? measureWrappedLines(mc, d.note, noteWrapW) : [];
-    const pillsRowH = 44;
     const noteH = noteLines.length ? (noteLines.length * 32 + 18) : 0;
+
     const textColH = nameLines.length * 44 + 12 + pillsRowH + (noteH ? 12 + noteH : 0);
     const topH = Math.max(boxSize, textColH);
-    const stripH = 148;
+
+    // Pre-layout slot label & dose texts for auto-fit / 2-line wrap
+    let anySlotWrapped = false;
+    const slotLayouts = PMAP_SLOTS.map(s => {
+      const sl = d.slots[s.id];
+      const on = !!(sl && sl.on);
+      const lblLay = layoutSlotText(mc, i18n.slots[s.id] || s.short, sW - 14, 900, 21, 15);
+      if (lblLay.lines.length > 1) anySlotWrapped = true;
+      let amtLay = null;
+      if (on) {
+        const amtText = fMeta.isSolid
+          ? getPmapSolidLabelLocalized(sl.amt, i18n.code, d.form)
+          : translateDoseText(sl.amt || fMeta.defaultAmt, i18n.code);
+        amtLay = layoutSlotText(mc, amtText, sW - 14, 900, fMeta.isSolid ? 21 : 22, 15);
+        if (amtLay.lines.length > 1) anySlotWrapped = true;
+      }
+      return { lblLay, amtLay };
+    });
+    const stripH = anySlotWrapped ? 174 : 148;
     const totalH = rowPad + topH + 22 + stripH + rowPad;
-    return { nameLines, noteLines, topH, stripH, totalH };
+    return { nameLines, noteLines, foodLabel, foodW, durLabel, durW, wrapDur, topH, stripH, totalH, slotLayouts };
   });
 
   const rowsGap = 24;
@@ -13957,12 +14385,12 @@ async function renderPmapCanvas(data = getPmapData()) {
   const ftrParts = [];
   if (data.hasBrand) ftrParts.push(data.brand.pharmacyName);
   if (data.brand && data.brand.address) ftrParts.push(data.brand.address);
-  mc.font = '800 24px Cairo, Tajawal, system-ui, sans-serif';
+  mc.font = fnt(800, 24);
   const ftrLine1 = ftrParts.length ? measureWrappedLines(mc, ftrParts.join(' • '), innerW - 30) : [];
   const ftrPhone = (data.brand && data.brand.phone) ? data.brand.phone : '';
   const hasAnyFtrBrand = ftrLine1.length > 0 || !!ftrPhone;
-  mc.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
-  const safetyLines = measureWrappedLines(mc, PMAP_SAFETY_NOTE, innerW - 20);
+  mc.font = fnt(800, 22);
+  const safetyLines = measureWrappedLines(mc, i18n.safetyNote, innerW - 20);
   const ftrH = 48
     + (ftrLine1.length ? ftrLine1.length * 34 : 0)
     + (ftrPhone ? 36 : 0)
@@ -13982,8 +14410,8 @@ async function renderPmapCanvas(data = getPmapData()) {
   ctx.scale(scale, scale);
   ctx.globalAlpha = 1;
   ctx.textBaseline = 'alphabetic';
-  ctx.direction = 'rtl';
-  ctx.textAlign = 'right';
+  ctx.direction = dirMain;
+  ctx.textAlign = alignMain;
 
   // White page backdrop
   ctx.fillStyle = C.cardBg;
@@ -13996,8 +14424,8 @@ async function renderPmapCanvas(data = getPmapData()) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, hdrH);
 
-  // Logo square (right side in RTL)
-  const logoX = W - pad - logoSize;
+  // Logo square (right in RTL, left in LTR)
+  const logoX = isRtl ? (W - pad - logoSize) : pad;
   const logoY = (hdrH - logoSize) / 2;
   drawCardBox(ctx, logoX, logoY, logoSize, logoSize, 20, C.cardBg, null, 0);
   if (logoImg) {
@@ -14009,7 +14437,7 @@ async function renderPmapCanvas(data = getPmapData()) {
     const dh = logoImg.height * sc;
     ctx.drawImage(logoImg, logoX + (logoSize - dw) / 2, logoY + (logoSize - dh) / 2, dw, dh);
     ctx.restore();
-    ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.globalAlpha = 1;
+    ctx.direction = dirMain; ctx.textAlign = alignMain; ctx.globalAlpha = 1;
   } else {
     drawCardBox(ctx, logoX + 43, logoY + 20, 18, 64, 7, C.teal, null, 0);
     drawCardBox(ctx, logoX + 20, logoY + 43, 64, 18, 7, C.teal, null, 0);
@@ -14017,22 +14445,26 @@ async function renderPmapCanvas(data = getPmapData()) {
   }
 
   // Header text
-  const textRight = logoX - 24;
+  const hdrTextX = isRtl ? (logoX - 24) : (logoX + logoSize + 24);
   let hy = (hdrH - (pNameLines.length * 46 + pSubLines.length * 34)) / 2 + 34;
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '900 38px Cairo, Tajawal, system-ui, sans-serif';
-  pNameLines.forEach(ln => { ctx.fillText(ln, textRight, hy, hdrTextMaxW); hy += 46; });
-  ctx.font = '700 24px Cairo, Tajawal, system-ui, sans-serif';
+  ctx.font = fnt(900, 38);
+  pNameLines.forEach(ln => { ctx.fillText(ln, hdrTextX, hy, hdrTextMaxW); hy += 46; });
+  ctx.font = fnt(700, 24);
   ctx.fillStyle = 'rgba(255,255,255,0.95)';
-  pSubLines.forEach(ln => { ctx.fillText(ln, textRight, hy, hdrTextMaxW); hy += 34; });
+  pSubLines.forEach(ln => { ctx.fillText(ln, hdrTextX, hy, hdrTextMaxW); hy += 34; });
 
-  // Date left side
+  // Date opposite side (date digits always LTR)
+  const dateX = isRtl ? pad : (W - pad);
+  const dateAlign = isRtl ? 'left' : 'right';
   ctx.save();
-  ctx.textAlign = 'left'; ctx.direction = 'ltr';
-  ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = '800 20px Cairo, Tajawal, system-ui, sans-serif';
-  ctx.fillText('التاريخ', pad, hdrH / 2 - 8);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
-  ctx.fillText(data.date, pad, hdrH / 2 + 24);
+  ctx.textAlign = dateAlign;
+  ctx.direction = dirMain;
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = fnt(800, 20);
+  ctx.fillText(i18n.dateLabel, dateX, hdrH / 2 - 8);
+  ctx.direction = 'ltr';
+  ctx.fillStyle = '#FFFFFF'; ctx.font = fnt(900, 24);
+  ctx.fillText(data.date, dateX, hdrH / 2 + 24);
   ctx.restore();
 
   // Mint title strip
@@ -14040,14 +14472,20 @@ async function renderPmapCanvas(data = getPmapData()) {
   ctx.fillRect(0, hdrH, W, titleStripH);
   ctx.fillStyle = C.mintBorder;
   ctx.fillRect(0, hdrH + titleStripH - 3, W, 3);
-  ctx.direction = 'rtl'; ctx.textAlign = 'right';
-  ctx.fillStyle = C.tealDark; ctx.font = '900 31px Cairo, Tajawal, system-ui, sans-serif';
-  ctx.fillText('خريطة استخدام الأدوية', W - pad, hdrH + 54);
+  ctx.direction = dirMain; ctx.textAlign = alignMain;
+  const titleMaxW = innerW * 0.48;
+  const titlePx = fitFontPx(ctx, i18n.mapTitle, titleMaxW, 900, 31, 22);
+  ctx.fillStyle = C.tealDark; ctx.font = fnt(900, titlePx);
+  ctx.fillText(i18n.mapTitle, isRtl ? (W - pad) : pad, hdrH + 54, titleMaxW);
+
   ctx.save();
-  ctx.textAlign = 'left';
-  ctx.font = '900 27px Cairo, Tajawal, system-ui, sans-serif';
+  ctx.direction = dirMain;
+  ctx.textAlign = isRtl ? 'left' : 'right';
+  const patTxt = data.patient ? `${i18n.patientLabel}: ${data.patient}` : i18n.medCount(data.drugs.length);
+  const patPx = fitFontPx(ctx, patTxt, innerW * 0.48, 900, 27, 20);
+  ctx.font = fnt(900, patPx);
   ctx.fillStyle = data.patient ? C.blue : C.sub;
-  ctx.fillText(data.patient ? `المريض: ${data.patient}` : `${data.drugs.length} أدوية في الوصفة`, pad, hdrH + 54, innerW * 0.52);
+  ctx.fillText(patTxt, isRtl ? pad : (W - pad), hdrH + 54, innerW * 0.48);
   ctx.restore();
 
   // Drug cards
@@ -14060,7 +14498,7 @@ async function renderPmapCanvas(data = getPmapData()) {
 
     drawCardBox(ctx, pad, y, innerW, lay.totalH, 26, '#FFFFFF', C.border, 3);
 
-    // Square box image (right side)
+    // Square box image (right side in both modes — opposite left text & top-left badge in LTR)
     const bx = W - pad - rowPad - boxSize;
     const by = y + rowPad;
     drawCardBox(ctx, bx, by, boxSize, boxSize, 22, photoImg ? '#FFFFFF' : fMeta.bg, photoImg ? '#94A3B8' : fMeta.border, 3.5);
@@ -14070,87 +14508,113 @@ async function renderPmapCanvas(data = getPmapData()) {
       ctx.clip();
       ctx.drawImage(photoImg, bx + 4, by + 4, boxSize - 8, boxSize - 8);
       ctx.restore();
-      ctx.direction = 'rtl'; ctx.textAlign = 'right'; ctx.globalAlpha = 1;
+      ctx.direction = dirMain; ctx.textAlign = alignMain; ctx.globalAlpha = 1;
     } else {
       drawPmapFormCanvasIcon(ctx, d.form, bx + boxSize / 2, by + boxSize / 2, 108);
     }
 
-    // Index badge (top-left of row)
+    // Index badge (top-left of row in both RTL preserved layout & LTR spec)
     const numX = pad + rowPad;
     const numY = y + rowPad;
-    drawCardBox(ctx, numX, numY, 42, 42, 21, C.teal, null, 0);
+    drawCardBox(ctx, numX, numY, badgeW, badgeW, badgeW / 2, C.teal, null, 0);
     ctx.save();
     ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
-    ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
-    ctx.fillText(String(idx + 1), numX + 21, numY + 29);
+    ctx.font = fnt(900, 24);
+    ctx.fillText(String(idx + 1), numX + badgeW / 2, numY + 29);
     ctx.restore();
 
     // Name + food/duration pills + note
     const txR = bx - 24;
+    const txL = pad + rowPad + badgeW + 16;
+    const pillsL = pad + rowPad;
     let ty = by + 32;
-    ctx.fillStyle = C.navy; ctx.font = '900 34px Cairo, Tajawal, system-ui, sans-serif';
-    lay.nameLines.forEach(ln => { ctx.fillText(ln, txR, ty, textAreaW); ty += 44; });
+    ctx.direction = dirMain;
+    ctx.textAlign = alignMain;
+    ctx.fillStyle = C.navy; ctx.font = fnt(900, 34);
+    lay.nameLines.forEach(ln => { ctx.fillText(ln, isRtl ? txR : txL, ty, textAreaW); ty += 44; });
     ty += 6;
 
-    // Food pill with vector icon + optional duration pill
-    ctx.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
-    const foodLabel = foodMeta.label;
-    const foodW = Math.min(textAreaW, ctx.measureText(foodLabel).width + 64);
-    drawCardBox(ctx, txR - foodW, ty - 26, foodW, 40, 20, foodMeta.bg, foodMeta.border, 2.2);
-    drawPmapFoodCanvasIcon(ctx, d.food, txR - 23, ty - 6, 10.5, foodMeta.text);
-    ctx.fillStyle = foodMeta.text;
-    ctx.fillText(foodLabel, txR - 42, ty + 2);
-
-    if (d.duration) {
-      const durW = Math.min(textAreaW - foodW + 20, ctx.measureText(d.duration).width + 36);
-      const dxR = txR - foodW - 14;
-      if (dxR - durW >= pad + rowPad) {
-        drawCardBox(ctx, dxR - durW, ty - 26, durW, 40, 20, C.mintBg, C.mintBorder, 2.2);
+    // Food pill with vector icon + optional duration pill (wraps cleanly if long)
+    ctx.font = fnt(800, 22);
+    if (isRtl) {
+      drawCardBox(ctx, txR - lay.foodW, ty - 26, lay.foodW, 40, 20, foodMeta.bg, foodMeta.border, 2.2);
+      drawPmapFoodCanvasIcon(ctx, d.food, txR - 23, ty - 6, 10.5, foodMeta.text);
+      ctx.fillStyle = foodMeta.text;
+      ctx.fillText(lay.foodLabel, txR - 42, ty + 2, lay.foodW - 54);
+      if (lay.durLabel) {
+        const dxR = lay.wrapDur ? txR : (txR - lay.foodW - 14);
+        const dy = lay.wrapDur ? (ty + 46) : ty;
+        drawCardBox(ctx, dxR - lay.durW, dy - 26, lay.durW, 40, 20, C.mintBg, C.mintBorder, 2.2);
         ctx.fillStyle = C.tealDark;
-        ctx.fillText(d.duration, dxR - 18, ty + 2);
+        ctx.fillText(lay.durLabel, dxR - 18, dy + 2, lay.durW - 30);
+      }
+    } else {
+      drawCardBox(ctx, pillsL, ty - 26, lay.foodW, 40, 20, foodMeta.bg, foodMeta.border, 2.2);
+      drawPmapFoodCanvasIcon(ctx, d.food, pillsL + 23, ty - 6, 10.5, foodMeta.text);
+      ctx.fillStyle = foodMeta.text;
+      ctx.fillText(lay.foodLabel, pillsL + 42, ty + 2, lay.foodW - 54);
+      if (lay.durLabel) {
+        const dxL = lay.wrapDur ? pillsL : (pillsL + lay.foodW + 14);
+        const dy = lay.wrapDur ? (ty + 46) : ty;
+        drawCardBox(ctx, dxL, dy - 26, lay.durW, 40, 20, C.mintBg, C.mintBorder, 2.2);
+        ctx.fillStyle = C.tealDark;
+        ctx.fillText(lay.durLabel, dxL + 18, dy + 2, lay.durW - 30);
       }
     }
-    ty += 34;
+    ty += lay.wrapDur ? 80 : 34;
 
     if (lay.noteLines.length) {
       const nW = txR - (pad + rowPad);
       const nH = lay.noteLines.length * 32 + 16;
       drawCardBox(ctx, pad + rowPad, ty - 8, nW, nH, 14, C.noteBg, C.noteBorder, 2);
-      drawPmapAlertCanvasIcon(ctx, txR - 26, ty + 14, 11);
-      ctx.fillStyle = C.noteText; ctx.font = '800 22px Cairo, Tajawal, system-ui, sans-serif';
+      drawPmapAlertCanvasIcon(ctx, isRtl ? (txR - 26) : (pad + rowPad + 26), ty + 14, 11);
+      ctx.fillStyle = C.noteText; ctx.font = fnt(800, 22);
+      ctx.textAlign = alignMain;
       let ny = ty + 21;
-      lay.noteLines.forEach(ln => { ctx.fillText(ln, txR - 46, ny, nW - 62); ny += 32; });
+      lay.noteLines.forEach(ln => {
+        ctx.fillText(ln, isRtl ? (txR - 46) : (pad + rowPad + 46), ny, nW - 62);
+        ny += 32;
+      });
     }
 
-    // 4-Slot Horizontal Visual Strip (RTL: الفطور right -> النوم left)
+    // 4-Slot Horizontal Visual Strip (RTL: right->left, LTR: left->right)
     const stripY = by + lay.topH + 22;
-    const sGap = 14;
-    const sW = (rowInnerW - sGap * 3) / 4;
     PMAP_SLOTS.forEach((s, si) => {
-      const sx = (W - pad - rowPad) - (si + 1) * sW - si * sGap;
+      const sx = isRtl
+        ? ((W - pad - rowPad) - (si + 1) * sW - si * sGap)
+        : ((pad + rowPad) + si * (sW + sGap));
       const sl = d.slots[s.id];
       const on = !!(sl && sl.on);
+      const sLay = lay.slotLayouts[si];
       drawCardBox(ctx, sx, stripY, sW, lay.stripH, 20, on ? s.bg : C.offBg, on ? s.border : C.offBorder, on ? 3 : 2);
       drawPmapSlotCanvasIcon(ctx, s.id, sx + sW / 2, stripY + 30, 20, on);
       ctx.save();
+      ctx.direction = dirMain;
       ctx.textAlign = 'center';
       ctx.fillStyle = on ? s.text : C.offText;
-      ctx.font = '900 21px Cairo, Tajawal, system-ui, sans-serif';
-      ctx.fillText(s.short, sx + sW / 2, stripY + 69);
+      ctx.font = fnt(900, sLay.lblLay.px);
+      sLay.lblLay.lines.forEach((ln, li) => {
+        const ly = stripY + 67 + li * (sLay.lblLay.px + 3);
+        ctx.fillText(ln, sx + sW / 2, ly, sW - 14);
+      });
+      const lblShift = sLay.lblLay.lines.length > 1 ? 14 : 0;
       if (!on) {
         ctx.fillStyle = '#CBD5E1';
-        ctx.font = '900 36px Cairo, Tajawal, system-ui, sans-serif';
-        ctx.fillText('—', sx + sW / 2, stripY + 118);
-      } else if (fMeta.isSolid) {
-        drawPmapPillGraphicCanvas(ctx, d.form, sl.amt, sx + sW / 2, stripY + 95);
-        ctx.fillStyle = C.navy;
-        ctx.font = '900 21px Cairo, Tajawal, system-ui, sans-serif';
-        ctx.fillText(getPmapSolidLabel(sl.amt), sx + sW / 2, stripY + 134, sW - 14);
+        ctx.font = fnt(900, 36);
+        ctx.fillText('—', sx + sW / 2, stripY + 118 + Math.round(lblShift / 2));
       } else {
-        drawPmapCellFormCanvasIcon(ctx, d.form, sx + sW / 2, stripY + 95, 34);
+        const iconY = stripY + 95 + Math.round(lblShift * 0.7);
+        if (fMeta.isSolid) {
+          drawPmapPillGraphicCanvas(ctx, d.form, sl.amt, sx + sW / 2, iconY);
+        } else {
+          drawPmapCellFormCanvasIcon(ctx, d.form, sx + sW / 2, iconY, 34);
+        }
         ctx.fillStyle = C.navy;
-        ctx.font = '900 22px Cairo, Tajawal, system-ui, sans-serif';
-        ctx.fillText(sl.amt || fMeta.defaultAmt, sx + sW / 2, stripY + 134, sW - 14);
+        ctx.font = fnt(900, sLay.amtLay.px);
+        const amtBaseY = stripY + 134 + Math.round(lblShift * 0.75);
+        sLay.amtLay.lines.forEach((ln, li) => {
+          ctx.fillText(ln, sx + sW / 2, amtBaseY + li * (sLay.amtLay.px + 3), sW - 14);
+        });
       }
       ctx.restore();
     });
@@ -14166,23 +14630,24 @@ async function renderPmapCanvas(data = getPmapData()) {
   ctx.fillRect(0, fy0, W, 3);
 
   ctx.save();
+  ctx.direction = dirMain;
   ctx.textAlign = 'center';
   let curFy = fy0 + 38;
-  ctx.fillStyle = C.navy; ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
+  ctx.fillStyle = C.navy; ctx.font = fnt(900, 24);
   ftrLine1.forEach(ln => { ctx.fillText(ln, W / 2, curFy, innerW); curFy += 34; });
   if (ftrPhone) {
     ctx.save();
     ctx.direction = 'ltr';
-    ctx.fillStyle = C.tealDark; ctx.font = '900 24px Cairo, Tajawal, system-ui, sans-serif';
+    ctx.fillStyle = C.tealDark; ctx.font = fnt(900, 24);
     ctx.fillText(ftrPhone, W / 2, curFy, innerW);
     ctx.restore();
     curFy += 36;
   }
   if (hasAnyFtrBrand) curFy += 8;
-  ctx.fillStyle = C.sub; ctx.font = '800 21px Cairo, Tajawal, system-ui, sans-serif';
+  ctx.fillStyle = C.sub; ctx.font = fnt(800, 21);
   safetyLines.forEach(ln => { ctx.fillText(ln, W / 2, curFy, innerW); curFy += 30; });
-  ctx.fillStyle = C.teal; ctx.font = '900 19px Cairo, Tajawal, system-ui, sans-serif';
-  ctx.fillText(PMAP_SIGNATURE, W / 2, H - 18, innerW);
+  ctx.fillStyle = C.teal; ctx.font = fnt(900, 19);
+  ctx.fillText(i18n.signature, W / 2, H - 18, innerW);
   ctx.restore();
 
   return c;
@@ -14242,6 +14707,7 @@ function downloadPmapPNG() {
 
 async function execSharePmapWhatsApp() {
   const data = getPmapData();
+  const i18n = getRxCardI18n(data.lang);
   try {
     const canvas = await renderPmapCanvas(data);
     const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
@@ -14251,8 +14717,8 @@ async function execSharePmapWhatsApp() {
       if (navigator.canShare({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: 'خريطة استخدام الأدوية',
-          text: data.patient ? `خريطة استخدام الأدوية — ${data.patient}` : 'خريطة استخدام الأدوية'
+          title: i18n.mapTitle,
+          text: data.patient ? `${i18n.mapTitle} — ${data.patient}` : i18n.mapTitle
         });
         return;
       }
@@ -14281,7 +14747,8 @@ function execPrintPmapSheet() {
   const sheet = document.getElementById('pmapPrintSheet');
   if (!sheet) return;
   const data = getPmapData();
-  sheet.innerHTML = `<div class="pmap-paper" style="box-shadow:none;border-radius:14px;">${buildPmapSheetHtml(data)}</div>`;
+  const i18n = getRxCardI18n(data.lang);
+  sheet.innerHTML = `<div class="pmap-paper" dir="${i18n.dir}" lang="${i18n.code}" style="box-shadow:none;border-radius:14px;direction:${i18n.dir};font-family:${i18n.fontStack};">${buildPmapSheetHtml(data)}</div>`;
   document.body.classList.add('printing-pmap');
   const cleanup = () => document.body.classList.remove('printing-pmap');
   window.addEventListener('afterprint', cleanup, { once: true });
@@ -14568,6 +15035,7 @@ async function savePmapRecord(updateExisting) {
     id: isUpdate ? pmapCurrentRecordId : `pmrec_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
     patient: pName,
     phone: pPhone,
+    lang: normalizePmapLang(pmapLang),
     createdAt: isUpdate && pmapCurrentRecordCreatedAt ? pmapCurrentRecordCreatedAt : nowIso,
     updatedAt: nowIso,
     drugs: serializePmapDrugsForStorage(),
@@ -14644,6 +15112,8 @@ function renderPmapHistoryList(rawQuery = '') {
     const photoCount = drugs.filter(d => isSafeImageDataUrl(d.photoDataUrl)).length;
     const hasVoice = !!(rec.voiceRecord && rec.voiceRecord.blob);
     const voiceLabel = hasVoice ? (rec.voiceRecord.isVideo ? '🎬 فيديو' : '🎙️ صوت') : '';
+    const recLang = normalizePmapLang(rec.lang || 'ar');
+    const recLangBadge = recLang !== 'ar' ? `<span class="pmap-rec-lang-badge" dir="ltr">🌐 ${escHtml(getRxCardI18n(recLang).shortBadge)}</span>` : '';
     const firstPhoto = drugs.find(d => isSafeImageDataUrl(d.photoDataUrl));
     const namesPreview = drugs.map(d => (d.name || 'دواء')).slice(0, 4).join(' • ') + (drugs.length > 4 ? ` (+${drugs.length - 4})` : '');
     const isConfirming = pmapConfirmDeleteId === rec.id;
@@ -14661,6 +15131,7 @@ function renderPmapHistoryList(rawQuery = '') {
               <div class="text-xs sm:text-sm font-black truncate">${escHtml(rec.patient || 'مريض بدون اسم')}${isCurrent ? ' <span class="text-[10px] text-sky-400">(مفتوحة الآن)</span>' : ''}</div>
               <div class="pmap-rec-meta">
                 <span class="font-bold text-teal-400">${drugs.length} أدوية</span>
+                ${recLangBadge}
                 ${photoCount ? `<span>• 📷 <bdi dir="ltr">${photoCount}</bdi></span>` : ''}
                 ${hasVoice ? `<span class="font-bold text-sky-400">• ${voiceLabel}</span>` : ''}
                 ${rec.phone ? `<span>• <bdi dir="ltr">${escHtml(rec.phone)}</bdi></span>` : ''}
@@ -14694,6 +15165,7 @@ function loadPmapRecord(recId) {
   const phEl = document.getElementById('pmapPatientPhone');
   if (pEl) pEl.value = rec.patient === 'مريض بدون اسم' ? '' : (rec.patient || '');
   if (phEl) phEl.value = rec.phone || '';
+  setPmapLang(rec.lang || 'ar', false);
 
   const loadedDrugs = (Array.isArray(rec.drugs) ? rec.drugs : []).slice(0, PMAP_MAX_DRUGS).map(raw => {
     const form = raw.form && PMAP_FORM_MAP[raw.form] ? raw.form : 'tablet';
@@ -14861,7 +15333,7 @@ function computePmapSnapshotSig(data = getPmapData()) {
     const slKey = PMAP_SLOTS.map(s => `${s.id}:${d.slots[s.id]?.on ? 1 : 0}:${d.slots[s.id]?.amt || ''}`).join(',');
     return `${d.name}|${d.form}|${d.food}|${d.duration}|${d.note}|${phKey}|${slKey}`;
   }).join('||');
-  return `${data.patient || ''}|${data.date || ''}|${bKey}||${dKey}`;
+  return `${data.lang || 'ar'}|${data.patient || ''}|${data.date || ''}|${bKey}||${dKey}`;
 }
 
 function buildPmapVoiceCueText(data = getPmapData()) {
@@ -14959,7 +15431,10 @@ function computePmapVideoDims(baseW, baseH) {
   return { vidW, vidH, cardH, barH: vidH - cardH };
 }
 
-function drawPmapVoiceVideoBar(ctx, vidW, cardH, barH, elapsedSec, freqData, level) {
+function drawPmapVoiceVideoBar(ctx, vidW, cardH, barH, elapsedSec, freqData, level, langCode = pmapLang) {
+  const i18n = getRxCardI18n(langCode);
+  const isRtl = i18n.dir === 'rtl';
+  const F = i18n.fontStack;
   const sc = vidW / 1080;
   const grad = ctx.createLinearGradient(0, cardH, vidW, cardH + barH);
   grad.addColorStop(0, '#0F2937');
@@ -14972,8 +15447,8 @@ function drawPmapVoiceVideoBar(ctx, vidW, cardH, barH, elapsedSec, freqData, lev
 
   const midY = cardH + barH / 2 + 1;
 
-  // Right side (RTL): Crisp scaled pulsing speaker badge
-  const spX = vidW - Math.round(62 * sc);
+  // Pulsing speaker badge (Right in RTL, Left in LTR)
+  const spX = isRtl ? (vidW - Math.round(62 * sc)) : Math.round(62 * sc);
   const pulseR = Math.round((29 + Math.min(10, level * 14)) * sc);
   ctx.beginPath();
   ctx.arc(spX, midY, pulseR, 0, Math.PI * 2);
@@ -14984,26 +15459,57 @@ function drawPmapVoiceVideoBar(ctx, vidW, cardH, barH, elapsedSec, freqData, lev
   ctx.fillStyle = '#FFFFFF';
   ctx.fill();
   ctx.fillStyle = '#0F766E';
+  const dirMul = isRtl ? -1 : 1;
   ctx.beginPath();
-  ctx.moveTo(spX - 10 * sc, midY - 6 * sc);
-  ctx.lineTo(spX - 4 * sc, midY - 6 * sc);
-  ctx.lineTo(spX + 4 * sc, midY - 13 * sc);
-  ctx.lineTo(spX + 4 * sc, midY + 13 * sc);
-  ctx.lineTo(spX - 4 * sc, midY + 6 * sc);
-  ctx.lineTo(spX - 10 * sc, midY + 6 * sc);
+  ctx.moveTo(spX - 10 * sc * dirMul, midY - 6 * sc);
+  ctx.lineTo(spX - 4 * sc * dirMul, midY - 6 * sc);
+  ctx.lineTo(spX + 4 * sc * dirMul, midY - 13 * sc);
+  ctx.lineTo(spX + 4 * sc * dirMul, midY + 13 * sc);
+  ctx.lineTo(spX - 4 * sc * dirMul, midY + 6 * sc);
+  ctx.lineTo(spX - 10 * sc * dirMul, midY + 6 * sc);
   ctx.closePath();
   ctx.fill();
   ctx.strokeStyle = '#0D9488';
   ctx.lineWidth = Math.max(2, 2.8 * sc);
   ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(spX + 4 * sc, midY, (8 + level * 2.5) * sc, -0.7, 0.7); ctx.stroke();
-  ctx.beginPath(); ctx.arc(spX + 4 * sc, midY, (14 + level * 4) * sc, -0.65, 0.65); ctx.stroke();
+  if (isRtl) {
+    ctx.beginPath(); ctx.arc(spX - 4 * sc, midY, (8 + level * 2.5) * sc, Math.PI - 0.7, Math.PI + 0.7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(spX - 4 * sc, midY, (14 + level * 4) * sc, Math.PI - 0.65, Math.PI + 0.65); ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.arc(spX + 4 * sc, midY, (8 + level * 2.5) * sc, -0.7, 0.7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(spX + 4 * sc, midY, (14 + level * 4) * sc, -0.65, 0.65); ctx.stroke();
+  }
 
-  // Left side (LTR): Ultra-sharp elapsed timer pill with tenths (MM:SS.d)
+  // Localized "Voice Guide" pill beside speaker icon
+  const guideTxt = i18n.voiceGuide;
+  let gFontPx = Math.round(20 * sc);
+  ctx.font = `900 ${gFontPx}px ${F}`;
+  const maxGuideW = Math.round(176 * sc);
+  while (gFontPx > Math.round(14 * sc) && ctx.measureText(guideTxt).width + Math.round(26 * sc) > maxGuideW) {
+    gFontPx -= 1;
+    ctx.font = `900 ${gFontPx}px ${F}`;
+  }
+  const guideW = Math.min(maxGuideW, Math.round(ctx.measureText(guideTxt).width + 28 * sc));
+  const guideH = Math.round(40 * sc);
+  const guideX = isRtl ? (spX - Math.round(42 * sc) - guideW) : (spX + Math.round(42 * sc));
+  const guideY = midY - guideH / 2;
+  rxcRoundRect(ctx, guideX, guideY, guideW, guideH, guideH / 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(94,234,212,0.55)';
+  ctx.lineWidth = Math.max(1.5, 2 * sc);
+  ctx.stroke();
+  ctx.direction = i18n.dir;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(guideTxt, guideX + guideW / 2, midY + 1, guideW - 14 * sc);
+
+  // Elapsed timer pill opposite speaker (Left in RTL, Right in LTR; digits always LTR)
   const timerTxt = formatPmapVoiceTimeTenths(elapsedSec);
   const pillW = Math.round(158 * sc);
   const pillH = Math.round(52 * sc);
-  const pillX = Math.round(28 * sc);
+  const pillX = isRtl ? Math.round(28 * sc) : (vidW - Math.round(28 * sc) - pillW);
   const pillY = midY - pillH / 2;
   rxcRoundRect(ctx, pillX, pillY, pillW, pillH, pillH / 2);
   ctx.fillStyle = 'rgba(255,255,255,0.96)';
@@ -15012,14 +15518,14 @@ function drawPmapVoiceVideoBar(ctx, vidW, cardH, barH, elapsedSec, freqData, lev
   ctx.textBaseline = 'middle';
   ctx.direction = 'ltr';
   ctx.fillStyle = '#0F2937';
-  ctx.font = `900 ${Math.round(28 * sc)}px Cairo, Tajawal, system-ui, sans-serif`;
+  ctx.font = `900 ${Math.round(28 * sc)}px ${F}`;
   ctx.fillText(timerTxt, pillX + pillW / 2, midY + 1);
 
   // Center: Live audio waveform bars (30 bars)
   const bars = 30;
-  const areaLeft = pillX + pillW + Math.round(28 * sc);
-  const areaRight = spX - Math.round(48 * sc);
-  const areaW = Math.max(160, areaRight - areaLeft);
+  const areaLeft = isRtl ? (pillX + pillW + Math.round(24 * sc)) : (guideX + guideW + Math.round(24 * sc));
+  const areaRight = isRtl ? (guideX - Math.round(24 * sc)) : (pillX - Math.round(24 * sc));
+  const areaW = Math.max(140, areaRight - areaLeft);
   const step = areaW / bars;
   const barW = Math.max(5, step * 0.56);
   const maxBarH = barH - Math.round(30 * sc);
@@ -15428,7 +15934,8 @@ async function startPmapVoiceRecording() {
       vCtx.imageSmoothingEnabled = true;
       vCtx.imageSmoothingQuality = 'high';
       vCtx.drawImage(baseCanvas, 0, 0, dims.vidW, dims.cardH);
-      drawPmapVoiceVideoBar(vCtx, dims.vidW, dims.cardH, dims.barH, 0, pmapVoiceState.freqData, 0);
+      pmapVoiceState.recLang = data.lang || 'ar';
+      drawPmapVoiceVideoBar(vCtx, dims.vidW, dims.cardH, dims.barH, 0, pmapVoiceState.freqData, 0, pmapVoiceState.recLang);
 
       try {
         const cStream = vidCanvas.captureStream(PMAP_VOICE_FPS);
@@ -15534,7 +16041,8 @@ async function startPmapVoiceRecording() {
           pmapVoiceState.barH,
           elSec,
           pmapVoiceState.freqData,
-          pmapVoiceState.lastLevel
+          pmapVoiceState.lastLevel,
+          pmapVoiceState.recLang || 'ar'
         );
         try {
           const vt = pmapVoiceState.canvasStream && pmapVoiceState.canvasStream.getVideoTracks()[0];
@@ -15812,6 +16320,7 @@ function resetPmapForm() {
   const phEl = document.getElementById('pmapPatientPhone');
   if (pEl) pEl.value = '';
   if (phEl) phEl.value = '';
+  setPmapLang('ar', false);
   pmapCurrentRecordId = null;
   pmapCurrentRecordCreatedAt = null;
   syncPmapEditingChip();
@@ -15823,6 +16332,7 @@ function resetPmapForm() {
 
 function initPmap() {
   if (!pmapDrugs.length) pmapDrugs = [createPmapDrug()];
+  syncPmapLangUI();
   syncPmapEditingChip();
   renderPmapEditors();
   renderPmapPreview();
