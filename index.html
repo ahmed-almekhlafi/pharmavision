@@ -3597,7 +3597,7 @@
         </div>
 
         <!-- Quick Sample Search Chips -->
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div id="brandsQuickChips" class="flex flex-wrap items-center gap-1.5">
           <span data-i18n="brands.quickLabel" class="text-[11px] font-bold text-slate-400">بحث سريع:</span>
           <button type="button" onclick="quickSearchBrand('أوجمنتين')" class="br-chip">أوجمنتين</button>
           <button type="button" onclick="quickSearchBrand('بنادول')" class="br-chip">بنادول</button>
@@ -3701,7 +3701,7 @@
             </div>
             <div>
               <div class="flex items-center justify-between gap-2 mb-1">
-                <label id="clarkWeightLabel" for="clarkKg" class="text-[11px] text-slate-400">وزن الطفل (كجم)</label>
+                <label id="clarkWeightLabel" for="clarkKg" data-i18n="lab.wtKg" class="text-[11px] text-slate-400">وزن الطفل (كجم)</label>
                 <div class="flex gap-1">
                   <button type="button" id="clarkUnitKg" onclick="setLabClarkUnit('kg')" class="sm-rule-btn active !py-0.5 !px-2 !text-[10px]">kg</button>
                   <button type="button" id="clarkUnitLb" onclick="setLabClarkUnit('lb')" class="sm-rule-btn !py-0.5 !px-2 !text-[10px]">lb</button>
@@ -3855,7 +3855,7 @@
               حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.
             </p>
           </div>
-          <span data-i18n="pro.versionBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.19.0</span>
+          <span data-i18n="pro.versionBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.19.1</span>
         </div>
 
         <!-- Responsive symmetric 3x2 mobile / 2x3 desktop thumb-friendly pharmacy navigation (6 cards) -->
@@ -5182,7 +5182,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.19.0</span>
+        <span class="font-bold">PharmaVision v3.19.1</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -8021,6 +8021,15 @@ function saveOrgState() {
   try { localStorage.setItem(PV_ORG_KEY, JSON.stringify(orgState)); } catch (e) {}
 }
 
+function orgDispProfName(p) {
+  if (!p) return '';
+  if (typeof isClinicalEn === 'function' && isClinicalEn()) {
+    if (p.id === 'prof_father' && p.name === 'جدول الوالد') return "Father's Schedule";
+    if (p.id === 'prof_mother' && p.name === 'جدول الوالدة') return "Mother's Schedule";
+  }
+  return p.name || '';
+}
+
 function getActiveOrgProfile() {
   let prof = orgState.profiles.find(p => p.id === orgState.activeProfileId);
   if (!prof) {
@@ -8062,7 +8071,7 @@ function openOrgProfileEditor(mode) {
   cancelDeleteOrgProfile();
   if (orgProfileEditorMode === 'rename') {
     const prof = getActiveOrgProfile();
-    title.textContent = t('org.editorTitleRename', { name: prof.name });
+    title.textContent = t('org.editorTitleRename', { name: orgDispProfName(prof) });
     nameEl.value = prof.name;
     if (iconEl) iconEl.value = prof.icon || '👴';
   } else {
@@ -8122,7 +8131,7 @@ function askDeleteOrgProfile() {
   const txt = document.getElementById('orgProfileDeleteText');
   if (!box || !txt) return;
   closeOrgProfileEditor();
-  txt.textContent = t('org.confirmDelProfileText', { name: prof.name, n: prof.meds.length });
+  txt.textContent = t('org.confirmDelProfileText', { name: orgDispProfName(prof), n: prof.meds.length });
   box.classList.remove('hidden');
 }
 
@@ -8389,7 +8398,7 @@ function saveOrgMed() {
       note,
       refId: orgSelectedRefId
     });
-    showToast(t('org.toastMedAdded', { name, profile: prof.name }));
+    showToast(t('org.toastMedAdded', { name, profile: orgDispProfName(prof) }));
   }
 
   saveOrgState();
@@ -8619,7 +8628,7 @@ function renderOrgSafetyAlerts(prof) {
     box.innerHTML = `
       <div class="rounded-2xl p-3.5 bg-emerald-500/15 border border-emerald-500/40 text-sm font-bold text-emerald-300 flex items-center gap-2">
         <span class="text-lg">✅</span>
-        <span>${escHtml(t('org.safetyClean', { name: prof.name, inter: INTERACTIONS.length, sep: ORG_SEP_RULES.length }))}</span>
+        <span>${escHtml(t('org.safetyClean', { name: orgDispProfName(prof), inter: INTERACTIONS.length, seps: ORG_SEP_RULES.length }))}</span>
       </div>`;
     return { conflicts, seps };
   }
@@ -8701,7 +8710,8 @@ function runOrgSafetyCheckManual() {
 function buildOrgShareText(prof = getActiveOrgProfile()) {
   const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const lines = [];
-  lines.push(isEn ? `💊 *Medication Schedule: ${prof.icon || '🧑'} ${prof.name}*` : `💊 *جدول أدوية: ${prof.icon || '🧑'} ${prof.name}*`);
+  const dispProfName = orgDispProfName(prof);
+  lines.push(isEn ? `💊 *${prof.icon || '🧑'} ${dispProfName}*` : `💊 *جدول أدوية: ${prof.icon || '🧑'} ${dispProfName}*`);
   lines.push(isEn ? `📅 Date: ${prof.trackingDate || getLocalDateKey()}` : `📅 التاريخ: ${prof.trackingDate || getLocalDateKey()}`);
   lines.push('━━━━━━━━━━━━━━━━━━');
 
@@ -8834,7 +8844,7 @@ function printOrgSchedule() {
   sheet.innerHTML = `
     <div class="ps-header">
       <div>
-        <div style="font-size:24px;font-weight:900;color:#0f766e;">${isEn ? '💊 Medication Schedule:' : '💊 جدول أدوية:'} ${escHtml(prof.icon || '')} ${escHtml(prof.name)}</div>
+        <div style="font-size:24px;font-weight:900;color:#0f766e;">${isEn ? '💊 ' + escHtml(prof.icon || '') + ' ' + escHtml(orgDispProfName(prof)) : '💊 جدول أدوية: ' + escHtml(prof.icon || '') + ' ' + escHtml(orgDispProfName(prof))}</div>
         <div style="font-size:14px;color:#334155;margin-top:3px;">${isEn ? 'Date:' : 'التاريخ:'} <span class="ps-date-ltr" dir="ltr">${escHtml(prof.trackingDate || getLocalDateKey())}</span></div>
       </div>
       <div style="text-align:${isEn ? 'right' : 'left'};font-size:14px;font-weight:800;color:#0d9488;">PharmaVision 3.0<br/><span style="color:#475569;font-weight:600;font-size:13px;">${isEn ? 'Ahmed Almeakhlafi' : 'أحمد المخلافي'}</span></div>
@@ -8948,7 +8958,7 @@ function exportOrgCardPNG() {
 
   ctx.fillStyle = '#ffffff';
   ctx.font = `900 42px ${fontFam}`;
-  ctx.fillText(isEn ? `Medication Schedule: ${prof.icon || ''} ${prof.name}` : `جدول أدوية: ${prof.icon || ''} ${prof.name}`, isEn ? PAD : W - PAD, 42, innerW);
+  ctx.fillText(isEn ? `${prof.icon || ''} ${orgDispProfName(prof)}` : `جدول أدوية: ${prof.icon || ''} ${orgDispProfName(prof)}`, isEn ? PAD : W - PAD, 42, innerW);
 
   ctx.fillStyle = '#e0f2fe';
   ctx.font = `700 24px ${fontFam}`;
@@ -9077,7 +9087,7 @@ function renderOrganizer() {
       const totalDoses = p.meds.reduce((sum, m) => sum + (Array.isArray(m.times) ? m.times.length : 0), 0);
       return `<button type="button" onclick="selectOrgProfile('${p.id}')" aria-pressed="${active}" class="org-prof-btn inline-flex items-center gap-1.5 ${active ? 'active' : ''}">
         <span>${escHtml(p.icon || '🧑')}</span>
-        <span>${escHtml(p.name)}</span>
+        <span>${escHtml(orgDispProfName(p))}</span>
         <span class="text-xs opacity-80">(${totalDoses})</span>
       </button>`;
     }).join('');
@@ -9097,7 +9107,7 @@ function renderOrganizer() {
   const pText = document.getElementById('orgProgressText');
   const pBar = document.getElementById('orgProgressBar');
   const pCeleb = document.getElementById('orgProgressCelebration');
-  if (pTitle) pTitle.textContent = `${prof.icon || '🧑'} ${t('org.progressTitle', { name: prof.name })}`;
+  if (pTitle) pTitle.textContent = t('org.progressTitle', { icon: prof.icon || '🧑', name: orgDispProfName(prof) });
   if (pText) {
     pText.textContent = totalScheduled === 0
       ? t('org.progressEmpty')
@@ -9136,7 +9146,7 @@ function renderOrganizer() {
       <div class="glass rounded-2xl p-5 text-center space-y-4 border border-dashed border-teal-400/40">
         <div class="text-4xl">💊</div>
         <div class="space-y-1">
-          <h3 class="text-base sm:text-lg font-black">${escHtml(t('org.emptyScheduleTitle', { name: prof.name }))}</h3>
+          <h3 class="text-base sm:text-lg font-black">${escHtml(t('org.emptyScheduleTitle', { name: orgDispProfName(prof) }))}</h3>
           <p class="text-sm text-slate-400 leading-relaxed">${escHtml(t('org.emptyScheduleSub'))}</p>
         </div>
         <div class="flex flex-wrap justify-center gap-2">
@@ -9305,14 +9315,27 @@ function getBrandCatLabel(c) {
   const v = t(k);
   return v && v !== k ? v : c.label;
 }
+const BR_QUICK_TERMS_AR = ['أوجمنتين', 'بنادول', 'بروفين', 'نيكسيوم', 'فيوسيدين', 'جلوكوفاج', 'أوتوكالم'];
+const BR_QUICK_TERMS_EN = ['Augmentin', 'Panadol', 'Brufen', 'Otocalm', 'Glucophage', 'Fucidin', 'Nexium'];
+
+function renderBrandsQuickChips() {
+  const wrap = document.getElementById('brandsQuickChips');
+  if (!wrap) return;
+  const isEnBr = typeof isClinicalEn === 'function' && isClinicalEn();
+  const terms = isEnBr ? BR_QUICK_TERMS_EN : BR_QUICK_TERMS_AR;
+  wrap.innerHTML = `<span data-i18n="brands.quickLabel" class="text-[11px] font-bold text-slate-400">${escHtml(t('brands.quickLabel'))}</span>` +
+    terms.map(term => `<button type="button" onclick="quickSearchBrand('${escHtml(term)}')" class="br-chip">${escHtml(term)}</button>`).join('');
+}
+
 function renderBrandsCats() {
   const strip = document.getElementById('brandsCatStrip');
   if (!strip) return;
   strip.innerHTML = BR_CATS.map(c => {
     const count = c.id === 'all' ? BR_DB.length : BR_DB.filter(b => b.cat === c.id).length;
     const active = activeBrandCat === c.id;
-    const baseLbl = c.id === 'all' ? t('brands.allCat') : getBrandCatLabel(c);
-    const label = `${baseLbl} (${count})`;
+    const label = c.id === 'all'
+      ? t('brands.allCat', { n: count })
+      : `${getBrandCatLabel(c)} (${count})`;
     return `<button type="button" onclick="setBrandCat('${c.id}')" class="br-cat-btn${active ? ' active' : ''}" aria-pressed="${active}">${escHtml(label)}</button>`;
   }).join('');
 }
@@ -9402,7 +9425,7 @@ function renderBrandsResults() {
         <div class="text-2xl">🔎</div>
         <div class="text-sm font-extrabold">${escHtml(t('brands.emptyTitle', { q: qRaw }))}</div>
         <p class="text-xs text-slate-400">${escHtml(t('brands.emptySub'))}</p>
-        <button type="button" onclick="clearBrandsSearch()" class="br-chip">${escHtml(t('brands.showAllItems', { total: BR_DB.length }))}</button>
+        <button type="button" onclick="clearBrandsSearch()" class="br-chip">${escHtml(t('brands.showAllItems', { n: BR_DB.length }))}</button>
       </div>`;
     return;
   }
@@ -9442,7 +9465,7 @@ function renderBrandsResults() {
             <div class="min-w-0">
               <div class="text-[11px] font-extrabold text-teal-400">${escHtml(t('brands.activeLbl'))}</div>
               <h3 class="text-base sm:text-lg font-black leading-snug">${escHtml(genPrimary)}</h3>
-              <div class="text-xs font-bold opacity-80" dir="${isEnBr ? 'rtl' : 'ltr'}" style="text-align:${isEnBr ? 'left' : 'right'};unicode-bidi:isolate;">${escHtml(genSub)}</div>
+              ${!isEnBr ? `<div class="text-xs font-bold opacity-80" dir="ltr" style="text-align:right;unicode-bidi:isolate;">${escHtml(genSub)}</div>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="br-meta-pill br-strength-pill">⚖️ ${escHtml(strLbl)}</span>
@@ -9456,7 +9479,7 @@ function renderBrandsResults() {
             <div class="text-xs sm:text-sm font-extrabold">
               <bdi>${escHtml(t('brands.refBrandLbl'))}</bdi> <span class="text-teal-400">${escHtml(refPrimary)}</span>
             </div>
-            <span class="text-[11px] font-bold text-slate-400" dir="${isEnBr ? 'rtl' : 'ltr'}">${escHtml(refSub)}</span>
+            ${!isEnBr ? `<span class="text-[11px] font-bold text-slate-400" dir="ltr">${escHtml(refSub)}</span>` : ''}
           </div>
 
           <div class="space-y-1.5">
@@ -9485,6 +9508,7 @@ function renderBrands() {
   const lEl = document.getElementById('proListBrandsCount');
   if (gEl) gEl.textContent = nStr;
   if (lEl) lEl.textContent = nStr;
+  renderBrandsQuickChips();
   renderBrandsCats();
   renderBrandsResults();
 }
@@ -10680,7 +10704,7 @@ function calcProUnits() {
         <div class="pro-eq-line">${escHtml(massOut.kg)} kg = ${escHtml(massOut.g)} g = ${escHtml(massOut.mg)} mg = ${escHtml(massOut.mcg)} mcg</div>`);
     }
     if (volOut) {
-      parts.push(`<div><strong>${escHtml(t('pro.conc.unitStepVol', { idx: massOut ? '2' : '1', val: shiftDecimalStr(vRaw, 0), unit: proVolUnit }))}</strong></div>
+      parts.push(`<div><strong>${escHtml(t('pro.conc.unitStepVol', { n: massOut ? '2' : '1', val: shiftDecimalStr(vRaw, 0), unit: proVolUnit }))}</strong></div>
         <div class="pro-eq-line">${escHtml(volOut.L)} L = ${escHtml(volOut.mL)} mL</div>`);
     }
     parts.push(`<div class="text-[11px] opacity-80">${t('pro.conc.unitFactorsHtml')}</div>`);
@@ -11754,7 +11778,7 @@ function runMrxCheck(shouldScroll = true) {
     sumEl.innerHTML = statHtml + `
       <div class="mrx-clean-card">
         <div class="font-extrabold">${escHtml(t('mrx.cleanTitle'))}</div>
-        <div class="text-xs opacity-90 mt-0.5">${t('mrx.cleanDescHtml', { n: rep.totalPairs })}${rep.dups.length ? escHtml(t('mrx.cleanDupNote')) : ''}</div>
+        <div class="text-xs opacity-90 mt-0.5">${t('mrx.cleanDescHtml', { pairs: rep.totalPairs, dupNote: rep.dups.length ? escHtml(t('mrx.cleanDupNote')) : '' })}</div>
       </div>`;
   } else {
     const isEnMrx = typeof getAppLang === 'function' && getAppLang() === 'en';
@@ -14051,7 +14075,7 @@ function renderPmapEditors() {
       if (fMeta.isSolid) {
         return `
           <div class="rounded-xl p-2 border border-slate-500/30 bg-slate-900/30 space-y-1.5">
-            <div class="text-[11px] font-extrabold" style="color:${s.accent};">${escHtml(slotFullLbl)} — ${escHtml(t('pro.map.slotPickVisual'))}</div>
+            <div class="text-[11px] font-extrabold" style="color:${s.accent};">${escHtml(t('pro.map.slotPickVisual', { slot: slotFullLbl }))}</div>
             <div class="flex flex-wrap gap-1.5">
               ${PMAP_SOLID_OPTS.map(o => `
                 <button type="button" onclick="setPmapSlotAmt('${d.id}','${s.id}','${o.val}')" class="pmap-dose-btn${String(slotAmt) === o.val ? ' active' : ''}">
@@ -14064,7 +14088,7 @@ function renderPmapEditors() {
       return `
         <div class="rounded-xl p-2 border border-slate-500/30 bg-slate-900/30 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold" style="color:${s.accent};">${escHtml(slotFullLbl)} — ${escHtml(t('pro.map.slotPickAmt'))}</span>
+            <span class="text-[11px] font-extrabold" style="color:${s.accent};">${escHtml(t('pro.map.slotPickAmt', { slot: slotFullLbl }))}</span>
             <input type="text" value="${escHtml(slotAmt)}" oninput="setPmapSlotAmt('${d.id}','${s.id}',this.value,false)" placeholder="${escHtml(t('pro.map.slotAmtPh'))}" class="pb-input" style="max-width:165px;min-height:36px;padding:0.35rem 0.6rem;font-size:0.78rem;" />
           </div>
           ${presets.length ? `<div class="flex flex-wrap gap-1.5">${presets.map(p => `<button type="button" onclick="setPmapSlotAmt('${d.id}','${s.id}','${escHtml(p)}')" class="pmap-dose-btn${slotAmt === p ? ' active' : ''}">${escHtml(p)}</button>`).join('')}</div>` : ''}
@@ -14408,7 +14432,7 @@ function renderPmapSafetyShield() {
 
   if (!hasAlerts && safety.checkedCount >= 2) {
     const unmatchedNote = safety.unmatched.length
-      ? `<div class="text-[11px] opacity-80 mt-1">${escHtml(t('pro.map.shieldUnmatched', { list: safety.unmatched.join(', ') }))}</div>`
+      ? `<div class="text-[11px] opacity-80 mt-1">${escHtml(t('pro.map.shieldUnmatched', { names: safety.unmatched.join(', ') }))}</div>`
       : '';
     box.innerHTML = hdrHtml + `
       <div class="pmap-shield-clean text-xs">
@@ -14422,7 +14446,7 @@ function renderPmapSafetyShield() {
   if (!hasAlerts && safety.checkedCount < 2) {
     box.innerHTML = hdrHtml + `
       <div class="text-[11.5px] opacity-85 leading-relaxed">
-        ${t('pro.map.shieldPartialHtml', { n: safety.namedCount, list: escHtml(safety.unmatched.join(', ')) })}
+        ${t('pro.map.shieldPartialHtml', { n: safety.namedCount, names: escHtml(safety.unmatched.join(', ')) })}
       </div>`;
     box.classList.remove('hidden');
     return;
@@ -14454,7 +14478,7 @@ function renderPmapSafetyShield() {
     </div>`).join('');
 
   const unmatchedNote = safety.unmatched.length
-    ? `<div class="text-[10.5px] opacity-75">${escHtml(t('pro.map.shieldUnchecked', { list: safety.unmatched.join(', ') }))}</div>`
+    ? `<div class="text-[10.5px] opacity-75">${escHtml(t('pro.map.shieldUnchecked', { names: safety.unmatched.join(', ') }))}</div>`
     : '';
 
   box.innerHTML = hdrHtml + findingsHtml + dupsHtml + unmatchedNote;
@@ -18227,7 +18251,7 @@ function openBackupConfirmModal(inspection) {
         <div class="flex justify-between gap-2"><span class="opacity-75">${escHtml(t('modals.backupBrandLbl'))}</span><span class="font-extrabold text-teal-400">${brandText}</span></div>
         <div class="flex justify-between gap-2"><span class="opacity-75">${escHtml(t('modals.backupCustomLbl'))}</span><span class="font-extrabold">${escHtml(t('modals.backupMedsUnit', { n: s.customMedsCount }))}</span></div>
         <div class="flex justify-between gap-2"><span class="opacity-75">${escHtml(t('modals.backupDoseProfLbl'))}</span><span class="font-extrabold">${escHtml(t('modals.backupProfUnit', { n: s.doseProfilesCount }))}</span></div>
-        <div class="flex justify-between gap-2"><span class="opacity-75">${escHtml(t('modals.backupOrgProfLbl'))}</span><span class="font-extrabold">${escHtml(t('modals.backupOrgUnit', { n: s.orgProfilesCount, m: s.orgMedsCount }))}</span></div>
+        <div class="flex justify-between gap-2"><span class="opacity-75">${escHtml(t('modals.backupOrgProfLbl'))}</span><span class="font-extrabold">${escHtml(t('modals.backupOrgUnit', { p: s.orgProfilesCount, m: s.orgMedsCount }))}</span></div>
         ${s.hasSettings ? `<div class="flex justify-between gap-2"><span class="opacity-75">${escHtml(t('modals.backupSettingsLbl'))}</span><span class="font-extrabold">${escHtml(t('modals.backupThemePrefix'))} ${escHtml(s.themeLabel)}</span></div>` : ''}
       </div>
       ${warnHtml}
