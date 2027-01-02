@@ -32,7 +32,7 @@ function exists(rel) {
 }
 
 // 1. JS syntax checks
-const jsFiles = ['drugs.js', 'interactions.js', 'pharmacy-lab-data.js', 'chronic-meds-data.js', 'brands.js', 'sw.js'];
+const jsFiles = ['i18n.js', 'drugs.js', 'interactions.js', 'pharmacy-lab-data.js', 'chronic-meds-data.js', 'brands.js', 'sw.js'];
 for (const file of jsFiles) {
   if (!exists(file)) {
     fail(`Missing required JS file: ${file}`);

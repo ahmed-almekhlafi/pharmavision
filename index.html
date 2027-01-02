@@ -4,22 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>المساعد الدوائي البصري | PharmaVision 3.0</title>
+  <title>PharmaVision 3.0 | المساعد الدوائي البصري</title>
   <meta name="description" content="PharmaVision 3.0 — المساعد الدوائي البصري العربي لحساب جرعات الأطفال، كشف التداخلات الدوائية، تنظيم أدوية العائلة، وموسوعة البدائل المحلية. مجاني ويعمل دون إنترنت." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ar_YE" />
   <meta property="og:url" content="https://ahmed-almekhlafi.github.io/pharmavision/" />
-  <meta property="og:title" content="المساعد الدوائي البصري | PharmaVision 3.0" />
+  <meta property="og:title" content="PharmaVision 3.0 | المساعد الدوائي البصري" />
   <meta property="og:description" content="تطبيق صيدلاني بصري عربي مجاني ويعمل دون إنترنت: حاسبة الجرعات البصرية، منظّم أدوية العائلة وكبار السن، رادار التداخلات الدوائية، موسوعة البدائل المحلية، ووضع الطالب." />
   <meta property="og:image" content="https://ahmed-almekhlafi.github.io/pharmavision/icon-512.png" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
 
-  <!-- تطبيق المظهر وحجم الخط فوراً قبل أول رسمة لمنع الوميض والاهتزاز -->
+  <!-- تطبيق المظهر وحجم الخط ولغة الواجهة فوراً قبل أول رسمة لمنع الوميض والاهتزاز -->
   <script>
     (function () {
       try {
+        var uiLang = localStorage.getItem('pv_ui_lang');
+        if (uiLang === 'en') {
+          document.documentElement.lang = 'en';
+          document.documentElement.dir = 'ltr';
+          document.title = 'PharmaVision 3.0 | Visual Pharmacy Assistant';
+        }
         var raw = localStorage.getItem('pharmavision_settings_v1');
         if (!raw) return;
         var s = JSON.parse(raw);
@@ -3010,6 +3016,74 @@
     html:not(.dark) .pv-cmp-free { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
     html:not(.dark) .pv-cmp-pro { background: linear-gradient(155deg, #f0fdfa, #eff6ff) !important; border-color: #0d9488 !important; color: #0f172a !important; }
     html:not(.dark) .pv-lic-input { background: #ffffff !important; border-color: #0d9488 !important; color: #0f172a !important; }
+
+    /* ==================== PHASE 2a: UI i18n & RTL/LTR MIRRORING ==================== */
+    .pv-lang-hdr-btn {
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    html:not(.dark) .pv-lang-hdr-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(13, 148, 136, 0.35);
+      color: #0f766e;
+    }
+    html[dir="ltr"] body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
+    }
+    html[dir="ltr"] .pv-nav-wrap.has-scroll::after {
+      left: auto;
+      right: 0;
+      background: linear-gradient(to left, rgba(2, 6, 23, 0.82), transparent);
+    }
+    html[dir="ltr"]:not(.dark) .pv-nav-wrap.has-scroll::after {
+      background: linear-gradient(to left, rgba(241, 245, 249, 0.92), transparent);
+    }
+    html[dir="ltr"] .left-4 { left: auto; right: 1rem; }
+    html[dir="ltr"] #devModal .text-right { text-align: start; }
+    html[dir="ltr"] #settingsModal,
+    html[dir="ltr"] #proLicenseModal,
+    html[dir="ltr"] #tab-dose {
+      text-align: start;
+    }
+    html[dir="ltr"] #pbPhone { text-align: left; }
+    html[dir="ltr"] .pb-mini-ftr { text-align: left; }
+    html[dir="ltr"] #proToolStrip .pro-tool-lock { right: auto; left: 0.35rem; }
+    /* Auto-detect paragraph bidi for Arabic drug DB notes inside English UI */
+    html[dir="ltr"] #safetyAlert,
+    html[dir="ltr"] #clinicalSafetyCard p,
+    html[dir="ltr"] #topicalGuideCard .space-y-2 span,
+    html[dir="ltr"] #antibioticCourseCard span,
+    html[dir="ltr"] #medSelect {
+      unicode-bidi: plaintext;
+    }
+    html[dir="ltr"] #safetyAlert { direction: rtl; text-align: right; }
+    html[dir="ltr"] #clinicalSafetyCard p { direction: rtl; text-align: right; }
+    html[dir="ltr"] #antibioticCourseCard .rounded-xl.px-3 span { direction: rtl; unicode-bidi: embed; display: inline; }
+    /* Keep untranslated Phase 2b tabs, student banner, footer & Pictorial Rx editor cleanly in RTL until Phase 2b */
+    html[dir="ltr"] #pvStudentBanner,
+    html[dir="ltr"] footer,
+    html[dir="ltr"] #tab-organizer,
+    html[dir="ltr"] #tab-radar,
+    html[dir="ltr"] #tab-brands,
+    html[dir="ltr"] #tab-adme,
+    html[dir="ltr"] #tab-lab,
+    html[dir="ltr"] #tab-pro,
+    html[dir="ltr"] #tab-errors {
+      direction: rtl;
+      text-align: right;
+    }
+    html[dir="ltr"] footer { text-align: center; }
+    @media (min-width: 640px) {
+      html[dir="ltr"] #mainNavTabs { gap: 0.35rem; }
+      html[dir="ltr"] #mainNavTabs .tab-btn { padding-inline: 0.58rem; font-size: 0.78rem; }
+    }
+    @media (max-width: 420px) {
+      .pv-hdr-title { font-size: 0.94rem !important; }
+      .pv-hdr-sub { font-size: 0.61rem !important; line-height: 1.25; }
+      .pv-hdr-actions { gap: 0.25rem !important; }
+      .pv-hdr-actions button { width: 2.05rem; height: 2.05rem; min-width: 2.05rem; }
+      .pv-lang-hdr-btn { width: auto !important; min-width: 2.25rem !important; padding-inline: 0.42rem !important; font-size: 0.66rem !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen pb-24">
@@ -3023,35 +3097,41 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
           </svg>
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">PharmaVision <span class="text-teal-400">3.0</span></h1>
+            <h1 class="pv-hdr-title text-base sm:text-lg font-extrabold tracking-tight leading-tight">PharmaVision <span class="text-teal-400">3.0</span></h1>
           </div>
-          <p class="text-[11px] text-slate-400">ابتكار وتطوير: <span class="text-teal-400 font-bold">أحمد المخلافي</span></p>
+          <p class="pv-hdr-sub text-[11px] text-slate-400 truncate"><span data-i18n="header.bylinePrefix">ابتكار وتطوير:</span> <span class="text-teal-400 font-bold" data-i18n="header.author">أحمد المخلافي</span></p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="headerStudentBtn" onclick="togglePvStudentMode(!pvSettings.studentMode)" title="تفعيل/إيقاف وضع الطالب" aria-label="وضع الطالب" aria-pressed="false" class="pv-student-header-btn w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
+      <div class="pv-hdr-actions flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="langToggleBtn" type="button" onclick="setAppLang(getAppLang()==='en'?'ar':'en')" title="Switch to English" aria-label="التبديل إلى اللغة الإنجليزية" class="pv-lang-hdr-btn h-9 min-w-[38px] px-2 rounded-xl glass flex items-center justify-center text-[11px] font-black text-teal-400 hover:scale-105 active:scale-95 transition border border-white/10 shrink-0">EN</button>
+
+        <button id="headerStudentBtn" onclick="togglePvStudentMode(!pvSettings.studentMode)" data-i18n-title="header.studentTitle" data-i18n-aria="header.studentAria" title="تفعيل/إيقاف وضع الطالب" aria-label="وضع الطالب" aria-pressed="false" class="pv-student-header-btn w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
           🎓
         </button>
 
-        <button id="settingsBtn" onclick="openSettingsModal()" title="الإعدادات" aria-label="الإعدادات" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
+        <button id="settingsBtn" onclick="openSettingsModal()" data-i18n-title="header.settingsTitle" data-i18n-aria="header.settingsAria" title="الإعدادات" aria-label="الإعدادات" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-base hover:scale-105 active:scale-95 transition border border-white/10">
           ⚙️
         </button>
 
-        <button id="themeBtn" onclick="toggleTheme()" aria-label="تبديل المظهر" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-teal-400/50 transition">
+        <button id="themeBtn" onclick="toggleTheme()" data-i18n-aria="header.themeAria" aria-label="تبديل المظهر" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-teal-400/50 transition">
           <span id="themeIcon">☀️</span>
         </button>
         <script>
           (function () {
             var isDark = document.documentElement.classList.contains('dark');
+            var isEn = document.documentElement.lang === 'en';
             var ic = document.getElementById('themeIcon');
             var bt = document.getElementById('themeBtn');
+            var lb = document.getElementById('langToggleBtn');
+            if (lb) lb.textContent = isEn ? 'عربي' : 'EN';
             if (ic) ic.textContent = isDark ? '☀️' : '🌙';
             if (bt) {
-              bt.setAttribute('aria-label', isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
-              bt.setAttribute('title', isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
+              var lbl = isEn ? (isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode') : (isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
+              bt.setAttribute('aria-label', lbl);
+              bt.setAttribute('title', lbl);
             }
           })();
         </script>
@@ -3060,7 +3140,7 @@
 
     <!-- Compact Pro Trial / License Status Strip -->
     <div class="pv-lic-strip-wrap max-w-4xl mx-auto">
-      <button id="headerProStatusBtn" type="button" onclick="openProLicenseModal()" class="pv-lic-strip is-trial" aria-label="حالة اشتراك PharmaVision Pro">
+      <button id="headerProStatusBtn" type="button" onclick="openProLicenseModal()" data-i18n-aria="header.proStripAria" class="pv-lic-strip is-trial" aria-label="حالة اشتراك PharmaVision Pro">
         <span class="flex items-center gap-1.5 min-w-0">
           <span class="pv-lic-dot" aria-hidden="true"></span>
           <span id="headerProStatusText" class="truncate">تجربة Pro: متبقي 7 أيام</span>
@@ -3071,15 +3151,15 @@
 
     <!-- Navigation Tabs (scalable horizontal scroll-snap for Month 2 expansion) -->
     <div id="mainNavWrap" class="pv-nav-wrap has-scroll max-w-4xl mx-auto">
-      <nav id="mainNavTabs" role="tablist" aria-label="أقسام التطبيق" class="px-2 sm:px-3 pb-2.5 flex items-center sm:justify-start justify-start gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
-        <button role="tab" aria-selected="true" aria-controls="tab-dose" onclick="switchTab('dose')" id="nav-dose" class="tab-btn active shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">💉 <span class="hidden sm:inline">حاسبة الجرعات</span><span class="sm:hidden">جرعات</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tab-organizer" onclick="switchTab('organizer')" id="nav-organizer" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🗓️ <span class="hidden sm:inline">أدوية العائلة</span><span class="sm:hidden">العائلة</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tab-radar" onclick="switchTab('radar')" id="nav-radar" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">📡 <span class="hidden sm:inline">رادار التداخلات</span><span class="sm:hidden">تداخلات</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tab-brands" onclick="switchTab('brands')" id="nav-brands" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🔁 <span class="hidden sm:inline">موسوعة البدائل</span><span class="sm:hidden">البدائل</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tab-adme" onclick="switchTab('adme')" id="nav-adme" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧬 <span class="hidden sm:inline">رحلة الدواء</span><span class="sm:hidden">رحلة</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tab-lab" onclick="switchTab('lab')" id="nav-lab" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧮 <span class="hidden sm:inline">مختبر الصيدلة</span><span class="sm:hidden">مختبر</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tab-pro" onclick="switchTab('pro')" id="nav-pro" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚡ <span class="hidden sm:inline">أدوات سريرية</span><span class="sm:hidden">سريرية</span><span class="pro-nav-badge">Pro</span></button>
-        <button role="tab" aria-selected="false" aria-controls="tab-errors" onclick="switchTab('errors')" id="nav-errors" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚠️ <span class="hidden sm:inline">أخطاء شائعة</span><span class="sm:hidden">أخطاء</span></button>
+      <nav id="mainNavTabs" role="tablist" data-i18n-aria="header.navAria" aria-label="أقسام التطبيق" class="px-2 sm:px-3 pb-2.5 flex items-center sm:justify-start justify-start gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <button role="tab" aria-selected="true" aria-controls="tab-dose" onclick="switchTab('dose')" id="nav-dose" class="tab-btn active shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">💉 <span class="hidden sm:inline" data-i18n="nav.doseLong">حاسبة الجرعات</span><span class="sm:hidden" data-i18n="nav.doseShort">جرعات</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-organizer" onclick="switchTab('organizer')" id="nav-organizer" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🗓️ <span class="hidden sm:inline" data-i18n="nav.organizerLong">أدوية العائلة</span><span class="sm:hidden" data-i18n="nav.organizerShort">العائلة</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-radar" onclick="switchTab('radar')" id="nav-radar" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">📡 <span class="hidden sm:inline" data-i18n="nav.radarLong">رادار التداخلات</span><span class="sm:hidden" data-i18n="nav.radarShort">تداخلات</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-brands" onclick="switchTab('brands')" id="nav-brands" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🔁 <span class="hidden sm:inline" data-i18n="nav.brandsLong">موسوعة البدائل</span><span class="sm:hidden" data-i18n="nav.brandsShort">البدائل</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-adme" onclick="switchTab('adme')" id="nav-adme" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧬 <span class="hidden sm:inline" data-i18n="nav.admeLong">رحلة الدواء</span><span class="sm:hidden" data-i18n="nav.admeShort">رحلة</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-lab" onclick="switchTab('lab')" id="nav-lab" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">🧮 <span class="hidden sm:inline" data-i18n="nav.labLong">مختبر الصيدلة</span><span class="sm:hidden" data-i18n="nav.labShort">مختبر</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-pro" onclick="switchTab('pro')" id="nav-pro" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚡ <span class="hidden sm:inline" data-i18n="nav.proLong">أدوات سريرية</span><span class="sm:hidden" data-i18n="nav.proShort">سريرية</span><span class="pro-nav-badge">Pro</span></button>
+        <button role="tab" aria-selected="false" aria-controls="tab-errors" onclick="switchTab('errors')" id="nav-errors" class="tab-btn shrink-0 px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800/60 text-slate-300">⚠️ <span class="hidden sm:inline" data-i18n="nav.errorsLong">أخطاء شائعة</span><span class="sm:hidden" data-i18n="nav.errorsShort">أخطاء</span></button>
       </nav>
     </div>
   </header>
@@ -3091,8 +3171,8 @@
       <!-- Family Profiles Bar (auto-hidden when empty so no blank card appears above Card 1) -->
       <div id="familyProfilesCard" class="hidden glass rounded-2xl p-3.5 sm:p-4">
         <div class="flex items-center justify-between gap-2 mb-2.5">
-          <h2 class="text-sm font-extrabold flex items-center gap-1.5"><span>👨‍👩‍👧‍👦</span> ملفات العائلة المحفوظة</h2>
-          <button type="button" onclick="saveCurrentProfile()" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-teal-500/20 text-teal-400 border border-teal-500/30 hover:bg-teal-500/30 transition shrink-0">+ حفظ البيانات الحالية</button>
+          <h2 class="text-sm font-extrabold flex items-center gap-1.5"><span>👨‍👩‍👧‍👦</span> <span data-i18n="dose.profilesTitle">ملفات العائلة المحفوظة</span></h2>
+          <button type="button" onclick="saveCurrentProfile()" data-i18n="dose.saveCurrentBtn" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-teal-500/20 text-teal-400 border border-teal-500/30 hover:bg-teal-500/30 transition shrink-0">+ حفظ البيانات الحالية</button>
         </div>
         <div id="profilesList" class="flex flex-wrap gap-2"></div>
       </div>
@@ -3100,87 +3180,87 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
         <!-- Controls Card -->
         <div class="glass rounded-2xl p-4 sm:p-5 space-y-3.5 sm:space-y-4">
-          <h2 class="text-base font-extrabold text-teal-400">1. بيانات المريض والدواء</h2>
+          <h2 class="text-base font-extrabold text-teal-400" data-i18n="dose.card1Title">1. بيانات المريض والدواء</h2>
 
           <div>
             <div class="flex items-center justify-between gap-2 mb-1">
-              <label for="patientName" class="text-xs font-bold text-slate-400">اسم المريض (اختياري لبطاقة الجرعة)</label>
-              <button type="button" onclick="saveCurrentProfile()" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition shrink-0">+ حفظ كملف</button>
+              <label for="patientName" class="text-xs font-bold text-slate-400" data-i18n="dose.patientLabel">اسم المريض (اختياري لبطاقة الجرعة)</label>
+              <button type="button" onclick="saveCurrentProfile()" data-i18n="dose.saveProfileBtn" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition shrink-0">+ حفظ كملف</button>
             </div>
-            <input id="patientName" type="text" placeholder="مثال: الطفل عمر" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <input id="patientName" type="text" data-i18n-placeholder="dose.patientPh" placeholder="مثال: الطفل عمر" class="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
           </div>
 
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label for="medSelect" class="text-xs font-bold text-slate-400">اختر الدواء أو ابحث عنه <span id="medCountBadge" class="text-teal-400"></span></label>
-              <button type="button" onclick="toggleCustomMedBox()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30">+ إضافة دواء</button>
+              <label for="medSelect" class="text-xs font-bold text-slate-400"><span data-i18n="dose.selectMedLabel">اختر الدواء أو ابحث عنه</span> <span id="medCountBadge" class="text-teal-400"></span></label>
+              <button type="button" onclick="toggleCustomMedBox()" data-i18n="dose.addMedBtn" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-teal-500/15 text-teal-400 border border-teal-500/30">+ إضافة دواء</button>
             </div>
-            <input id="medSearchInput" aria-label="البحث عن دواء" type="search" oninput="filterMedsList()" placeholder="ابحث بالاسم العلمي أو التجاري..." class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+            <input id="medSearchInput" data-i18n-aria="dose.searchAria" data-i18n-placeholder="dose.searchPh" aria-label="البحث عن دواء" type="search" oninput="filterMedsList()" placeholder="ابحث بالاسم العلمي أو التجاري..." class="w-full rounded-xl px-3 py-2 mb-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             <div id="medCatTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1.5 mb-2"></div>
             <select id="medSelect" onchange="calculateDose()" class="w-full rounded-xl px-3 py-2.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></select>
             <div id="customMedActions" class="hidden mt-1.5 flex justify-end">
-              <button type="button" onclick="deleteSelectedCustomMed()" class="text-[11px] font-bold text-rose-400 hover:underline">🗑️ حذف هذا الدواء المخصّص</button>
+              <button type="button" onclick="deleteSelectedCustomMed()" data-i18n="dose.deleteCustomBtn" class="text-[11px] font-bold text-rose-400 hover:underline">🗑️ حذف هذا الدواء المخصّص</button>
             </div>
 
             <!-- نموذج إضافة وحفظ دواء مخصّص -->
             <div id="customMedBox" class="hidden mt-3 p-3.5 rounded-xl border border-teal-500/30 bg-teal-500/5 space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-teal-400">➕ إضافة دواء مخصّص (يُحفظ في جهازك)</span>
-                <button type="button" onclick="toggleCustomMedBox()" class="text-xs text-slate-400">✕ إغلاق</button>
+                <span class="text-xs font-extrabold text-teal-400" data-i18n="dose.customTitle">➕ إضافة دواء مخصّص (يُحفظ في جهازك)</span>
+                <button type="button" onclick="toggleCustomMedBox()" data-i18n="dose.closeBtn" class="text-xs text-slate-400">✕ إغلاق</button>
               </div>
               <label for="cmType" class="sr-only">نوع المستحضر</label><select id="cmType" onchange="toggleCustomMedType()" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
-                <option value="oral">شراب / معلق / نقط (يُحسب بالوزن)</option>
-                <option value="topical">جل / كريم / مرهم / قطرة موضعية</option>
+                <option value="oral" data-i18n="dose.cmTypeOral">شراب / معلق / نقط (يُحسب بالوزن)</option>
+                <option value="topical" data-i18n="dose.cmTypeTopical">جل / كريم / مرهم / قطرة موضعية</option>
               </select>
-              <label for="cmName" class="sr-only">اسم الدواء</label><input id="cmName" type="text" placeholder="اسم الدواء والتركيز (مثال: سيفاكلور 250 ملجم/5 مل)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+              <label for="cmName" class="sr-only">اسم الدواء</label><input id="cmName" type="text" data-i18n-placeholder="dose.cmNamePh" placeholder="اسم الدواء والتركيز (مثال: سيفاكلور 250 ملجم/5 مل)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
               <div id="cmOralFields" class="space-y-2">
                 <div class="grid grid-cols-2 gap-2">
-                  <label for="cmConcMg" class="sr-only">التركيز بالمليجرام</label><input id="cmConcMg" type="number" step="any" placeholder="التركيز (ملجم) مثل 250" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                  <label for="cmConcMl" class="sr-only">الحجم بالمليلتر</label><input id="cmConcMl" type="number" step="any" value="5" placeholder="لكل (مل) مثل 5 أو 1" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                  <label for="cmConcMg" class="sr-only">التركيز بالمليجرام</label><input id="cmConcMg" type="number" step="any" data-i18n-placeholder="dose.cmConcMgPh" placeholder="التركيز (ملجم) مثل 250" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                  <label for="cmConcMl" class="sr-only">الحجم بالمليلتر</label><input id="cmConcMl" type="number" step="any" value="5" data-i18n-placeholder="dose.cmConcMlPh" placeholder="لكل (مل) مثل 5 أو 1" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                  <label for="cmMgPerKg" class="sr-only">الجرعة لكل كجم</label><input id="cmMgPerKg" type="number" step="any" placeholder="الجرعة (ملجم/كجم للمرة)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                  <label for="cmMaxMg" class="sr-only">أقصى جرعة للمرة</label><input id="cmMaxMg" type="number" step="any" value="500" placeholder="أقصى جرعة للمرة (ملجم)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                  <label for="cmMgPerKg" class="sr-only">الجرعة لكل كجم</label><input id="cmMgPerKg" type="number" step="any" data-i18n-placeholder="dose.cmMgPerKgPh" placeholder="الجرعة (ملجم/كجم للمرة)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                  <label for="cmMaxMg" class="sr-only">أقصى جرعة للمرة</label><input id="cmMaxMg" type="number" step="any" value="500" data-i18n-placeholder="dose.cmMaxMgPh" placeholder="أقصى جرعة للمرة (ملجم)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
                 </div>
                 <div class="flex items-center gap-2">
                   <label for="cmInterval" class="sr-only">الفاصل الزمني</label><select id="cmInterval" class="w-1/2 rounded-xl px-2.5 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
-                    <option value="6">كل 6 ساعات</option>
-                    <option value="8" selected>كل 8 ساعات</option>
-                    <option value="12">كل 12 ساعة</option>
-                    <option value="24">مرة يومياً</option>
+                    <option value="6" data-i18n="dose.cmEvery6">كل 6 ساعات</option>
+                    <option value="8" selected data-i18n="dose.cmEvery8">كل 8 ساعات</option>
+                    <option value="12" data-i18n="dose.cmEvery12">كل 12 ساعة</option>
+                    <option value="24" data-i18n="dose.cmOnceDaily">مرة يومياً</option>
                   </select>
                   <label class="flex items-center gap-1.5 text-xs text-slate-400">
-                    <input id="cmIsDrops" type="checkbox" class="accent-teal-400" /> نقط بالقطّارة
+                    <input id="cmIsDrops" type="checkbox" class="accent-teal-400" /> <span data-i18n="dose.cmDropsLabel">نقط بالقطّارة</span>
                   </label>
                 </div>
               </div>
               <div id="cmTopicalFields" class="hidden space-y-2">
-                <label for="cmActive" class="sr-only">المادة الفعالة</label><input id="cmActive" type="text" placeholder="المادة الفعالة (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                <label for="cmIndication" class="sr-only">دواعي الاستعمال</label><input id="cmIndication" type="text" placeholder="دواعي الاستعمال" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                <label for="cmUsage" class="sr-only">طريقة الاستخدام</label><textarea id="cmUsage" rows="2" placeholder="طريقة الاستخدام والمدة (مثال: طبقة رقيقة مرتين يومياً)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></textarea>
+                <label for="cmActive" class="sr-only">المادة الفعالة</label><input id="cmActive" type="text" data-i18n-placeholder="dose.cmActivePh" placeholder="المادة الفعالة (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                <label for="cmIndication" class="sr-only">دواعي الاستعمال</label><input id="cmIndication" type="text" data-i18n-placeholder="dose.cmIndicationPh" placeholder="دواعي الاستعمال" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+                <label for="cmUsage" class="sr-only">طريقة الاستخدام</label><textarea id="cmUsage" rows="2" data-i18n-placeholder="dose.cmUsagePh" placeholder="طريقة الاستخدام والمدة (مثال: طبقة رقيقة مرتين يومياً)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none"></textarea>
               </div>
-              <label for="cmNote" class="sr-only">ملاحظة أو تحذير</label><input id="cmNote" type="text" placeholder="ملاحظة أو تحذير (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-              <button type="button" onclick="saveCustomMed()" class="w-full py-2 rounded-xl text-xs font-extrabold bg-teal-500 text-white">💾 حفظ وتشغيل الدواء الآن</button>
+              <label for="cmNote" class="sr-only">ملاحظة أو تحذير</label><input id="cmNote" type="text" data-i18n-placeholder="dose.cmNotePh" placeholder="ملاحظة أو تحذير (اختياري)" class="w-full rounded-xl px-3 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
+              <button type="button" onclick="saveCustomMed()" data-i18n="dose.cmSaveBtn" class="w-full py-2 rounded-xl text-xs font-extrabold bg-teal-500 text-white">💾 حفظ وتشغيل الدواء الآن</button>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
             <div>
-              <label for="weightInput" class="block text-xs font-bold text-slate-400 mb-1">الوزن (كجم): <span id="weightValLabel" class="text-teal-400 text-sm">15</span></label>
-              <input id="weightRange" aria-label="شريط ضبط الوزن" type="range" min="3" max="60" step="0.5" value="15" oninput="syncWeight(this.value)" class="w-full" />
-              <div id="ageBasedBadge" class="hidden text-[10px] font-bold text-sky-400 mt-0.5">ℹ️ تُحسب الجرعة حسب العمر</div>
+              <label for="weightInput" class="block text-xs font-bold text-slate-400 mb-1"><span data-i18n="dose.weightLabel">الوزن (كجم):</span> <span id="weightValLabel" class="text-teal-400 text-sm">15</span></label>
+              <input id="weightRange" data-i18n-aria="dose.weightRangeAria" aria-label="شريط ضبط الوزن" type="range" min="3" max="60" step="0.5" value="15" oninput="syncWeight(this.value)" class="w-full" />
+              <div id="ageBasedBadge" data-i18n="dose.ageBasedBadge" class="hidden text-[10px] font-bold text-sky-400 mt-0.5">ℹ️ تُحسب الجرعة حسب العمر</div>
               <input id="weightInput" type="number" min="3" max="200" step="0.5" value="15" oninput="syncWeight(this.value)" class="mt-1 w-full rounded-xl px-2.5 py-1.5 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             </div>
             <div>
-              <label for="ageInput" class="block text-xs font-bold text-slate-400 mb-1">العمر (أشهر / سنوات)</label>
+              <label for="ageInput" class="block text-xs font-bold text-slate-400 mb-1" data-i18n="dose.ageLabel">العمر (أشهر / سنوات)</label>
               <div class="flex gap-1.5 mt-1">
                 <input id="ageInput" type="number" min="0" max="120" value="4" oninput="calculateDose()" class="w-1/2 rounded-xl px-2 py-2 text-sm bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
-                <select id="ageUnit" aria-label="وحدة العمر" onchange="calculateDose()" class="w-1/2 rounded-xl px-1.5 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
-                  <option value="years">سنة</option>
-                  <option value="months">شهر</option>
+                <select id="ageUnit" data-i18n-aria="dose.ageUnitAria" aria-label="وحدة العمر" onchange="calculateDose()" class="w-1/2 rounded-xl px-1.5 py-2 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none">
+                  <option value="years" data-i18n="dose.years">سنة</option>
+                  <option value="months" data-i18n="dose.months">شهر</option>
                 </select>
               </div>
-              <label for="startTime" class="block text-[11px] font-bold text-slate-400 mt-2 mb-1">وقت أول جرعة</label>
+              <label for="startTime" class="block text-[11px] font-bold text-slate-400 mt-2 mb-1" data-i18n="dose.startTimeLabel">وقت أول جرعة</label>
               <input id="startTime" type="time" value="08:00" onchange="calculateDose()" class="w-full rounded-xl px-2 py-1.5 text-xs bg-slate-900/70 border border-slate-700/60 focus:border-teal-400 focus:outline-none" />
             </div>
           </div>
@@ -3196,22 +3276,22 @@
         <div id="visualDoseCard" class="glass rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
-              <h2 class="text-base font-extrabold text-teal-400">2. المؤشر البصري للجرعة</h2>
+              <h2 class="text-base font-extrabold text-teal-400" data-i18n="dose.card2Title">2. المؤشر البصري للجرعة</h2>
               <span id="toolBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 shrink-0">محقن فموي</span>
             </div>
 
             <!-- Big Result Numbers -->
             <div class="grid grid-cols-3 gap-2 my-3 text-center">
               <div class="rounded-xl p-2 sm:p-2.5 bg-slate-900/60 border border-slate-800">
-                <div class="text-[11px] text-slate-400">الجرعة الواحدة</div>
+                <div class="text-[11px] text-slate-400" data-i18n="dose.resSingleLbl">الجرعة الواحدة</div>
                 <div id="resMl" class="text-lg sm:text-xl font-black text-teal-400">9.4 مل</div>
               </div>
               <div class="rounded-xl p-2 sm:p-2.5 bg-slate-900/60 border border-slate-800">
-                <div class="text-[11px] text-slate-400">المادة الفعالة</div>
+                <div class="text-[11px] text-slate-400" data-i18n="dose.resActiveLbl">المادة الفعالة</div>
                 <div id="resMg" class="text-base sm:text-lg font-extrabold text-sky-400">225 ملجم</div>
               </div>
               <div class="rounded-xl p-2 sm:p-2.5 bg-slate-900/60 border border-slate-800">
-                <div class="text-[11px] text-slate-400">التكرار</div>
+                <div class="text-[11px] text-slate-400" data-i18n="dose.resFreqLbl">التكرار</div>
                 <div id="resFreq" class="text-xs sm:text-sm font-extrabold text-amber-400 mt-1">كل 6 ساعات</div>
               </div>
             </div>
@@ -3220,7 +3300,7 @@
 
           <!-- Animated SVG Syringe -->
           <div id="syringeBox" class="my-2 flex flex-col items-center">
-            <svg viewBox="0 0 420 110" class="w-full max-w-md h-28" role="img" aria-label="رسم توضيحي للمحقن الفموي">
+            <svg viewBox="0 0 420 110" class="w-full max-w-md h-28" role="img" data-i18n-aria="dose.syrAria" aria-label="رسم توضيحي للمحقن الفموي">
               <rect x="12" y="49" width="24" height="12" rx="3" fill="#94a3b8" />
               <rect x="36" y="42" width="12" height="26" rx="2" fill="#64748b" />
               <rect x="48" y="28" width="210" height="54" rx="8" fill="rgba(148,163,184,0.12)" stroke="#94a3b8" stroke-width="2.5" />
@@ -3248,7 +3328,7 @@
 
           <!-- Export PNG Card Button -->
           <button onclick="exportDoseCardPNG()" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-gradient-to-l from-teal-500 to-sky-600 text-white font-extrabold text-sm shadow-lg shadow-teal-500/25 hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2">
-            <span>📸</span> تحميل بطاقة الجرعة كصورة (بتوقيعك)
+            <span>📸</span> <span data-i18n="dose.exportPngBtn">تحميل بطاقة الجرعة كصورة (بتوقيعك)</span>
           </button>
           <button id="openRxCardFromDoseBtn" type="button" onclick="openRxCardFromDose()" class="rxc-dose-launch-btn">
             <span>🏥</span>
@@ -3275,7 +3355,7 @@
       <!-- 24-Hour Schedule Timeline & Patient-Specific Daily Maximum -->
       <div id="timelineCard" class="glass rounded-2xl p-3.5 sm:p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-extrabold">🕒 جدول المواعيد المقترح خلال 24 ساعة</h3>
+          <h3 class="text-sm font-extrabold" data-i18n="dose.timelineTitle">🕒 جدول المواعيد المقترح خلال 24 ساعة</h3>
         </div>
         <div id="maxDailyNote" class="rounded-xl px-3 py-2 text-xs font-bold leading-relaxed bg-sky-500/10 border border-sky-400/30 text-sky-400"></div>
         <div id="timelineGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5"></div>
@@ -4863,35 +4943,45 @@
       <div class="flex items-center justify-between pb-2 border-b border-slate-400/20">
         <div class="flex items-center gap-2">
           <span class="text-xl">⚙️</span>
-          <h3 id="settingsModalTitle" class="text-base font-extrabold">إعدادات PharmaVision</h3>
+          <h3 id="settingsModalTitle" data-i18n="settings.title" class="text-base font-extrabold">إعدادات PharmaVision</h3>
         </div>
-        <button onclick="closeSettingsModal()" aria-label="إغلاق الإعدادات" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold">✕</button>
+        <button onclick="closeSettingsModal()" data-i18n-aria="settings.closeAria" aria-label="إغلاق الإعدادات" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
 
       <!-- Theme -->
       <div class="pv-setting-card">
-        <div class="text-xs font-bold mb-2">🎨 المظهر (محفوظ تلقائياً)</div>
+        <div data-i18n="settings.themeTitle" class="text-xs font-bold mb-2">🎨 المظهر (محفوظ تلقائياً)</div>
         <div class="pv-seg-group">
-          <button id="pvThemeDark" onclick="setPvTheme('dark')" class="pv-seg-btn">🌙 ليلي</button>
-          <button id="pvThemeLight" onclick="setPvTheme('light')" class="pv-seg-btn">☀️ نهاري</button>
+          <button id="pvThemeDark" data-i18n="settings.themeDark" onclick="setPvTheme('dark')" class="pv-seg-btn">🌙 ليلي</button>
+          <button id="pvThemeLight" data-i18n="settings.themeLight" onclick="setPvTheme('light')" class="pv-seg-btn">☀️ نهاري</button>
         </div>
+      </div>
+
+      <!-- Language (Independent from Patient Rx Card language) -->
+      <div class="pv-setting-card">
+        <div data-i18n="settings.langTitle" class="text-xs font-bold mb-2">🌐 لغة واجهة التطبيق</div>
+        <div class="pv-seg-group" role="group" data-i18n-aria="settings.langTitle" aria-label="لغة واجهة التطبيق">
+          <button id="pvLangAr" type="button" onclick="setAppLang('ar')" class="pv-seg-btn active" aria-pressed="true" data-i18n="settings.langAr">العربية</button>
+          <button id="pvLangEn" type="button" onclick="setAppLang('en')" class="pv-seg-btn" aria-pressed="false" data-i18n="settings.langEn">English</button>
+        </div>
+        <p data-i18n="settings.langNote" class="text-[10px] opacity-75 mt-2 leading-relaxed">تتغيّر لغة الواجهة فوراً وتبقى «لغة بطاقة المريض» في الروشتة المصوّرة مستقلة تماماً.</p>
       </div>
 
       <!-- Font Size -->
       <div class="pv-setting-card">
-        <div class="text-xs font-bold mb-2">🔠 حجم الخط</div>
+        <div data-i18n="settings.fontTitle" class="text-xs font-bold mb-2">🔠 حجم الخط</div>
         <div class="pv-seg-group">
-          <button id="pvFontNormal" onclick="setPvFontSize('normal')" class="pv-seg-btn">عادي</button>
-          <button id="pvFontMedium" onclick="setPvFontSize('medium')" class="pv-seg-btn">متوسط</button>
-          <button id="pvFontLarge" onclick="setPvFontSize('large')" class="pv-seg-btn">كبير</button>
+          <button id="pvFontNormal" data-i18n="settings.fontNormal" onclick="setPvFontSize('normal')" class="pv-seg-btn">عادي</button>
+          <button id="pvFontMedium" data-i18n="settings.fontMedium" onclick="setPvFontSize('medium')" class="pv-seg-btn">متوسط</button>
+          <button id="pvFontLarge" data-i18n="settings.fontLarge" onclick="setPvFontSize('large')" class="pv-seg-btn">كبير</button>
         </div>
       </div>
 
       <!-- Student Mode -->
       <div class="pv-setting-card flex items-center justify-between gap-3">
         <div>
-          <div class="text-xs font-bold">🎓 وضع الطالب والمصطلحات العلمية</div>
-          <p class="text-[11px] opacity-75 mt-0.5">يُظهر القوانين الصيدلانية والأسماء الأكاديمية بالإنجليزية</p>
+          <div data-i18n="settings.studentTitle" class="text-xs font-bold">🎓 وضع الطالب والمصطلحات العلمية</div>
+          <p data-i18n="settings.studentSub" class="text-[11px] opacity-75 mt-0.5">يُظهر القوانين الصيدلانية والأسماء الأكاديمية بالإنجليزية</p>
         </div>
         <label class="pv-switch shrink-0">
           <input id="pvStudentToggle" type="checkbox" onchange="togglePvStudentMode(this.checked)">
@@ -4901,12 +4991,12 @@
 
       <!-- Dosage Rounding -->
       <div class="pv-setting-card">
-        <div class="text-xs font-bold mb-2">💉 تقريب سحب الجرعة بالسرنجة</div>
+        <div data-i18n="settings.roundingTitle" class="text-xs font-bold mb-2">💉 تقريب سحب الجرعة بالسرنجة</div>
         <div class="pv-seg-group">
-          <button id="pvRoundExact" onclick="setPvRounding('exact')" class="pv-seg-btn">دقيق (0.1 مل)</button>
-          <button id="pvRoundPractical" onclick="setPvRounding('practical')" class="pv-seg-btn">عملي (0.5 مل)</button>
+          <button id="pvRoundExact" data-i18n="settings.roundExact" onclick="setPvRounding('exact')" class="pv-seg-btn">دقيق (0.1 مل)</button>
+          <button id="pvRoundPractical" data-i18n="settings.roundPractical" onclick="setPvRounding('practical')" class="pv-seg-btn">عملي (0.5 مل)</button>
         </div>
-        <p class="text-[10px] opacity-75 mt-2 leading-relaxed">🛡️ شرط أمان صيدلاني: لا يُقرّب أي مقدار أقل من <b>2 مل</b>، ويظهر الرقم الدقيق دائماً بجانب المقرّب.</p>
+        <p data-i18n-html="settings.roundNote" class="text-[10px] opacity-75 mt-2 leading-relaxed">🛡️ شرط أمان صيدلاني: لا يُقرّب أي مقدار أقل من <b>2 مل</b>، ويظهر الرقم الدقيق دائماً بجانب المقرّب.</p>
       </div>
 
       <!-- Pro License Status Summary inside Settings -->
@@ -4915,7 +5005,7 @@
           <div id="settingsProTitle" class="text-xs font-extrabold text-teal-400">⚡ PharmaVision Pro</div>
           <p id="settingsProSub" class="text-[10.5px] opacity-80 mt-0.5">تجربة مجانية لمدة 7 أيام</p>
         </div>
-        <button type="button" onclick="closeSettingsModal(); openProLicenseModal();" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-teal-500/20 text-teal-400 border border-teal-400/45 hover:bg-teal-500/30 transition shrink-0">
+        <button type="button" data-i18n="lic.settingsManageBtn" onclick="closeSettingsModal(); openProLicenseModal();" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-teal-500/20 text-teal-400 border border-teal-400/45 hover:bg-teal-500/30 transition shrink-0">
           إدارة وتفعيل Pro
         </button>
       </div>
@@ -4923,61 +5013,61 @@
       <!-- Pharmacy Identity (Pro) -->
       <div id="pharmacyBrandSection" class="pv-setting-card space-y-2.5 border border-teal-500/35">
         <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-extrabold text-teal-400">🏥 هوية الصيدلية</div>
+          <div data-i18n="brand.title" class="text-xs font-extrabold text-teal-400">🏥 هوية الصيدلية</div>
           <span class="pro-badge">Pro</span>
         </div>
-        <p class="text-[10.5px] opacity-80 leading-relaxed">تظهر هذه البيانات على بطاقات الإرشاد الدوائي التي تصدّرها أو تطبعها للمرضى (محفوظة محلياً 100%).</p>
+        <p data-i18n="brand.desc" class="text-[10.5px] opacity-80 leading-relaxed">تظهر هذه البيانات على بطاقات الإرشاد الدوائي التي تصدّرها أو تطبعها للمرضى (محفوظة محلياً 100%).</p>
 
         <!-- Gentle lock banner when trial expired -->
         <div id="pbProLockCard" class="hidden pro-gate-inline space-y-2">
-          <div class="text-[11px] font-extrabold leading-relaxed">🔒 انتهت الفترة التجريبية — فعّل <bdi dir="ltr">PharmaVision Pro</bdi> لتعديل هوية الصيدلية وتصدير بطاقات الإرشاد الدوائي.</div>
-          <button type="button" onclick="closeSettingsModal(); openProLicenseModal();" class="pv-lic-cta w-full text-xs">⚡ تفعيل Pro الآن</button>
+          <div data-i18n-html="brand.lockMsg" class="text-[11px] font-extrabold leading-relaxed">🔒 انتهت الفترة التجريبية — فعّل <bdi dir="ltr">PharmaVision Pro</bdi> لتعديل هوية الصيدلية وتصدير بطاقات الإرشاد الدوائي.</div>
+          <button type="button" data-i18n="brand.lockBtn" onclick="closeSettingsModal(); openProLicenseModal();" class="pv-lic-cta w-full text-xs">⚡ تفعيل Pro الآن</button>
         </div>
 
         <div id="pbFieldsWrap" class="space-y-2.5">
         <div class="space-y-2">
           <div>
-            <label for="pbName" class="block text-[11px] font-bold mb-1">اسم الصيدلية</label>
-            <input id="pbName" type="text" maxlength="60" oninput="updatePharmacyBrandDraft()" placeholder="صيدلية الشفاء الحديثة" class="pb-input" />
+            <label for="pbName" data-i18n="brand.nameLabel" class="block text-[11px] font-bold mb-1">اسم الصيدلية</label>
+            <input id="pbName" type="text" maxlength="60" oninput="updatePharmacyBrandDraft()" data-i18n-placeholder="brand.namePh" placeholder="صيدلية الشفاء الحديثة" class="pb-input" />
           </div>
           <div>
-            <label for="pbPharmacist" class="block text-[11px] font-bold mb-1">اسم الصيدلي المشرف (اختياري)</label>
-            <input id="pbPharmacist" type="text" maxlength="50" oninput="updatePharmacyBrandDraft()" placeholder="د. أحمد المخلافي" class="pb-input" />
+            <label for="pbPharmacist" data-i18n="brand.pharmacistLabel" class="block text-[11px] font-bold mb-1">اسم الصيدلي المشرف (اختياري)</label>
+            <input id="pbPharmacist" type="text" maxlength="50" oninput="updatePharmacyBrandDraft()" data-i18n-placeholder="brand.pharmacistPh" placeholder="د. أحمد المخلافي" class="pb-input" />
           </div>
           <div>
-            <label for="pbAddress" class="block text-[11px] font-bold mb-1">العنوان / الفرع</label>
-            <input id="pbAddress" type="text" maxlength="70" oninput="updatePharmacyBrandDraft()" placeholder="تعز - شارع جمال" class="pb-input" />
+            <label for="pbAddress" data-i18n="brand.addressLabel" class="block text-[11px] font-bold mb-1">العنوان / الفرع</label>
+            <input id="pbAddress" type="text" maxlength="70" oninput="updatePharmacyBrandDraft()" data-i18n-placeholder="brand.addressPh" placeholder="تعز - شارع جمال" class="pb-input" />
           </div>
           <div>
-            <label for="pbPhone" class="block text-[11px] font-bold mb-1">رقم الهاتف / الواتساب</label>
-            <input id="pbPhone" type="tel" maxlength="24" dir="ltr" oninput="updatePharmacyBrandDraft()" placeholder="77XXXXXXX" class="pb-input" />
+            <label for="pbPhone" data-i18n="brand.phoneLabel" class="block text-[11px] font-bold mb-1">رقم الهاتف / الواتساب</label>
+            <input id="pbPhone" type="tel" maxlength="24" dir="ltr" oninput="updatePharmacyBrandDraft()" data-i18n-placeholder="brand.phonePh" placeholder="77XXXXXXX" class="pb-input" />
           </div>
 
           <!-- Logo Upload (Compressed <= 240px via Canvas) -->
           <div class="space-y-1.5 pt-0.5">
-            <div class="text-[11px] font-bold">شعار الصيدلية (Logo — اختياري)</div>
+            <div data-i18n="brand.logoLabel" class="text-[11px] font-bold">شعار الصيدلية (Logo — اختياري)</div>
             <div class="flex flex-wrap items-center gap-2">
-              <label for="pbLogoFile" class="cursor-pointer px-3 py-2 rounded-xl text-[11px] font-extrabold bg-teal-500/15 text-teal-400 border border-teal-400/40 hover:bg-teal-500/25 transition">
+              <label for="pbLogoFile" data-i18n="brand.uploadLogo" class="cursor-pointer px-3 py-2 rounded-xl text-[11px] font-extrabold bg-teal-500/15 text-teal-400 border border-teal-400/40 hover:bg-teal-500/25 transition">
                 📤 رفع شعار الصيدلية
               </label>
               <input id="pbLogoFile" type="file" accept="image/*" onchange="handlePharmacyLogoUpload(this)" class="hidden" />
-              <button id="pbRemoveLogoBtn" type="button" onclick="removePharmacyLogo()" class="hidden px-3 py-2 rounded-xl text-[11px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-400/35 hover:bg-rose-500/25 transition">
+              <button id="pbRemoveLogoBtn" type="button" data-i18n="brand.removeLogo" onclick="removePharmacyLogo()" class="hidden px-3 py-2 rounded-xl text-[11px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-400/35 hover:bg-rose-500/25 transition">
                 🗑️ حذف الشعار
               </button>
             </div>
-            <p class="text-[10px] opacity-70">يُصغّر ويُضغط تلقائياً (<bdi dir="ltr">≤ 240px</bdi>) لحفظ خفيف في الجهاز.</p>
+            <p data-i18n-html="brand.logoHint" class="text-[10px] opacity-70">يُصغّر ويُضغط تلقائياً (<bdi dir="ltr">≤ 240px</bdi>) لحفظ خفيف في الجهاز.</p>
           </div>
         </div>
 
         <!-- Live Mini Header Preview -->
         <div class="space-y-1 pt-1">
-          <div class="text-[10.5px] font-bold opacity-80">معاينة مصغّرة لترويسة البطاقة:</div>
+          <div data-i18n="brand.previewLabel" class="text-[10.5px] font-bold opacity-80">معاينة مصغّرة لترويسة البطاقة:</div>
           <div id="pbMiniPreview" class="pb-mini-card"></div>
         </div>
 
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="savePharmacyBrandFromUI()" class="flex-1 py-2 px-3 rounded-xl text-xs font-black bg-teal-500 text-slate-950 hover:opacity-95 transition">💾 حفظ الهوية</button>
-          <button type="button" onclick="resetPharmacyBrandDefaults()" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/25 transition">↺ استعادة الافتراضي</button>
+          <button type="button" data-i18n="brand.saveBtn" onclick="savePharmacyBrandFromUI()" class="flex-1 py-2 px-3 rounded-xl text-xs font-black bg-teal-500 text-slate-950 hover:opacity-95 transition">💾 حفظ الهوية</button>
+          <button type="button" data-i18n="brand.resetBtn" onclick="resetPharmacyBrandDefaults()" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/25 transition">↺ استعادة الافتراضي</button>
         </div>
         </div>
       </div>
@@ -4985,27 +5075,27 @@
       <!-- Offline Backup & Restore (ALLOWLIST only — never touches Pro license) -->
       <div id="offlineBackupSection" class="pv-setting-card space-y-2.5 border border-sky-500/35">
         <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-extrabold text-sky-400">💾 النسخ الاحتياطي والاستعادة (أوفلاين)</div>
-          <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/35 whitespace-nowrap shrink-0">آمن 100%</span>
+          <div data-i18n="backup.title" class="text-xs font-extrabold text-sky-400">💾 النسخ الاحتياطي والاستعادة (أوفلاين)</div>
+          <span data-i18n="backup.safeBadge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/35 whitespace-nowrap shrink-0">آمن 100%</span>
         </div>
 
         <div id="backupLastStatus" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-slate-500/10 border border-slate-400/20 opacity-90">
           لم يتم أخذ نسخة احتياطية بعد
         </div>
 
-        <p class="text-[10.5px] opacity-75 leading-relaxed">
+        <p data-i18n-html="backup.desc" class="text-[10.5px] opacity-75 leading-relaxed">
           يُحفظ ملف بيانات صيدليتك ومرضاك وأدويتك المخصصة على جهازك فقط. اشتراك <bdi dir="ltr">Pro</bdi> وكود التفعيل مرتبطان بالجهاز ولا يُنسخان لحماية التراخيص.
         </p>
 
         <div class="space-y-2 pt-0.5">
           <button id="backupDownloadBtn" type="button" onclick="downloadBackupJson()" class="w-full min-h-[42px] py-2 px-3 rounded-xl text-xs font-black bg-gradient-to-l from-teal-500 to-sky-600 text-white hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-1.5">
-            <span>📥</span><span>حفظ نسخة احتياطية (<bdi dir="ltr">.json</bdi>)</span>
+            <span>📥</span><span data-i18n-html="backup.downloadBtn">حفظ نسخة احتياطية (<bdi dir="ltr">.json</bdi>)</span>
           </button>
           <button id="backupShareBtn" type="button" onclick="shareBackupJson()" class="w-full min-h-[42px] py-2 px-3 rounded-xl text-xs font-black bg-emerald-500/15 text-emerald-400 border border-emerald-400/40 hover:bg-emerald-500/25 active:scale-[0.99] transition flex items-center justify-center gap-1.5">
-            <span>📤</span><span>مشاركة النسخة (واتساب / <bdi dir="ltr">Drive</bdi>)</span>
+            <span>📤</span><span data-i18n-html="backup.shareBtn">مشاركة النسخة (واتساب / <bdi dir="ltr">Drive</bdi>)</span>
           </button>
           <button id="backupRestoreBtn" type="button" onclick="triggerBackupRestorePicker()" class="w-full min-h-[42px] py-2 px-3 rounded-xl text-xs font-black bg-sky-500/15 text-sky-400 border border-sky-400/40 hover:bg-sky-500/25 active:scale-[0.99] transition flex items-center justify-center gap-1.5">
-            <span>📂</span><span>استعادة من ملف نسخة (<bdi dir="ltr">.json</bdi>)</span>
+            <span>📂</span><span data-i18n-html="backup.restoreBtn">استعادة من ملف نسخة (<bdi dir="ltr">.json</bdi>)</span>
           </button>
           <input id="backupRestoreInput" type="file" accept=".json,application/json" onchange="handleBackupFileSelected(this)" class="hidden" />
         </div>
@@ -5016,22 +5106,22 @@
       <!-- Share & Data -->
       <div class="space-y-2 pt-1">
         <div class="flex gap-2">
-          <button id="installBtn" onclick="closeSettingsModal(); installPWA();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition">
+          <button id="installBtn" data-i18n="settings.installBtn" onclick="closeSettingsModal(); installPWA();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition">
             📲 تثبيت التطبيق
           </button>
-          <button onclick="closeSettingsModal(); openDevModal();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
+          <button data-i18n="settings.aboutBtn" onclick="closeSettingsModal(); openDevModal();" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/30 hover:bg-teal-500/25 transition">
             👨‍⚕️ عن المطور
           </button>
         </div>
 
-        <button onclick="sharePharmaVision()" class="w-full py-2.5 px-4 rounded-2xl font-bold text-xs text-white bg-gradient-to-l from-sky-500 to-emerald-500 hover:opacity-95 active:scale-[0.99] transition">
+        <button data-i18n="settings.shareBtn" onclick="sharePharmaVision()" class="w-full py-2.5 px-4 rounded-2xl font-bold text-xs text-white bg-gradient-to-l from-sky-500 to-emerald-500 hover:opacity-95 active:scale-[0.99] transition">
           📤 مشاركة التطبيق مع الأصدقاء والعائلة
         </button>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="resetPvSettings()" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/20 transition">
+          <button data-i18n="settings.resetBtn" onclick="resetPvSettings()" class="py-2 px-3 rounded-xl text-[11px] font-bold bg-slate-500/15 hover:bg-slate-500/25 border border-slate-400/20 transition">
             ↺ إعادة ضبط الإعدادات
           </button>
-          <button onclick="clearPvSavedData()" class="py-2 px-3 rounded-xl text-[11px] font-bold text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 transition">
+          <button data-i18n="settings.clearBtn" onclick="clearPvSavedData()" class="py-2 px-3 rounded-xl text-[11px] font-bold text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 transition">
             🗑️ مسح البيانات
           </button>
         </div>
@@ -5039,7 +5129,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.16.1</span>
+        <span class="font-bold">PharmaVision v3.17.0</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -5081,10 +5171,10 @@
           <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-sky-600 flex items-center justify-center text-white text-base font-black shrink-0">⚡</span>
           <div class="min-w-0">
             <h3 id="proLicenseModalTitle" class="text-base font-black leading-tight">PharmaVision <span class="text-teal-400">Pro</span></h3>
-            <p class="text-[11px] opacity-75">نظام تفعيل مشفّر يعمل 100% بدون إنترنت</p>
+            <p data-i18n="lic.modalSubtitle" class="text-[11px] opacity-75">نظام تفعيل مشفّر يعمل 100% بدون إنترنت</p>
           </div>
         </div>
-        <button type="button" onclick="closeProLicenseModal()" aria-label="إغلاق نافذة PharmaVision Pro" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold shrink-0">✕</button>
+        <button type="button" onclick="closeProLicenseModal()" data-i18n-aria="lic.modalCloseAria" aria-label="إغلاق نافذة PharmaVision Pro" class="w-8 h-8 rounded-full bg-slate-500/20 hover:bg-slate-500/30 flex items-center justify-center text-sm font-bold shrink-0">✕</button>
       </div>
 
       <!-- Current License Status Card -->
@@ -5093,8 +5183,8 @@
       <!-- Free vs Pro Comparison -->
       <div class="pv-cmp-grid">
         <div class="pv-cmp-free space-y-1.5">
-          <div class="text-xs font-black">النسخة المجانية (للأبد)</div>
-          <ul class="space-y-1 text-[11px] opacity-85 leading-relaxed">
+          <div data-i18n="lic.freeTitle" class="text-xs font-black">النسخة المجانية (للأبد)</div>
+          <ul id="proFreeItemsList" class="space-y-1 text-[11px] opacity-85 leading-relaxed">
             <li>✓ حاسبة الجرعات الوزنية (<bdi dir="ltr">71</bdi> دواءً)</li>
             <li>✓ موسوعة البدائل المحلية (<bdi id="proListBrandsCount" dir="ltr">135</bdi> صنفاً) ورابط الحاسبة</li>
             <li>✓ فحص التداخل الدوائي بين دواءين (<bdi dir="ltr">2</bdi> أدوية فقط)</li>
@@ -5103,10 +5193,10 @@
         </div>
         <div class="pv-cmp-pro space-y-1.5">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-xs font-black text-teal-400">النسخة الاحترافية (Pro للصيدليات)</span>
+            <span data-i18n="lic.proTitle" class="text-xs font-black text-teal-400">النسخة الاحترافية (Pro للصيدليات)</span>
             <span class="pro-badge">Pro</span>
           </div>
-          <ul class="space-y-1 text-[11px] font-bold leading-relaxed">
+          <ul id="proPaidItemsList" class="space-y-1 text-[11px] font-bold leading-relaxed">
             <li>★ الروشتة المصوّرة والناطقة بالصوت (تصوير علب الأدوية + فحص تداخلات تلقائي + تسجيل إرشاد صوتي وفيديو جاهز لواتساب وحفظ سجلات المزمنين).</li>
             <li>★ هوية الصيدلية وبطاقة الإرشاد الدوائي باسم وشعار الصيدلية (<bdi dir="ltr">PNG / WhatsApp / PDF</bdi>).</li>
             <li>★ رادار التداخلات المتعدد (فحص <bdi dir="ltr">3</bdi> إلى <bdi dir="ltr">6</bdi> أدوية دفعة واحدة).</li>
@@ -5119,12 +5209,12 @@
       <!-- Activation Code Input Section -->
       <div class="pv-setting-card space-y-2.5 border border-teal-500/35">
         <div>
-          <label for="proLicCodeInput" class="block text-xs font-black">لديك كود تفعيل؟</label>
-          <p class="text-[10.5px] opacity-75 mt-0.5">أدخل الكود مع أو بدون شرطات — يتم التحقق محلياً ببصمة مشفّرة <bdi dir="ltr">SHA-256</bdi> دون إنترنت.</p>
+          <label for="proLicCodeInput" data-i18n="lic.codeLabel" class="block text-xs font-black">لديك كود تفعيل؟</label>
+          <p data-i18n-html="lic.codeHint" class="text-[10.5px] opacity-75 mt-0.5">أدخل الكود مع أو بدون شرطات — يتم التحقق محلياً ببصمة مشفّرة <bdi dir="ltr">SHA-256</bdi> دون إنترنت.</p>
         </div>
-        <input id="proLicCodeInput" type="text" dir="ltr" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();submitProLicenseFromUI();}" placeholder="PV3-XXXX-XXXX" class="pv-lic-input" />
+        <input id="proLicCodeInput" type="text" dir="ltr" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();submitProLicenseFromUI();}" data-i18n-placeholder="lic.codePlaceholder" placeholder="PV3-XXXX-XXXX" class="pv-lic-input" />
         <button id="proLicActivateBtn" type="button" onclick="submitProLicenseFromUI()" class="pv-lic-cta w-full min-h-[44px] text-xs sm:text-sm">
-          <span>🔓</span><span>تفعيل النسخة الاحترافية الآن</span>
+          <span>🔓</span><span data-i18n="lic.activateBtn">تفعيل النسخة الاحترافية الآن</span>
         </button>
         <div id="proLicMsg" class="hidden rounded-xl px-3 py-2 text-xs font-bold leading-relaxed" role="status" aria-live="polite"></div>
       </div>
@@ -5132,9 +5222,9 @@
       <!-- WhatsApp Order CTA -->
       <div class="space-y-2">
         <button id="proLicWaBtn" type="button" onclick="orderProViaWhatsApp()" class="pv-lic-wa-btn">
-          <span>💬</span><span>اطلب كود التفعيل عبر واتساب</span>
+          <span>💬</span><span data-i18n="lic.waBtn">اطلب كود التفعيل عبر واتساب</span>
         </button>
-        <p class="text-[10.5px] text-center opacity-70 leading-relaxed">
+        <p data-i18n="lic.privacyNote" class="text-[10.5px] text-center opacity-70 leading-relaxed">
           بيانات التفعيل وهوية الصيدلية محفوظة محلياً داخل جهازك فقط — لا يُرسل أي شيء لأي خادم.
         </p>
       </div>
@@ -5345,6 +5435,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-extrabold text-xs shadow-xl"></div>
 
+<script src="./i18n.js"></script>
 <script src="./drugs.js"></script>
 <script src="./interactions.js"></script>
 <script src="./pharmacy-lab-data.js"></script>
@@ -5402,7 +5493,7 @@ function applyTheme(mode) {
   if (icon) icon.textContent = isDark ? '☀️' : '🌙';
   const btn = document.getElementById('themeBtn');
   if (btn) {
-    const lbl = isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي';
+    const lbl = isDark ? t('header.themeToLight') : t('header.themeToDark');
     btn.setAttribute('aria-label', lbl);
     btn.setAttribute('title', lbl);
   }
@@ -5501,10 +5592,11 @@ function escHtml(s) {
 function renderMedCategories() {
   const box = document.getElementById('medCatTabs');
   if (!box) return;
-  const cats = (typeof DRUG_CATEGORIES !== 'undefined') ? DRUG_CATEGORIES : [{ id: 'all', label: 'الكل' }];
+  const cats = (typeof DRUG_CATEGORIES !== 'undefined') ? DRUG_CATEGORIES : [{ id: 'all', label: t('cat.all') }];
   box.innerHTML = cats.map(c => {
     const active = activeMedCat === c.id;
-    return `<button type="button" onclick="selectMedCat('${c.id}')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${active ? 'bg-teal-500 text-white border-teal-500' : 'bg-slate-500/10 text-slate-500 dark:text-slate-300 border-slate-400/30'}">${c.label}</button>`;
+    const lbl = t('cat.' + c.id) || c.label;
+    return `<button type="button" onclick="selectMedCat('${c.id}')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${active ? 'bg-teal-500 text-white border-teal-500' : 'bg-slate-500/10 text-slate-500 dark:text-slate-300 border-slate-400/30'}">${lbl}</button>`;
   }).join('');
 }
 
@@ -5537,7 +5629,7 @@ function filterMedsList(preferredKey, skipCalc) {
   if (badge) badge.textContent = `(${keys.length})`;
 
   if (!keys.length) {
-    sel.innerHTML = '<option value="">لا توجد نتائج — اضغط (+ إضافة دواء)</option>';
+    sel.innerHTML = `<option value="">${escHtml(t('dose.noResultsOpt'))}</option>`;
   } else {
     sel.innerHTML = keys.map(k => {
       const m = MEDS[k];
@@ -5717,9 +5809,9 @@ function renderClinicalCard(med, ageMonths) {
   const isPregAvoid = !!(med.pregnancy && med.pregnancy.status === 'avoid');
 
   const statusMeta = {
-    safe:    { cls: 'pv-clin-safe',    badgeCls: 'pv-badge-safe',    badge: '🟢 آمن عموماً' },
-    caution: { cls: 'pv-clin-caution', badgeCls: 'pv-badge-caution', badge: '🟡 يُستخدم بحذر' },
-    avoid:   { cls: 'pv-clin-avoid',   badgeCls: 'pv-badge-avoid',   badge: '🔴 يُتجنب / ممنوع' }
+    safe:    { cls: 'pv-clin-safe',    badgeCls: 'pv-badge-safe',    badge: t('clinical.badgeSafe') },
+    caution: { cls: 'pv-clin-caution', badgeCls: 'pv-badge-caution', badge: t('clinical.badgeCaution') },
+    avoid:   { cls: 'pv-clin-avoid',   badgeCls: 'pv-badge-avoid',   badge: t('clinical.badgeAvoid') }
   };
 
   const pMeta = med.pregnancy ? (statusMeta[med.pregnancy.status] || statusMeta.caution) : null;
@@ -5732,9 +5824,9 @@ function renderClinicalCard(med, ageMonths) {
       <div class="flex flex-wrap items-center gap-1.5 min-w-0">
         <h3 class="text-sm font-extrabold ${isPregAvoid ? 'text-rose-400' : 'text-teal-400'} flex items-center gap-1.5">
           <span>${isPregAvoid ? '🚨' : '🩺'}</span>
-          <span>الأمان في الحمل والرضاعة</span>
+          <span>${escHtml(t('clinical.title'))}</span>
         </h3>
-        ${isChildContext ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-400 whitespace-nowrap">مرجع للبالغات</span>' : ''}
+        ${isChildContext ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-400 whitespace-nowrap">${escHtml(t('clinical.adultRef'))}</span>` : ''}
       </div>
       ${med.ref ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/25 whitespace-nowrap">📚 ${escHtml(med.ref)}</span>` : ''}
     </div>
@@ -5743,9 +5835,9 @@ function renderClinicalCard(med, ageMonths) {
       <div class="pv-clin-avoid-banner rounded-xl px-3 py-2 text-xs leading-relaxed flex flex-col gap-1">
         <div class="font-extrabold flex items-start gap-1.5">
           <span class="shrink-0">⛔</span>
-          <span>تحذير حمل بارز: ممنوع / يُتجنب في الحمل</span>
+          <span>${escHtml(t('clinical.avoidBanner'))}</span>
         </div>
-        ${med.pregnancy.trimester ? `<div class="text-[11px] font-bold opacity-95">🗓️ الفترة الحرجة: ${escHtml(med.pregnancy.trimester)}</div>` : ''}
+        ${med.pregnancy.trimester ? `<div class="text-[11px] font-bold opacity-95">${escHtml(t('clinical.criticalPeriod', { trim: med.pregnancy.trimester }))}</div>` : ''}
       </div>
     ` : ''}
 
@@ -5753,7 +5845,7 @@ function renderClinicalCard(med, ageMonths) {
       ${med.pregnancy ? `
         <div class="rounded-xl p-3 text-xs leading-relaxed ${pMeta.cls}">
           <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-            <strong class="font-extrabold text-[12.5px]">🤰 الحمل</strong>
+            <strong class="font-extrabold text-[12.5px]">${escHtml(t('clinical.pregnancy'))}</strong>
             <span class="pv-clin-badge ${pMeta.badgeCls}">${pMeta.badge}</span>
           </div>
           ${!isPregAvoid && med.pregnancy.trimester ? `<div class="mb-1.5"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10.5px] font-extrabold pv-clin-trim-caution">🗓️ ${escHtml(med.pregnancy.trimester)}</span></div>` : ''}
@@ -5763,7 +5855,7 @@ function renderClinicalCard(med, ageMonths) {
       ${med.lactation ? `
         <div class="rounded-xl p-3 text-xs leading-relaxed ${lMeta.cls}">
           <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
-            <strong class="font-extrabold text-[12.5px]">🤱 الرضاعة الطبيعية</strong>
+            <strong class="font-extrabold text-[12.5px]">${escHtml(t('clinical.lactation'))}</strong>
             <span class="pv-clin-badge ${lMeta.badgeCls}">${lMeta.badge}</span>
           </div>
           <p class="opacity-95 leading-relaxed">${escHtml(med.lactation.text)}</p>
@@ -5855,54 +5947,60 @@ function renderAntibioticCourseCard(medKey, med, singleMl) {
 
   const courseBtnsHtml = courseOpts.map(d => {
     const active = d === days;
-    return `<button type="button" aria-pressed="${active}" onclick="selectAbxCourseDays(${d})" class="abx-opt-btn${active ? ' active' : ''}">${d} أيام</button>`;
+    return `<button type="button" aria-pressed="${active}" onclick="selectAbxCourseDays(${d})" class="abx-opt-btn${active ? ' active' : ''}">${escHtml(t('abx.dayOpt', { d }))}</button>`;
   }).join('');
 
   const bottleBtnsHtml = med.bottleSizes.map(sz => {
     const active = sz === bottleSize;
-    return `<button type="button" aria-pressed="${active}" onclick="selectAbxBottleSize(${sz})" class="abx-opt-btn${active ? ' active' : ''}">${sz} مل</button>`;
+    return `<button type="button" aria-pressed="${active}" onclick="selectAbxBottleSize(${sz})" class="abx-opt-btn${active ? ' active' : ''}">${escHtml(t('abx.mlOpt', { sz }))}</button>`;
   }).join('');
 
   const azith5Note = (medKey === 'azith200' && days === 5)
-    ? '<p class="text-[11px] text-sky-400 leading-relaxed">ℹ️ ملاحظة: بعض أنظمة أزيثرومايسين لـ 5 أيام تستخدم نصف الجرعة من اليوم الثاني إلى الخامس حسب وصفة الطبيب؛ الحسبة أعلاه مبنية على الجرعة الكاملة يومياً كحد أعلى احتياطي.</p>'
+    ? `<p class="text-[11px] text-sky-400 leading-relaxed">${escHtml(t('abx.azithNote'))}</p>`
     : '';
 
   const stabilityAlertHtml = stabilityLimited ? `
     <div id="abxStabilityAlert" class="rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-200">
-      🚨 <strong>تنبيه صلاحية بعد الحلّ:</strong> مدة الكورس المختارة (<strong>${days} أيام</strong>) أطول من مدة صلاحية الشراب بعد التحضير (<strong>${stabilityDays} أيام</strong>).
+      🚨 <strong>${escHtml(t('abx.stabilityAlertTitle'))}</strong> ${t('abx.stabilityAlertIntro', { days, stab: stabilityDays })}
       ${bottlesByStability > bottlesByVol
-        ? `حتى لو تكفي <strong>${formatBottlesAr(bottlesByVol)} (${bottleSize} مل)</strong> حسابياً للحجم، يجب إتلاف المتبقي بعد اليوم ${stabilityDays} وفتح عبوة جديدة — أي ستحتاج فعلياً إلى <strong>${formatBottlesAr(effectiveBottles)} على الأقل</strong>.`
-        : `لا تُحضّر العبوات كلها دفعة واحدة؛ افتح العبوة التالية عند انتهاء صلاحية الأولى (اليوم ${stabilityDays}) أو نفادها أيهما أقرب.`}
+        ? t('abx.stabilityMoreBottles', { volBottles: escHtml(formatBottleCount(bottlesByVol)), size: bottleSize, stab: stabilityDays, effBottles: escHtml(formatBottleCount(effectiveBottles)) })
+        : escHtml(t('abx.stabilityOpenOne', { stab: stabilityDays }))}
     </div>
   ` : '';
+
+  const perDayText = dosesPerDay === 1
+    ? t('abx.dosePerDayOne')
+    : (dosesPerDay === 2 ? t('abx.dosePerDayTwo') : t('abx.dosePerDayMany', { n: dosesPerDay }));
+  const leftoverPart = bottlesByVol * bottleSize >= totalMl
+    ? t('abx.leftoverPart', { ml: fmtMlClean(leftoverMl) })
+    : '';
 
   card.classList.remove('hidden');
   card.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h3 class="text-sm font-extrabold text-amber-400 flex items-center gap-1.5">
-        <span>📦</span> حسبة عبوات المضاد الحيوي وصلاحية الشراب
+        <span>📦</span> ${escHtml(t('abx.title'))}
       </h3>
-      <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 whitespace-nowrap shrink-0">للمضادات السائلة فقط</span>
+      <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 whitespace-nowrap shrink-0">${escHtml(t('abx.badge'))}</span>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div class="space-y-1.5">
-        <div class="text-[11px] font-bold text-slate-400">مدة الكورس العلاجي</div>
-        <div id="abxCourseButtons" class="flex flex-wrap gap-1.5" role="group" aria-label="مدة الكورس">${courseBtnsHtml}</div>
+        <div class="text-[11px] font-bold text-slate-400">${escHtml(t('abx.courseLabel'))}</div>
+        <div id="abxCourseButtons" class="flex flex-wrap gap-1.5" role="group" aria-label="${escHtml(t('abx.courseAria'))}">${courseBtnsHtml}</div>
       </div>
       <div class="space-y-1.5">
-        <div class="text-[11px] font-bold text-slate-400">حجم العبوة المتوفرة</div>
-        <div id="abxBottleButtons" class="flex flex-wrap gap-1.5" role="group" aria-label="حجم العبوة">${bottleBtnsHtml}</div>
+        <div class="text-[11px] font-bold text-slate-400">${escHtml(t('abx.bottleLabel'))}</div>
+        <div id="abxBottleButtons" class="flex flex-wrap gap-1.5" role="group" aria-label="${escHtml(t('abx.bottleAria'))}">${bottleBtnsHtml}</div>
       </div>
     </div>
 
     <div id="abxCourseResult" class="rounded-xl p-3 bg-amber-500/10 border border-amber-500/35 text-xs leading-relaxed space-y-1">
       <div class="font-extrabold text-amber-200">
-        الكمية الإجمالية المطلوبة للكورس: <span class="text-teal-400">${fmtMlClean(totalMl)} مل</span> — تحتاج <span class="text-teal-400">${formatBottlesAr(bottlesByVol)} (${bottleSize} مل)</span> حتى لا ينقطع العلاج.
+        ${t('abx.resultLine', { total: fmtMlClean(totalMl), bottles: escHtml(formatBottleCount(bottlesByVol)), size: bottleSize })}
       </div>
       <div class="text-[11px] text-slate-400">
-        الحسبة: ${fmtMlClean(singleMl)} مل × ${dosesPerDay === 1 ? 'جرعة واحدة' : (dosesPerDay === 2 ? 'جرعتين' : `${dosesPerDay} جرعات`)}/يوم × ${days} أيام = ${fmtMlClean(totalMl)} مل
-        ${bottlesByVol * bottleSize >= totalMl ? ` • الفائض التقريبي: ${fmtMlClean(leftoverMl)} مل` : ''}
+        ${escHtml(t('abx.calcLine', { single: fmtMlClean(singleMl), perDay: perDayText, days, total: fmtMlClean(totalMl), leftover: leftoverPart }))}
       </div>
     </div>
 
@@ -5910,7 +6008,7 @@ function renderAntibioticCourseCard(medKey, med, singleMl) {
     ${azith5Note}
 
     <div class="rounded-xl px-3 py-2.5 bg-slate-900/60 border border-slate-800 text-xs leading-relaxed">
-      <strong class="text-sky-400">🧪 صلاحية الشراب بعد التحضير:</strong>
+      <strong class="text-sky-400">${escHtml(t('abx.stabilityTitle'))}</strong>
       <span class="text-slate-300">${escHtml(med.reconstitutionStability)}</span>
     </div>
   `;
@@ -5929,7 +6027,7 @@ function renderStudentDoseSteps(med, info) {
   const { isAgeBased, weight, ageMonths, rawSingleMg, singleMg, capped, pedsCapped, effectiveCap, singleMl, dropsCount, roundInfo, usePractical } = info;
   const concStr = `${Number(med.mgPerMl.toFixed(2))} mg/mL`;
   const freqEn = med.intervalH === 24 ? 'OD (q24h)' : `q${med.intervalH}h`;
-  const freqAr = med.intervalH === 24 ? 'مرة يومياً' : `كل ${med.intervalH} ساعات`;
+  const freqLocalized = med.intervalH === 24 ? t('dose.freqOnce') : t('dose.freqEvery', { h: med.intervalH });
   const dailyMg = Math.round(singleMg * med.maxDailyDoses);
   const mlOut = med.isDrops ? singleMl.toFixed(2) : singleMl.toFixed(1);
   const dropsPart = med.isDrops ? ` (≈ ${dropsCount} drops)` : '';
@@ -5950,33 +6048,33 @@ function renderStudentDoseSteps(med, info) {
   }
 
   const practicalBit = (!med.isDrops && usePractical && roundInfo && roundInfo.rounded)
-    ? ` | تقريب عملي: ≈ ${roundInfo.display} mL`
+    ? t('studentSteps.practicalBit', { disp: roundInfo.display })
     : '';
   const maxDailyCapText = med.maxDailyMg
-    ? ` (سقف الأمان: <span class="pv-math-ltr">${pedsCapped ? effectiveCap * med.maxDailyDoses : med.maxDailyMg} mg/day</span>)`
+    ? t('studentSteps.safetyCap', { cap: pedsCapped ? effectiveCap * med.maxDailyDoses : med.maxDailyMg })
     : '';
 
   card.classList.remove('pv-hidden');
   card.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h3 class="text-sm font-extrabold text-sky-400 flex items-center gap-1.5">
-        <span>📐</span> خطوات الحساب الرياضي للجرعة
+        <span>📐</span> ${escHtml(t('studentSteps.title'))}
       </h3>
       <span class="pv-acad-badge text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 whitespace-nowrap">Student Mode</span>
     </div>
     <ol class="space-y-2 text-xs leading-relaxed">
       <li class="rounded-xl p-2.5 bg-slate-900/45 border border-sky-400/20">
-        <div class="font-extrabold text-sky-400 mb-0.5">1) القانون المستخدم</div>
+        <div class="font-extrabold text-sky-400 mb-0.5">${escHtml(t('studentSteps.step1'))}</div>
         <div class="pv-math-ltr text-[11.5px] font-bold opacity-95">${escHtml(step1)}</div>
       </li>
       <li class="rounded-xl p-2.5 bg-slate-900/45 border border-sky-400/20">
-        <div class="font-extrabold text-teal-400 mb-0.5">2) التعويض بالأرقام الفعلية</div>
+        <div class="font-extrabold text-teal-400 mb-0.5">${escHtml(t('studentSteps.step2'))}</div>
         <div class="pv-math-ltr text-[11.5px] font-bold opacity-95">${escHtml(step2)}</div>
       </li>
       <li class="rounded-xl p-2.5 bg-sky-500/10 border border-sky-400/35">
-        <div class="font-extrabold text-emerald-400 mb-0.5">3) الناتج النهائي</div>
+        <div class="font-extrabold text-emerald-400 mb-0.5">${escHtml(t('studentSteps.step3'))}</div>
         <div class="text-[11.5px] font-extrabold leading-relaxed">
-          <span class="pv-math-ltr">${mlOut} mL${escHtml(dropsPart)} (${Math.round(singleMg)} mg)</span> — ${freqAr} (<span class="pv-math-ltr">${freqEn}</span>)${practicalBit} · الإجمالي اليومي: <span class="pv-math-ltr">${dailyMg} mg/day</span>${maxDailyCapText}
+          <span class="pv-math-ltr">${mlOut} mL${escHtml(dropsPart)} (${Math.round(singleMg)} mg)</span> — ${escHtml(freqLocalized)} (<span class="pv-math-ltr">${freqEn}</span>)${practicalBit} · ${escHtml(t('studentSteps.dailyTotal'))} <span class="pv-math-ltr">${dailyMg} mg/day</span>${maxDailyCapText}
         </div>
       </li>
     </ol>
@@ -6009,7 +6107,7 @@ function calculateDose() {
     renderClinicalCard(null);
     if (alertEl) {
       alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
-      alertEl.innerHTML = '🔍 <strong>لا توجد نتائج مطابقة للبحث.</strong> امسح كلمة البحث أو اضغط «+ إضافة دواء» لحفظ مستحضر مخصّص.';
+      alertEl.innerHTML = t('dose.noResultsAlert');
     }
     return;
   }
@@ -6028,25 +6126,25 @@ function calculateDose() {
       topicalCard.classList.remove('hidden');
       topicalCard.innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-base font-extrabold text-teal-400">${escHtml(med.guideTitle || '🧴 دليل الاستخدام الموضعي')}</h2>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 shrink-0">${escHtml(med.guideBadge || 'لا يُحسب بالوزن')}</span>
+          <h2 class="text-base font-extrabold text-teal-400">${escHtml(med.guideTitle || t('dose.topicalDefaultTitle'))}</h2>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 shrink-0">${escHtml(med.guideBadge || t('dose.topicalDefaultBadge'))}</span>
         </div>
         <div class="text-sm font-extrabold">${escHtml(med.name)}</div>
         <div class="space-y-2 text-xs leading-relaxed">
           <div class="p-3 rounded-xl bg-teal-500/10 border border-teal-500/20">
-            <strong class="text-teal-400 block mb-0.5">المادة الفعالة:</strong>
+            <strong class="text-teal-400 block mb-0.5">${escHtml(t('dose.topicalActive'))}</strong>
             <span>${escHtml(med.active)}</span>
           </div>
           <div class="p-3 rounded-xl bg-slate-500/10 border border-slate-500/20">
-            <strong class="text-teal-400 block mb-0.5">دواعي الاستعمال:</strong>
+            <strong class="text-teal-400 block mb-0.5">${escHtml(t('dose.topicalIndication'))}</strong>
             <span>${escHtml(med.indication)}</span>
           </div>
           <div class="p-3 rounded-xl bg-slate-500/10 border border-slate-500/20">
-            <strong class="text-teal-400 block mb-0.5">طريقة الاستخدام:</strong>
+            <strong class="text-teal-400 block mb-0.5">${escHtml(t('dose.topicalUsage'))}</strong>
             <span>${escHtml(med.usage)}</span>
           </div>
           <div class="p-3 rounded-xl bg-slate-500/10 border border-slate-500/20">
-            <strong class="text-teal-400 block mb-0.5">المدة المعتادة:</strong>
+            <strong class="text-teal-400 block mb-0.5">${escHtml(t('dose.topicalDuration'))}</strong>
             <span>${escHtml(med.duration)}</span>
           </div>
         </div>
@@ -6054,7 +6152,7 @@ function calculateDose() {
     }
     if (alertEl) {
       alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
-      alertEl.innerHTML = `⚠️ <strong>تنبيه صيدلاني مهم:</strong> ${escHtml(med.note)}`;
+      alertEl.innerHTML = `⚠️ <strong>${escHtml(t('dose.topicalNotePrefix'))}</strong> ${escHtml(med.note)}`;
     }
     return;
   }
@@ -6087,7 +6185,7 @@ function calculateDose() {
     hideStudentDoseStepsCard();
     renderClinicalCard(med, NaN);
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
-    alertEl.innerHTML = '⚠️ <strong>يرجى إدخال وزن صحيح بين 3 و 200 كجم</strong> لحساب الجرعة بدقة (للرضع أقل من 3 كجم يجب استشارة الطبيب مباشرة).';
+    alertEl.innerHTML = t('dose.errWeight');
     return;
   }
 
@@ -6100,7 +6198,7 @@ function calculateDose() {
     hideStudentDoseStepsCard();
     renderClinicalCard(med, NaN);
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
-    alertEl.innerHTML = '⚠️ <strong>يرجى إدخال عمر صحيح</strong> (يمكن إدخال 0 لحديثي الولادة بوحدة الأشهر) للتحقق من أمان الدواء العمري.';
+    alertEl.innerHTML = t('dose.errAge');
     return;
   }
 
@@ -6129,29 +6227,31 @@ function calculateDose() {
   const dropsCount = Math.round(singleMl * 20);
   const roundInfo = window.pvFormatDose(singleMl);
   const usePractical = pvSettings.rounding === 'practical';
+  const unitMl = t('dose.unitMl');
+  const unitMg = t('dose.unitMg');
 
-  document.getElementById('resMl').textContent = med.isDrops ? `${singleMl.toFixed(2)} مل` : `${singleMl.toFixed(1)} مل`;
-  document.getElementById('resMg').textContent = `${Math.round(singleMg)} ملجم`;
-  document.getElementById('resFreq').textContent = med.intervalH === 24 ? 'مرة يومياً' : `كل ${med.intervalH} ساعات`;
+  document.getElementById('resMl').textContent = med.isDrops ? `${singleMl.toFixed(2)} ${unitMl}` : `${singleMl.toFixed(1)} ${unitMl}`;
+  document.getElementById('resMg').textContent = `${Math.round(singleMg)} ${unitMg}`;
+  document.getElementById('resFreq').textContent = med.intervalH === 24 ? t('dose.freqOnce') : t('dose.freqEvery', { h: med.intervalH });
   const patientDailyMaxMg = pedsCapped ? effectiveCap * med.maxDailyDoses : med.maxDailyMg;
   const patientCalcDailyMg = Math.round(singleMg) * med.maxDailyDoses;
-  const doseCountWord = med.maxDailyDoses === 1 ? 'جرعة واحدة' : (med.maxDailyDoses === 2 ? 'جرعتان' : `${med.maxDailyDoses} جرعات`);
+  const doseCountWord = formatDoseCount(med.maxDailyDoses);
   document.getElementById('maxDailyNote').textContent = med.maxDailyMg
-    ? `🛡️ الحد الأقصى اليومي لهذا المريض (حسب الوزن/العمر): ${doseCountWord} (${patientDailyMaxMg} ملجم${pedsCapped ? ' — سقف الأطفال' : ' — سقف المستحضر'}) / 24 ساعة • مجموع جرعات هذا المريض: ${patientCalcDailyMg} ملجم / 24 ساعة`
-    : `🛡️ الحد الأقصى اليومي لهذا المريض (حسب الوزن/العمر): ${doseCountWord} (${patientCalcDailyMg} ملجم) / 24 ساعة`;
+    ? t('dose.maxDailyWithCap', { doseCount: doseCountWord, cap: patientDailyMaxMg, capType: pedsCapped ? t('dose.capPeds') : t('dose.capProduct'), calc: patientCalcDailyMg })
+    : t('dose.maxDailyNoCap', { doseCount: doseCountWord, calc: patientCalcDailyMg });
 
   let practicalNote = '';
   if (roundingBanner) {
     if (usePractical && !med.isDrops) {
       roundingBanner.classList.remove('hidden');
       if (singleMl < 2) {
-        practicalNote = `أمان (< 2 مل): بدون تقريب (${singleMl.toFixed(1)} مل)`;
-        roundingBanner.innerHTML = `<div class="pv-round-note pv-round-safe !mt-0">🛡️ ${practicalNote}</div>`;
+        practicalNote = t('dose.roundSafeNote', { ml: singleMl.toFixed(1) });
+        roundingBanner.innerHTML = `<div class="pv-round-note pv-round-safe !mt-0">🛡️ ${escHtml(practicalNote)}</div>`;
       } else {
         practicalNote = roundInfo.rounded
-          ? `عملياً: ≈ ${roundInfo.display} مل (الدقيق: ${singleMl.toFixed(1)} مل)`
-          : `سحب عملي دقيق: ${roundInfo.display} مل`;
-        roundingBanner.innerHTML = `<div class="pv-round-note pv-round-ok !mt-0">💉 ${practicalNote}</div>`;
+          ? t('dose.roundPracticalNote', { disp: roundInfo.display, ml: singleMl.toFixed(1) })
+          : t('dose.roundExactNote', { disp: roundInfo.display });
+        roundingBanner.innerHTML = `<div class="pv-round-note pv-round-ok !mt-0">💉 ${escHtml(practicalNote)}</div>`;
       }
     } else {
       roundingBanner.classList.add('hidden');
@@ -6163,31 +6263,31 @@ function calculateDose() {
   let alertPlain = '';
   if (ageMonths < (med.minAgeMonths || 0)) {
     alertLevel = 'danger';
-    const minAgeText = med.minAgeMonths >= 24 ? `${Math.round(med.minAgeMonths / 12)} سنوات` : `${med.minAgeMonths} أشهر`;
-    alertPlain = `تحذير عمري مهم: هذا الدواء لا يُنصح به عادة لعمر أقل من ${minAgeText} إلا بإشراف طبيب مباشر.`;
+    const minAgeText = med.minAgeMonths >= 24 ? t('dose.ageYears', { n: Math.round(med.minAgeMonths / 12) }) : t('dose.ageMonths', { n: med.minAgeMonths });
+    alertPlain = t('dose.alertAgeWarn', { minAge: minAgeText });
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
-    alertEl.innerHTML = `🚨 <strong>${escHtml(alertPlain)}</strong> ${escHtml(med.note)}`;
+    alertEl.innerHTML = `🚨 <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi>`;
   } else if (!isAgeBased && med.minWeightKg && effectiveWeight < med.minWeightKg) {
     alertLevel = 'danger';
-    alertPlain = `تحذير وزن مهم: لا يُنصح بهذا الدواء لمن يقل وزنهم عن ${med.minWeightKg} كجم إلا بإشراف طبيب مختص.`;
+    alertPlain = t('dose.alertWeightMin', { min: med.minWeightKg });
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
-    alertEl.innerHTML = `🚨 <strong>${escHtml(alertPlain)}</strong> ${escHtml(med.note)}`;
+    alertEl.innerHTML = `🚨 <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi>`;
   } else if (!isAgeBased && med.maxWeightKg && effectiveWeight >= med.maxWeightKg) {
     alertLevel = 'warn';
-    alertPlain = `تنبيه وزن: هذا التركيز مخصص عادةً لمن يقل وزنهم عن ${med.maxWeightKg} كجم؛ استشر الطبيب لاختيار البديل المناسب.`;
+    alertPlain = t('dose.alertWeightMax', { max: med.maxWeightKg });
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
-    alertEl.innerHTML = `⚠️ <strong>${escHtml(alertPlain)}</strong> ${escHtml(med.note)}`;
+    alertEl.innerHTML = `⚠️ <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi>`;
   } else if (capped) {
     alertLevel = 'warn';
     alertPlain = pedsCapped
-      ? `تم ضبط السقف الآمن للأطفال: وصلت الجرعة للحد الأقصى الموصى به (${effectiveCap} ملجم للجرعة الواحدة).`
-      : `تم ضبط السقف الآمن: وصلت الجرعة للحد الأقصى للجرعة الواحدة (${effectiveCap} ملجم).`;
+      ? t('dose.alertCappedPeds', { cap: effectiveCap })
+      : t('dose.alertCapped', { cap: effectiveCap });
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
-    alertEl.innerHTML = `⚠️ <strong>${escHtml(alertPlain)}</strong> ${escHtml(med.note)}`;
+    alertEl.innerHTML = `⚠️ <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi>`;
   } else {
     alertLevel = 'ok';
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-teal-500/10 border-teal-500/30 text-teal-200';
-    alertEl.innerHTML = `✅ <strong>إرشاد الاستخدام:</strong> ${escHtml(med.note)}`;
+    alertEl.innerHTML = `✅ <bdi><strong>${escHtml(t('dose.alertUsagePrefix'))}</strong></bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi>`;
   }
 
   updateVisualTool(singleMl, dropsCount, med, roundInfo, usePractical);
@@ -6199,13 +6299,13 @@ function calculateDose() {
   renderClinicalCard(med, ageMonths);
 
   lastCalc = {
-    patient: document.getElementById('patientName').value.trim() || 'المريض',
-    weight: isAgeBased ? 'حسب العمر' : `${effectiveWeight} كجم`,
+    patient: document.getElementById('patientName').value.trim() || t('dose.patientFallback'),
+    weight: isAgeBased ? t('dose.weightAgeBased') : `${effectiveWeight} ${t('dose.unitKg')}`,
     medName: med.name,
-    mlText: med.isDrops ? `${singleMl.toFixed(2)} مل (≈ ${dropsCount} نقطة)` : `${singleMl.toFixed(1)} مل`,
+    mlText: med.isDrops ? `${singleMl.toFixed(2)} ${unitMl} ${t('dose.dropsSuffix', { drops: dropsCount })}` : `${singleMl.toFixed(1)} ${unitMl}`,
     practicalNote,
-    mgText: `${Math.round(singleMg)} ملجم`,
-    freqText: med.intervalH === 24 ? 'مرة واحدة كل 24 ساعة' : `كل ${med.intervalH} ساعات`,
+    mgText: `${Math.round(singleMg)} ${unitMg}`,
+    freqText: med.intervalH === 24 ? t('dose.freqOnce24') : t('dose.freqEvery', { h: med.intervalH }),
     intervalH: med.intervalH,
     dosesCount: med.maxDailyDoses,
     startTime: document.getElementById('startTime')?.value || '08:00',
@@ -6225,7 +6325,7 @@ function updateVisualTool(ml, drops, med, roundInfo, usePractical) {
   if (med.isDrops) {
     syrBox.classList.add('hidden');
     drpBox.classList.remove('hidden');
-    badge.textContent = 'قطّارة طبية';
+    badge.textContent = t('dose.toolDropper');
     const maxCap = Math.max(1.5, Math.ceil(ml * 2) / 2);
     const ratio = Math.min(1, ml / maxCap);
     const h = Math.max(8, ratio * 50);
@@ -6233,13 +6333,13 @@ function updateVisualTool(ml, drops, med, roundInfo, usePractical) {
     liq.setAttribute('y', (112 - h).toFixed(1));
     liq.setAttribute('height', h.toFixed(1));
     liq.setAttribute('fill', medColor);
-    document.getElementById('dropperNote').textContent = `الكمية: ${ml.toFixed(2)} مل (≈ ${drops} نقطة افتراضياً بمعدل 20 نقطة/مل — اعتمد على تدريج المل بالقطّارة المرفقة لاختلاف حجم القطرة بين الشركات).`;
+    document.getElementById('dropperNote').textContent = t('dose.dropperNote', { ml: ml.toFixed(2), drops });
   } else {
     drpBox.classList.add('hidden');
     syrBox.classList.remove('hidden');
     const maxScale = ml <= 5 ? 5 : (ml <= 10 ? 10 : (ml <= 15 ? 15 : 20));
     const overMax = ml > 20;
-    badge.textContent = overMax ? 'أكبر من المحقن (20 مل)' : `محقن فموي (${maxScale} مل)`;
+    badge.textContent = overMax ? t('dose.toolSyringeOver') : t('dose.toolSyringeMax', { max: maxScale });
     const displayMl = (usePractical && roundInfo && roundInfo.rounded && ml >= 2) ? roundInfo.display : ml;
     const ratio = Math.min(1, displayMl / maxScale);
     const barW = Math.max(6, ratio * 200);
@@ -6268,11 +6368,11 @@ function updateVisualTool(ml, drops, med, roundInfo, usePractical) {
     if (overMax) {
       const draws = Math.ceil(displayMl / 15);
       const each = (displayMl / draws).toFixed(1);
-      document.getElementById('syrNote').textContent = `⚠️ الجرعة (${ml.toFixed(1)} مل) أكبر من محقن واحد — قسّمها إلى ${draws} سحبات متساوية (≈ ${each} مل لكل سحبة) أو استخدم كوب القياس المدرّج.`;
+      document.getElementById('syrNote').textContent = t('dose.syrNoteOver', { ml: ml.toFixed(1), draws, each });
     } else if (usePractical && roundInfo && roundInfo.rounded && ml >= 2) {
-      document.getElementById('syrNote').textContent = `اسحب عملياً حتى علامة ${displayMl} مل (الدقيق: ${ml.toFixed(1)} مل ≈ ${tsp} ملعقة قياسية 5 مل).`;
+      document.getElementById('syrNote').textContent = t('dose.syrNotePractical', { disp: displayMl, ml: ml.toFixed(1), tsp });
     } else {
-      document.getElementById('syrNote').textContent = `اسحب حتى علامة ${ml.toFixed(1)} مل (تعادل تقريباً ${tsp} ملعقة قياسية سعة 5 مل).`;
+      document.getElementById('syrNote').textContent = t('dose.syrNoteExact', { ml: ml.toFixed(1), tsp });
     }
   }
 }
@@ -6364,8 +6464,8 @@ function renderTimeline(intervalH, count) {
   if (!grid) return times;
   grid.innerHTML = times.map((formatted, i) => `
       <div class="rounded-xl p-3 bg-slate-900/60 border border-slate-800 text-center">
-        <div class="text-[11px] text-slate-400">الجرعة ${i + 1}</div>
-        <div class="text-sm font-black text-teal-400 mt-0.5">${formatted}</div>
+        <div class="text-[11px] text-slate-400">${escHtml(t('dose.doseSlotLabel', { n: i + 1 }))}</div>
+        <div class="text-sm font-black text-teal-400 mt-0.5" dir="ltr">${escHtml(formatMeridiem(formatted))}</div>
       </div>`).join('');
   return times;
 }
@@ -6388,8 +6488,8 @@ function renderProfiles() {
   if (card) card.classList.remove('hidden');
   box.innerHTML = list.map((p, idx) => `
     <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs">
-      <button onclick="loadProfile(${idx})" class="font-bold text-slate-100 hover:text-teal-400">👤 ${escHtml(p.name)} (${p.weight} كجم)</button>
-      <button onclick="deleteProfile(${idx})" aria-label="حذف ملف ${escHtml(p.name)}" class="text-rose-400 hover:text-rose-300 mr-1 font-bold">×</button>
+      <button onclick="loadProfile(${idx})" class="font-bold text-slate-100 hover:text-teal-400">👤 ${escHtml(p.name)} (${p.weight} ${escHtml(t('dose.unitKg'))})</button>
+      <button onclick="deleteProfile(${idx})" aria-label="${escHtml(t('dose.deleteProfileAria', { name: p.name }))}" class="text-rose-400 hover:text-rose-300 font-bold">×</button>
     </div>
   `).join('');
 }
@@ -8968,8 +9068,8 @@ function syncPvSettingsUI() {
   const statusEl = document.getElementById('pvOfflineStatus');
   if (statusEl) {
     statusEl.textContent = ('serviceWorker' in navigator)
-      ? 'جاهز للعمل بدون إنترنت'
-      : 'وضع المتصفح القياسي';
+      ? t('settings.offlineReady')
+      : t('settings.browserMode');
   }
 }
 
@@ -11705,12 +11805,12 @@ function getPharmacyBrandDraftFromUI() {
 function renderPharmacyMiniPreview(b = getPharmacyBrandDraftFromUI()) {
   const box = document.getElementById('pbMiniPreview');
   if (!box) return;
-  const pName = b.pharmacyName || 'صيدلية الشفاء الحديثة';
+  const pName = b.pharmacyName || t('brand.miniDefaultName');
   const subParts = [];
-  if (b.pharmacistName) subParts.push(`إشراف: ${b.pharmacistName}`);
-  else subParts.push('بطاقة إرشاد دوائي للمريض');
+  if (b.pharmacistName) subParts.push(t('brand.miniSupervising', { name: b.pharmacistName }));
+  else subParts.push(t('brand.miniCardSub'));
   const logoHtml = isSafeImageDataUrl(b.logoDataUrl)
-    ? `<img src="${b.logoDataUrl}" alt="شعار الصيدلية" />`
+    ? `<img src="${b.logoDataUrl}" alt="${escHtml(t('brand.miniLogoAlt'))}" />`
     : getDefaultPharmacyLogoSvg(28);
   const footParts = [];
   if (b.address) footParts.push(`<span class="rxc-ftr-item">${RX_SVG_ICONS.pin}<span>${escHtml(b.address)}</span></span>`);
@@ -11724,7 +11824,7 @@ function renderPharmacyMiniPreview(b = getPharmacyBrandDraftFromUI()) {
       </div>
     </div>
     <div class="pb-mini-ftr">
-      <div class="pb-mini-ftr-items">${footParts.length ? footParts.join('') : '<span>أضف العنوان ورقم الواتساب ليظهرا هنا</span>'}</div>
+      <div class="pb-mini-ftr-items">${footParts.length ? footParts.join('') : `<span>${escHtml(t('brand.miniFootHint'))}</span>`}</div>
       <span style="opacity:0.75;white-space:nowrap;">PharmaVision Pro</span>
     </div>`;
 }
@@ -17225,15 +17325,16 @@ function getLicenseStatus() {
   const validHash = Boolean(rec.keyHash && Object.prototype.hasOwnProperty.call(PRO_LICENSE_HASHES, rec.keyHash));
   if (rec.activated && validHash) {
     const planMeta = PRO_LICENSE_HASHES[rec.keyHash];
+    const planLabel = formatPlanLabel(planMeta.plan, planMeta.label);
     if (planMeta.days === null) {
       return {
         state: 'pro_active',
         hasProAccess: true,
         plan: planMeta.plan,
-        label: planMeta.label,
+        label: planLabel,
         daysLeft: null,
         expiresDate: '',
-        badgeText: 'Pro مفعّل ✓',
+        badgeText: t('lic.proActiveBadge'),
         stripCls: 'is-pro',
         record: rec
       };
@@ -17245,10 +17346,10 @@ function getLicenseStatus() {
         state: 'pro_active',
         hasProAccess: true,
         plan: planMeta.plan,
-        label: planMeta.label,
+        label: planLabel,
         daysLeft: remDays,
         expiresDate: formatLicDate(exp),
-        badgeText: 'Pro مفعّل ✓',
+        badgeText: t('lic.proActiveBadge'),
         stripCls: 'is-pro',
         record: rec
       };
@@ -17257,10 +17358,10 @@ function getLicenseStatus() {
       state: 'pro_expired',
       hasProAccess: false,
       plan: planMeta.plan,
-      label: planMeta.label,
+      label: planLabel,
       daysLeft: 0,
       expiresDate: exp ? formatLicDate(exp) : '',
-      badgeText: 'فعّل Pro',
+      badgeText: t('lic.activateProBadge'),
       stripCls: 'is-expired',
       record: rec
     };
@@ -17274,10 +17375,10 @@ function getLicenseStatus() {
       state: 'trial',
       hasProAccess: true,
       plan: 'trial',
-      label: `فترة تجريبية مجانية (${PV_TRIAL_DAYS} أيام)`,
+      label: t('lic.trialPlanLabel', { days: PV_TRIAL_DAYS }),
       daysLeft,
       expiresDate: formatLicDate(rec.trialStartMs + PV_TRIAL_DAYS * PV_DAY_MS),
-      badgeText: `تجربة Pro: متبقي ${formatArabicDays(daysLeft)}`,
+      badgeText: t('lic.trialBadge', { days: formatPlanDays(daysLeft) }),
       stripCls: 'is-trial',
       record: rec
     };
@@ -17287,10 +17388,10 @@ function getLicenseStatus() {
     state: 'expired',
     hasProAccess: false,
     plan: null,
-    label: 'انتهت الفترة التجريبية المجانية',
+    label: t('lic.trialExpiredLabel'),
     daysLeft: 0,
     expiresDate: formatLicDate(rec.trialStartMs + PV_TRIAL_DAYS * PV_DAY_MS),
-    badgeText: 'فعّل Pro',
+    badgeText: t('lic.activateProBadge'),
     stripCls: 'is-expired',
     record: rec
   };
@@ -17300,9 +17401,10 @@ function hasProAccess() {
   return getLicenseStatus().hasProAccess;
 }
 
-function requireProAccess(featureName = 'ميزات Pro') {
+function requireProAccess(featureName) {
   if (hasProAccess()) return true;
-  showToast(`انتهت الفترة التجريبية — فعّل PharmaVision Pro لفتح ${featureName} 🔒`);
+  const feat = featureName || t('lic.defaultFeature');
+  showToast(t('lic.requireToast', { feature: feat }));
   openProLicenseModal();
   return false;
 }
@@ -17327,12 +17429,12 @@ function renderProLicStatusCard(st = getLicenseStatus()) {
   if (!card) return;
   if (st.state === 'pro_active') {
     const expLine = st.daysLeft === null
-      ? 'الباقة مفعّلة مدى الحياة بدون تاريخ انتهاء 🎉'
-      : `متبقي ${formatArabicDays(st.daysLeft)} • ينتهي في <bdi dir="ltr">${st.expiresDate}</bdi>`;
+      ? t('lic.statusLifetime')
+      : t('lic.statusExpires', { days: formatPlanDays(st.daysLeft), date: st.expiresDate });
     card.className = 'rounded-2xl p-3.5 border border-emerald-400/45 bg-emerald-500/15 space-y-1';
     card.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs sm:text-sm font-black text-emerald-400">✅ PharmaVision Pro مفعّل</span>
+        <span class="text-xs sm:text-sm font-black text-emerald-400">${escHtml(t('lic.statusActiveTitle'))}</span>
         <span class="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-400/40">${escHtml(st.label)}</span>
       </div>
       <div class="text-xs opacity-90">${expLine}</div>`;
@@ -17341,17 +17443,17 @@ function renderProLicStatusCard(st = getLicenseStatus()) {
     card.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs sm:text-sm font-black text-amber-400">⏳ ${escHtml(st.badgeText)}</span>
-        <span class="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-400/40">فترة تجريبية</span>
+        <span class="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-400/40">${escHtml(t('lic.statusTrialPill'))}</span>
       </div>
-      <div class="text-xs opacity-90">جميع ميزات <bdi dir="ltr">Pro</bdi> مفتوحة حالياً للتجربة حتى <bdi dir="ltr">${st.expiresDate}</bdi>.</div>`;
+      <div class="text-xs opacity-90">${t('lic.statusTrialBody', { date: st.expiresDate })}</div>`;
   } else {
-    const title = st.state === 'pro_expired' ? 'انتهت صلاحية اشتراك Pro' : 'انتهت الفترة التجريبية المجانية (7 أيام)';
+    const title = st.state === 'pro_expired' ? t('lic.statusExpiredProTitle') : t('lic.statusExpiredTrialTitle');
     const sub = st.state === 'pro_expired'
-      ? `انتهت باقتك السابقة (${escHtml(st.label)}) في <bdi dir="ltr">${st.expiresDate}</bdi>. أدخل كود تجديد لفتح الميزات فوراً.`
-      : 'الميزات الأساسية مفتوحة مجاناً للأبد. أدخل كود التفعيل أو اطلبه عبر واتساب لإعادة فتح ميزات Pro.';
+      ? t('lic.statusExpiredProBody', { label: escHtml(st.label), date: st.expiresDate })
+      : t('lic.statusExpiredTrialBody');
     card.className = 'rounded-2xl p-3.5 border border-rose-400/45 bg-rose-500/15 space-y-1';
     card.innerHTML = `
-      <div class="text-xs sm:text-sm font-black text-rose-400">🔒 ${title}</div>
+      <div class="text-xs sm:text-sm font-black text-rose-400">🔒 ${escHtml(title)}</div>
       <div class="text-xs opacity-90 leading-relaxed">${sub}</div>`;
   }
 }
@@ -17369,15 +17471,15 @@ function applyProLicenseUI() {
     hBtn.classList.add(st.stripCls);
   }
   if (hTxt) hTxt.textContent = st.badgeText;
-  if (hAct) hAct.textContent = st.state === 'pro_active' ? 'تفاصيل الباقة ◂' : 'تفعيل الآن ◂';
+  if (hAct) hAct.textContent = st.state === 'pro_active' ? t('header.actionDetails') : t('header.actionActivate');
 
   // 2) Settings Pro summary & Pharmacy Identity lock
   const spTitle = document.getElementById('settingsProTitle');
   const spSub = document.getElementById('settingsProSub');
-  if (spTitle) spTitle.textContent = st.state === 'pro_active' ? `✅ ${st.badgeText}` : (st.state === 'trial' ? `⏳ ${st.badgeText}` : '🔒 فعّل PharmaVision Pro');
+  if (spTitle) spTitle.textContent = st.state === 'pro_active' ? `✅ ${st.badgeText}` : (st.state === 'trial' ? `⏳ ${st.badgeText}` : t('lic.settingsActivateTitle'));
   if (spSub) spSub.textContent = st.state === 'pro_active'
-    ? (st.daysLeft === null ? st.label : `${st.label} — متبقي ${formatArabicDays(st.daysLeft)}`)
-    : (st.state === 'trial' ? `مفتوح حتى ${st.expiresDate}` : 'انتهت الفترة التجريبية — الميزات الأساسية مجانية للأبد');
+    ? (st.daysLeft === null ? st.label : t('lic.settingsDaysLeft', { label: st.label, days: formatPlanDays(st.daysLeft) }))
+    : (st.state === 'trial' ? t('lic.settingsTrialSub', { date: st.expiresDate }) : t('lic.settingsExpiredSub'));
 
   const pbLock = document.getElementById('pbProLockCard');
   const pbWrap = document.getElementById('pbFieldsWrap');
@@ -17393,14 +17495,14 @@ function applyProLicenseUI() {
   const doseBtn = document.getElementById('openRxCardFromDoseBtn');
   if (doseBtn) {
     doseBtn.innerHTML = unlocked
-      ? '<span>🏥</span><span>إصدار بطاقة إرشاد للمريض (<bdi dir="ltr">Pro</bdi>)</span>'
-      : '<span>🔒</span><span>إصدار بطاقة إرشاد للمريض (<bdi dir="ltr">Pro</bdi>)</span>';
+      ? `<span>🏥</span><span>${t('dose.rxCardLaunchBtn')}</span>`
+      : `<span>🔒</span><span>${t('dose.rxCardLaunchBtn')}</span>`;
   }
   const pmapDoseBtn = document.getElementById('addDoseToPmapBtn');
   if (pmapDoseBtn) {
     pmapDoseBtn.innerHTML = unlocked
-      ? '<span>🗺️</span><span>إضافة للروشتة المصوّرة (<bdi dir="ltr">Pro</bdi>)</span>'
-      : '<span>🔒</span><span>إضافة للروشتة المصوّرة (<bdi dir="ltr">Pro</bdi>)</span>';
+      ? `<span>🗺️</span><span>${t('dose.pmapLaunchBtn')}</span>`
+      : `<span>🔒</span><span>${t('dose.pmapLaunchBtn')}</span>`;
   }
 
   // 4) Pro tab tool locks + #proGateCard
@@ -17409,7 +17511,7 @@ function applyProLicenseUI() {
   });
   const gateBadge = document.getElementById('proGateBadgeText');
   if (gateBadge) {
-    gateBadge.textContent = st.state === 'pro_expired' ? 'انتهت صلاحية اشتراك Pro' : 'انتهت الفترة التجريبية المجانية (7 أيام)';
+    gateBadge.textContent = st.state === 'pro_expired' ? t('lic.statusExpiredProTitle') : t('lic.statusExpiredTrialTitle');
   }
   if (typeof selectProTool === 'function') {
     selectProTool(lastSelectedProTool || 'iv');
@@ -17437,12 +17539,12 @@ function closeProLicenseModal() {
 async function activateProLicenseCode(rawCode) {
   const normalized = normalizeLicenseCode(rawCode);
   if (!normalized) {
-    return { ok: false, message: PV_INVALID_CODE_MSG };
+    return { ok: false, message: t('lic.invalidCodeMsg') || PV_INVALID_CODE_MSG };
   }
   const hash = await sha256Hex(normalized);
   const entry = PRO_LICENSE_HASHES[hash];
   if (!entry) {
-    return { ok: false, message: PV_INVALID_CODE_MSG };
+    return { ok: false, message: t('lic.invalidCodeMsg') || PV_INVALID_CODE_MSG };
   }
   const existing = loadOrInitLicenseRecord();
   const now = Date.now();
@@ -17457,11 +17559,13 @@ async function activateProLicenseCode(rawCode) {
   };
   saveLicenseRecord(updated);
   applyProLicenseUI();
+  const displayLabel = formatPlanLabel(entry.plan, entry.label);
   return {
     ok: true,
     entry,
     hash,
-    message: `🎉 مبروك! تم تفعيل PharmaVision Pro بنجاح — ${entry.label}. جميع الأدوات الاحترافية مفتوحة الآن.`
+    displayLabel,
+    message: t('lic.activatedMsg', { label: displayLabel })
   };
 }
 
@@ -17475,7 +17579,7 @@ async function submitProLicenseFromUI() {
     if (res.ok) {
       if (input) input.value = '';
       setProLicMsg('ok', res.message);
-      showToast(`تم تفعيل ${res.entry.label} بنجاح 🎉`);
+      showToast(t('lic.activatedToast', { label: res.displayLabel || res.entry.label }));
     } else {
       setProLicMsg('err', res.message);
     }
@@ -17492,7 +17596,7 @@ function orderProViaWhatsApp() {
     : 'السلام عليكم، أرغب بالاشتراك وتفعيل نسخة PharmaVision Pro لصيدليتي.';
   const url = `https://wa.me/${PV_WA_ORDER_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank', 'noopener,noreferrer');
-  showToast('فُتحت رسالة طلب التفعيل في واتساب 💬');
+  showToast(t('lic.waOpenedToast'));
 }
 
 // ==================== OFFLINE BACKUP & RESTORE (ALLOWLIST / DENYLIST — v3.10.0) ====================
@@ -17637,11 +17741,11 @@ function renderBackupLastStatus() {
     const parsed = raw ? JSON.parse(raw) : null;
     const formatted = parsed && parsed.exportedAt ? formatBackupTimestamp(parsed.exportedAt) : '';
     if (formatted) {
-      el.innerHTML = `آخر نسخة احتياطية: <bdi dir="ltr" style="unicode-bidi:isolate;">${escHtml(formatted)}</bdi>`;
+      el.innerHTML = `${escHtml(t('backup.lastPrefix'))} <bdi dir="ltr" style="unicode-bidi:isolate;">${escHtml(formatted)}</bdi>`;
       return;
     }
   } catch {}
-  el.textContent = 'لم يتم أخذ نسخة احتياطية بعد';
+  el.textContent = t('backup.noneYet');
 }
 
 function setBackupStatusMsg(kind, text) {
@@ -18017,13 +18121,34 @@ function runPvBootGuard() {
   }
 }
 
+window.onPvAppLangChanged = function () {
+  safeInit('lang:theme', () => applyTheme());
+  safeInit('lang:settingsUI', () => syncPvSettingsUI());
+  safeInit('lang:medCategories', () => renderMedCategories());
+  safeInit('lang:medList', () => {
+    const sel = document.getElementById('medSelect');
+    filterMedsList((sel && sel.value) || 'para120', true);
+  });
+  safeInit('lang:doseCalc', () => calculateDose());
+  safeInit('lang:profiles', () => renderProfiles());
+  safeInit('lang:proLicenseUI', () => applyProLicenseUI());
+  safeInit('lang:backupStatus', () => renderBackupLastStatus());
+  safeInit('lang:miniPreview', () => {
+    if (typeof renderPharmacyMiniPreview === 'function') {
+      renderPharmacyMiniPreview(typeof getPharmacyBrandDraftFromUI === 'function' ? getPharmacyBrandDraftFromUI() : pharmacyBrand);
+    }
+  });
+  // Intentionally NEVER calls setPmapLang() — patient card language stays independent.
+};
+
 function bootPharmaVision() {
   if (pvBooted) return;
   pvBooted = true;
 
-  // Priority 1: Theme, font, core dose calculator (71 meds, categories, guidance) immediately
+  // Priority 1: Theme, font, UI i18n, core dose calculator (71 meds, categories, guidance) immediately
   safeInit('theme', () => applyTheme(pvSettings.theme === 'light' ? 'light' : 'dark'));
   safeInit('fontSize', () => setPvFontSize(pvSettings.fontSize));
+  safeInit('i18n', () => applyStaticI18n());
   safeInit('profiles', () => renderProfiles());
   safeInit('medCategories', () => renderMedCategories());
   safeInit('medList', () => filterMedsList('para120', true));
