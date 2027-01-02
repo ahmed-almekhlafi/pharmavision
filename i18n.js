@@ -639,7 +639,7 @@ const UI_I18N = {
       sepTitle: 'تنبيه فصل زمني ذكي ({n})',
       sepSameBadge: '⚠️ موضوعان في نفس الفترة ({slots})',
       sepGapBadge: 'الفاصل: {gap}',
-      sepGapReq: 'الفاصل المطلوب:',
+      sepGapReq: 'الفاصل المطلوب: {gap}',
       altActionTitle: '🛡️ البديل الآمن / الإجراء:',
       disclaimerHtml: 'ℹ️ <strong>تنبيه مهم:</strong> الإرشادات المعروضة هنا عامة للأدوية المزمنة الشائعة ولا تغني عن تعليمات طبيبك أو الصيدلي المكتوبة على العبوة. لا تُوقف أو تغيّر جرعة أي دواء مزمن دون استشارة الطبيب.',
       cats: {
@@ -669,7 +669,7 @@ const UI_I18N = {
     pro: {
       title: '⚡ الأدوات السريرية المتقدمة',
       subtitle: 'حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.',
-      versionBadge: 'الإصدار 3.18.0',
+      versionBadge: 'الإصدار 3.19.0',
       stripAria: 'الأدوات السريرية المتقدمة',
       tool1Lbl: 'التسريب الوريدي',
       tool1Sub: '1 • IV Drip',
@@ -1757,7 +1757,7 @@ const UI_I18N = {
       sepTitle: 'Smart Time-Separation Alerts ({n})',
       sepSameBadge: '⚠️ Scheduled in same slot ({slots})',
       sepGapBadge: 'Gap: {gap}',
-      sepGapReq: 'Required gap:',
+      sepGapReq: 'Required gap: {gap}',
       altActionTitle: '🛡️ Safe Alternative / Action:',
       disclaimerHtml: 'ℹ️ <strong>Important:</strong> Guidance shown here is general reference for common chronic meds and does not replace your physician\'s or pharmacist\'s label instructions. Never stop or change chronic doses without consulting your doctor.',
       cats: {
@@ -1787,7 +1787,7 @@ const UI_I18N = {
     pro: {
       title: '⚡ Advanced Clinical Tools',
       subtitle: 'High-precision clinical & pharmacy calculators with full derivation steps — 100% offline.',
-      versionBadge: 'v3.18.0',
+      versionBadge: 'v3.19.0',
       stripAria: 'Advanced Clinical Tools',
       tool1Lbl: 'IV Drip Rate',
       tool1Sub: '1 • IV Drip',

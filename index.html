@@ -3121,9 +3121,10 @@
     html[dir="ltr"] #pmapSafetyShield .opacity-90 {
       unicode-bidi: plaintext;
     }
-    html[dir="ltr"] #safetyAlert { direction: rtl; text-align: right; }
-    html[dir="ltr"] #clinicalSafetyCard p { direction: rtl; text-align: right; }
-    html[dir="ltr"] #antibioticCourseCard .rounded-xl.px-3 span { direction: rtl; unicode-bidi: embed; display: inline; }
+    html[dir="ltr"] .rxc-drug-box { border-right: 1.5px solid #99f6e4 !important; border-left: 5px solid #0d9488 !important; }
+    html[dir="ltr"] .rxc-note-box { border-right: 1.5px solid #facc15 !important; border-left: 4px solid #ca8a04 !important; }
+    html[dir="ltr"] #rxCardPreview .rxc-hdr > div:last-child,
+    html[dir="ltr"] #rxPrintSheet .rxc-hdr > div:last-child { text-align: right !important; }
     html[dir="ltr"] #pmapPreview { direction: inherit; }
     @media (min-width: 640px) {
       html[dir="ltr"] #mainNavTabs { gap: 0.35rem; }
@@ -3854,7 +3855,7 @@
               حاسبات صيدلانية وسريرية دقيقة عالية الموثوقية مع خطوات المعادلة الكاملة — تعمل 100% دون إنترنت.
             </p>
           </div>
-          <span data-i18n="pro.versionBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.18.0</span>
+          <span data-i18n="pro.versionBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 whitespace-nowrap">الإصدار 3.19.0</span>
         </div>
 
         <!-- Responsive symmetric 3x2 mobile / 2x3 desktop thumb-friendly pharmacy navigation (6 cards) -->
@@ -5181,7 +5182,7 @@
 
       <!-- Status Footer -->
       <div class="flex items-center justify-between pt-2 border-t border-slate-400/20 text-[11px] opacity-80">
-        <span class="font-bold">PharmaVision v3.18.0</span>
+        <span class="font-bold">PharmaVision v3.19.0</span>
         <span class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
           <span id="pvOfflineStatus">جاهز للعمل بدون إنترنت</span>
@@ -5488,6 +5489,7 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-extrabold text-xs shadow-xl"></div>
 
 <script src="./i18n.js"></script>
+<script src="./clinical-en.js"></script>
 <script src="./drugs.js"></script>
 <script src="./interactions.js"></script>
 <script src="./pharmacy-lab-data.js"></script>
@@ -5669,7 +5671,8 @@ function filterMedsList(preferredKey, skipCalc) {
   const keys = Object.keys(MEDS).filter(k => {
     const m = MEDS[k];
     if (q) {
-      const hay = normAr(`${m.name} ${m.brands || ''} ${m.active || ''} ${m.indication || ''}`);
+      const enM = (typeof CLINICAL_EN !== 'undefined' && CLINICAL_EN.drugs && CLINICAL_EN.drugs[k]) ? CLINICAL_EN.drugs[k] : null;
+      const hay = normAr(`${m.name} ${enM ? enM.name : ''} ${m.brands || ''} ${m.active || ''} ${enM && enM.active ? enM.active : ''} ${m.indication || ''}`);
       return hay.includes(q);
     }
     if (activeMedCat === 'all') return true;
@@ -5686,7 +5689,8 @@ function filterMedsList(preferredKey, skipCalc) {
     sel.innerHTML = keys.map(k => {
       const m = MEDS[k];
       const icon = m.isCustom ? '⭐ ' : (m.type === 'topical' ? '🧴 ' : '');
-      return `<option value="${k}">${icon}${escHtml(m.name)}</option>`;
+      const label = (typeof trDrugName === 'function') ? trDrugName(k, m) : m.name;
+      return `<option value="${k}">${icon}${escHtml(label)}</option>`;
     }).join('');
     sel.value = keys.includes(current) ? current : keys[0];
   }
@@ -6135,7 +6139,8 @@ function renderStudentDoseSteps(med, info) {
 
 function calculateDose() {
   const key = document.getElementById('medSelect')?.value;
-  const med = MEDS[key];
+  const rawMed = MEDS[key];
+  const med = (typeof trDrug === 'function') ? trDrug(key, rawMed) : rawMed;
   const oralGrid = document.getElementById('weightRange')?.closest('.grid');
   const visualCard = document.getElementById('visualDoseCard');
   const topicalCard = document.getElementById('topicalGuideCard');
@@ -6318,28 +6323,28 @@ function calculateDose() {
     const minAgeText = med.minAgeMonths >= 24 ? t('dose.ageYears', { n: Math.round(med.minAgeMonths / 12) }) : t('dose.ageMonths', { n: med.minAgeMonths });
     alertPlain = t('dose.alertAgeWarn', { minAge: minAgeText });
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
-    alertEl.innerHTML = `🚨 <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi>`;
+    alertEl.innerHTML = `🚨 <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi>${escHtml(med.note)}</bdi>`;
   } else if (!isAgeBased && med.minWeightKg && effectiveWeight < med.minWeightKg) {
     alertLevel = 'danger';
     alertPlain = t('dose.alertWeightMin', { min: med.minWeightKg });
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-rose-500/15 border-rose-500/40 text-rose-300';
-    alertEl.innerHTML = `🚨 <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi>`;
+    alertEl.innerHTML = `🚨 <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi>${escHtml(med.note)}</bdi>`;
   } else if (!isAgeBased && med.maxWeightKg && effectiveWeight >= med.maxWeightKg) {
     alertLevel = 'warn';
     alertPlain = t('dose.alertWeightMax', { max: med.maxWeightKg });
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
-    alertEl.innerHTML = `⚠️ <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi>`;
+    alertEl.innerHTML = `⚠️ <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi>${escHtml(med.note)}</bdi>`;
   } else if (capped) {
     alertLevel = 'warn';
     alertPlain = pedsCapped
       ? t('dose.alertCappedPeds', { cap: effectiveCap })
       : t('dose.alertCapped', { cap: effectiveCap });
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-amber-500/15 border-amber-500/40 text-amber-200';
-    alertEl.innerHTML = `⚠️ <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi>`;
+    alertEl.innerHTML = `⚠️ <bdi><strong>${escHtml(alertPlain)}</strong></bdi> <bdi>${escHtml(med.note)}</bdi>`;
   } else {
     alertLevel = 'ok';
     alertEl.className = 'rounded-xl p-3 text-xs leading-relaxed border bg-teal-500/10 border-teal-500/30 text-teal-200';
-    alertEl.innerHTML = `✅ <bdi><strong>${escHtml(t('dose.alertUsagePrefix'))}</strong></bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi>`;
+    alertEl.innerHTML = `✅ <bdi><strong>${escHtml(t('dose.alertUsagePrefix'))}</strong></bdi> <bdi>${escHtml(med.note)}</bdi>`;
   }
 
   updateVisualTool(singleMl, dropsCount, med, roundInfo, usePractical);
@@ -6458,12 +6463,13 @@ function generateDoseSchedule(startStr, intervalH, count) {
   const [sh, sm] = safeHHMM.split(':').map(Number);
   const safeInterval = Number.isFinite(intervalH) && intervalH > 0 ? intervalH : 24;
   const safeCount = Math.max(1, Math.min(8, Math.round(Number(count) || 1)));
+  const isEnTime = typeof isClinicalEn === 'function' && isClinicalEn();
   const times = [];
   for (let i = 0; i < safeCount; i++) {
     const totalMin = Math.round(sh * 60 + sm + i * safeInterval * 60) % (24 * 60);
     const h24 = Math.floor(totalMin / 60);
     const m = totalMin % 60;
-    const ampm = h24 >= 12 ? 'م' : 'ص';
+    const ampm = isEnTime ? (h24 >= 12 ? 'PM' : 'AM') : (h24 >= 12 ? 'م' : 'ص');
     const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
     times.push(`${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`);
   }
@@ -6481,12 +6487,12 @@ function parseRxFreqSchedule(freqStr) {
     .trim();
   if (!norm) return null;
 
-  // 1) Explicit common Arabic wordings & medical abbreviations
-  if (/(كل\s*(?:4|اربع|اربعه)\s*ساع|ست\s*مرات|سته\s*مرات|\bq\s*4\s*h\b)/.test(norm)) return { intervalH: 4, count: 6 };
-  if (/(كل\s*(?:6|ست|سته)\s*ساع|(?:4|اربع|اربعه)\s*مرات|\bq\s*6\s*h\b|\bqid\b)/.test(norm)) return { intervalH: 6, count: 4 };
-  if (/(كل\s*(?:8|ثمان|ثماني|ثمانيه)\s*ساع|(?:3|ثلاث|ثلاثه)\s*مرات|\bq\s*8\s*h\b|\btid\b)/.test(norm)) return { intervalH: 8, count: 3 };
-  if (/(كل\s*(?:12|اثني\s*عشر|اثنتي\s*عشره|نصف\s*يوم|نص\s*يوم)\s*ساع?|كل\s*(?:نصف|نص)\s*يوم|مرتين|مرتان|\bq\s*12\s*h\b|\bbid\b)/.test(norm)) return { intervalH: 12, count: 2 };
-  if (/(كل\s*(?:24|اربع\s*وعشرين|اربعه\s*وعشرين)\s*ساع|مره\s*واحده|مره\s*يوميا|مره\s*كل\s*يوم|مره\s*باليوم|كل\s*يوم(?:\s|$)|\bq\s*24\s*h\b|\bq\s*d\b|\bod\b)/.test(norm)) return { intervalH: 24, count: 1 };
+  // 1) Explicit common Arabic/English wordings & medical abbreviations
+  if (/(كل\s*(?:4|اربع|اربعه)\s*ساع|ست\s*مرات|سته\s*مرات|\bq\s*4\s*h\b|every\s*4\s*h)/.test(norm)) return { intervalH: 4, count: 6 };
+  if (/(كل\s*(?:6|ست|سته)\s*ساع|(?:4|اربع|اربعه)\s*مرات|\bq\s*6\s*h\b|\bqid\b|every\s*6\s*h|four\s*times)/.test(norm)) return { intervalH: 6, count: 4 };
+  if (/(كل\s*(?:8|ثمان|ثماني|ثمانيه)\s*ساع|(?:3|ثلاث|ثلاثه)\s*مرات|\bq\s*8\s*h\b|\btid\b|every\s*8\s*h|three\s*times)/.test(norm)) return { intervalH: 8, count: 3 };
+  if (/(كل\s*(?:12|اثني\s*عشر|اثنتي\s*عشره|نصف\s*يوم|نص\s*يوم)\s*ساع?|كل\s*(?:نصف|نص)\s*يوم|مرتين|مرتان|\bq\s*12\s*h\b|\bbid\b|every\s*12\s*h|twice\s*daily)/.test(norm)) return { intervalH: 12, count: 2 };
+  if (/(كل\s*(?:24|اربع\s*وعشرين|اربعه\s*وعشرين)\s*ساع|مره\s*واحده|مره\s*يوميا|مره\s*كل\s*يوم|مره\s*باليوم|كل\s*يوم(?:\s|$)|\bq\s*24\s*h\b|\bq\s*d\b|\bod\b|every\s*24\s*h|once\s*daily)/.test(norm)) return { intervalH: 24, count: 1 };
 
   // 2) Generic numeric "كل X ساعة/ساعات"
   const mEvery = norm.match(/كل\s*(\d+(?:\.\d+)?)\s*(?:ساعه|ساعات|س|h|hr|hrs)/);
@@ -6619,52 +6625,57 @@ function setupCardCanvas(width, height, colorStart, colorEnd, borderColor) {
 }
 
 function exportDoseCardPNG() {
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   if (!lastCalc) {
-    showToast('⚠️ يرجى اختيار دواء وحساب جرعة صالحة أولاً');
+    showToast(isEn ? '⚠️ Please select a drug and calculate a valid dose first' : '⚠️ يرجى اختيار دواء وحساب جرعة صالحة أولاً');
     return;
   }
   const hasAlert = lastCalc.alertLevel && lastCalc.alertLevel !== 'ok' && lastCalc.alertPlain;
   const { c, ctx } = setupCardCanvas(900, hasAlert ? 680 : 610, '#0f172a', '#115e59', 'rgba(45, 212, 191, 0.45)');
+  const tx = isEn ? 60 : 840;
+  const ix = isEn ? 85 : 815;
+  ctx.direction = isEn ? 'ltr' : 'rtl';
+  ctx.textAlign = isEn ? 'left' : 'right';
 
   ctx.fillStyle = '#2dd4bf';
   ctx.font = 'bold 34px Cairo, sans-serif';
-  ctx.fillText('بطاقة الجرعة الدوائية | PharmaVision 3.0', 840, 84, 780);
+  ctx.fillText(isEn ? 'Medication Dose Card | PharmaVision 3.0' : 'بطاقة الجرعة الدوائية | PharmaVision 3.0', tx, 84, 780);
 
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '22px Cairo, sans-serif';
-  ctx.fillText(`المريض: ${lastCalc.patient}   |   الوزن: ${lastCalc.weight}`, 840, 132, 780);
+  ctx.fillText(isEn ? `Patient: ${lastCalc.patient}   |   Weight: ${lastCalc.weight}` : `المريض: ${lastCalc.patient}   |   الوزن: ${lastCalc.weight}`, tx, 132, 780);
 
   ctx.fillStyle = 'rgba(15, 23, 42, 0.68)';
   ctx.fillRect(60, 158, 780, lastCalc.practicalNote ? 210 : 185);
 
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 24px Cairo, sans-serif';
-  drawWrappedRtl(ctx, `الدواء: ${lastCalc.medName}`, 815, 200, 730, 32, 2);
+  drawWrappedRtl(ctx, isEn ? `Medication: ${lastCalc.medName}` : `الدواء: ${lastCalc.medName}`, ix, 200, 730, 32, 2);
 
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 40px Cairo, sans-serif';
-  ctx.fillText(`الجرعة: ${lastCalc.mlText}`, 815, 272, 730);
+  ctx.fillText(isEn ? `Dose: ${lastCalc.mlText}` : `الجرعة: ${lastCalc.mlText}`, ix, 272, 730);
 
   let metaY = 316;
   if (lastCalc.practicalNote) {
     ctx.fillStyle = '#6ee7b7';
     ctx.font = 'bold 20px Cairo, sans-serif';
-    ctx.fillText(lastCalc.practicalNote, 815, metaY, 730);
+    ctx.fillText(lastCalc.practicalNote, ix, metaY, 730);
     metaY += 32;
   }
 
   ctx.fillStyle = '#fbbf24';
   ctx.font = 'bold 21px Cairo, sans-serif';
-  ctx.fillText(`المادة الفعالة: ${lastCalc.mgText}   •   التكرار: ${lastCalc.freqText}`, 815, metaY, 730);
+  ctx.fillText(isEn ? `Active Dose: ${lastCalc.mgText}   •   Frequency: ${lastCalc.freqText}` : `المادة الفعالة: ${lastCalc.mgText}   •   التكرار: ${lastCalc.freqText}`, ix, metaY, 730);
 
   let nextY = lastCalc.practicalNote ? 412 : 390;
   ctx.fillStyle = '#e2e8f0';
   ctx.font = 'bold 23px Cairo, sans-serif';
-  ctx.fillText('مواعيد الجرعات خلال 24 ساعة:', 840, nextY, 780);
+  ctx.fillText(isEn ? '24-Hour Dose Schedule:' : 'مواعيد الجرعات خلال 24 ساعة:', tx, nextY, 780);
 
   ctx.fillStyle = '#2dd4bf';
   ctx.font = 'bold 25px Cairo, sans-serif';
-  drawWrappedRtl(ctx, lastCalc.times.join('   ←   '), 840, nextY + 42, 780, 34, 2);
+  drawWrappedRtl(ctx, lastCalc.times.join(isEn ? '   →   ' : '   ←   '), tx, nextY + 42, 780, 34, 2);
 
   if (hasAlert) {
     const ay = nextY + 86;
@@ -6675,22 +6686,22 @@ function exportDoseCardPNG() {
     ctx.strokeRect(60, ay, 780, 68);
     ctx.fillStyle = lastCalc.alertLevel === 'danger' ? '#fecdd3' : '#fef3c7';
     ctx.font = 'bold 18px Cairo, sans-serif';
-    drawWrappedRtl(ctx, `${lastCalc.alertLevel === 'danger' ? '🚨 ' : '⚠️ '}${lastCalc.alertPlain}`, 818, ay + 29, 736, 26, 2);
+    drawWrappedRtl(ctx, `${lastCalc.alertLevel === 'danger' ? '🚨 ' : '⚠️ '}${lastCalc.alertPlain}`, isEn ? 82 : 818, ay + 29, 736, 26, 2);
   }
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '18px Cairo, sans-serif';
-  ctx.fillText('تنبيه: بطاقة مساعدة وتوعوية لا تغني عن استشارة الطبيب أو الصيدلي.', 840, c.height - 86, 780);
+  ctx.fillText(isEn ? 'Note: Educational dose card — does not replace physician or pharmacist advice.' : 'تنبيه: بطاقة مساعدة وتوعوية لا تغني عن استشارة الطبيب أو الصيدلي.', tx, c.height - 86, 780);
 
   ctx.fillStyle = '#2dd4bf';
   ctx.font = 'bold 21px Cairo, sans-serif';
-  ctx.fillText('ابتكار وتطوير: أحمد المخلافي  |  ahmed-almekhlafi.github.io/pharmavision', 840, c.height - 44, 780);
+  ctx.fillText(isEn ? 'Built by: Ahmed Almeakhlafi  |  ahmed-almekhlafi.github.io/pharmavision' : 'ابتكار وتطوير: أحمد المخلافي  |  ahmed-almekhlafi.github.io/pharmavision', tx, c.height - 44, 780);
 
   const link = document.createElement('a');
   link.download = `PharmaVision-Dose-${Date.now()}.png`;
   link.href = c.toDataURL('image/png');
   link.click();
-  showToast('تم حفظ بطاقة الجرعة كصورة بتوقيعك 📸');
+  showToast(isEn ? 'Dose card saved as PNG image 📸' : 'تم حفظ بطاقة الجرعة كصورة بتوقيعك 📸');
 }
 
 // ==================== TAB 2: INTERACTION RADAR (من interactions.js) ====================
@@ -6835,7 +6846,8 @@ function renderDrugChips() {
         selectedDrugs.map(id => {
           const d = DRUGS_DB.find(x => x.id === id);
           if (!d) return '';
-          return `<button type="button" onclick="toggleDrug('${id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-400/40 hover:bg-rose-500/20 hover:text-rose-300 transition">${escHtml(d.name)} <span aria-hidden="true">×</span></button>`;
+          const lbl = (typeof trRadarDrugName === 'function') ? trRadarDrugName(d) : d.name;
+          return `<button type="button" onclick="toggleDrug('${id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-500/20 text-teal-300 border border-teal-400/40 hover:bg-rose-500/20 hover:text-rose-300 transition">${escHtml(lbl)} <span aria-hidden="true">×</span></button>`;
         }).join('');
     }
   }
@@ -6851,10 +6863,12 @@ function renderDrugChips() {
     box.innerHTML = `<div class="text-xs text-slate-400 py-2">${escHtml(t('radar.noMatch', { q: radarSearchQuery }))}</div>`;
     return;
   }
+  const isEnRadar = typeof isClinicalEn === 'function' && isClinicalEn();
   box.innerHTML = filtered.map(d => {
     const active = selectedDrugs.includes(d.id);
-    const subEn = d.genericEn ? ` <span dir="ltr" class="opacity-65 text-[10px] font-semibold">(${escHtml(d.genericEn.split(' ')[0])})</span>` : '';
-    return `<button type="button" onclick="toggleDrug('${d.id}')" class="px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold border transition ${active ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-md shadow-teal-500/20' : 'bg-slate-900/60 text-slate-300 border-slate-700/70 hover:border-teal-400/50'}">${active ? '✓ ' : '+ '}${escHtml(d.name)}${subEn}</button>`;
+    const lbl = (typeof trRadarDrugName === 'function') ? trRadarDrugName(d) : d.name;
+    const subEn = (!isEnRadar && d.genericEn) ? ` <span dir="ltr" class="opacity-65 text-[10px] font-semibold">(${escHtml(d.genericEn.split(' ')[0])})</span>` : '';
+    return `<button type="button" onclick="toggleDrug('${d.id}')" class="px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold border transition ${active ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-md shadow-teal-500/20' : 'bg-slate-900/60 text-slate-300 border-slate-700/70 hover:border-teal-400/50'}">${active ? '✓ ' : '+ '}${escHtml(lbl)}${subEn}</button>`;
   }).join('');
 }
 
@@ -6906,11 +6920,11 @@ function renderInteractionCard(item) {
       <p class="text-xs leading-relaxed opacity-95">${escHtml(item.desc)}</p>
       ${item.safeAlt ? `
         <div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-[11px] leading-relaxed">
-          <bdi><strong>${escHtml(t('radar.safeAltTitle'))}</strong></bdi> <bdi dir="rtl">${escHtml(item.safeAlt)}</bdi>
+          <bdi><strong>${escHtml(t('radar.safeAltTitle'))}</strong></bdi> <bdi>${escHtml(item.safeAlt)}</bdi>
         </div>
       ` : (item.advice ? `
         <div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-[11px] leading-relaxed">
-          <bdi><strong>${escHtml(t('radar.adviceTitle'))}</strong></bdi> <bdi dir="rtl">${escHtml(item.advice)}</bdi>
+          <bdi><strong>${escHtml(t('radar.adviceTitle'))}</strong></bdi> <bdi>${escHtml(item.advice)}</bdi>
         </div>
       ` : '')}
       ${item.ref ? `<div class="text-[10px] font-bold text-slate-400"><bdi>${escHtml(t('radar.refPrefix'))}</bdi> <bdi dir="ltr">${escHtml(item.ref)}</bdi></div>` : ''}
@@ -6932,10 +6946,11 @@ function renderRadar() {
   const nodes = validSelected.map((id, idx) => {
     const angle = (idx / Math.max(1, validSelected.length)) * Math.PI * 2 - Math.PI / 2;
     const drug = DRUGS_DB.find(d => d.id === id);
-    const shortLabel = drug.name.replace(/\s*\(.*?\)/g, '').trim();
+    const dispName = (typeof trRadarDrugName === 'function') ? trRadarDrugName(drug) : drug.name;
+    const shortLabel = dispName.replace(/\s*\(.*?\)/g, '').split('/')[0].trim();
     return {
       id,
-      name: drug.name,
+      name: dispName,
       shortLabel,
       x: cx + r * Math.cos(angle),
       y: cy + r * Math.sin(angle)
@@ -6951,7 +6966,7 @@ function renderRadar() {
       const width = m ? m.width : 1.8;
       const dash = m ? (m.dash ? `stroke-dasharray="${m.dash}"` : '') : 'stroke-dasharray="5 5"';
       content += `<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${nodes[j].x}" y2="${nodes[j].y}" stroke="${color}" stroke-width="${width}" ${dash} opacity="0.92"/>`;
-      if (inter) selectedFound.push({ a: nodes[i].name, b: nodes[j].name, ...inter });
+      if (inter) selectedFound.push({ a: nodes[i].name, b: nodes[j].name, ...((typeof trInteraction === 'function') ? trInteraction(inter) : inter) });
     }
   }
 
@@ -6975,13 +6990,16 @@ function renderRadar() {
     ? INTERACTIONS.map(item => {
         const dA = DRUGS_DB.find(d => d.id === item.pair[0]);
         const dB = DRUGS_DB.find(d => d.id === item.pair[1]);
-        return { a: dA ? dA.name : item.pair[0], b: dB ? dB.name : item.pair[1], _dA: dA, _dB: dB, ...item };
+        const tItem = (typeof trInteraction === 'function') ? trInteraction(item) : item;
+        const aName = dA ? ((typeof trRadarDrugName === 'function') ? trRadarDrugName(dA) : dA.name) : item.pair[0];
+        const bName = dB ? ((typeof trRadarDrugName === 'function') ? trRadarDrugName(dB) : dB.name) : item.pair[1];
+        return { a: aName, b: bName, _dA: dA, _dB: dB, _rawTitle: item.title, _rawDesc: item.desc, ...tItem };
       }).filter(item => {
         const catOk = radarCatFilter === 'all' || item.cat === radarCatFilter ||
           (item._dA && item._dA.cat === radarCatFilter) || (item._dB && item._dB.cat === radarCatFilter);
         if (!catOk) return false;
         if (!qNorm) return true;
-        const textHay = normSearch(`${item.title} ${item.desc} ${item.safeAlt || ''}`);
+        const textHay = normSearch(`${item.title} ${item.desc} ${item.safeAlt || ''} ${item._rawTitle || ''} ${item._rawDesc || ''}`);
         return textHay.includes(qNorm) || (item._dA && drugMatchesQuery(item._dA, qNorm)) || (item._dB && drugMatchesQuery(item._dB, qNorm));
       })
     : selectedFound;
@@ -7168,13 +7186,17 @@ function renderLabReferences() {
     sky: 'border-sky-500/30 bg-sky-500/10 text-sky-400',
     amber: 'border-amber-500/30 bg-amber-500/10 text-amber-400'
   };
-  listEl.innerHTML = PV_FORMULAS.map(f => {
+  listEl.innerHTML = PV_FORMULAS.map(rawF => {
+    const f = (typeof trLabFormula === 'function') ? trLabFormula(rawF) : rawF;
     const tone = colorMap[f.color] || colorMap.teal;
     const titleCls = tone.split(' ').find(c => c.startsWith('text-')) || 'text-teal-400';
+    const titleHtml = isEnLab
+      ? `${escHtml(f.order)}. ${escHtml(f.titleEn)}`
+      : `${escHtml(f.order)}. ${escHtml(f.titleAr)} <span dir="ltr" class="opacity-85">(${escHtml(f.titleEn)})</span>`;
     return `
       <div class="rounded-xl p-3 border ${tone.split(' ').slice(0, 2).join(' ')} space-y-1.5">
         <div class="flex flex-wrap items-center justify-between gap-1">
-          <strong class="text-xs font-extrabold ${titleCls}">${escHtml(f.order)}. ${escHtml(f.titleAr)} <span dir="ltr" class="opacity-85">(${escHtml(f.titleEn)})</span></strong>
+          <strong class="text-xs font-extrabold ${titleCls}">${titleHtml}</strong>
           <span class="text-[10px] font-bold text-slate-400">${escHtml(f.ageGroupAr)}</span>
         </div>
         <div class="pv-math-ltr text-[11px] font-bold opacity-95 bg-slate-900/40 rounded-lg px-2.5 py-1.5">${f.formulaHtml}</div>
@@ -7393,7 +7415,9 @@ function renderErrorCards() {
     grid.innerHTML = `<p class="text-xs text-slate-400">${escHtml(t('errors.empty'))}</p>`;
     return;
   }
-  grid.innerHTML = PV_ERRORS.map((e, i) => `
+  grid.innerHTML = PV_ERRORS.map((rawE, i) => {
+    const e = (typeof trErrorCard === 'function') ? trErrorCard(rawE, i) : rawE;
+    return `
     <div class="glass rounded-2xl p-4 flex flex-col justify-between gap-3">
       <div>
         <div class="flex items-center gap-2 mb-1.5">
@@ -7406,14 +7430,18 @@ function renderErrorCards() {
         <button onclick="copyErrorCard(${i})" class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">${escHtml(t('errors.copyBtn'))}</button>
         <button onclick="saveErrorCardPNG(${i})" class="flex-1 py-1.5 rounded-lg bg-teal-500/20 text-teal-400 border border-teal-500/30 text-xs font-bold">${escHtml(t('errors.savePngBtn'))}</button>
       </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 }
 
 function copyErrorCard(i) {
-  const e = PV_ERRORS[i];
-  if (!e) return;
-  const msg = `⚠️ خطأ دوائي شائع: ${e.title}\n${e.text}\n\n— من تطبيق المساعد الدوائي البصري (PharmaVision) | تطوير: أحمد المخلافي`;
+  const rawE = PV_ERRORS[i];
+  if (!rawE) return;
+  const e = (typeof trErrorCard === 'function') ? trErrorCard(rawE, i) : rawE;
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
+  const msg = isEn
+    ? `⚠️ Common Medication Error: ${e.title}\n${e.text}\n\n— From PharmaVision (Visual Pharmacy Assistant) | Built by: Ahmed Almeakhlafi`
+    : `⚠️ خطأ دوائي شائع: ${e.title}\n${e.text}\n\n— من تطبيق المساعد الدوائي البصري (PharmaVision) | تطوير: أحمد المخلافي`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(msg)
       .then(() => showToast(t('errors.copiedToast')))
@@ -7436,26 +7464,31 @@ function copyErrorCard(i) {
 }
 
 function saveErrorCardPNG(i) {
-  const e = PV_ERRORS[i];
-  if (!e) return;
+  const rawE = PV_ERRORS[i];
+  if (!rawE) return;
+  const e = (typeof trErrorCard === 'function') ? trErrorCard(rawE, i) : rawE;
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const { c, ctx } = setupCardCanvas(800, 500, '#0f172a', '#1e293b', '#f43f5e');
+  const tx = isEn ? 60 : 740;
+  ctx.direction = isEn ? 'ltr' : 'rtl';
+  ctx.textAlign = isEn ? 'left' : 'right';
   ctx.fillStyle = '#fb7185'; ctx.font = 'bold 28px Cairo, sans-serif';
-  ctx.fillText('⚠️ معلومة دوائية تهم أسرتك', 740, 84, 680);
+  ctx.fillText(isEn ? '⚠️ Medication Safety Tip' : '⚠️ معلومة دوائية تهم أسرتك', tx, 84, 680);
 
   ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Cairo, sans-serif';
-  const bodyStartY = drawWrappedRtl(ctx, e.title, 740, 146, 680, 40, 2);
+  const bodyStartY = drawWrappedRtl(ctx, e.title, tx, 146, 680, 40, 2);
 
   ctx.fillStyle = '#cbd5e1'; ctx.font = '23px Cairo, sans-serif';
-  drawWrappedRtl(ctx, e.text, 740, bodyStartY + 26, 680, 38, 4);
+  drawWrappedRtl(ctx, e.text, tx, bodyStartY + 26, 680, 38, 4);
 
   ctx.fillStyle = '#2dd4bf'; ctx.font = 'bold 20px Cairo, sans-serif';
-  ctx.fillText('PharmaVision 3.0  •  ابتكار وتطوير: أحمد المخلافي', 740, 445, 680);
+  ctx.fillText(isEn ? 'PharmaVision 3.0  •  Built by: Ahmed Almeakhlafi' : 'PharmaVision 3.0  •  ابتكار وتطوير: أحمد المخلافي', tx, 445, 680);
 
   const link = document.createElement('a');
   link.download = `PharmaVision-Tip-${i + 1}.png`;
   link.href = c.toDataURL('image/png');
   link.click();
-  showToast('تم حفظ البطاقة التوعوية كصورة 📸');
+  showToast(isEn ? 'Safety tip card saved as PNG 📸' : 'تم حفظ البطاقة التوعوية كصورة 📸');
 }
 
 // ==================== PWA INSTALL & FEEDBACK ====================
@@ -8258,38 +8291,48 @@ function onOrgMedNameInput() {
     return;
   }
 
+  const isEnOrg = typeof isClinicalEn === 'function' && isClinicalEn();
   box.innerHTML = matches.map(d => {
     const fMeta = ORG_FOOD[d.food] || ORG_FOOD.any;
     const timesText = d.defaultTimes.map(tid => {
       const slot = ORG_SLOTS.find(s => s.id === tid);
       return slot ? getOrgSlotMeta(slot).label : '';
     }).filter(Boolean).join(' + ');
+    const titleHtml = isEnOrg
+      ? `<span class="text-sm font-extrabold">${escHtml(d.nameEn)}</span>`
+      : `<span class="text-sm font-extrabold">${escHtml(d.nameAr)} <span dir="ltr" class="text-[11px] opacity-75 font-bold">(${escHtml(d.nameEn)})</span></span>`;
+    const brandsTxt = isEnOrg ? (d.brandsEn || d.brandsAr) : d.brandsAr;
     return `<button type="button" onclick="pickOrgSuggestion('${d.id}')" class="org-sugg-btn flex flex-col gap-1">
       <div class="flex flex-wrap items-center justify-between gap-1">
-        <span class="text-sm font-extrabold">${escHtml(d.nameAr)} <span dir="ltr" class="text-[11px] opacity-75 font-bold">(${escHtml(d.nameEn)})</span></span>
+        ${titleHtml}
         <span class="pv-food-badge !text-[10.5px] !py-0.5 !px-2 ${fMeta.badgeCls}">${escHtml(getOrgFoodLabel(d.food))}</span>
       </div>
-      <div class="text-[11px] text-slate-400">${escHtml(d.brandsAr)} · ${escHtml(t('org.suggestedTimePrefix'))} <strong class="text-teal-400">${escHtml(timesText)}</strong></div>
+      <div class="text-[11px] text-slate-400">${escHtml(brandsTxt)} · ${escHtml(t('org.suggestedTimePrefix'))} <strong class="text-teal-400">${escHtml(timesText)}</strong></div>
     </button>`;
   }).join('');
 }
 
 function pickOrgSuggestion(id) {
-  const d = ORG_MEDS_DB.find(x => x.id === id);
-  if (!d) return;
+  const rawD = ORG_MEDS_DB.find(x => x.id === id);
+  if (!rawD) return;
+  const isEnOrg = typeof isClinicalEn === 'function' && isClinicalEn();
+  const d = (typeof trChronicMed === 'function') ? trChronicMed(rawD) : rawD;
   orgSelectedRefId = d.id;
-  const firstBrand = (d.brandsAr || '').split('،')[0].trim();
+  const firstBrand = isEnOrg
+    ? (d.brandsEn || '').split(',')[0].trim()
+    : (d.brandsAr || '').split('،')[0].trim();
+  const dispName = isEnOrg ? d.nameEn : d.nameAr;
   const nameEl = document.getElementById('orgMedName');
   const doseEl = document.getElementById('orgMedDose');
   const foodEl = document.getElementById('orgMedFood');
   const guideEl = document.getElementById('orgMedGuidance');
-  if (nameEl) nameEl.value = firstBrand ? `${d.nameAr} (${firstBrand})` : d.nameAr;
+  if (nameEl) nameEl.value = firstBrand ? `${dispName} (${firstBrand})` : dispName;
   if (doseEl) doseEl.value = d.defaultDose || '';
   if (foodEl) foodEl.value = d.food || 'any';
   if (guideEl) guideEl.value = d.guidance || '';
   orgSelectedTimes = Array.isArray(d.defaultTimes) && d.defaultTimes.length ? [...d.defaultTimes] : ['morning'];
   renderOrgTimeSelect();
-  showToast(t('org.toastPrefilled', { name: d.nameAr }));
+  showToast(t('org.toastPrefilled', { name: dispName }));
 }
 
 function quickStartOrgMed(id) {
@@ -8388,7 +8431,8 @@ function renderOrgQuickChips() {
   row.innerHTML = ids.map(id => {
     const d = ORG_MEDS_DB.find(x => x.id === id);
     if (!d) return '';
-    return `<button type="button" onclick="pickOrgSuggestion('${d.id}')" class="shrink-0 min-h-[34px] px-2.5 py-1 rounded-full text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/35 hover:bg-teal-500/25 transition">${escHtml(d.nameAr.split('(')[0].trim())}</button>`;
+    const nm = (typeof trChronicMedName === 'function') ? trChronicMedName(d) : d.nameAr;
+    return `<button type="button" onclick="pickOrgSuggestion('${d.id}')" class="shrink-0 min-h-[34px] px-2.5 py-1 rounded-full text-xs font-bold bg-teal-500/15 text-teal-400 border border-teal-500/35 hover:bg-teal-500/25 transition">${escHtml(nm.split('(')[0].trim())}</button>`;
   }).join('');
 }
 
@@ -8503,7 +8547,7 @@ function detectOrgConflicts(meds) {
             medA: a.med,
             medB: b.med,
             sharedSlots,
-            ...inter
+            ...((typeof trInteraction === 'function') ? trInteraction(inter) : inter)
           });
         }
       }
@@ -8599,7 +8643,7 @@ function renderOrgSafetyAlerts(prof) {
               <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold opacity-90 leading-relaxed"><span>${escHtml(c.medA.name)} + ${escHtml(c.medB.name)}</span>${sameNames ? `<span class="org-sep-same-pill">${escHtml(t('org.sameSlotBadge', { slots: sameNames }))}</span>` : ''}</div>
               <p class="leading-relaxed opacity-95">${escHtml(c.desc)}</p>
               <div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-xs leading-relaxed">
-                <bdi><strong>${escHtml(t('org.altActionTitle'))}</strong></bdi> <bdi dir="rtl">${escHtml(c.safeAlt || c.advice || '')}</bdi>
+                <bdi><strong>${escHtml(t('org.altActionTitle'))}</strong></bdi> <bdi>${escHtml(c.safeAlt || c.advice || '')}</bdi>
               </div>
               ${c.ref ? `<div class="text-[10.5px] font-bold opacity-75"><bdi>${escHtml(t('radar.refPrefix'))}</bdi> <bdi dir="ltr">${escHtml(c.ref)}</bdi></div>` : ''}
             </div>`;
@@ -8615,17 +8659,18 @@ function renderOrgSafetyAlerts(prof) {
       </h3>
       <div class="space-y-2.5">
         ${seps.map(item => {
+          const r = (typeof trSepRule === 'function') ? trSepRule(item.rule) : item.rule;
           const sameNames = item.sharedSlots.map(tid => { const s = ORG_SLOTS.find(x => x.id === tid); return s ? getOrgSlotMeta(s).label : ''; }).filter(Boolean).join(', ');
           return `
             <div class="org-sep-card rounded-xl p-3 space-y-1.5 text-xs sm:text-sm leading-relaxed">
               <div class="flex flex-wrap items-center justify-between gap-1.5 font-extrabold">
-                <span>⏱️ ${escHtml(item.rule.titleAr)}</span>
-                ${item.sameSlot ? `<span class="org-sep-same-pill">${escHtml(t('org.sepSameBadge', { slots: sameNames }))}</span>` : `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-300/40">${escHtml(t('org.sepGapBadge', { gap: item.rule.minGapLabel }))}</span>`}
+                <span>⏱️ ${escHtml(r.titleAr)}</span>
+                ${item.sameSlot ? `<span class="org-sep-same-pill">${escHtml(t('org.sepSameBadge', { slots: sameNames }))}</span>` : `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-300/40">${escHtml(t('org.sepGapBadge', { gap: r.minGapLabel }))}</span>`}
               </div>
-              <div class="text-xs font-bold opacity-90">${escHtml(item.medA.name)} ↔ ${escHtml(item.medB.name)} · <strong>${escHtml(t('org.sepGapReq', { gap: item.rule.minGapLabel }))}</strong></div>
-              <p class="font-bold">${escHtml(item.rule.adviceSimple)}</p>
-              <p class="text-xs opacity-90">💡 ${escHtml(item.rule.suggestedSchedule)}</p>
-              <div class="text-[10.5px] font-bold opacity-75"><bdi>${escHtml(t('radar.refPrefix'))}</bdi> <bdi dir="ltr">${escHtml(item.rule.ref)}</bdi></div>
+              <div class="text-xs font-bold opacity-90">${escHtml(item.medA.name)} ↔ ${escHtml(item.medB.name)} · <strong>${escHtml(t('org.sepGapReq', { gap: r.minGapLabel }))}</strong></div>
+              <p class="font-bold">${escHtml(r.adviceSimple)}</p>
+              <p class="text-xs opacity-90">💡 ${escHtml(r.suggestedSchedule)}</p>
+              <div class="text-[10.5px] font-bold opacity-75"><bdi>${escHtml(t('radar.refPrefix'))}</bdi> <bdi dir="ltr">${escHtml(r.ref)}</bdi></div>
             </div>`;
         }).join('')}
       </div>
@@ -8636,39 +8681,42 @@ function renderOrgSafetyAlerts(prof) {
 }
 
 function runOrgSafetyCheckManual() {
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const prof = getActiveOrgProfile();
   if (prof.meds.length < 2) {
-    showToast('أضف دواءين على الأقل في الجدول لفحص التعارضات والفصل الزمني');
+    showToast(isEn ? 'Add at least 2 medications to check interactions & spacing' : 'أضف دواءين على الأقل في الجدول لفحص التعارضات والفصل الزمني');
     return;
   }
   const { conflicts, seps } = renderOrgSafetyAlerts(prof);
   const el = document.getElementById('orgSafetyAlertsCard');
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   if (!conflicts.length && !seps.length) {
-    showToast('✅ لا توجد تعارضات دوائية أو تنبيهات فصل زمني في هذا الجدول!');
+    showToast(isEn ? '✅ No interactions or spacing alerts found in this schedule!' : '✅ لا توجد تعارضات دوائية أو تنبيهات فصل زمني في هذا الجدول!');
   } else {
-    showToast(`⚠️ تم اكتشاف ${conflicts.length} تعارض و${seps.length} تنبيه فصل زمني`);
+    showToast(isEn ? `⚠️ Found ${conflicts.length} interaction(s) and ${seps.length} spacing alert(s)` : `⚠️ تم اكتشاف ${conflicts.length} تعارض و${seps.length} تنبيه فصل زمني`);
   }
 }
 
 // ===== 4) WhatsApp Share + Copy Text + Print Sheet =====
 function buildOrgShareText(prof = getActiveOrgProfile()) {
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const lines = [];
-  lines.push(`💊 *جدول أدوية: ${prof.icon || '🧑'} ${prof.name}*`);
-  lines.push(`📅 التاريخ: ${prof.trackingDate || getLocalDateKey()}`);
+  lines.push(isEn ? `💊 *Medication Schedule: ${prof.icon || '🧑'} ${prof.name}*` : `💊 *جدول أدوية: ${prof.icon || '🧑'} ${prof.name}*`);
+  lines.push(isEn ? `📅 Date: ${prof.trackingDate || getLocalDateKey()}` : `📅 التاريخ: ${prof.trackingDate || getLocalDateKey()}`);
   lines.push('━━━━━━━━━━━━━━━━━━');
 
   if (!prof.meds.length) {
-    lines.push('لا توجد أدوية مضافة بعد في هذا الجدول.');
+    lines.push(isEn ? 'No medications added to this schedule yet.' : 'لا توجد أدوية مضافة بعد في هذا الجدول.');
   } else {
     ORG_SLOTS.forEach(slot => {
       const items = prof.meds.filter(m => Array.isArray(m.times) && m.times.includes(slot.id));
       if (!items.length) return;
-      lines.push(`\n${slot.icon} *${slot.label} (${slot.hint}):*`);
+      const sm = getOrgSlotMeta(slot);
+      lines.push(`\n${slot.icon} *${sm.label} (${sm.hint}):*`);
       items.forEach((m, idx) => {
-        const fMeta = ORG_FOOD[m.food] || ORG_FOOD.any;
+        const foodLbl = getOrgFoodLabel(m.food);
         const doseTxt = m.dose ? ` — ${m.dose}` : '';
-        lines.push(`${idx + 1}. ${m.name}${doseTxt} [${fMeta.label}]`);
+        lines.push(`${idx + 1}. ${m.name}${doseTxt} [${foodLbl}]`);
         if (m.note) lines.push(`   📝 ${m.note}`);
       });
     });
@@ -8676,22 +8724,23 @@ function buildOrgShareText(prof = getActiveOrgProfile()) {
     const conflicts = detectOrgConflicts(prof.meds);
     const seps = detectOrgSeparations(prof.meds);
     if (conflicts.length) {
-      lines.push('\n🚨 *تنبيهات تعارض دوائي للمراجعة مع الطبيب/الصيدلي:*');
+      lines.push(isEn ? '\n🚨 *Drug Interaction Alerts (Review with Doctor/Pharmacist):*' : '\n🚨 *تنبيهات تعارض دوائي للمراجعة مع الطبيب/الصيدلي:*');
       conflicts.forEach(c => {
-        lines.push(`• ${c.medA.name} + ${c.medB.name}: ${c.title} (${SEV_META[c.level]?.label || c.level})`);
+        lines.push(`• ${c.medA.name} + ${c.medB.name}: ${c.title} (${getRadarSevLabel(c.level)})`);
       });
     }
     if (seps.length) {
-      lines.push('\n⏱️ *تنبيهات الفصل الزمني المهمة:*');
+      lines.push(isEn ? '\n⏱️ *Important Dose-Spacing Alerts:*' : '\n⏱️ *تنبيهات الفصل الزمني المهمة:*');
       seps.forEach(s => {
-        lines.push(`• ${s.medA.name} ↔ ${s.medB.name}: ${s.rule.minGapLabel} — ${s.rule.adviceSimple}`);
+        const r = (typeof trSepRule === 'function') ? trSepRule(s.rule) : s.rule;
+        lines.push(`• ${s.medA.name} ↔ ${s.medB.name}: ${r.minGapLabel} — ${r.adviceSimple}`);
       });
     }
   }
 
   lines.push('\n━━━━━━━━━━━━━━━━━━');
-  lines.push('⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي.');
-  lines.push('✨ تم الإعداد عبر *PharmaVision* — ابتكار: أحمد المخلافي');
+  lines.push(isEn ? '⚕️ For organization & tracking only; does not replace physician or pharmacist advice.' : '⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي.');
+  lines.push(isEn ? '✨ Prepared with *PharmaVision* — Built by: Ahmed Almeakhlafi' : '✨ تم الإعداد عبر *PharmaVision* — ابتكار: أحمد المخلافي');
   return lines.join('\n');
 }
 
@@ -8746,48 +8795,53 @@ function fallbackCopyText(text, okMsg = 'تم نسخ نص الجدول بنجا�
 }
 
 function printOrgSchedule() {
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const prof = getActiveOrgProfile();
   const sheet = document.getElementById('orgPrintSheet');
   if (!sheet) return;
+  sheet.setAttribute('dir', isEn ? 'ltr' : 'rtl');
   const conflicts = detectOrgConflicts(prof.meds);
   const seps = detectOrgSeparations(prof.meds);
 
   const slotsHtml = ORG_SLOTS.map(slot => {
     const items = prof.meds.filter(m => Array.isArray(m.times) && m.times.includes(slot.id));
     if (!items.length) return '';
+    const sm = getOrgSlotMeta(slot);
     return `
       <div class="ps-slot">
-        <div class="ps-slot-title">${slot.icon} ${slot.label} <span class="ps-time-range" dir="rtl">(<bdi dir="rtl">${escHtml(slot.hint)}</bdi>)</span></div>
+        <div class="ps-slot-title">${slot.icon} ${escHtml(sm.label)} <span class="ps-time-range" dir="${isEn ? 'ltr' : 'rtl'}">(<bdi>${escHtml(sm.hint)}</bdi>)</span></div>
         ${items.map(m => {
-          const fMeta = ORG_FOOD[m.food] || ORG_FOOD.any;
           return `<div class="ps-row">
             <div>
               <strong>${escHtml(m.name)}</strong>${m.dose ? ` — ${escHtml(m.dose)}` : ''}
               ${m.guidance ? `<div class="ps-row-sub">${escHtml(m.guidance)}</div>` : ''}
-              ${m.note ? `<div class="ps-row-note">ملاحظة: ${escHtml(m.note)}</div>` : ''}
+              ${m.note ? `<div class="ps-row-note">${isEn ? 'Note:' : 'ملاحظة:'} ${escHtml(m.note)}</div>` : ''}
             </div>
-            <div class="ps-food-tag">${fMeta.icon} ${fMeta.label}</div>
+            <div class="ps-food-tag">${escHtml(getOrgFoodLabel(m.food))}</div>
           </div>`;
         }).join('')}
       </div>`;
   }).join('');
 
   const warnHtml = [
-    ...conflicts.map(c => `<div class="ps-warn"><strong>🚨 تعارض (${SEV_META[c.level]?.label || c.level}):</strong> ${escHtml(c.medA.name)} + ${escHtml(c.medB.name)} — ${escHtml(c.title)}. ${escHtml(c.safeAlt || '')}</div>`),
-    ...seps.map(s => `<div class="ps-sep"><strong>⏱️ فصل زمني (${escHtml(s.rule.minGapLabel)}):</strong> ${escHtml(s.medA.name)} ↔ ${escHtml(s.medB.name)} — ${escHtml(s.rule.adviceSimple)}</div>`)
+    ...conflicts.map(c => `<div class="ps-warn"><strong>${isEn ? `🚨 Interaction (${escHtml(getRadarSevLabel(c.level))}):` : `🚨 تعارض (${escHtml(SEV_META[c.level]?.label || c.level)}):`}</strong> ${escHtml(c.medA.name)} + ${escHtml(c.medB.name)} — ${escHtml(c.title)}. ${escHtml(c.safeAlt || '')}</div>`),
+    ...seps.map(s => {
+      const r = (typeof trSepRule === 'function') ? trSepRule(s.rule) : s.rule;
+      return `<div class="ps-sep"><strong>${isEn ? `⏱️ Spacing (${escHtml(r.minGapLabel)}):` : `⏱️ فصل زمني (${escHtml(r.minGapLabel)}):`}</strong> ${escHtml(s.medA.name)} ↔ ${escHtml(s.medB.name)} — ${escHtml(r.adviceSimple)}</div>`;
+    })
   ].join('');
 
   sheet.innerHTML = `
     <div class="ps-header">
       <div>
-        <div style="font-size:24px;font-weight:900;color:#0f766e;">💊 جدول أدوية: ${escHtml(prof.icon || '')} ${escHtml(prof.name)}</div>
-        <div style="font-size:14px;color:#334155;margin-top:3px;">التاريخ: <span class="ps-date-ltr" dir="ltr">${escHtml(prof.trackingDate || getLocalDateKey())}</span></div>
+        <div style="font-size:24px;font-weight:900;color:#0f766e;">${isEn ? '💊 Medication Schedule:' : '💊 جدول أدوية:'} ${escHtml(prof.icon || '')} ${escHtml(prof.name)}</div>
+        <div style="font-size:14px;color:#334155;margin-top:3px;">${isEn ? 'Date:' : 'التاريخ:'} <span class="ps-date-ltr" dir="ltr">${escHtml(prof.trackingDate || getLocalDateKey())}</span></div>
       </div>
-      <div style="text-align:left;font-size:14px;font-weight:800;color:#0d9488;">PharmaVision 3.0<br/><span style="color:#475569;font-weight:600;font-size:13px;">أحمد المخلافي</span></div>
+      <div style="text-align:${isEn ? 'right' : 'left'};font-size:14px;font-weight:800;color:#0d9488;">PharmaVision 3.0<br/><span style="color:#475569;font-weight:600;font-size:13px;">${isEn ? 'Ahmed Almeakhlafi' : 'أحمد المخلافي'}</span></div>
     </div>
-    ${slotsHtml || '<p style="font-size:16px;">لا توجد أدوية مضافة بعد.</p>'}
+    ${slotsHtml || `<p style="font-size:16px;">${isEn ? 'No medications added yet.' : 'لا توجد أدوية مضافة بعد.'}</p>`}
     ${warnHtml}
-    <div class="ps-footer">⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي — <span dir="ltr" style="unicode-bidi:isolate;">ahmed-almekhlafi.github.io/pharmavision</span></div>
+    <div class="ps-footer">${isEn ? '⚕️ For organization & tracking only; does not replace physician or pharmacist advice' : '⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي'} — <span dir="ltr" style="unicode-bidi:isolate;">ahmed-almekhlafi.github.io/pharmavision</span></div>
   `;
   window.print();
 }
@@ -8818,9 +8872,10 @@ function roundRectFill(ctx, x, y, w, h, r, fill, stroke, lw = 2) {
 }
 
 function exportOrgCardPNG() {
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const prof = getActiveOrgProfile();
   if (!prof.meds.length) {
-    showToast('أضف دواءً واحداً على الأقل قبل حفظ صورة الجدول');
+    showToast(isEn ? 'Add at least 1 medication before saving the schedule image' : 'أضف دواءً واحداً على الأقل قبل حفظ صورة الجدول');
     return;
   }
   const conflicts = detectOrgConflicts(prof.meds);
@@ -8830,6 +8885,7 @@ function exportOrgCardPNG() {
   const PAD = 48;
   const innerW = W - PAD * 2;
   const fontFam = "Cairo, system-ui, -apple-system, sans-serif";
+  const notePrefix = isEn ? 'Note:' : 'ملاحظة:';
 
   // Pre-measure height cleanly on scratch context
   const measureCanvas = document.createElement('canvas');
@@ -8841,14 +8897,14 @@ function exportOrgCardPNG() {
     items: prof.meds.filter(m => Array.isArray(m.times) && m.times.includes(slot.id))
   })).filter(g => g.items.length > 0);
 
-  let H = 220; // Header
+  let H = 220;
   activeSlots.forEach(g => {
-    H += 68; // Slot heading bar
+    H += 68;
     g.items.forEach(m => {
       H += 108;
       if (m.note) {
         mctx.font = `600 21px ${fontFam}`;
-        H += wrapCanvasText(mctx, `ملاحظة: ${m.note}`, innerW - 60).length * 30 + 8;
+        H += wrapCanvasText(mctx, `${notePrefix} ${m.note}`, innerW - 60).length * 30 + 8;
       }
     });
     H += 34;
@@ -8856,30 +8912,35 @@ function exportOrgCardPNG() {
   const warnLines = [];
   conflicts.forEach(c => {
     mctx.font = `700 22px ${fontFam}`;
-    warnLines.push({ type: 'conflict', lines: wrapCanvasText(mctx, `• تعارض (${SEV_META[c.level]?.label || c.level}): ${c.medA.name} + ${c.medB.name} — ${c.title}`, innerW - 64) });
+    const txt = isEn
+      ? `• Interaction (${getRadarSevLabel(c.level)}): ${c.medA.name} + ${c.medB.name} — ${c.title}`
+      : `• تعارض (${SEV_META[c.level]?.label || c.level}): ${c.medA.name} + ${c.medB.name} — ${c.title}`;
+    warnLines.push({ type: 'conflict', lines: wrapCanvasText(mctx, txt, innerW - 64) });
   });
   seps.forEach(s => {
+    const r = (typeof trSepRule === 'function') ? trSepRule(s.rule) : s.rule;
     mctx.font = `700 22px ${fontFam}`;
-    warnLines.push({ type: 'sep', lines: wrapCanvasText(mctx, `• فصل زمني (${s.rule.minGapLabel}): ${s.medA.name} ↔ ${s.medB.name}`, innerW - 64) });
+    const txt = isEn
+      ? `• Spacing (${r.minGapLabel}): ${s.medA.name} ↔ ${s.medB.name}`
+      : `• فصل زمني (${r.minGapLabel}): ${s.medA.name} ↔ ${s.medB.name}`;
+    warnLines.push({ type: 'sep', lines: wrapCanvasText(mctx, txt, innerW - 64) });
   });
   if (warnLines.length) {
     H += 72 + warnLines.reduce((acc, wl) => acc + wl.lines.length * 32 + 12, 0) + 28;
   }
-  H += 110; // Footer
+  H += 110;
 
   const c = document.createElement('canvas');
   c.width = W;
   c.height = Math.max(960, H);
   const ctx = c.getContext('2d');
-  ctx.direction = 'rtl';
-  ctx.textAlign = 'right';
+  ctx.direction = isEn ? 'ltr' : 'rtl';
+  ctx.textAlign = isEn ? 'left' : 'right';
   ctx.textBaseline = 'top';
 
-  // Crisp bright fridge-friendly background
   ctx.fillStyle = '#f8fafc';
   ctx.fillRect(0, 0, c.width, c.height);
 
-  // Header Banner
   const grad = ctx.createLinearGradient(0, 0, W, 190);
   grad.addColorStop(0, '#0f766e');
   grad.addColorStop(1, '#0284c7');
@@ -8887,22 +8948,26 @@ function exportOrgCardPNG() {
 
   ctx.fillStyle = '#ffffff';
   ctx.font = `900 42px ${fontFam}`;
-  ctx.fillText(`جدول أدوية: ${prof.icon || ''} ${prof.name}`, W - PAD, 42, innerW);
+  ctx.fillText(isEn ? `Medication Schedule: ${prof.icon || ''} ${prof.name}` : `جدول أدوية: ${prof.icon || ''} ${prof.name}`, isEn ? PAD : W - PAD, 42, innerW);
 
   ctx.fillStyle = '#e0f2fe';
   ctx.font = `700 24px ${fontFam}`;
   const pngDateStr = prof.trackingDate || getLocalDateKey();
   const pngTotalDoses = prof.meds.reduce((s, m) => s + (m.times || []).length, 0);
-  const datePrefix = 'التاريخ:';
-  ctx.fillText(datePrefix, W - PAD, 112);
-  const datePrefixW = ctx.measureText(datePrefix).width;
-  ctx.save();
-  ctx.direction = 'ltr';
-  ctx.textAlign = 'right';
-  ctx.fillText(pngDateStr, W - PAD - datePrefixW - 10, 112);
-  const dateValW = ctx.measureText(pngDateStr).width;
-  ctx.restore();
-  ctx.fillText(`|  إجمالي الجرعات اليومية: ${pngTotalDoses}`, W - PAD - datePrefixW - dateValW - 28, 112, Math.max(120, innerW - datePrefixW - dateValW - 28));
+  if (isEn) {
+    ctx.fillText(`Date: ${pngDateStr}  |  Total Daily Doses: ${pngTotalDoses}`, PAD, 112, innerW);
+  } else {
+    const datePrefix = 'التاريخ:';
+    ctx.fillText(datePrefix, W - PAD, 112);
+    const datePrefixW = ctx.measureText(datePrefix).width;
+    ctx.save();
+    ctx.direction = 'ltr';
+    ctx.textAlign = 'right';
+    ctx.fillText(pngDateStr, W - PAD - datePrefixW - 10, 112);
+    const dateValW = ctx.measureText(pngDateStr).width;
+    ctx.restore();
+    ctx.fillText(`|  إجمالي الجرعات اليومية: ${pngTotalDoses}`, W - PAD - datePrefixW - dateValW - 28, 112, Math.max(120, innerW - datePrefixW - dateValW - 28));
+  }
 
   let y = 216;
   const slotPalette = {
@@ -8914,13 +8979,14 @@ function exportOrgCardPNG() {
 
   activeSlots.forEach(({ slot, items }) => {
     const pal = slotPalette[slot.tone] || slotPalette.morning;
+    const sm = getOrgSlotMeta(slot);
     let blockH = 62;
     const itemHeights = items.map(m => {
       let ih = 96;
       let noteLines = [];
       if (m.note) {
         ctx.font = `600 21px ${fontFam}`;
-        noteLines = wrapCanvasText(ctx, `ملاحظة: ${m.note}`, innerW - 60);
+        noteLines = wrapCanvasText(ctx, `${notePrefix} ${m.note}`, innerW - 60);
         ih += noteLines.length * 30 + 6;
       }
       blockH += ih + 10;
@@ -8931,32 +8997,28 @@ function exportOrgCardPNG() {
     roundRectFill(ctx, PAD, y, innerW, blockH, 22, pal.bg, pal.border, 3);
     ctx.fillStyle = pal.title;
     ctx.font = `900 30px ${fontFam}`;
-    ctx.fillText(`${slot.icon} ${slot.label} (${slot.hint})`, W - PAD - 24, y + 18, innerW - 48);
+    ctx.fillText(`${slot.icon} ${sm.label} (${sm.hint})`, isEn ? PAD + 24 : W - PAD - 24, y + 18, innerW - 48);
 
     let iy = y + 66;
     itemHeights.forEach(({ m, ih, noteLines }) => {
-      const fMeta = ORG_FOOD[m.food] || ORG_FOOD.any;
       roundRectFill(ctx, PAD + 20, iy, innerW - 40, ih, 16, '#ffffff', '#cbd5e1', 1.5);
-      // Drug Name
+      const primaryX = isEn ? PAD + 40 : W - PAD - 40;
       ctx.fillStyle = '#0f172a';
       ctx.font = `900 27px ${fontFam}`;
-      ctx.fillText(m.name, W - PAD - 40, iy + 16, innerW - 260);
-      // Dose
+      ctx.fillText(m.name, primaryX, iy + 16, innerW - 260);
       ctx.fillStyle = '#0369a1';
       ctx.font = `700 22px ${fontFam}`;
-      ctx.fillText(m.dose ? `الجرعة: ${m.dose}` : 'حسب وصفة الطبيب', W - PAD - 40, iy + 56, innerW - 260);
-      // Food Pill on the left side
-      ctx.textAlign = 'left';
+      ctx.fillText(m.dose ? (isEn ? `Dose: ${m.dose}` : `الجرعة: ${m.dose}`) : (isEn ? 'As directed by physician' : 'حسب وصفة الطبيب'), primaryX, iy + 56, innerW - 260);
+      ctx.textAlign = isEn ? 'right' : 'left';
       ctx.fillStyle = '#065f46';
       ctx.font = `800 21px ${fontFam}`;
-      ctx.fillText(`${fMeta.icon} ${fMeta.label}`, PAD + 40, iy + 32, 220);
-      ctx.textAlign = 'right';
-      // Optional note
+      ctx.fillText(getOrgFoodLabel(m.food), isEn ? W - PAD - 40 : PAD + 40, iy + 32, 220);
+      ctx.textAlign = isEn ? 'left' : 'right';
       if (noteLines.length) {
         ctx.fillStyle = '#92400e';
         ctx.font = `600 21px ${fontFam}`;
         noteLines.forEach((ln, idx) => {
-          ctx.fillText(ln, W - PAD - 40, iy + 92 + idx * 30, innerW - 80);
+          ctx.fillText(ln, primaryX, iy + 92 + idx * 30, innerW - 80);
         });
       }
       iy += ih + 10;
@@ -8970,13 +9032,13 @@ function exportOrgCardPNG() {
     roundRectFill(ctx, PAD, y, innerW, wh, 20, '#fef2f2', '#e11d48', 2.5);
     ctx.fillStyle = '#9f1239';
     ctx.font = `900 26px ${fontFam}`;
-    ctx.fillText('⚠️ تنبيهات الأمان والفصل الزمني للمراجعة:', W - PAD - 24, y + 18, innerW - 48);
+    ctx.fillText(isEn ? '⚠️ Safety & Dose-Spacing Alerts:' : '⚠️ تنبيهات الأمان والفصل الزمني للمراجعة:', isEn ? PAD + 24 : W - PAD - 24, y + 18, innerW - 48);
     let wy = y + 62;
     ctx.font = `700 22px ${fontFam}`;
     warnLines.forEach(wl => {
       ctx.fillStyle = wl.type === 'conflict' ? '#881337' : '#312e81';
       wl.lines.forEach(ln => {
-        ctx.fillText(ln, W - PAD - 24, wy, innerW - 48);
+        ctx.fillText(ln, isEn ? PAD + 24 : W - PAD - 24, wy, innerW - 48);
         wy += 32;
       });
       wy += 10;
@@ -8984,14 +9046,13 @@ function exportOrgCardPNG() {
     y += wh + 22;
   }
 
-  // Footer
   ctx.textAlign = 'center';
   ctx.fillStyle = '#475569';
   ctx.font = `700 20px ${fontFam}`;
-  ctx.fillText('⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي', W / 2, c.height - 76, innerW);
+  ctx.fillText(isEn ? '⚕️ For organization & tracking only; does not replace physician or pharmacist advice' : '⚕️ للتنظيم والمتابعة فقط ولا يغني عن استشارة الطبيب أو الصيدلي', W / 2, c.height - 76, innerW);
   ctx.fillStyle = '#0f766e';
   ctx.font = `800 22px ${fontFam}`;
-  ctx.fillText('PharmaVision — ابتكار وتطوير: أحمد المخلافي | ahmed-almekhlafi.github.io/pharmavision', W / 2, c.height - 42, innerW);
+  ctx.fillText(isEn ? 'PharmaVision — Built by: Ahmed Almeakhlafi | ahmed-almekhlafi.github.io/pharmavision' : 'PharmaVision — ابتكار وتطوير: أحمد المخلافي | ahmed-almekhlafi.github.io/pharmavision', W / 2, c.height - 42, innerW);
 
   const dataUrl = c.toDataURL('image/png');
   window.__lastOrgPngLength = dataUrl.length;
@@ -8999,7 +9060,7 @@ function exportOrgCardPNG() {
   link.download = `PharmaVision-Schedule-${prof.trackingDate || getLocalDateKey()}.png`;
   link.href = dataUrl;
   link.click();
-  showToast('تم حفظ صورة الجدول عالية الدقة (PNG) لتعليقها في البيت 🖼️');
+  showToast(isEn ? 'High-res schedule PNG saved for home use 🖼️' : 'تم حفظ صورة الجدول عالية الدقة (PNG) لتعليقها في البيت 🖼️');
 }
 
 function renderOrganizer() {
@@ -9079,7 +9140,7 @@ function renderOrganizer() {
           <p class="text-sm text-slate-400 leading-relaxed">${escHtml(t('org.emptyScheduleSub'))}</p>
         </div>
         <div class="flex flex-wrap justify-center gap-2">
-          ${starters.map(s => `<button type="button" onclick="quickStartOrgMed('${s.id}')" class="min-h-[42px] px-3.5 py-2 rounded-xl text-sm font-bold bg-teal-500/15 text-teal-400 border border-teal-500/35 hover:bg-teal-500/25 transition">+ ${escHtml(s.nameAr.split('(')[0].trim())}</button>`).join('')}
+          ${starters.map(s => { const nm = (typeof trChronicMedName === 'function') ? trChronicMedName(s) : s.nameAr; return `<button type="button" onclick="quickStartOrgMed('${s.id}')" class="min-h-[42px] px-3.5 py-2 rounded-xl text-sm font-bold bg-teal-500/15 text-teal-400 border border-teal-500/35 hover:bg-teal-500/25 transition">+ ${escHtml(nm.split('(')[0].trim())}</button>`; }).join('')}
         </div>
       </div>`;
     return;
@@ -9097,12 +9158,12 @@ function renderOrganizer() {
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="space-y-1 min-w-0 flex-1">
               <div class="text-base sm:text-lg font-black leading-snug ${isTaken ? 'line-through opacity-80' : ''}">${escHtml(med.name)}</div>
-              ${med.dose ? `<div class="text-sm font-extrabold text-sky-400"><bdi>${escHtml(t('org.dosePrefix'))}</bdi> <bdi dir="rtl">${escHtml(med.dose)}</bdi></div>` : ''}
+              ${med.dose ? `<div class="text-sm font-extrabold text-sky-400"><bdi>${escHtml(t('org.dosePrefix'))}</bdi> <bdi>${escHtml(med.dose)}</bdi></div>` : ''}
             </div>
             <span class="pv-food-badge shrink-0 ${fMeta.badgeCls}">${escHtml(getOrgFoodLabel(med.food))}</span>
           </div>
           ${med.guidance ? `<p class="text-sm leading-relaxed opacity-95">💡 ${escHtml(med.guidance)}</p>` : ''}
-          ${med.note ? `<p class="text-xs sm:text-sm font-bold text-amber-400"><bdi>${escHtml(t('org.notePrefix'))}</bdi> <bdi dir="rtl">${escHtml(med.note)}</bdi></p>` : ''}
+          ${med.note ? `<p class="text-xs sm:text-sm font-bold text-amber-400"><bdi>${escHtml(t('org.notePrefix'))}</bdi> <bdi>${escHtml(med.note)}</bdi></p>` : ''}
           <div class="space-y-2 pt-1">
             <button type="button" onclick="toggleOrgDoseTaken('${med.id}','${slot.id}')" aria-pressed="${isTaken}" class="org-check-btn w-full ${isTaken ? 'taken' : ''}">
               <span>${escHtml(isTaken ? t('org.takenDone') : t('org.takenAsk'))}</span>
@@ -9366,18 +9427,26 @@ function renderBrandsResults() {
       actionHtml = `<span class="text-[11px] font-bold text-slate-400">${escHtml(t('brands.infoOnlyNote'))}</span>`;
     }
 
+    const isEnBr = typeof isClinicalEn === 'function' && isClinicalEn();
+    const genPrimary = isEnBr ? (b.genericEn || b.genericAr) : b.genericAr;
+    const genSub = isEnBr ? b.genericAr : b.genericEn;
+    const refPrimary = isEnBr ? (b.brandEn || b.brandAr) : b.brandAr;
+    const refSub = isEnBr ? b.brandAr : b.brandEn;
+    const strLbl = (typeof trBrandStrength === 'function') ? trBrandStrength(b.strength) : b.strength;
+    const frmLbl = (typeof trBrandForm === 'function') ? trBrandForm(b.form) : b.form;
+    const noteLbl = (typeof trBrandNote === 'function') ? trBrandNote(b) : b.note;
     return `
       <article class="br-card">
         <div class="br-active-band space-y-2">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="text-[11px] font-extrabold text-teal-400">${escHtml(t('brands.activeLbl'))}</div>
-              <h3 class="text-base sm:text-lg font-black leading-snug">${escHtml(b.genericAr)}</h3>
-              <div class="text-xs font-bold opacity-80" dir="ltr" style="text-align:right;unicode-bidi:isolate;">${escHtml(b.genericEn)}</div>
+              <h3 class="text-base sm:text-lg font-black leading-snug">${escHtml(genPrimary)}</h3>
+              <div class="text-xs font-bold opacity-80" dir="${isEnBr ? 'rtl' : 'ltr'}" style="text-align:${isEnBr ? 'left' : 'right'};unicode-bidi:isolate;">${escHtml(genSub)}</div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="br-meta-pill br-strength-pill">⚖️ ${escHtml(b.strength)}</span>
-              <span class="br-meta-pill br-form-pill br-form-${escHtml(b.formId)}">${fm.icon} ${escHtml(b.form)}</span>
+              <span class="br-meta-pill br-strength-pill">⚖️ ${escHtml(strLbl)}</span>
+              <span class="br-meta-pill br-form-pill br-form-${escHtml(b.formId)}">${fm.icon} ${escHtml(frmLbl)}</span>
             </div>
           </div>
         </div>
@@ -9385,20 +9454,20 @@ function renderBrandsResults() {
         <div class="p-3.5 sm:p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
             <div class="text-xs sm:text-sm font-extrabold">
-              <bdi>${escHtml(t('brands.refBrandLbl'))}</bdi> <span class="text-teal-400">${escHtml(b.brandAr)}</span>
+              <bdi>${escHtml(t('brands.refBrandLbl'))}</bdi> <span class="text-teal-400">${escHtml(refPrimary)}</span>
             </div>
-            <span class="text-[11px] font-bold text-slate-400" dir="ltr">${escHtml(b.brandEn)}</span>
+            <span class="text-[11px] font-bold text-slate-400" dir="${isEnBr ? 'rtl' : 'ltr'}">${escHtml(refSub)}</span>
           </div>
 
           <div class="space-y-1.5">
             <div class="text-xs font-extrabold text-slate-400">${escHtml(t('brands.eqLbl'))}</div>
             <div class="flex flex-wrap gap-1.5">
-              ${(b.equivalents || []).map(eq => `<span class="br-eq-pill">${escHtml(eq)}</span>`).join('')}
+              ${(b.equivalents || []).map(eq => `<span class="br-eq-pill">${escHtml((typeof trBrandEquiv === 'function') ? trBrandEquiv(eq) : eq)}</span>`).join('')}
             </div>
           </div>
 
           <div class="br-note-box">
-            💡 ${escHtml(b.note)}
+            💡 ${escHtml(noteLbl)}
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -9745,8 +9814,21 @@ function copyProIvResult() {
     calcProIvDrip(true);
     if (!lastProIvResult) return;
   }
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const r = lastProIvResult;
-  const text = [
+  const text = (isEn ? [
+    '💧 *IV Drip Rate Result — PharmaVision Pro*',
+    `• Total Volume: ${r.volume} mL`,
+    `• Infusion Duration: ${r.duration} ${r.unitLabel} (${r.minStr} min)`,
+    `• Drop Factor: ${r.dropFactor} gtt/mL`,
+    '━━━━━━━━━━━━━━━━━━',
+    `✅ *Drip Rate:* ${r.roundedDripRate} gtt/min (exact: ${r.exactStr})`,
+    `💉 *Flow Rate:* ${r.flowStr} mL/hr`,
+    `⏱️ *Seconds per Drop:* ${r.secStr} sec/drop`,
+    '━━━━━━━━━━━━━━━━━━',
+    `📐 Equation: (${r.volume} × ${r.dropFactor}) ÷ ${r.minStr} = ${r.exactStr} gtt/min`,
+    '⚕️ Calculation aid — always verify the drop factor printed on the IV administration set before adjusting.'
+  ] : [
     '💧 *نتيجة حاسبة التسريب الوريدي (IV Drip Rate) — PharmaVision Pro*',
     `• الحجم الكلي: ${r.volume} mL`,
     `• مدة التسريب: ${r.duration} ${r.unitLabel} (${r.minStr} دقيقة)`,
@@ -9758,7 +9840,7 @@ function copyProIvResult() {
     '━━━━━━━━━━━━━━━━━━',
     '📐 المعادلة: (' + r.volume + ' × ' + r.dropFactor + ') ÷ ' + r.minStr + ' = ' + r.exactStr + ' gtt/min',
     '⚕️ أداة مساعدة للحساب الصيدلاني؛ يرجى التحقق من معامل التقطير المطبوع على عبوة جهاز التسريب قبل الضبط.'
-  ].join('\n');
+  ]).join('\n');
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text)
@@ -10010,24 +10092,33 @@ function copyProRenalResult() {
     calcProRenal(true);
     if (!lastProRenalResult) return;
   }
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const r = lastProRenalResult;
-  const scrLine = r.isUmol
-    ? `• كرياتينين المصل: ${r.scrInput} µmol/L (= ${r.scrMgStr} mg/dL)`
-    : `• كرياتينين المصل: ${r.scrInput} mg/dL`;
-  const eqLine = r.sex === 'أنثى'
+  const isFem = r.sex === 'أنثى' || r.sex === 'Female';
+  const eqLine = isFem
     ? `((140 − ${r.age}) × ${r.weight}) ÷ (72 × ${r.scrMgStr}) × 0.85 = ${r.crclDisplayStr} mL/min`
     : `((140 − ${r.age}) × ${r.weight}) ÷ (72 × ${r.scrMgStr}) = ${r.crclDisplayStr} mL/min`;
-  const text = [
+  const text = (isEn ? [
+    '🫘 *Renal Function Result (Cockcroft-Gault) — PharmaVision Pro*',
+    `• Sex: ${isFem ? 'Female' : 'Male'} | Age: ${r.age} yrs | Weight: ${r.weight} kg`,
+    r.isUmol ? `• Serum Creatinine: ${r.scrInput} µmol/L (= ${r.scrMgStr} mg/dL)` : `• Serum Creatinine: ${r.scrInput} mg/dL`,
+    '━━━━━━━━━━━━━━━━━━',
+    `✅ *Creatinine Clearance (CrCl):* ${r.crclDisplayStr} mL/min`,
+    `📌 *Clinical Interpretation:* ${r.tierText}`,
+    '━━━━━━━━━━━━━━━━━━',
+    `📐 Equation: ${eqLine}`,
+    '⚕️ Estimation aid for adults; verify drug-specific renal dosing references clinically.'
+  ] : [
     '🫘 *نتيجة حاسبة وظائف الكلى (Cockcroft-Gault) — PharmaVision Pro*',
     `• الجنس: ${r.sex} | العمر: ${r.age} سنة | الوزن: ${r.weight} kg`,
-    scrLine,
+    r.isUmol ? `• كرياتينين المصل: ${r.scrInput} µmol/L (= ${r.scrMgStr} mg/dL)` : `• كرياتينين المصل: ${r.scrInput} mg/dL`,
     '━━━━━━━━━━━━━━━━━━',
     `✅ *تصفية الكرياتينين (CrCl):* ${r.crclDisplayStr} mL/min`,
     `📌 *الدلالة السريرية:* ${r.tierText}`,
     '━━━━━━━━━━━━━━━━━━',
     `📐 المعادلة: ${eqLine}`,
     '⚕️ أداة مساعدة لتقدير تصفية الكرياتينين للبالغين؛ لا تغني عن التقييم السريري ومراجع تعديل الجرعات المعتمدة.'
-  ].join('\n');
+  ]).join('\n');
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text)
@@ -10283,17 +10374,22 @@ function copyProPctResult() {
     calcProPct(true);
     if (!lastProPctResult) return;
   }
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const r = lastProPctResult;
-  const lines = [
+  const lines = isEn ? [
+    '⚗️ *% w/v ↔ mg/mL Conversion Result — PharmaVision Pro*',
+    `• Percentage: ${r.pctStr}% (w/v)`,
+    `• Equivalent Concentration: ${r.mgmlStr} mg/mL`
+  ] : [
     '⚗️ *نتيجة تحويل النسبة % و mg/mL — PharmaVision Pro*',
     `• النسبة المئوية: ${r.pctStr}% (w/v)`,
     `• التركيز المكافئ: ${r.mgmlStr} mg/mL`
   ];
   if (r.hasVol) {
-    lines.push(`• إجمالي المادة في ${r.volStr} mL: ${r.totalMgStr} mg (${r.totalGStr} g)`);
+    lines.push(isEn ? `• Total Solute in ${r.volStr} mL: ${r.totalMgStr} mg (${r.totalGStr} g)` : `• إجمالي المادة في ${r.volStr} mL: ${r.totalMgStr} mg (${r.totalGStr} g)`);
   }
   lines.push('━━━━━━━━━━━━━━━━━━');
-  lines.push('⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول.');
+  lines.push(isEn ? '⚕️ Calculation aid — double-check concentrations before compounding or dispensing.' : '⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول.');
   copyProText(lines.join('\n'), t('pro.conc.pctCopiedToast'));
 }
 
@@ -10458,8 +10554,20 @@ function copyProDilResult() {
     calcProDil(true);
     if (!lastProDilResult) return;
   }
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const r = lastProDilResult;
-  const text = [
+  const text = (isEn ? [
+    '🧪 *Dilution Calculator Result (C1V1 = C2V2) — PharmaVision Pro*',
+    `• Stock Concentration (C1): ${r.c1Str} ${r.uLabel}`,
+    `• Target Concentration (C2): ${r.c2Str} ${r.uLabel}`,
+    `• Final Volume (V2): ${r.v2Str} mL`,
+    '━━━━━━━━━━━━━━━━━━',
+    `✅ *Stock Volume (V1):* ${r.v1Str} mL`,
+    `💧 *Diluent to Add:* ${r.dilStr} mL`,
+    `📋 Draw ${r.v1Str} mL of stock solution and add ${r.dilStr} mL of diluent to reach ${r.v2Str} mL total.`,
+    '━━━━━━━━━━━━━━━━━━',
+    '⚕️ Calculation aid — double-check concentrations before compounding or dispensing.'
+  ] : [
     '🧪 *نتيجة حاسبة التخفيفات (C1V1 = C2V2) — PharmaVision Pro*',
     `• التركيز المتوفر (C1): ${r.c1Str} ${r.uLabel}`,
     `• التركيز المطلوب (C2): ${r.c2Str} ${r.uLabel}`,
@@ -10470,7 +10578,7 @@ function copyProDilResult() {
     `📋 اسحب ${r.v1Str} مل من المحلول المركز وأكمل بالمذيب بمقدار ${r.dilStr} مل ليصبح الحجم الكلي ${r.v2Str} مل.`,
     '━━━━━━━━━━━━━━━━━━',
     '⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول.'
-  ].join('\n');
+  ]).join('\n');
   copyProText(text, t('pro.conc.dilCopiedToast'));
 }
 
@@ -10599,16 +10707,17 @@ function copyProUnitsResult() {
     showToast(t('pro.conc.unitCopyNeedVal'));
     return;
   }
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const r = lastProUnitResult;
-  const lines = ['⚖️ *نتيجة تحويل الوحدات السريع — PharmaVision Pro*'];
+  const lines = [isEn ? '⚖️ *Quick Unit Conversion — PharmaVision Pro*' : '⚖️ *نتيجة تحويل الوحدات السريع — PharmaVision Pro*'];
   if (r.massOut) {
-    lines.push(`• الكتلة (${r.mRaw} ${r.proMassUnit}): ${r.massOut.kg} kg = ${r.massOut.g} g = ${r.massOut.mg} mg = ${r.massOut.mcg} mcg`);
+    lines.push(`• ${isEn ? 'Mass' : 'الكتلة'} (${r.mRaw} ${r.proMassUnit}): ${r.massOut.kg} kg = ${r.massOut.g} g = ${r.massOut.mg} mg = ${r.massOut.mcg} mcg`);
   }
   if (r.volOut) {
-    lines.push(`• الحجم (${r.vRaw} ${r.proVolUnit}): ${r.volOut.L} L = ${r.volOut.mL} mL`);
+    lines.push(`• ${isEn ? 'Volume' : 'الحجم'} (${r.vRaw} ${r.proVolUnit}): ${r.volOut.L} L = ${r.volOut.mL} mL`);
   }
   lines.push('━━━━━━━━━━━━━━━━━━');
-  lines.push('⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول.');
+  lines.push(isEn ? '⚕️ Calculation aid — double-check units before compounding or dispensing.' : '⚕️ أداة مساعدة للحسابات الصيدلانية؛ يرجى التحقق المزدوج من التراكيز قبل تحضير أو صرف أي محلول.');
   copyProText(lines.join('\n'), t('pro.conc.unitCopiedToast'));
 }
 
@@ -11343,16 +11452,19 @@ function onMrxSearchInput() {
   dd.innerHTML = hits.map((it, idx) => {
     const picked = pickedSet.has(it.uid);
     const srcCls = it.src === 'eq' ? 'eq' : (it.src === 'gen' ? 'gen' : (it.src === 'dose' ? 'dose' : ''));
+    const dispLbl = (typeof trMrxDisplay === 'function') ? trMrxDisplay(it) : it.display;
+    const formLbl = (typeof trMrxForm === 'function') ? trMrxForm(it.form) : it.form;
+    const srcLbl = (typeof trSrcLabel === 'function') ? trSrcLabel(it.src, it.srcLabel) : it.srcLabel;
     const subParts = [];
     if (it.activeEn) subParts.push(it.activeEn);
-    if (it.form) subParts.push(it.form);
+    if (formLbl) subParts.push(formLbl);
     if (it.isTopical) subParts.push(t('mrx.topicalTag'));
     return `<button type="button" role="option" aria-selected="${picked}" onclick="addMrxDrugByIndex(${idx})" class="mrx-ac-item ${picked ? 'opacity-55' : ''}">
       <div class="min-w-0">
-        <div class="text-xs font-extrabold leading-snug">${picked ? '✓ ' : ''}${escHtml(it.display)}</div>
+        <div class="text-xs font-extrabold leading-snug">${picked ? '✓ ' : ''}${escHtml(dispLbl)}</div>
         <div class="text-[10.5px] text-slate-400 mt-0.5"><bdi dir="ltr">${escHtml(subParts[0] || '')}</bdi>${subParts.length > 1 ? ' • ' + escHtml(subParts.slice(1).join(' • ')) : ''}</div>
       </div>
-      <span class="mrx-ac-src ${srcCls}">${escHtml(it.srcLabel)}</span>
+      <span class="mrx-ac-src ${srcCls}">${escHtml(srcLbl)}</span>
     </button>`;
   }).join('');
   dd.classList.remove('hidden');
@@ -11393,7 +11505,7 @@ function addMrxDrug(uid) {
   const item = mrxIndex.find(x => x.uid === uid);
   if (!item) return;
   if (mrxSelected.some(x => x.uid === uid)) {
-    showToast(t('mrx.dupAddedToast', { name: item.display }));
+    showToast(t('mrx.dupAddedToast', { name: (typeof trMrxDisplay === 'function') ? trMrxDisplay(item) : item.display }));
     closeMrxDropdown();
     return;
   }
@@ -11456,7 +11568,13 @@ function detectMrxDuplicates(list) {
       const b = list[j];
       const exactShared = a.dupKeys.filter(k => b.dupKeys.includes(k));
       if (exactShared.length) {
-        const labels = exactShared.map(k => MRX_DUP_LABELS[k] || (a.dupKeys.length === 1 && a.activeAr ? `${a.activeAr}${a.activeEn ? ` (${a.activeEn})` : ''}` : (b.dupKeys.length === 1 && b.activeAr ? `${b.activeAr}${b.activeEn ? ` (${b.activeEn})` : ''}` : k)));
+        const isEnDup = typeof isClinicalEn === 'function' && isClinicalEn();
+        const labels = exactShared.map(k => {
+          const fb = MRX_DUP_LABELS[k] || (isEnDup
+            ? (a.activeEn || b.activeEn || k)
+            : (a.dupKeys.length === 1 && a.activeAr ? `${a.activeAr}${a.activeEn ? ` (${a.activeEn})` : ''}` : (b.dupKeys.length === 1 && b.activeAr ? `${b.activeAr}${b.activeEn ? ` (${b.activeEn})` : ''}` : k)));
+          return (typeof trDupLabel === 'function') ? trDupLabel(k, fb) : fb;
+        });
         dups.push({
           kind: 'exact',
           a, b,
@@ -11469,7 +11587,7 @@ function detectMrxDuplicates(list) {
       }
       const baseShared = a.baseKeys.filter(k => b.baseKeys.includes(k));
       if (baseShared.length) {
-        const labels = baseShared.map(k => MRX_DUP_LABELS[k] || k);
+        const labels = baseShared.map(k => (typeof trDupLabel === 'function') ? trDupLabel(k, MRX_DUP_LABELS[k] || k) : (MRX_DUP_LABELS[k] || k));
         const isPpi = baseShared.includes('ppi_omep');
         dups.push({
           kind: 'salt',
@@ -11490,12 +11608,16 @@ function formatMrxBidiLabel(label) {
 }
 
 function renderMrxDupHtml(dups) {
-  return dups.map(d => `
+  return dups.map(d => {
+    const aLbl = (typeof trMrxDisplay === 'function') ? trMrxDisplay(d.a) : d.a.display;
+    const bLbl = (typeof trMrxDisplay === 'function') ? trMrxDisplay(d.b) : d.b.display;
+    return `
     <div class="mrx-dup-card space-y-1">
       <div class="font-extrabold">⚠️ ${escHtml(d.title)}</div>
-      <div class="text-[11.5px] font-bold opacity-95">${escHtml(d.a.display)} + ${escHtml(d.b.display)} — ${formatMrxBidiLabel(d.label)}</div>
+      <div class="text-[11.5px] font-bold opacity-95">${escHtml(aLbl)} + ${escHtml(bLbl)} — ${formatMrxBidiLabel(d.label)}</div>
       <p class="text-[11.5px] opacity-90">${escHtml(d.desc)}</p>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 
 function renderMrxState() {
@@ -11517,14 +11639,15 @@ function renderMrxState() {
       chipsEl.innerHTML = `<span class="text-xs text-slate-400">${escHtml(t('mrx.emptyChips'))}</span>`;
     } else {
       chipsEl.innerHTML = mrxSelected.map(it => {
+        const dispLbl = (typeof trMrxDisplay === 'function') ? trMrxDisplay(it) : it.display;
         const sub = it.activeEn ? it.activeEn.split(' ')[0] : '';
         const noSys = !it.radarIds.length ? t('mrx.chipUntested') : '';
         return `<span class="mrx-chip">
           <span class="min-w-0 leading-tight">
-            <span class="block">${escHtml(it.display)}</span>
+            <span class="block">${escHtml(dispLbl)}</span>
             <span class="mrx-chip-sub block"><bdi dir="ltr">${escHtml(sub)}</bdi>${escHtml(noSys)}</span>
           </span>
-          <button type="button" class="mrx-chip-rm" onclick="removeMrxDrug('${escHtml(it.uid)}')" aria-label="${escHtml(t('mrx.removeAria', { name: it.display }))}">×</button>
+          <button type="button" class="mrx-chip-rm" onclick="removeMrxDrug('${escHtml(it.uid)}')" aria-label="${escHtml(t('mrx.removeAria', { name: dispLbl }))}">×</button>
         </span>`;
       }).join('');
     }
@@ -11564,7 +11687,7 @@ function evaluateMrxPrescription(list) {
           const sig = [...inter.pair].sort().join('|');
           if (pairSeen.has(sig)) continue;
           pairSeen.add(sig);
-          pairHits.push({ a, b, ...inter });
+          pairHits.push({ a, b, ...((typeof trInteraction === 'function') ? trInteraction(inter) : inter) });
         }
       }
       if (pairHits.length) {
@@ -11668,8 +11791,10 @@ function runMrxCheck(shouldScroll = true) {
       const m = mrxSevMeta(item.level);
       const rec = item.safeAlt || item.advice || '';
       const badgeTxt = isEnMrxCard ? escHtml(m.labelEn) : `${escHtml(m.labelAr)} <bdi dir="ltr">${escHtml(m.labelEn)}</bdi>`;
+      const aDisp = (typeof trMrxDisplay === 'function') ? trMrxDisplay(item.a) : item.a.display;
+      const bDisp = (typeof trMrxDisplay === 'function') ? trMrxDisplay(item.b) : item.b.display;
       const recHtml = isEnMrxCard
-        ? `<div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-[11.5px] leading-relaxed"><strong class="block mb-0.5">${escHtml(t('mrx.recTitle'))}</strong><div dir="rtl" class="text-right">${escHtml(rec)}</div></div>`
+        ? `<div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-[11.5px] leading-relaxed"><strong class="block mb-0.5">${escHtml(t('mrx.recTitle'))}</strong><div>${escHtml(rec)}</div></div>`
         : `<div class="pv-safe-alt-box rounded-lg px-2.5 py-2 text-[11.5px] leading-relaxed"><bdi><strong>${escHtml(t('mrx.recTitle'))}</strong></bdi> <bdi dir="rtl">${escHtml(rec)}</bdi></div>`;
       return `
         <article class="rounded-xl p-3.5 space-y-2 ${m.cardCls}">
@@ -11678,10 +11803,10 @@ function runMrxCheck(shouldScroll = true) {
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${m.badgeCls}">${badgeTxt}</span>
           </div>
           <div class="text-[11.5px] leading-relaxed">
-            <span class="font-extrabold">${escHtml(item.a.display)}</span>
+            <span class="font-extrabold">${escHtml(aDisp)}</span>
             <span class="opacity-75"> (<bdi dir="ltr">${escHtml(item.a.activeEn || item.a.activeAr)}</bdi>)</span>
             <span class="font-black opacity-75"> + </span>
-            <span class="font-extrabold">${escHtml(item.b.display)}</span>
+            <span class="font-extrabold">${escHtml(bDisp)}</span>
             <span class="opacity-75"> (<bdi dir="ltr">${escHtml(item.b.activeEn || item.b.activeAr)}</bdi>)</span>
           </div>
           <p class="text-xs leading-relaxed opacity-95">${escHtml(item.desc)}</p>
@@ -11696,11 +11821,15 @@ function runMrxCheck(shouldScroll = true) {
   if (cleanBox && cleanCnt && cleanList) {
     if (rep.cleanPairs.length) {
       cleanCnt.innerHTML = `<bdi dir="ltr">${rep.cleanPairs.length}</bdi>`;
-      cleanList.innerHTML = rep.cleanPairs.map(cp => `
+      cleanList.innerHTML = rep.cleanPairs.map(cp => {
+        const aD = (typeof trMrxDisplay === 'function') ? trMrxDisplay(cp.a) : cp.a.display;
+        const bD = (typeof trMrxDisplay === 'function') ? trMrxDisplay(cp.b) : cp.b.display;
+        return `
         <div class="mrx-clean-row">
-          <span class="font-bold">✓ ${escHtml(cp.a.display)} + ${escHtml(cp.b.display)}</span>
+          <span class="font-bold">✓ ${escHtml(aD)} + ${escHtml(bD)}</span>
           ${cp.untested ? `<span class="text-[10px] opacity-80">${escHtml(t('mrx.pairUntested'))}</span>` : `<span class="text-[10px] opacity-80">${escHtml(t('mrx.pairClean'))}</span>`}
-        </div>`).join('');
+        </div>`;
+      }).join('');
       cleanBox.open = false;
       cleanBox.classList.remove('hidden');
     } else {
@@ -11741,39 +11870,50 @@ function copyMrxReport() {
     showToast(t('mrx.copyNeedReport'));
     return;
   }
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const r = mrxLastReport;
-  const lines = [
+  const disp = x => (typeof trMrxDisplay === 'function') ? trMrxDisplay(x) : x.display;
+  const lines = isEn ? [
+    '*📋 Multi-Drug Rx Interaction Report — PharmaVision Pro*',
+    `• Drugs Checked (${r.list.length}): ${r.list.map(disp).join(', ')}`,
+    `• Pairs Checked: ${r.totalPairs} (N×(N-1)÷2)`,
+    '━━━━━━━━━━━━━━━━━━'
+  ] : [
     '*📋 تقرير فحص الوصفة المتعددة — PharmaVision Pro 3.6*',
-    `• الأدوية المفحوصة (${r.list.length}): ${r.list.map(x => x.display).join('، ')}`,
+    `• الأدوية المفحوصة (${r.list.length}): ${r.list.map(disp).join('، ')}`,
     `• الأزواج المفحوصة: ${r.totalPairs} (N×(N-1)÷2)`,
     '━━━━━━━━━━━━━━━━━━'
   ];
   if (r.dups.length) {
-    lines.push('*⚠️ تنبيه ازدواجية المادة الفعالة:*');
-    r.dups.forEach(d => lines.push(`• ${d.a.display} + ${d.b.display} → ${d.label}`));
+    lines.push(isEn ? '*⚠️ Duplicate Active Ingredient Alert:*' : '*⚠️ تنبيه ازدواجية المادة الفعالة:*');
+    r.dups.forEach(d => lines.push(`• ${disp(d.a)} + ${disp(d.b)} → ${d.label}`));
     lines.push('');
   }
   if (!r.findings.length) {
-    lines.push('✅ لم يُرصد تداخل رئيسي مسجّل بين الأزواج المفحوصة.');
+    lines.push(isEn ? '✅ No major documented interactions detected among checked pairs.' : '✅ لم يُرصد تداخل رئيسي مسجّل بين الأزواج المفحوصة.');
   } else {
-    lines.push(`*الملخص:* 🔴 خطير: ${r.sevCounts.high} | 🟠 متوسط: ${r.sevCounts.mod} | 🟡 طفيف: ${r.sevCounts.low}`);
+    lines.push(isEn
+      ? `*Summary:* 🔴 Major: ${r.sevCounts.high} | 🟠 Moderate: ${r.sevCounts.mod} | 🟡 Minor: ${r.sevCounts.low}`
+      : `*الملخص:* 🔴 خطير: ${r.sevCounts.high} | 🟠 متوسط: ${r.sevCounts.mod} | 🟡 طفيف: ${r.sevCounts.low}`);
     lines.push('');
     r.findings.forEach((f, idx) => {
       const m = mrxSevMeta(f.level);
       const rec = f.safeAlt || f.advice || '';
-      lines.push(`${idx + 1}) ${m.icon} *${f.title}* [${m.label}]`);
-      lines.push(`   ${f.a.display} (${f.a.activeEn || f.a.activeAr}) + ${f.b.display} (${f.b.activeEn || f.b.activeAr})`);
-      lines.push(`   • التأثير: ${f.desc}`);
-      if (rec) lines.push(`   • التوصية: ${rec}`);
+      lines.push(`${idx + 1}) ${m.icon} *${f.title}* [${isEn ? m.labelEn : m.label}]`);
+      lines.push(`   ${disp(f.a)} (${f.a.activeEn || f.a.activeAr}) + ${disp(f.b)} (${f.b.activeEn || f.b.activeAr})`);
+      lines.push(`   • ${isEn ? 'Mechanism/Effect:' : 'التأثير:'} ${f.desc}`);
+      if (rec) lines.push(`   • ${isEn ? 'Recommendation:' : 'التوصية:'} ${rec}`);
       lines.push('');
     });
   }
   if (r.cleanPairs.length) {
-    lines.push(`✅ الأزواج السليمة (لم يُرصد تداخل مسجّل): ${r.cleanPairs.length}`);
+    lines.push(isEn ? `✅ Clean pairs (no documented interaction): ${r.cleanPairs.length}` : `✅ الأزواج السليمة (لم يُرصد تداخل مسجّل): ${r.cleanPairs.length}`);
   }
   lines.push('━━━━━━━━━━━━━━━━━━');
-  lines.push('⚕️ أداة مساعدة للفحص السريري السريع؛ عدم ظهور تداخل لا ينفي احتمال وجود تداخلات نادرة غير مدرجة، يُرجى الرجوع للمراجع المعتمدة عند الشك.');
-  copyProText(lines.join('\n'), 'تم نسخ ملخص تقرير الوصفة بنجاح 📋');
+  lines.push(isEn
+    ? '⚕️ Rapid clinical screening aid — absence of alerts does not exclude rare undocumented interactions; consult official references when in doubt.'
+    : '⚕️ أداة مساعدة للفحص السريري السريع؛ عدم ظهور تداخل لا ينفي احتمال وجود تداخلات نادرة غير مدرجة، يُرجى الرجوع للمراجع المعتمدة عند الشك.');
+  copyProText(lines.join('\n'), isEn ? 'Prescription interaction report copied 📋' : 'تم نسخ ملخص تقرير الوصفة بنجاح 📋');
 }
 
 function initMrx() {
@@ -12068,13 +12208,16 @@ function onRxCardDrugInput() {
   }
   dd.innerHTML = hits.map((it, idx) => {
     const srcCls = it.src === 'eq' ? 'eq' : (it.src === 'gen' ? 'gen' : (it.src === 'dose' ? 'dose' : ''));
+    const dispLbl = (typeof trMrxDisplay === 'function') ? trMrxDisplay(it) : it.display;
+    const formLbl = (typeof trMrxForm === 'function') ? trMrxForm(it.form) : it.form;
+    const srcLbl = (typeof trSrcLabel === 'function') ? trSrcLabel(it.src, it.srcLabel) : it.srcLabel;
     const sub = it.activeEn || it.activeAr || '';
     return `<button type="button" role="option" onclick="selectRxCardDrugByIndex(${idx})" class="mrx-ac-item">
       <div class="min-w-0">
-        <div class="text-xs font-extrabold leading-snug">${escHtml(it.display)}</div>
-        <div class="text-[10.5px] text-slate-400 mt-0.5"><bdi dir="ltr">${escHtml(sub)}</bdi>${it.form ? ' • ' + escHtml(it.form) : ''}</div>
+        <div class="text-xs font-extrabold leading-snug">${escHtml(dispLbl)}</div>
+        <div class="text-[10.5px] text-slate-400 mt-0.5"><bdi dir="ltr">${escHtml(sub)}</bdi>${formLbl ? ' • ' + escHtml(formLbl) : ''}</div>
       </div>
-      <span class="mrx-ac-src ${srcCls}">${escHtml(it.srcLabel)}</span>
+      <span class="mrx-ac-src ${srcCls}">${escHtml(srcLbl)}</span>
     </button>`;
   }).join('');
   dd.classList.remove('hidden');
@@ -12086,25 +12229,29 @@ function selectRxCardDrugByIndex(idx) {
   const drugEl = document.getElementById('rxCardDrug');
   const doseEl = document.getElementById('rxCardDose');
   const noteEl = document.getElementById('rxCardNote');
+  const isEnRxc = typeof isClinicalEn === 'function' && isClinicalEn();
+  const dispLbl = (typeof trMrxDisplay === 'function') ? trMrxDisplay(it) : it.display;
   if (drugEl) {
-    const strength = it.strength ? ` ${it.strength}` : '';
-    const hasStrength = it.strength && it.display.includes(it.strength.split(' ')[0]);
-    drugEl.value = hasStrength ? it.display : `${it.display}${strength}`.trim();
+    const strengthRaw = it.strength ? ((typeof trBrandStrength === 'function') ? trBrandStrength(it.strength) : it.strength) : '';
+    const strength = strengthRaw ? ` ${strengthRaw}` : '';
+    const hasStrength = strengthRaw && dispLbl.includes(strengthRaw.split(' ')[0]);
+    drugEl.value = hasStrength ? dispLbl : `${dispLbl}${strength}`.trim();
   }
   if (it.src === 'brand' && typeof BR_DB !== 'undefined') {
     const brId = it.uid.replace(/^br:/, '');
     const brObj = BR_DB.find(b => b.id === brId);
     if (brObj && noteEl && !noteEl.value.trim() && brObj.note) {
-      noteEl.value = brObj.note;
+      noteEl.value = (typeof trBrandNote === 'function') ? trBrandNote(brObj) : brObj.note;
     }
     if (brObj && doseEl && !doseEl.value.trim() && brObj.form) {
-      doseEl.placeholder = brObj.form === 'أقراص' || brObj.form === 'كبسولات'
-        ? `مثال: قرص/كبسولة واحدة (${brObj.form})`
-        : `مثال: الجرعة حسب وصف الطبيب (${brObj.form})`;
+      const fLbl = (typeof trBrandForm === 'function') ? trBrandForm(brObj.form) : brObj.form;
+      doseEl.placeholder = isEnRxc
+        ? ((brObj.form === 'أقراص' || brObj.form === 'كبسولات') ? `e.g., 1 tablet/capsule (${fLbl})` : `e.g., Dose as directed (${fLbl})`)
+        : ((brObj.form === 'أقراص' || brObj.form === 'كبسولات') ? `مثال: قرص/كبسولة واحدة (${fLbl})` : `مثال: الجرعة حسب وصف الطبيب (${fLbl})`);
     }
   } else if (it.src === 'dose' && typeof MEDS !== 'undefined') {
     const mk = it.uid.replace(/^dose:/, '');
-    const mObj = MEDS[mk];
+    const mObj = (typeof trDrug === 'function') ? trDrug(mk, MEDS[mk]) : MEDS[mk];
     if (mObj && noteEl && !noteEl.value.trim()) {
       noteEl.value = mObj.reconstitutionStability || mObj.usage || '';
     }
@@ -12162,6 +12309,10 @@ function getAdviceCardData() {
       times = generateDoseSchedule(baseTime, sched.intervalH, sched.count);
     }
   }
+  const isEnCard = typeof isClinicalEn === 'function' && isClinicalEn();
+  times = times.map(s => isEnCard
+    ? s.replace(/\s*ص(?=\s|$)/g, ' AM').replace(/\s*م(?=\s|$)/g, ' PM')
+    : s.replace(/\bAM\b/gi, 'ص').replace(/\bPM\b/gi, 'م'));
 
   // Read active pill buttons directly from DOM first, falling back to module state
   const activeFoodBtn = document.querySelector('[data-rxc-food].active');
@@ -12199,17 +12350,22 @@ function getRxCardData() {
 }
 
 function buildRxCardHtml(data = getAdviceCardData()) {
-  const pName = data.hasBrand ? data.brand.pharmacyName : 'صيدليتك (أضف الاسم من الإعدادات)';
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
+  const pName = data.hasBrand ? data.brand.pharmacyName : trRxText('pharmacyPlaceholder', 'صيدليتك (أضف الاسم من الإعدادات)');
   const pSub = (data.brand && data.brand.pharmacistName)
-    ? `إشراف: ${data.brand.pharmacistName} • بطاقة إرشاد دوائي`
-    : 'بطاقة إرشاد دوائي للمريض';
+    ? trRxText('subWithPharmacist', `إشراف: ${data.brand.pharmacistName} • بطاقة إرشاد دوائي`, { name: data.brand.pharmacistName })
+    : trRxText('sub', 'بطاقة إرشاد دوائي للمريض');
   const logoHtml = (data.brand && isSafeImageDataUrl(data.brand.logoDataUrl))
-    ? `<img src="${data.brand.logoDataUrl}" alt="شعار الصيدلية" />`
+    ? `<img src="${data.brand.logoDataUrl}" alt="${escHtml(trRxText('logoAlt', 'شعار الصيدلية'))}" />`
     : getDefaultPharmacyLogoSvg(34);
   const footItems = [];
   if (data.hasBrand) footItems.push(`<span class="rxc-ftr-item">${escHtml(data.brand.pharmacyName)}</span>`);
   if (data.brand && data.brand.address) footItems.push(`<span class="rxc-ftr-item">${RX_SVG_ICONS.pin}<span>${escHtml(data.brand.address)}</span></span>`);
   if (data.brand && data.brand.phone) footItems.push(`<span class="rxc-ftr-item rxc-ftr-phone">${RX_SVG_ICONS.phone}<span dir="ltr" style="unicode-bidi:isolate;">${escHtml(data.brand.phone)}</span></span>`);
+
+  const foodLbl = trRxFood(data.food || 'في أي وقت');
+  const durLbl = trRxDur(data.duration || '');
+  const safeNote = trRxText('safetyNote', DEFAULT_RX_SAFETY_NOTE);
 
   return `
     <div class="rxc-hdr">
@@ -12220,57 +12376,62 @@ function buildRxCardHtml(data = getAdviceCardData()) {
           <div style="font-size:0.7rem;font-weight:700;opacity:0.93;">${escHtml(pSub)}</div>
         </div>
       </div>
-      <div style="text-align:left;flex-shrink:0;font-size:0.68rem;font-weight:800;opacity:0.92;">
-        <div>التاريخ</div>
+      <div style="text-align:${isEn ? 'right' : 'left'};flex-shrink:0;font-size:0.68rem;font-weight:800;opacity:0.92;">
+        <div>${escHtml(trRxText('date', 'التاريخ'))}</div>
         <div dir="ltr" style="unicode-bidi:isolate;">${escHtml(data.date)}</div>
       </div>
     </div>
     <div class="rxc-body">
-      ${data.patient ? `<div class="rxc-patient-row"><span class="rxc-ico-lbl" style="color:#475569;">${RX_SVG_ICONS.patient}<span>اسم المريض:</span></span><strong>${escHtml(data.patient)}</strong></div>` : ''}
+      ${data.patient ? `<div class="rxc-patient-row"><span class="rxc-ico-lbl" style="color:#475569;">${RX_SVG_ICONS.patient}<span>${escHtml(trRxText('patient', 'اسم المريض:'))}</span></span><strong>${escHtml(data.patient)}</strong></div>` : ''}
       <div class="rxc-drug-box">
-        <div class="rxc-drug-lbl">${RX_SVG_ICONS.pill}<span>الدواء والتركيز</span></div>
-        <div class="rxc-drug-name">${escHtml(data.drugName || 'أدخل اسم الدواء والتركيز')}</div>
-        <div class="rxc-dose-line">الجرعة: ${escHtml(data.doseText || 'حسب وصف الطبيب')}</div>
+        <div class="rxc-drug-lbl">${RX_SVG_ICONS.pill}<span>${escHtml(trRxText('drugTitle', 'الدواء والتركيز'))}</span></div>
+        <div class="rxc-drug-name">${escHtml(data.drugName || trRxText('drugPh', 'أدخل اسم الدواء والتركيز'))}</div>
+        <div class="rxc-dose-line">${escHtml(trRxText('dosePrefix', 'الجرعة:'))} ${escHtml(data.doseText || trRxText('doseFallback', 'حسب وصف الطبيب'))}</div>
       </div>
       <div class="rxc-meta-grid">
         <div class="rxc-meta-box">
-          <div class="rxc-meta-lbl">${RX_SVG_ICONS.clock}<span>التكرار</span></div>
+          <div class="rxc-meta-lbl">${RX_SVG_ICONS.clock}<span>${escHtml(trRxText('freq', 'التكرار'))}</span></div>
           <div class="rxc-meta-val">${escHtml(data.freqText || '—')}</div>
         </div>
         <div class="rxc-meta-box">
-          <div class="rxc-meta-lbl">${RX_SVG_ICONS.food}<span>العلاقة بالطعام</span></div>
-          <div class="rxc-meta-val">${escHtml(data.food || 'في أي وقت')}</div>
+          <div class="rxc-meta-lbl">${RX_SVG_ICONS.food}<span>${escHtml(trRxText('food', 'العلاقة بالطعام'))}</span></div>
+          <div class="rxc-meta-val">${escHtml(foodLbl)}</div>
         </div>
         <div class="rxc-meta-box" style="grid-column:1 / -1;">
-          <div class="rxc-meta-lbl">${RX_SVG_ICONS.calendar}<span>مدة العلاج</span></div>
-          <div class="rxc-meta-val">${escHtml(data.duration || '—')}</div>
+          <div class="rxc-meta-lbl">${RX_SVG_ICONS.calendar}<span>${escHtml(trRxText('dur', 'مدة العلاج'))}</span></div>
+          <div class="rxc-meta-val">${escHtml(durLbl || '—')}</div>
         </div>
       </div>
       ${data.times.length ? `
         <div class="rxc-times-box">
-          <div class="rxc-ico-lbl" style="font-size:0.68rem;font-weight:800;color:#1d4ed8;margin-bottom:0.38rem;">${RX_SVG_ICONS.schedule}<span>مواعيد الجرعات المقترحة</span></div>
+          <div class="rxc-ico-lbl" style="font-size:0.68rem;font-weight:800;color:#1d4ed8;margin-bottom:0.38rem;">${RX_SVG_ICONS.schedule}<span>${escHtml(trRxText('times', 'مواعيد الجرعات المقترحة'))}</span></div>
           <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
             ${data.times.map(t => `<span class="rxc-time-chip">${escHtml(t)}</span>`).join('')}
           </div>
         </div>` : ''}
-      ${data.note ? `<div class="rxc-note-box"><span style="color:#ca8a04;margin-top:0.14rem;flex-shrink:0;">${RX_SVG_ICONS.alert}</span><span><strong style="color:#854d0e;">ملاحظة هامة:</strong> ${escHtml(data.note)}</span></div>` : ''}
+      ${data.note ? `<div class="rxc-note-box"><span style="color:#ca8a04;margin-top:0.14rem;flex-shrink:0;">${RX_SVG_ICONS.alert}</span><span><strong style="color:#854d0e;">${escHtml(trRxText('noteInline', 'ملاحظة هامة:'))}</strong> ${escHtml(data.note)}</span></div>` : ''}
     </div>
     <div class="rxc-ftr">
       ${footItems.length ? `<div class="rxc-ftr-brand">${footItems.join('')}</div>` : ''}
-      <div class="rxc-ftr-safe">${escHtml(DEFAULT_RX_SAFETY_NOTE)}</div>
+      <div class="rxc-ftr-safe">${escHtml(safeNote)}</div>
     </div>`;
 }
 
 function renderRxCardPreview() {
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const data = getAdviceCardData();
   const prev = document.getElementById('rxCardPreview');
   const hint = document.getElementById('rxCardBrandHint');
   if (hint) hint.classList.toggle('hidden', data.hasBrand);
-  if (prev) prev.innerHTML = buildRxCardHtml(data);
+  if (prev) {
+    prev.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+    prev.setAttribute('lang', isEn ? 'en' : 'ar');
+    prev.innerHTML = buildRxCardHtml(data);
+  }
 }
 
 function openRxCardFromDose() {
-  if (typeof requireProAccess === 'function' && !requireProAccess('بطاقة الإرشاد الدوائي (Pro)')) return;
+  if (typeof requireProAccess === 'function' && !requireProAccess(trRxText('proGateCard', 'بطاقة الإرشاد الدوائي (Pro)'))) return;
   if (!lastCalc && typeof calculateDose === 'function') {
     calculateDose();
   }
@@ -12279,7 +12440,8 @@ function openRxCardFromDose() {
     return;
   }
   const medKey = document.getElementById('medSelect')?.value || '';
-  const med = (typeof MEDS !== 'undefined' && medKey) ? MEDS[medKey] : null;
+  const rawMed = (typeof MEDS !== 'undefined' && medKey) ? MEDS[medKey] : null;
+  const med = (typeof trDrug === 'function') ? trDrug(medKey, rawMed) : rawMed;
   const pEl = document.getElementById('rxCardPatient');
   const dEl = document.getElementById('rxCardDrug');
   const doseEl = document.getElementById('rxCardDose');
@@ -12288,12 +12450,12 @@ function openRxCardFromDose() {
   const tEl = document.getElementById('rxCardTimes');
   const nEl = document.getElementById('rxCardNote');
 
-  if (pEl) pEl.value = (lastCalc.patient && lastCalc.patient !== 'المريض') ? lastCalc.patient : '';
+  if (pEl) pEl.value = (lastCalc.patient && lastCalc.patient !== 'المريض' && lastCalc.patient !== 'Patient') ? lastCalc.patient : '';
   if (dEl) dEl.value = lastCalc.medName || '';
   if (doseEl) {
     if (lastCalc.mlText) {
       const mlDisplay = lastCalc.practicalNote ? `${lastCalc.mlText} (${lastCalc.practicalNote})` : lastCalc.mlText;
-      doseEl.value = `${mlDisplay} بالفم${lastCalc.mgText ? ` — ${lastCalc.mgText}` : ''}`;
+      doseEl.value = `${mlDisplay} ${trRxText('oralSuffix', 'بالفم')}${lastCalc.mgText ? ` — ${lastCalc.mgText}` : ''}`;
     } else {
       doseEl.value = '';
     }
@@ -12337,8 +12499,8 @@ function openRxCardFromDose() {
   }
 
   const notes = [];
-  if (med && med.reconstitutionStability) notes.push(`يُرجّ جيداً قبل الاستخدام. ${med.reconstitutionStability}`);
-  else if (med && !med.isDrops) notes.push('يُرجّ الزجاج جيداً قبل كل جرعة وتُستخدم المحقنة/المكيال المدرّج.');
+  if (med && med.reconstitutionStability) notes.push(`${trRxText('shakeAbxPrefix', 'يُرجّ جيداً قبل الاستخدام.')} ${med.reconstitutionStability}`);
+  else if (med && !med.isDrops) notes.push(trRxText('shakeGeneral', 'يُرجّ الزجاج جيداً قبل كل جرعة وتُستخدم المحقنة/المكيال المدرّج.'));
   if (lastCalc.alertLevel && lastCalc.alertLevel !== 'ok' && lastCalc.alertPlain) {
     notes.push(lastCalc.alertPlain);
   }
@@ -12369,26 +12531,27 @@ function resetRxCardForm() {
 }
 
 function buildRxCardPlainText(data = getAdviceCardData()) {
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const lines = [];
   const pName = data.hasBrand ? data.brand.pharmacyName : 'PharmaVision Pro';
   lines.push(`*🏥 ${pName}*`);
-  if (data.brand && data.brand.pharmacistName) lines.push(`إشراف: ${data.brand.pharmacistName}`);
-  lines.push('*بطاقة إرشاد دوائي للمريض*');
+  if (data.brand && data.brand.pharmacistName) lines.push(isEn ? `Supervising Pharmacist: ${data.brand.pharmacistName}` : `إشراف: ${data.brand.pharmacistName}`);
+  lines.push(`*${trRxText('sub', 'بطاقة إرشاد دوائي للمريض')}*`);
   lines.push('━━━━━━━━━━━━━━━━━━');
-  if (data.patient) lines.push(`👤 *المريض:* ${data.patient}`);
-  lines.push(`💊 *الدواء:* ${data.drugName || '—'}`);
-  lines.push(`✅ *الجرعة:* ${data.doseText || 'حسب وصف الطبيب'}`);
-  if (data.freqText) lines.push(`⏱️ *التكرار:* ${data.freqText}`);
-  lines.push(`🍽️ *العلاقة بالطعام:* ${data.food}`);
-  if (data.duration) lines.push(`📅 *مدة العلاج:* ${data.duration}`);
-  if (data.times.length) lines.push(`🕒 *المواعيد المقترحة:* ${data.times.join(' | ')}`);
-  if (data.note) lines.push(`⚠️ *ملاحظة هامة:* ${data.note}`);
+  if (data.patient) lines.push(`👤 *${trRxText('patient', 'المريض:')}* ${data.patient}`);
+  lines.push(`💊 *${isEn ? 'Medication:' : 'الدواء:'}* ${data.drugName || '—'}`);
+  lines.push(`✅ *${trRxText('dosePrefix', 'الجرعة:')}* ${data.doseText || trRxText('doseFallback', 'حسب وصف الطبيب')}`);
+  if (data.freqText) lines.push(`⏱️ *${trRxText('freq', 'التكرار')}:* ${data.freqText}`);
+  lines.push(`🍽️ *${trRxText('food', 'العلاقة بالطعام')}:* ${trRxFood(data.food)}`);
+  if (data.duration) lines.push(`📅 *${trRxText('dur', 'مدة العلاج')}:* ${trRxDur(data.duration)}`);
+  if (data.times.length) lines.push(`🕒 *${trRxText('times', 'المواعيد المقترحة')}:* ${data.times.join(' | ')}`);
+  if (data.note) lines.push(`⚠️ *${trRxText('noteInline', 'ملاحظة هامة:')}* ${data.note}`);
   lines.push('━━━━━━━━━━━━━━━━━━');
   const foot = [];
   if (data.brand && data.brand.address) foot.push(`📍 ${data.brand.address}`);
   if (data.brand && data.brand.phone) foot.push(`📞 ${data.brand.phone}`);
   if (foot.length) lines.push(foot.join('\n'));
-  lines.push(`⚕️ ${DEFAULT_RX_SAFETY_NOTE}`);
+  lines.push(`⚕️ ${trRxText('safetyNote', DEFAULT_RX_SAFETY_NOTE)}`);
   return lines.join('\n');
 }
 
@@ -12593,22 +12756,26 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
     ftrBorder: '#CBD5E1'
   };
 
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const W = 1080;
   const pad = 54;
   const innerW = W - pad * 2;
   const logoSize = 112;
-  const logoX = W - pad - logoSize;
-  const textRight = logoX - 28;
-  const maxHdrTextW = Math.max(260, textRight - (pad + 180));
+  const logoX = isEn ? pad : (W - pad - logoSize);
+  const textAnchorX = isEn ? (logoX + logoSize + 28) : (logoX - 28);
+  const maxHdrTextW = Math.max(260, innerW - logoSize - 28 - 180);
 
   const measureC = document.createElement('canvas');
   const mctx = measureC.getContext('2d');
-  mctx.direction = 'rtl';
+  mctx.direction = isEn ? 'ltr' : 'rtl';
 
-  const pName = data.hasBrand ? data.brand.pharmacyName : 'صيدلية / إرشاد دوائي';
+  const pName = data.hasBrand ? data.brand.pharmacyName : trRxText('pharmacyCanvasPlaceholder', 'صيدلية / إرشاد دوائي');
   const pSub = (data.brand && data.brand.pharmacistName)
-    ? `إشراف: ${data.brand.pharmacistName} • بطاقة إرشاد دوائي`
-    : 'بطاقة إرشاد دوائي للمريض';
+    ? trRxText('subWithPharmacist', `إشراف: ${data.brand.pharmacistName} • بطاقة إرشاد دوائي`, { name: data.brand.pharmacistName })
+    : trRxText('sub', 'بطاقة إرشاد دوائي للمريض');
+  const foodLbl = trRxFood(data.food || 'في أي وقت');
+  const durLbl = trRxDur(data.duration || '');
+  const safeNote = trRxText('safetyNote', DEFAULT_RX_SAFETY_NOTE);
 
   mctx.font = '900 40px Cairo, system-ui, sans-serif';
   const pNameLines = measureWrappedLines(mctx, pName, maxHdrTextW);
@@ -12616,19 +12783,19 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
   const pSubLines = measureWrappedLines(mctx, pSub, maxHdrTextW);
 
   mctx.font = '800 29px Cairo, system-ui, sans-serif';
-  const patientLines = data.patient ? measureWrappedLines(mctx, `اسم المريض: ${data.patient}`, innerW - 96) : [];
+  const patientLines = data.patient ? measureWrappedLines(mctx, `${trRxText('patient', 'اسم المريض:')} ${data.patient}`, innerW - 96) : [];
 
   mctx.font = '900 38px Cairo, system-ui, sans-serif';
-  const drugLines = measureWrappedLines(mctx, data.drugName || 'أدخل اسم الدواء والتركيز', innerW - 76);
+  const drugLines = measureWrappedLines(mctx, data.drugName || trRxText('drugPh', 'أدخل اسم الدواء والتركيز'), innerW - 76);
   mctx.font = '900 38px Cairo, system-ui, sans-serif';
-  const doseLines = measureWrappedLines(mctx, `الجرعة: ${data.doseText || 'حسب وصف الطبيب'}`, innerW - 76);
+  const doseLines = measureWrappedLines(mctx, `${trRxText('dosePrefix', 'الجرعة:')} ${data.doseText || trRxText('doseFallback', 'حسب وصف الطبيب')}`, innerW - 76);
 
   const colGap = 20;
   const colW = (innerW - colGap) / 2;
   mctx.font = '900 29px Cairo, system-ui, sans-serif';
   const freqLines = measureWrappedLines(mctx, data.freqText || '—', colW - 48);
-  const foodLines = measureWrappedLines(mctx, data.food || 'في أي وقت', colW - 48);
-  const durLines = measureWrappedLines(mctx, data.duration || '—', innerW - 52);
+  const foodLines = measureWrappedLines(mctx, foodLbl || '—', colW - 48);
+  const durLines = measureWrappedLines(mctx, durLbl || '—', innerW - 52);
 
   // Measure multi-row schedule pills so none get dropped
   const pillRows = [];
@@ -12662,9 +12829,9 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
   const ftrPhone = (data.brand && data.brand.phone) ? data.brand.phone : '';
   mctx.font = '800 25px Cairo, system-ui, sans-serif';
   const ftrNameLines = ftrBrandMain ? measureWrappedLines(mctx, ftrBrandMain, W - 96) : [];
-  const ftrAddrLines = ftrAddress ? measureWrappedLines(mctx, `العنوان: ${ftrAddress}`, W - 96) : [];
+  const ftrAddrLines = ftrAddress ? measureWrappedLines(mctx, `${trRxText('addr', 'العنوان:')} ${ftrAddress}`, W - 96) : [];
   mctx.font = '700 21px Cairo, system-ui, sans-serif';
-  const safetyLines = measureWrappedLines(mctx, DEFAULT_RX_SAFETY_NOTE, W - 96);
+  const safetyLines = measureWrappedLines(mctx, safeNote, W - 96);
 
   // Dynamic section heights
   const hdrH = Math.max(194, 48 + pNameLines.length * 48 + pSubLines.length * 34 + 42);
@@ -12697,22 +12864,21 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
   const ctx = c.getContext('2d');
   ctx.globalAlpha = 1;
   ctx.shadowBlur = 0;
+  const dirStr = isEn ? 'ltr' : 'rtl';
+  const alignStr = isEn ? 'left' : 'right';
   ctx.textBaseline = 'alphabetic';
-  ctx.direction = 'rtl';
-  ctx.textAlign = 'right';
+  ctx.direction = dirStr;
+  ctx.textAlign = alignStr;
 
-  // Card background (strict white)
   ctx.fillStyle = C.cardBg;
   ctx.fillRect(0, 0, W, H);
 
-  // Header gradient
   const grad = ctx.createLinearGradient(0, 0, W, hdrH);
   grad.addColorStop(0, C.gradA);
   grad.addColorStop(1, C.gradB);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, hdrH);
 
-  // Logo square (right side in RTL)
   const logoY = (hdrH - logoSize) / 2;
   drawCardBox(ctx, logoX, logoY, logoSize, logoSize, 22, C.cardBg, null, 0);
   if (logoImg) {
@@ -12724,8 +12890,8 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
     const dh = logoImg.height * sc;
     ctx.drawImage(logoImg, logoX + (logoSize - dw) / 2, logoY + (logoSize - dh) / 2, dw, dh);
     ctx.restore();
-    ctx.direction = 'rtl';
-    ctx.textAlign = 'right';
+    ctx.direction = dirStr;
+    ctx.textAlign = alignStr;
     ctx.globalAlpha = 1;
   } else {
     drawCardBox(ctx, logoX + 46, logoY + 22, 20, 68, 8, C.gradA, null, 0);
@@ -12736,147 +12902,144 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
     ctx.fill();
   }
 
-  // Header text vertically centered
   const hdrBlockH = pNameLines.length * 48 + pSubLines.length * 34;
   let hy = (hdrH - hdrBlockH) / 2 + 34;
   ctx.fillStyle = C.cardBg;
   ctx.font = '900 40px Cairo, system-ui, sans-serif';
-  pNameLines.forEach(ln => {
-    ctx.fillText(ln, textRight, hy, maxHdrTextW);
-    hy += 48;
-  });
+  pNameLines.forEach(ln => { ctx.fillText(ln, textAnchorX, hy, maxHdrTextW); hy += 48; });
   ctx.fillStyle = '#E0F2FE';
   ctx.font = '700 24px Cairo, system-ui, sans-serif';
-  pSubLines.forEach(ln => {
-    ctx.fillText(ln, textRight, hy, maxHdrTextW);
-    hy += 34;
-  });
+  pSubLines.forEach(ln => { ctx.fillText(ln, textAnchorX, hy, maxHdrTextW); hy += 34; });
 
-  // Date badge (left side)
   ctx.save();
-  ctx.textAlign = 'left';
-  ctx.direction = 'rtl';
+  ctx.textAlign = isEn ? 'right' : 'left';
+  ctx.direction = dirStr;
   ctx.fillStyle = '#E0F2FE';
   ctx.font = '700 20px Cairo, system-ui, sans-serif';
-  ctx.fillText('التاريخ', pad, hdrH / 2 - 10);
+  const dateX = isEn ? (W - pad) : pad;
+  ctx.fillText(trRxText('date', 'التاريخ'), dateX, hdrH / 2 - 10);
   ctx.direction = 'ltr';
   ctx.fillStyle = C.cardBg;
   ctx.font = '800 24px Cairo, system-ui, sans-serif';
-  ctx.fillText(data.date, pad, hdrH / 2 + 24);
+  ctx.fillText(data.date, dateX, hdrH / 2 + 24);
   ctx.restore();
 
-  ctx.direction = 'rtl';
-  ctx.textAlign = 'right';
+  ctx.direction = dirStr;
+  ctx.textAlign = alignStr;
   let y = hdrH + 36;
 
-  // Optional patient row
   if (patientLines.length) {
     drawCardBox(ctx, pad, y, innerW, patientH, 18, C.boxBg, C.boxBorder, 2);
-    drawCardIcon(ctx, 'patient', W - pad - 34, y + 40, C.sub);
+    drawCardIcon(ctx, 'patient', isEn ? (pad + 34) : (W - pad - 34), y + 40, C.sub);
     ctx.fillStyle = C.text;
     ctx.font = '800 29px Cairo, system-ui, sans-serif';
     let py = y + 49;
-    patientLines.forEach(ln => {
-      ctx.fillText(ln, W - pad - 58, py, innerW - 96);
-      py += 40;
-    });
+    patientLines.forEach(ln => { ctx.fillText(ln, isEn ? (pad + 58) : (W - pad - 58), py, innerW - 96); py += 40; });
     y += patientH + 22;
   }
 
-  // Drug & Dose highlight box
   drawCardBox(ctx, pad, y, innerW, drugBoxH, 22, C.drugBg, C.drugBorder, 2.5);
-  drawCardBox(ctx, W - pad - 12, y + 2, 12, drugBoxH - 4, 6, C.drugAccent, null, 0);
-  drawCardIcon(ctx, 'pill', W - pad - 44, y + 36, C.drugLabel);
+  drawCardBox(ctx, isEn ? pad : (W - pad - 12), y + 2, 12, drugBoxH - 4, 6, C.drugAccent, null, 0);
+  drawCardIcon(ctx, 'pill', isEn ? (pad + 44) : (W - pad - 44), y + 36, C.drugLabel);
   ctx.fillStyle = C.drugLabel;
   ctx.font = '800 24px Cairo, system-ui, sans-serif';
-  ctx.fillText('الدواء والتركيز', W - pad - 66, y + 44);
+  ctx.fillText(trRxText('drugTitle', 'الدواء والتركيز'), isEn ? (pad + 66) : (W - pad - 66), y + 44);
   let dy = y + 96;
   ctx.fillStyle = C.text;
   ctx.font = '900 38px Cairo, system-ui, sans-serif';
-  drugLines.forEach(ln => { ctx.fillText(ln, W - pad - 36, dy, innerW - 76); dy += 52; });
+  drugLines.forEach(ln => { ctx.fillText(ln, isEn ? (pad + 36) : (W - pad - 36), dy, innerW - 76); dy += 52; });
   ctx.fillStyle = C.doseText;
   ctx.font = '900 38px Cairo, system-ui, sans-serif';
-  doseLines.forEach(ln => { ctx.fillText(ln, W - pad - 36, dy + 8, innerW - 76); dy += 52; });
+  doseLines.forEach(ln => { ctx.fillText(ln, isEn ? (pad + 36) : (W - pad - 36), dy + 8, innerW - 76); dy += 52; });
   y += drugBoxH + 22;
 
-  // Meta grid (2 columns + full-width duration) — EVERY box uses explicit bright drawCardBox()
-  // Right tile: Frequency
-  drawCardBox(ctx, W - pad - colW, y, colW, topMetaH, 18, C.boxBg, C.boxBorder, 2);
-  drawCardIcon(ctx, 'clock', W - pad - 34, y + 30, C.sub);
+  // Frequency tile (left in LTR, right in RTL)
+  const freqBoxX = isEn ? pad : (W - pad - colW);
+  drawCardBox(ctx, freqBoxX, y, colW, topMetaH, 18, C.boxBg, C.boxBorder, 2);
+  drawCardIcon(ctx, 'clock', isEn ? (freqBoxX + 34) : (freqBoxX + colW - 34), y + 30, C.sub);
   ctx.fillStyle = C.sub;
   ctx.font = '800 22px Cairo, system-ui, sans-serif';
-  ctx.fillText('التكرار', W - pad - 56, y + 38);
+  ctx.fillText(trRxText('freq', 'التكرار'), isEn ? (freqBoxX + 56) : (freqBoxX + colW - 56), y + 38);
   ctx.fillStyle = C.text;
   ctx.font = '900 29px Cairo, system-ui, sans-serif';
   let fyVal = y + 82;
-  freqLines.forEach(ln => { ctx.fillText(ln, W - pad - 24, fyVal, colW - 48); fyVal += 40; });
+  freqLines.forEach(ln => { ctx.fillText(ln, isEn ? (freqBoxX + 24) : (freqBoxX + colW - 24), fyVal, colW - 48); fyVal += 40; });
 
-  // Left tile: Food
-  drawCardBox(ctx, pad, y, colW, topMetaH, 18, C.boxBg, C.boxBorder, 2);
-  drawCardIcon(ctx, 'food', pad + colW - 34, y + 30, C.sub);
+  // Food tile (right in LTR, left in RTL)
+  const foodBoxX = isEn ? (pad + colW + colGap) : pad;
+  drawCardBox(ctx, foodBoxX, y, colW, topMetaH, 18, C.boxBg, C.boxBorder, 2);
+  drawCardIcon(ctx, 'food', isEn ? (foodBoxX + 34) : (foodBoxX + colW - 34), y + 30, C.sub);
   ctx.fillStyle = C.sub;
   ctx.font = '800 22px Cairo, system-ui, sans-serif';
-  ctx.fillText('العلاقة بالطعام', pad + colW - 56, y + 38);
+  ctx.fillText(trRxText('food', 'العلاقة بالطعام'), isEn ? (foodBoxX + 56) : (foodBoxX + colW - 56), y + 38);
   ctx.fillStyle = C.text;
   ctx.font = '900 29px Cairo, system-ui, sans-serif';
   let fdVal = y + 82;
-  foodLines.forEach(ln => { ctx.fillText(ln, pad + colW - 24, fdVal, colW - 48); fdVal += 40; });
+  foodLines.forEach(ln => { ctx.fillText(ln, isEn ? (foodBoxX + 24) : (foodBoxX + colW - 24), fdVal, colW - 48); fdVal += 40; });
 
-  // Full-width tile: Duration
   const durY = y + topMetaH + 18;
   drawCardBox(ctx, pad, durY, innerW, durMetaH, 18, C.boxBg, C.boxBorder, 2);
-  drawCardIcon(ctx, 'calendar', W - pad - 34, durY + 30, C.sub);
+  drawCardIcon(ctx, 'calendar', isEn ? (pad + 34) : (W - pad - 34), durY + 30, C.sub);
   ctx.fillStyle = C.sub;
   ctx.font = '800 22px Cairo, system-ui, sans-serif';
-  ctx.fillText('مدة العلاج', W - pad - 56, durY + 38);
+  ctx.fillText(trRxText('dur', 'مدة العلاج'), isEn ? (pad + 56) : (W - pad - 56), durY + 38);
   ctx.fillStyle = C.text;
   ctx.font = '900 29px Cairo, system-ui, sans-serif';
   let duVal = durY + 82;
-  durLines.forEach(ln => { ctx.fillText(ln, W - pad - 24, duVal, innerW - 52); duVal += 40; });
+  durLines.forEach(ln => { ctx.fillText(ln, isEn ? (pad + 24) : (W - pad - 24), duVal, innerW - 52); duVal += 40; });
   y = durY + durMetaH + 22;
 
-  // Schedule times pills (multi-row wrapped so zero pills get dropped)
   if (pillRows.length) {
     drawCardBox(ctx, pad, y, innerW, timesH, 18, C.timesBg, C.timesBorder, 2);
-    drawCardIcon(ctx, 'schedule', W - pad - 36, y + 32, C.timesLabel);
+    drawCardIcon(ctx, 'schedule', isEn ? (pad + 36) : (W - pad - 36), y + 32, C.timesLabel);
     ctx.fillStyle = C.timesLabel;
     ctx.font = '800 23px Cairo, system-ui, sans-serif';
-    ctx.fillText('مواعيد الجرعات المقترحة', W - pad - 58, y + 40);
+    ctx.fillText(trRxText('times', 'مواعيد الجرعات المقترحة'), isEn ? (pad + 58) : (W - pad - 58), y + 40);
 
     const pillGap = 14;
     ctx.font = '900 25px Cairo, system-ui, sans-serif';
     let rowY = y + 62;
     pillRows.forEach(row => {
-      let px = W - pad - 26;
-      row.forEach(p => {
-        drawCardBox(ctx, px - p.w, rowY, p.w, 50, 25, C.pillBg, C.pillBorder, 2);
-        ctx.fillStyle = C.pillText;
-        ctx.textAlign = 'center';
-        ctx.fillText(p.text, px - p.w / 2, rowY + 34, p.w - 16);
-        ctx.textAlign = 'right';
-        px -= (p.w + pillGap);
-      });
+      if (isEn) {
+        let px = pad + 26;
+        row.forEach(p => {
+          drawCardBox(ctx, px, rowY, p.w, 50, 25, C.pillBg, C.pillBorder, 2);
+          ctx.fillStyle = C.pillText;
+          ctx.textAlign = 'center';
+          ctx.fillText(p.text, px + p.w / 2, rowY + 34, p.w - 16);
+          ctx.textAlign = 'left';
+          px += (p.w + pillGap);
+        });
+      } else {
+        let px = W - pad - 26;
+        row.forEach(p => {
+          drawCardBox(ctx, px - p.w, rowY, p.w, 50, 25, C.pillBg, C.pillBorder, 2);
+          ctx.fillStyle = C.pillText;
+          ctx.textAlign = 'center';
+          ctx.fillText(p.text, px - p.w / 2, rowY + 34, p.w - 16);
+          ctx.textAlign = 'right';
+          px -= (p.w + pillGap);
+        });
+      }
       rowY += 62;
     });
     y += timesH + 22;
   }
 
-  // Note / warning box (exact warm yellow palette)
   if (noteLines.length) {
     drawCardBox(ctx, pad, y, innerW, noteH, 18, C.noteBg, C.noteBorder, 2.5);
-    drawCardBox(ctx, W - pad - 10, y + 2, 10, noteH - 4, 5, C.noteAccent, null, 0);
-    drawCardIcon(ctx, 'alert', W - pad - 42, y + 36, C.noteAccent);
+    drawCardBox(ctx, isEn ? pad : (W - pad - 10), y + 2, 10, noteH - 4, 5, C.noteAccent, null, 0);
+    drawCardIcon(ctx, 'alert', isEn ? (pad + 42) : (W - pad - 42), y + 36, C.noteAccent);
     ctx.fillStyle = C.noteTitle;
     ctx.font = '900 24px Cairo, system-ui, sans-serif';
-    ctx.fillText('ملاحظة هامة / تحذير', W - pad - 64, y + 44);
+    ctx.fillText(trRxText('note', 'ملاحظة هامة / تحذير'), isEn ? (pad + 64) : (W - pad - 64), y + 44);
     ctx.fillStyle = C.noteText;
     ctx.font = '700 28px Cairo, system-ui, sans-serif';
     let ny = y + 88;
-    noteLines.forEach(ln => { ctx.fillText(ln, W - pad - 34, ny, innerW - 86); ny += 42; });
+    noteLines.forEach(ln => { ctx.fillText(ln, isEn ? (pad + 34) : (W - pad - 34), ny, innerW - 86); ny += 42; });
     y += noteH + 26;
   }
 
-  // Footer (bright slate, NO hanging `|` separators!)
   const fy = H - ftrH;
   ctx.fillStyle = C.ftrBg;
   ctx.fillRect(0, fy, W, ftrH);
@@ -12888,7 +13051,7 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
   ctx.stroke();
 
   ctx.textAlign = 'center';
-  ctx.direction = 'rtl';
+  ctx.direction = dirStr;
   let curFy = fy + 40;
 
   if (ftrNameLines.length) {
@@ -12907,27 +13070,33 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
     ctx.save();
     ctx.fillStyle = C.text;
     ctx.font = '800 24px Cairo, system-ui, sans-serif';
-    const label = 'هاتف / واتساب:';
-    const gap = 10;
-    ctx.direction = 'rtl';
-    const lw = ctx.measureText(label).width;
-    ctx.direction = 'ltr';
-    const pw = ctx.measureText(ftrPhone).width;
-    const totalW = lw + gap + pw;
-    const startRight = W / 2 + totalW / 2;
-    ctx.direction = 'rtl';
-    ctx.textAlign = 'right';
-    ctx.fillText(label, startRight, curFy);
-    ctx.direction = 'ltr';
-    ctx.textAlign = 'left';
-    ctx.fillText(ftrPhone, W / 2 - totalW / 2, curFy);
+    if (isEn) {
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${trRxText('phone', 'هاتف / واتساب:')} ${ftrPhone}`, W / 2, curFy, W - 96);
+    } else {
+      const label = 'هاتف / واتساب:';
+      const gap = 10;
+      ctx.direction = 'rtl';
+      const lw = ctx.measureText(label).width;
+      ctx.direction = 'ltr';
+      const pw = ctx.measureText(ftrPhone).width;
+      const totalW = lw + gap + pw;
+      const startRight = W / 2 + totalW / 2;
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillText(label, startRight, curFy);
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'left';
+      ctx.fillText(ftrPhone, W / 2 - totalW / 2, curFy);
+    }
     ctx.restore();
     curFy += 34 + 4;
   }
   if (!ftrNameLines.length && !ftrAddrLines.length && !ftrPhone) {
     ctx.fillStyle = C.text;
     ctx.font = '800 25px Cairo, system-ui, sans-serif';
-    ctx.fillText('PharmaVision Pro — أداة الصيدلي الذكية', W / 2, curFy, W - 96);
+    ctx.fillText(trRxText('fallbackFooter', 'PharmaVision Pro — أداة الصيدلي الذكية'), W / 2, curFy, W - 96);
     curFy += 34 + 4;
   }
 
@@ -12940,7 +13109,7 @@ async function renderRxCardCanvas(data = getAdviceCardData()) {
 }
 
 async function downloadRxCardPNG() {
-  if (typeof requireProAccess === 'function' && !requireProAccess('تصدير بطاقة الإرشاد الدوائي (PNG)')) return;
+  if (typeof requireProAccess === 'function' && !requireProAccess(trRxText('proGatePng', 'تصدير بطاقة الإرشاد الدوائي (PNG)'))) return;
   try {
     const data = getAdviceCardData();
     const canvas = await renderRxCardCanvas(data);
@@ -12948,15 +13117,15 @@ async function downloadRxCardPNG() {
     link.download = `pharmavision-rx-card-${data.date}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
-    showToast('تم حفظ بطاقة الإرشاد الدوائي كصورة PNG 📸');
+    showToast(trRxText('savedPngToast', 'تم حفظ بطاقة الإرشاد الدوائي كصورة PNG 📸'));
   } catch (err) {
     console.error('[RxCard PNG]', err);
-    showToast('تعذّر توليد صورة البطاقة — حاول مرة أخرى ⚠️');
+    showToast(trRxText('pngErrToast', 'تعذّر توليد صورة البطاقة — حاول مرة أخرى ⚠️'));
   }
 }
 
 async function shareRxCardWhatsApp() {
-  if (typeof requireProAccess === 'function' && !requireProAccess('مشاركة بطاقة الإرشاد الدوائي')) return;
+  if (typeof requireProAccess === 'function' && !requireProAccess(trRxText('proGateShare', 'مشاركة بطاقة الإرشاد الدوائي'))) return;
   const data = getAdviceCardData();
   const text = buildRxCardPlainText(data);
   try {
@@ -12967,7 +13136,7 @@ async function shareRxCardWhatsApp() {
       if (navigator.canShare({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: 'بطاقة إرشاد دوائي',
+          title: trRxText('waTitle', 'بطاقة إرشاد دوائي'),
           text
         });
         return;
@@ -12978,15 +13147,16 @@ async function shareRxCardWhatsApp() {
   }
   const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
   window.open(waUrl, '_blank', 'noopener,noreferrer');
-  showToast('فُتحت رسالة الإرشاد في واتساب 📲');
+  showToast(trRxText('waOpenedToast', 'فُتحت رسالة الإرشاد في واتساب 📲'));
 }
 
 function printRxCard() {
-  if (typeof requireProAccess === 'function' && !requireProAccess('طباعة بطاقة الإرشاد الدوائي (PDF)')) return;
+  if (typeof requireProAccess === 'function' && !requireProAccess(trRxText('proGatePrint', 'طباعة بطاقة الإرشاد الدوائي (PDF)'))) return;
   const sheet = document.getElementById('rxPrintSheet');
   if (!sheet) return;
+  const isEn = typeof isClinicalEn === 'function' && isClinicalEn();
   const data = getAdviceCardData();
-  sheet.innerHTML = `<div class="rxc-paper" style="box-shadow:none;border-radius:16px;">${buildRxCardHtml(data)}</div>`;
+  sheet.innerHTML = `<div class="rxc-paper" dir="${isEn ? 'ltr' : 'rtl'}" lang="${isEn ? 'en' : 'ar'}" style="box-shadow:none;border-radius:16px;">${buildRxCardHtml(data)}</div>`;
   document.body.classList.add('printing-rx-card');
   const cleanup = () => document.body.classList.remove('printing-rx-card');
   window.addEventListener('afterprint', cleanup, { once: true });
@@ -12995,8 +13165,8 @@ function printRxCard() {
 }
 
 function copyRxCardText() {
-  if (typeof requireProAccess === 'function' && !requireProAccess('نسخ نص الإرشاد الدوائي')) return;
-  copyProText(buildRxCardPlainText(getAdviceCardData()), 'تم نسخ نص الإرشاد الدوائي بنجاح 📋');
+  if (typeof requireProAccess === 'function' && !requireProAccess(trRxText('proGateCopy', 'نسخ نص الإرشاد الدوائي'))) return;
+  copyProText(buildRxCardPlainText(getAdviceCardData()), trRxText('copiedToast', 'تم نسخ نص الإرشاد الدوائي بنجاح 📋'));
 }
 
 function initPharmacyBrandAndCard() {
@@ -14272,7 +14442,7 @@ function renderPmapSafetyShield() {
         </div>
         <div class="text-[11.5px] font-extrabold opacity-95">${escHtml(item.title || '')}</div>
         <div class="text-[11px] opacity-90 leading-relaxed">${escHtml(item.desc || '')}</div>
-        ${rec ? `<div class="text-[11px] font-bold leading-relaxed pt-0.5"><bdi>${escHtml(t('pro.map.shieldRecPrefix'))}</bdi> <bdi dir="rtl">${escHtml(rec)}</bdi></div>` : ''}
+        ${rec ? `<div class="text-[11px] font-bold leading-relaxed pt-0.5"><bdi>${escHtml(t('pro.map.shieldRecPrefix'))}</bdi> <bdi>${escHtml(rec)}</bdi></div>` : ''}
       </div>`;
   }).join('');
 
@@ -18242,6 +18412,7 @@ window.onPvAppLangChanged = function () {
     renderOrgTimeSelect();
     renderOrgQuickChips();
   });
+  safeInit('lang:rxCard', () => { if (typeof renderRxCardPreview === 'function') renderRxCardPreview(); });
   safeInit('lang:proTools', () => {
     if (!proIvClearedState) calcProIvDrip(false);
     if (!proRenalClearedState) calcProRenal(false);

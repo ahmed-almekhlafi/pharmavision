@@ -1,10 +1,11 @@
-const CACHE_NAME = 'pharmavision-v3.18.0';
+const CACHE_NAME = 'pharmavision-v3.19.0';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './tailwind.css',
   './i18n.js',
+  './clinical-en.js',
   './drugs.js',
   './interactions.js',
   './pharmacy-lab-data.js',
@@ -22,6 +23,7 @@ const CRITICAL_ASSETS = new Set([
   './index.html',
   './tailwind.css',
   './i18n.js',
+  './clinical-en.js',
   './drugs.js',
   './interactions.js',
   './pharmacy-lab-data.js',
